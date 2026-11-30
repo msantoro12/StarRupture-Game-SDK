@@ -6,8 +6,10 @@
 // Every override starts with a "// runtime-override:" comment. An edit that is
 // already in place is skipped, so the script is safe to run again. Each edit
 // must otherwise find its dumped text exactly once, or nothing is written.
+// The one exception: a client dump that never names FindFunctionChecked has no
+// lookup to override, so that edit is left out and the rest are applied.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,6 +40,9 @@ const declarations = lines(
 	'\talignas(16) inline thread_local unsigned char InertFunction[0x100]{};',
 	'}',
 	'') + declarationsAnchor;
+
+const LOOKUP = 'FindFunctionChecked';
+const LOOKUP_FILE = 'Client/SDK/Basic.hpp';
 
 const findFunctionHead = lines(
 	'\tinline UFunction* FindFunctionChecked(const UObject* Obj, const FName& Name)',
@@ -107,7 +112,7 @@ const edits = ['Client', 'Server'].flatMap((sdk) => [
 	{ file: `${sdk}/SDK/Basic.hpp`, name: 'declarations', from: declarationsAnchor, to: declarations },
 	// Only the client dump has FindFunctionChecked.
 	...(sdk === 'Client'
-		? [insertInBody(`${sdk}/SDK/Basic.hpp`, 'FindFunctionChecked', findFunctionHead, findFunctionOverride, findFunctionBody)]
+		? [insertInBody(LOOKUP_FILE, LOOKUP, findFunctionHead, findFunctionOverride, findFunctionBody)]
 		: []),
 	insertInBody(`${sdk}/SDK/CoreUObject_classes.hpp`, 'UObject::ProcessEvent', processEventHead, processEventOverride, processEventBody),
 	{ file: `${sdk}/SDK/CoreUObject_classes.hpp`, name: 'UFunction size check', from: sizeCheckAnchor, to: sizeCheck },
@@ -123,11 +128,59 @@ function positions(text, part) {
 	return found;
 }
 
+// Whether any client source names the lookup. The declarations this script adds
+// name it in a comment, so they don't count.
+function namesLookup(root) {
+	const first = join(root, LOOKUP_FILE);
+	let paths;
+	try {
+		readFileSync(first);
+		paths = readdirSync(join(root, 'Client'), { recursive: true, withFileTypes: true })
+			.filter((entry) => entry.isFile() && /\.(h|hpp|inl|cpp)$/i.test(entry.name))
+			.map((entry) => join(entry.parentPath, entry.name));
+	} catch {
+		return true; // keep the edit, so an unreadable file is reported
+	}
+	const added = declarations.slice(0, -declarationsAnchor.length);
+	return [first, ...paths].some((path) =>
+		readFileSync(path, 'utf8').replaceAll('\r\n', '\n').replace(added, '').includes(LOOKUP));
+}
+
+// Writes every file beside its target first, so a failed write changes nothing.
+function replaceFiles(changed) {
+	const temporary = [];
+	const replaced = [];
+	try {
+		for (const [name, file] of changed) {
+			const path = `${file.path}.runtime-overrides.tmp`;
+			const handle = openSync(path, 'wx');
+			temporary.push({ name, path, target: file.path });
+			try {
+				writeFileSync(handle, file.text, 'utf8');
+			} finally {
+				closeSync(handle);
+			}
+		}
+		for (const { name, path, target } of temporary) {
+			renameSync(path, target);
+			replaced.push(name);
+		}
+	} catch (error) {
+		error.replaced = replaced;
+		throw error;
+	} finally {
+		for (const { path } of temporary) rmSync(path, { force: true });
+	}
+}
+
 function apply(root) {
 	const files = new Map();
 	const errors = [];
+	const hasLookup = namesLookup(root);
 
 	for (const edit of edits) {
+		if (edit.name === LOOKUP && !hasLookup) continue;
+
 		let file = files.get(edit.file);
 		if (!file) {
 			const path = join(root, edit.file);
@@ -167,15 +220,19 @@ function apply(root) {
 	if (errors.length) throw new Error(errors.join('\n'));
 
 	const changed = [...files].filter(([, file]) => file.text !== file.original);
-	for (const [, file] of changed) writeFileSync(file.path, file.text, 'utf8');
-	return changed.map(([name]) => name);
+	replaceFiles(changed);
+	return { changed: changed.map(([name]) => name), hasLookup };
 }
 
 const root = resolve(process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), '..'));
 try {
-	const changed = apply(root);
+	const { changed, hasLookup } = apply(root);
 	console.log(changed.length ? changed.map((name) => `changed ${name}`).join('\n') : 'Runtime overrides already applied.');
+	if (!hasLookup) console.log(`note: the client dump has no ${LOOKUP}, so there is no function lookup to override.`);
 } catch (error) {
-	console.error(`apply-runtime-overrides: nothing written.\n${error.message}`);
+	const outcome = error.replaced?.length
+		? `stopped after replacing ${error.replaced.join(', ')}. Run it again.`
+		: 'nothing written.';
+	console.error(`apply-runtime-overrides: ${outcome}\n${error.message}`);
 	process.exitCode = 1;
 }
