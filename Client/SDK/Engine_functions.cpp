@@ -48813,6 +48813,10 @@ class FText UKismetTextLibrary::TextTrimTrailing(const class FText& InText)
 
 class UWorld* UWorld::GetWorld()
 {
+	// runtime-override: read the host's world pointer when set. It may point at null.
+	if (InSDKUtils::GWorldOverride)
+		return static_cast<UWorld*>(*InSDKUtils::GWorldOverride);
+
 	if constexpr (Offsets::GWorld != 0)
 		return *reinterpret_cast<UWorld**>(InSDKUtils::GetImageBase() + Offsets::GWorld);
 

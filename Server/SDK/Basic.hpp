@@ -69,6 +69,24 @@ namespace Offsets
 	constexpr int32 ProcessEventIdx   = 0x0000004C;
 }
 
+// runtime-override: values a host can supply at run time. Left unset, the SDK behaves as dumped.
+#define SDK_RUNTIME_OVERRIDES 1
+
+class UObject;
+class UFunction;
+
+namespace InSDKUtils
+{
+	// Replaces FindFunctionChecked. Name is the FName's 8 bytes. Must never return null.
+	inline UFunction* (*FindFunctionOverride)(const UObject* Obj, uint64 Name) = nullptr;
+
+	// Address of a UWorld pointer that UWorld::GetWorld reads instead of the dumped one.
+	inline void* const* GWorldOverride = nullptr;
+
+	// Writable stand-in for a UFunction the host can't supply. UObject::ProcessEvent skips it.
+	alignas(16) inline thread_local unsigned char InertFunction[0x100]{};
+}
+
 namespace InSDKUtils
 {
 	uintptr_t GetImageBase();

@@ -66,6 +66,10 @@ public:
 
 	void ProcessEvent(class UFunction* Function, void* Parms) const
 	{
+		// runtime-override: skip a missing function and the stand-in.
+		if (!Function || static_cast<const void*>(Function) == InSDKUtils::InertFunction)
+			return;
+
 		InSDKUtils::CallGameFunction(InSDKUtils::GetVirtualFunction<void(*)(const UObject*, class UFunction*, void*)>(this, Offsets::ProcessEventIdx), this, Function, Parms);
 	}
 
@@ -452,6 +456,8 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UFunction;
+// runtime-override: wrappers read and write UFunction members through the stand-in.
+static_assert(sizeof(UFunction) <= sizeof(InSDKUtils::InertFunction), "InSDKUtils::InertFunction is smaller than UFunction");
 
 // Class CoreUObject.VerseFunction
 // 0x0010 (0x00F0 - 0x00E0)

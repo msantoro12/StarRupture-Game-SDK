@@ -83,6 +83,24 @@ namespace MIPad
 	struct alignas(1) Pad { unsigned char _pad[N]; };
 }
 
+// runtime-override: values a host can supply at run time. Left unset, the SDK behaves as dumped.
+#define SDK_RUNTIME_OVERRIDES 1
+
+class UObject;
+class UFunction;
+
+namespace InSDKUtils
+{
+	// Replaces FindFunctionChecked. Name is the FName's 8 bytes. Must never return null.
+	inline UFunction* (*FindFunctionOverride)(const UObject* Obj, uint64 Name) = nullptr;
+
+	// Address of a UWorld pointer that UWorld::GetWorld reads instead of the dumped one.
+	inline void* const* GWorldOverride = nullptr;
+
+	// Writable stand-in for a UFunction the host can't supply. UObject::ProcessEvent skips it.
+	alignas(16) inline thread_local unsigned char InertFunction[0x100]{};
+}
+
 namespace InSDKUtils
 {
 	uintptr_t GetImageBase();
@@ -104,6 +122,10 @@ namespace InSDKUtils
 
 	inline UFunction* FindFunctionChecked(const UObject* Obj, const FName& Name)
 	{
+		// runtime-override: ask the host for the function when it has set a lookup.
+		if (FindFunctionOverride)
+			return FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));
+
 		using FFindFunctionCheckedType = UFunction*(__fastcall*)(const UObject*, uint64);
 		auto FindFunctionCheckedAddress = reinterpret_cast<FFindFunctionCheckedType>(GetImageBase() + Offsets::FindFunctionChecked);
 
