@@ -122,6 +122,10 @@ namespace InSDKUtils
 
 	inline UFunction* FindFunctionChecked(const UObject* Obj, const FName& Name)
 	{
+		// runtime-override: ask the host for the function when it has set a lookup.
+		if (FindFunctionOverride)
+			return FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));
+
 		using FFindFunctionCheckedType = UFunction*(__fastcall*)(const UObject*, uint64);
 		auto FindFunctionCheckedAddress = reinterpret_cast<FFindFunctionCheckedType>(GetImageBase() + Offsets::FindFunctionChecked);
 
