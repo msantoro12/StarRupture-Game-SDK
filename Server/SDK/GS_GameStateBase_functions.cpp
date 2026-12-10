@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void AGS_GameStateBase_C::TalkingFinished()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "TalkingFinished");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TalkingFinished", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void AGS_GameStateBase_C::TalkingFinished()
 
 void AGS_GameStateBase_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -52,10 +48,8 @@ void AGS_GameStateBase_C::ReceiveBeginPlay()
 
 void AGS_GameStateBase_C::PlayContextualDialogueResponseMulticast(const struct FContextualResponsePayload& Response, class FName Main_Rule_Name)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "PlayContextualDialogueResponseMulticast");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PlayContextualDialogueResponseMulticast", FnName));
 
 	Params::GS_GameStateBase_C_PlayContextualDialogueResponseMulticast Parms{};
 
@@ -75,10 +69,8 @@ void AGS_GameStateBase_C::PlayContextualDialogueResponseMulticast(const struct F
 
 bool AGS_GameStateBase_C::OnResponseFinished(const struct FContextualResponsePayload& ResponseData, class FName RuleNameContainingResponseData)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "OnResponseFinished");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnResponseFinished", FnName));
 
 	Params::GS_GameStateBase_C_OnResponseFinished Parms{};
 
@@ -96,10 +88,8 @@ bool AGS_GameStateBase_C::OnResponseFinished(const struct FContextualResponsePay
 
 void AGS_GameStateBase_C::OnNoReplyDialogueRuleFound()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "OnNoReplyDialogueRuleFound");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnNoReplyDialogueRuleFound", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -112,16 +102,26 @@ void AGS_GameStateBase_C::OnNoReplyDialogueRuleFound()
 
 void AGS_GameStateBase_C::OnLoaded_A12FDB953A422BD9EAFD018D9BCB7500(class UObject* Loaded)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "OnLoaded_A12FDB953A422BD9EAFD018D9BCB7500");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnLoaded_A12FDB953A422BD9EAFD018D9BCB7500", FnName));
 
 	Params::GS_GameStateBase_C_OnLoaded_A12FDB953A422BD9EAFD018D9BCB7500 Parms{};
 
 	Parms.Loaded = Loaded;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function GS_GameStateBase.GS_GameStateBase_C.NoResponseRuleFound
+// (Net, NetMulticast, BlueprintCallable, BlueprintEvent)
+
+void AGS_GameStateBase_C::NoResponseRuleFound()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"NoResponseRuleFound", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -132,10 +132,8 @@ void AGS_GameStateBase_C::OnLoaded_A12FDB953A422BD9EAFD018D9BCB7500(class UObjec
 
 bool AGS_GameStateBase_C::IsCharacterTalking()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "IsCharacterTalking");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsCharacterTalking", FnName));
 
 	Params::GS_GameStateBase_C_IsCharacterTalking Parms{};
 
@@ -150,10 +148,8 @@ bool AGS_GameStateBase_C::IsCharacterTalking()
 
 void AGS_GameStateBase_C::InitAvailableWeaponMods()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "InitAvailableWeaponMods");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InitAvailableWeaponMods", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -166,10 +162,8 @@ void AGS_GameStateBase_C::InitAvailableWeaponMods()
 
 void AGS_GameStateBase_C::ExecuteUbergraph_GS_GameStateBase(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "ExecuteUbergraph_GS_GameStateBase");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "GS_GameStateBase_C", "ExecuteUbergraph_GS_GameStateBase", FuncInfo);
 
 	Params::GS_GameStateBase_C_ExecuteUbergraph_GS_GameStateBase Parms{};
 
@@ -188,10 +182,8 @@ void AGS_GameStateBase_C::ExecuteUbergraph_GS_GameStateBase(int32 EntryPoint)
 
 bool AGS_GameStateBase_C::ExecuteContextualResponse(const struct FContextualResponsePayload& ResponseData, class FName RuleNameContainingResponseData)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "ExecuteContextualResponse");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ExecuteContextualResponse", FnName));
 
 	Params::GS_GameStateBase_C_ExecuteContextualResponse Parms{};
 
@@ -212,10 +204,8 @@ bool AGS_GameStateBase_C::ExecuteContextualResponse(const struct FContextualResp
 
 bool AGS_GameStateBase_C::CanExecuteAnyContextualResponse(bool bIsImportant)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GS_GameStateBase_C", "CanExecuteAnyContextualResponse");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CanExecuteAnyContextualResponse", FnName));
 
 	Params::GS_GameStateBase_C_CanExecuteAnyContextualResponse Parms{};
 

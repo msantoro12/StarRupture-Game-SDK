@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::UpdateOverlayColors()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "UpdateOverlayColors");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateOverlayColors", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::UpdateOverlayColors()
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::UpdateCrosshairSpread(double Delta_Seconds)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "UpdateCrosshairSpread");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateCrosshairSpread", FnName));
 
 	Params::WBP_Rifle_Magnifier_ScopeOverlay_C_UpdateCrosshairSpread Parms{};
 
@@ -58,10 +54,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::UpdateCrosshairSpread(double Delta_Sec
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::Tick(const struct FGeometry& MyGeometry_Tick, float InDeltaTime_Tick)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "Tick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Tick", FnName));
 
 	Params::WBP_Rifle_Magnifier_ScopeOverlay_C_Tick Parms{};
 
@@ -80,10 +74,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::Tick(const struct FGeometry& MyGeometr
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::PawnChanged(class APawn* OldPawn, class APawn* NewPawn)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "PawnChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PawnChanged", FnName));
 
 	Params::WBP_Rifle_Magnifier_ScopeOverlay_C_PawnChanged Parms{};
 
@@ -101,10 +93,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::PawnChanged(class APawn* OldPawn, clas
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::OnTagRemoved_D02CEFB39C498EBE74FA8694A90AFD2C(const struct FGameplayTag& Tag)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "OnTagRemoved_D02CEFB39C498EBE74FA8694A90AFD2C");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnTagRemoved_D02CEFB39C498EBE74FA8694A90AFD2C", FnName));
 
 	Params::WBP_Rifle_Magnifier_ScopeOverlay_C_OnTagRemoved_D02CEFB39C498EBE74FA8694A90AFD2C Parms{};
 
@@ -121,10 +111,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::OnTagRemoved_D02CEFB39C498EBE74FA8694A
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::OnTagAdded_D02CEFB39C498EBE74FA8694A90AFD2C(const struct FGameplayTag& Tag)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "OnTagAdded_D02CEFB39C498EBE74FA8694A90AFD2C");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnTagAdded_D02CEFB39C498EBE74FA8694A90AFD2C", FnName));
 
 	Params::WBP_Rifle_Magnifier_ScopeOverlay_C_OnTagAdded_D02CEFB39C498EBE74FA8694A90AFD2C Parms{};
 
@@ -141,10 +129,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::OnTagAdded_D02CEFB39C498EBE74FA8694A90
 
 struct FSlateBrush UWBP_Rifle_Magnifier_ScopeOverlay_C::Get_ScopeOverlay_Brush()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "Get_ScopeOverlay_Brush");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Get_ScopeOverlay_Brush", FnName));
 
 	Params::WBP_Rifle_Magnifier_ScopeOverlay_C_Get_ScopeOverlay_Brush Parms{};
 
@@ -161,10 +147,8 @@ struct FSlateBrush UWBP_Rifle_Magnifier_ScopeOverlay_C::Get_ScopeOverlay_Brush()
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::ExecuteUbergraph_WBP_Rifle_Magnifier_ScopeOverlay(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "ExecuteUbergraph_WBP_Rifle_Magnifier_ScopeOverlay");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "WBP_Rifle_Magnifier_ScopeOverlay_C", "ExecuteUbergraph_WBP_Rifle_Magnifier_ScopeOverlay", FuncInfo);
 
 	Params::WBP_Rifle_Magnifier_ScopeOverlay_C_ExecuteUbergraph_WBP_Rifle_Magnifier_ScopeOverlay Parms{};
 
@@ -179,10 +163,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::ExecuteUbergraph_WBP_Rifle_Magnifier_S
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::Destruct()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "Destruct");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Destruct", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -193,10 +175,8 @@ void UWBP_Rifle_Magnifier_ScopeOverlay_C::Destruct()
 
 void UWBP_Rifle_Magnifier_ScopeOverlay_C::Construct()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_Rifle_Magnifier_ScopeOverlay_C", "Construct");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Construct", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }

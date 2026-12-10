@@ -16,21 +16,37 @@
 
 SDK_NAMESPACE_START
 
-// Function BP_Exploder_Tier2_PooledProjectile.BP_Exploder_Tier2_PooledProjectile_C.OnProjectileShot
+// Function BP_Exploder_Tier2_PooledProjectile.BP_Exploder_Tier2_PooledProjectile_C.ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile
+// (Final, UbergraphFunction, HasDefaults)
+// Parameters:
+// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_Exploder_Tier2_PooledProjectile_C::ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile(int32 EntryPoint)
+{
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Exploder_Tier2_PooledProjectile_C", "ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile", FuncInfo);
+
+	Params::BP_Exploder_Tier2_PooledProjectile_C_ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile Parms{};
+
+	Parms.EntryPoint = EntryPoint;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_Exploder_Tier2_PooledProjectile.BP_Exploder_Tier2_PooledProjectile_C.OnHit
 // (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// const struct FCrAiProjectileParameters& InProjectileParameters_OnProjectileShot                (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, NoDestructor)
+// const struct FHitResult&                HitResult                                              (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
 
-void ABP_Exploder_Tier2_PooledProjectile_C::OnProjectileShot(const struct FCrAiProjectileParameters& InProjectileParameters_OnProjectileShot)
+void ABP_Exploder_Tier2_PooledProjectile_C::OnHit(const struct FHitResult& HitResult)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnHit", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier2_PooledProjectile_C", "OnProjectileShot");
+	Params::BP_Exploder_Tier2_PooledProjectile_C_OnHit Parms{};
 
-	Params::BP_Exploder_Tier2_PooledProjectile_C_OnProjectileShot Parms{};
-
-	Parms.InProjectileParameters_OnProjectileShot = std::move(InProjectileParameters_OnProjectileShot);
+	Parms.HitResult = std::move(HitResult);
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -41,50 +57,26 @@ void ABP_Exploder_Tier2_PooledProjectile_C::OnProjectileShot(const struct FCrAiP
 
 void ABP_Exploder_Tier2_PooledProjectile_C::OnProjectileDestroyd()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier2_PooledProjectile_C", "OnProjectileDestroyd");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnProjectileDestroyd", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
 
 
-// Function BP_Exploder_Tier2_PooledProjectile.BP_Exploder_Tier2_PooledProjectile_C.OnHit
+// Function BP_Exploder_Tier2_PooledProjectile.BP_Exploder_Tier2_PooledProjectile_C.OnProjectileShot
 // (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// const struct FHitResult&                HitResult_OnHit                                        (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
+// const struct FCrAiProjectileParameters& InProjectileParameters                                 (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, NoDestructor)
 
-void ABP_Exploder_Tier2_PooledProjectile_C::OnHit(const struct FHitResult& HitResult_OnHit)
+void ABP_Exploder_Tier2_PooledProjectile_C::OnProjectileShot(const struct FCrAiProjectileParameters& InProjectileParameters)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnProjectileShot", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier2_PooledProjectile_C", "OnHit");
+	Params::BP_Exploder_Tier2_PooledProjectile_C_OnProjectileShot Parms{};
 
-	Params::BP_Exploder_Tier2_PooledProjectile_C_OnHit Parms{};
-
-	Parms.HitResult_OnHit = std::move(HitResult_OnHit);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_Exploder_Tier2_PooledProjectile.BP_Exploder_Tier2_PooledProjectile_C.ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile
-// (Final, UbergraphFunction, HasDefaults)
-// Parameters:
-// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABP_Exploder_Tier2_PooledProjectile_C::ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile(int32 EntryPoint)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier2_PooledProjectile_C", "ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile");
-
-	Params::BP_Exploder_Tier2_PooledProjectile_C_ExecuteUbergraph_BP_Exploder_Tier2_PooledProjectile Parms{};
-
-	Parms.EntryPoint = EntryPoint;
+	Parms.InProjectileParameters = std::move(InProjectileParameters);
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -93,14 +85,12 @@ void ABP_Exploder_Tier2_PooledProjectile_C::ExecuteUbergraph_BP_Exploder_Tier2_P
 // Function BP_Exploder_Tier2_PooledProjectile.BP_Exploder_Tier2_PooledProjectile_C.CanReturnToPoolAfterHit
 // (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure, Const)
 // Parameters:
-// bool                                    ReturnValue_CanReturnToPoolAfterHit                    (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 bool ABP_Exploder_Tier2_PooledProjectile_C::CanReturnToPoolAfterHit() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier2_PooledProjectile_C", "CanReturnToPoolAfterHit");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CanReturnToPoolAfterHit", FnName));
 
 	Params::BP_Exploder_Tier2_PooledProjectile_C_CanReturnToPoolAfterHit Parms{};
 

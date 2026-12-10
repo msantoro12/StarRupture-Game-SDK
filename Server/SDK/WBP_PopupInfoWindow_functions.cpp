@@ -23,10 +23,8 @@ SDK_NAMESPACE_START
 
 void UWBP_PopupInfoWindow_C::PreConstruct(bool IsDesignTime_PreConstruct)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_PopupInfoWindow_C", "PreConstruct");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PreConstruct", FnName));
 
 	Params::WBP_PopupInfoWindow_C_PreConstruct Parms{};
 
@@ -41,10 +39,8 @@ void UWBP_PopupInfoWindow_C::PreConstruct(bool IsDesignTime_PreConstruct)
 
 void UWBP_PopupInfoWindow_C::OnCloseButtonClicked()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_PopupInfoWindow_C", "OnCloseButtonClicked");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnCloseButtonClicked", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -57,10 +53,8 @@ void UWBP_PopupInfoWindow_C::OnCloseButtonClicked()
 
 void UWBP_PopupInfoWindow_C::ExecuteUbergraph_WBP_PopupInfoWindow(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_PopupInfoWindow_C", "ExecuteUbergraph_WBP_PopupInfoWindow");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "WBP_PopupInfoWindow_C", "ExecuteUbergraph_WBP_PopupInfoWindow", FuncInfo);
 
 	Params::WBP_PopupInfoWindow_C_ExecuteUbergraph_WBP_PopupInfoWindow Parms{};
 
@@ -77,10 +71,8 @@ void UWBP_PopupInfoWindow_C::ExecuteUbergraph_WBP_PopupInfoWindow(int32 EntryPoi
 
 class UWidget* UWBP_PopupInfoWindow_C::BP_GetDesiredFocusTarget() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_PopupInfoWindow_C", "BP_GetDesiredFocusTarget");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"BP_GetDesiredFocusTarget", FnName));
 
 	Params::WBP_PopupInfoWindow_C_BP_GetDesiredFocusTarget Parms{};
 

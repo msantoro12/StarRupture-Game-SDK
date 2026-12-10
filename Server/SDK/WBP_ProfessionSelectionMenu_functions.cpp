@@ -23,10 +23,8 @@ SDK_NAMESPACE_START
 
 void UWBP_ProfessionSelectionMenu_C::ExecuteUbergraph_WBP_ProfessionSelectionMenu(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_ProfessionSelectionMenu_C", "ExecuteUbergraph_WBP_ProfessionSelectionMenu");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "WBP_ProfessionSelectionMenu_C", "ExecuteUbergraph_WBP_ProfessionSelectionMenu", FuncInfo);
 
 	Params::WBP_ProfessionSelectionMenu_C_ExecuteUbergraph_WBP_ProfessionSelectionMenu Parms{};
 
@@ -41,10 +39,8 @@ void UWBP_ProfessionSelectionMenu_C::ExecuteUbergraph_WBP_ProfessionSelectionMen
 
 void UWBP_ProfessionSelectionMenu_C::Construct()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_ProfessionSelectionMenu_C", "Construct");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Construct", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }

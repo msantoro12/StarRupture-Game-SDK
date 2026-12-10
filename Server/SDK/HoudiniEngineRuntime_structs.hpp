@@ -842,6 +842,15 @@ public:
 };
 DUMPER7_ASSERTS_FHoudiniBrushInfo;
 
+// ScriptStruct HoudiniEngineRuntime.WorkItemTallyBase
+// 0x0008 (0x0008 - 0x0000)
+struct alignas(0x08) FWorkItemTallyBase
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FWorkItemTallyBase;
+
 // ScriptStruct HoudiniEngineRuntime.HoudiniLandscapeSplineControlPointData
 // 0x0038 (0x0038 - 0x0000)
 struct FHoudiniLandscapeSplineControlPointData final
@@ -862,6 +871,29 @@ public:
 	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FHoudiniLandscapeSplineSegmentData;
+
+// ScriptStruct HoudiniEngineRuntime.HoudiniBakedOutputObject
+// 0x0120 (0x0120 - 0x0000)
+struct FHoudiniBakedOutputObject final
+{
+public:
+	class FString                                 Actor;                                             // 0x0000(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 Blueprint;                                         // 0x0010(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   ActorBakeName;                                     // 0x0020(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 BakedObject;                                       // 0x0028(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 BakedComponent;                                    // 0x0038(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class FString>                         InstancedActors;                                   // 0x0048(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class FString>                         InstancedComponents;                               // 0x0058(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	TMap<class FName, class FString>              LandscapeLayers;                                   // 0x0068(0x0050)(NativeAccessSpecifierPublic)
+	TArray<struct FVector>                        FoliageInstancePositions;                          // 0x00B8(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	class UFoliageType*                           FoliageType;                                       // 0x00C8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	TArray<class FString>                         FoliageActors;                                     // 0x00D0(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class FString>                         LevelInstanceActors;                               // 0x00E0(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	class FString                                 Landscape;                                         // 0x00F0(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 BakedSkeleton;                                     // 0x0100(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 BakedPhysicsAsset;                                 // 0x0110(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FHoudiniBakedOutputObject;
 
 // ScriptStruct HoudiniEngineRuntime.HoudiniInputObjectSettings
 // 0x0024 (0x0024 - 0x0000)
@@ -930,6 +962,34 @@ public:
 };
 DUMPER7_ASSERTS_FHoudiniClearedEditLayers;
 
+// ScriptStruct HoudiniEngineRuntime.OutputActorOwner
+// 0x0010 (0x0010 - 0x0000)
+struct FOutputActorOwner final
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class AActor*                                 OutputActor;                                       // 0x0008(0x0008)(ZeroConstructor, NonTransactional, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+};
+DUMPER7_ASSERTS_FOutputActorOwner;
+
+// ScriptStruct HoudiniEngineRuntime.TOPWorkResultObject
+// 0x0058 (0x0058 - 0x0000)
+struct FTOPWorkResultObject final
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class FString                                 Name;                                              // 0x0008(0x0010)(ZeroConstructor, NonTransactional, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 FilePath;                                          // 0x0018(0x0010)(ZeroConstructor, NonTransactional, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EPDGWorkResultState                           State;                                             // 0x0028(0x0001)(ZeroConstructor, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x3];                                       // 0x0029(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         WorkItemResultInfoIndex;                           // 0x002C(0x0004)(ZeroConstructor, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class UHoudiniOutput*>                 ResultOutputs;                                     // 0x0030(0x0010)(ZeroConstructor, NonTransactional, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
+	bool                                          bAutoBakedSinceLastLoad;                           // 0x0040(0x0001)(ZeroConstructor, IsPlainOldData, NonTransactional, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_41[0x7];                                       // 0x0041(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FOutputActorOwner                      OutputActorOwner;                                  // 0x0048(0x0010)(NonTransactional, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FTOPWorkResultObject;
+
 // ScriptStruct HoudiniEngineRuntime.HoudiniMaterialIdentifier
 // 0x0030 (0x0030 - 0x0000)
 struct FHoudiniMaterialIdentifier final
@@ -974,29 +1034,6 @@ public:
 };
 DUMPER7_ASSERTS_FHoudiniInstancedOutput;
 
-// ScriptStruct HoudiniEngineRuntime.HoudiniBakedOutputObject
-// 0x0120 (0x0120 - 0x0000)
-struct FHoudiniBakedOutputObject final
-{
-public:
-	class FString                                 Actor;                                             // 0x0000(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 Blueprint;                                         // 0x0010(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   ActorBakeName;                                     // 0x0020(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 BakedObject;                                       // 0x0028(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 BakedComponent;                                    // 0x0038(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class FString>                         InstancedActors;                                   // 0x0048(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class FString>                         InstancedComponents;                               // 0x0058(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	TMap<class FName, class FString>              LandscapeLayers;                                   // 0x0068(0x0050)(NativeAccessSpecifierPublic)
-	TArray<struct FVector>                        FoliageInstancePositions;                          // 0x00B8(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	class UFoliageType*                           FoliageType;                                       // 0x00C8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	TArray<class FString>                         FoliageActors;                                     // 0x00D0(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class FString>                         LevelInstanceActors;                               // 0x00E0(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	class FString                                 Landscape;                                         // 0x00F0(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 BakedSkeleton;                                     // 0x0100(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 BakedPhysicsAsset;                                 // 0x0110(0x0010)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FHoudiniBakedOutputObject;
-
 // ScriptStruct HoudiniEngineRuntime.HoudiniBakedOutput
 // 0x0050 (0x0050 - 0x0000)
 struct FHoudiniBakedOutput final
@@ -1015,34 +1052,6 @@ public:
 };
 DUMPER7_ASSERTS_FHoudiniAttributeDataLayer;
 
-// ScriptStruct HoudiniEngineRuntime.OutputActorOwner
-// 0x0010 (0x0010 - 0x0000)
-struct FOutputActorOwner final
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class AActor*                                 OutputActor;                                       // 0x0008(0x0008)(ZeroConstructor, NonTransactional, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-};
-DUMPER7_ASSERTS_FOutputActorOwner;
-
-// ScriptStruct HoudiniEngineRuntime.TOPWorkResultObject
-// 0x0058 (0x0058 - 0x0000)
-struct FTOPWorkResultObject final
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class FString                                 Name;                                              // 0x0008(0x0010)(ZeroConstructor, NonTransactional, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 FilePath;                                          // 0x0018(0x0010)(ZeroConstructor, NonTransactional, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	EPDGWorkResultState                           State;                                             // 0x0028(0x0001)(ZeroConstructor, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_29[0x3];                                       // 0x0029(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         WorkItemResultInfoIndex;                           // 0x002C(0x0004)(ZeroConstructor, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class UHoudiniOutput*>                 ResultOutputs;                                     // 0x0030(0x0010)(ZeroConstructor, NonTransactional, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
-	bool                                          bAutoBakedSinceLastLoad;                           // 0x0040(0x0001)(ZeroConstructor, IsPlainOldData, NonTransactional, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_41[0x7];                                       // 0x0041(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FOutputActorOwner                      OutputActorOwner;                                  // 0x0048(0x0010)(NonTransactional, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FTOPWorkResultObject;
-
 // ScriptStruct HoudiniEngineRuntime.TOPWorkResult
 // 0x0018 (0x0018 - 0x0000)
 struct FTOPWorkResult final
@@ -1053,15 +1062,6 @@ public:
 	TArray<struct FTOPWorkResultObject>           ResultObjects;                                     // 0x0008(0x0010)(ZeroConstructor, NonTransactional, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FTOPWorkResult;
-
-// ScriptStruct HoudiniEngineRuntime.WorkItemTallyBase
-// 0x0008 (0x0008 - 0x0000)
-struct alignas(0x08) FWorkItemTallyBase
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FWorkItemTallyBase;
 
 // ScriptStruct HoudiniEngineRuntime.WorkItemTally
 // 0x0230 (0x0238 - 0x0008)

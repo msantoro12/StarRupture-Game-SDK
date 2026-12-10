@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
-#include "Synthesis_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
+#include "Synthesis_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "AudioMixer_classes.hpp"
@@ -792,79 +792,6 @@ public:
 };
 DUMPER7_ASSERTS_USubmixEffectFilterPreset;
 
-// Class Synthesis.SynthComponentMonoWaveTable
-// 0x0760 (0x1020 - 0x08C0)
-class USynthComponentMonoWaveTable final : public USynthComponent
-{
-public:
-	TMulticastInlineDelegate<void(int32 TableIndex)> OnTableAltered;                                 // 0x08C0(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnNumTablesChanged;                                // 0x08D8(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	class UMonoWaveTableSynthPreset*              CurrentPreset;                                     // 0x08F0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_8F8[0x728];                                    // 0x08F8(0x0728)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	float GetCurveTangent(int32 TableIndex);
-	int32 GetNumTableEntries();
-	void NoteOff(const float InMidiNote);
-	void NoteOn(const float InMidiNote, const float InVelocity);
-	void RefreshAllWaveTables();
-	void RefreshWaveTable(int32 Index_0);
-	void SetAmpEnvelopeAttackTime(const float InAttackTimeMsec);
-	void SetAmpEnvelopeBiasDepth(const float InDepth);
-	void SetAmpEnvelopeBiasInvert(const bool bInBiasInvert);
-	void SetAmpEnvelopeDecayTime(const float InDecayTimeMsec);
-	void SetAmpEnvelopeDepth(const float InDepth);
-	void SetAmpEnvelopeInvert(const bool bInInvert);
-	void SetAmpEnvelopeReleaseTime(const float InReleaseTimeMsec);
-	void SetAmpEnvelopeSustainGain(const float InSustainGain);
-	bool SetCurveInterpolationType(ECurveInterpolationType InterpolationType, int32 TableIndex);
-	bool SetCurveTangent(int32 TableIndex, float InNewTangent);
-	bool SetCurveValue(int32 TableIndex, int32 KeyframeIndex, const float NewValue);
-	void SetFilterEnvelopeAttackTime(const float InAttackTimeMsec);
-	void SetFilterEnvelopeBiasDepth(const float InDepth);
-	void SetFilterEnvelopeBiasInvert(const bool bInBiasInvert);
-	void SetFilterEnvelopeDepth(const float InDepth);
-	void SetFilterEnvelopeInvert(const bool bInInvert);
-	void SetFilterEnvelopenDecayTime(const float InDecayTimeMsec);
-	void SetFilterEnvelopeReleaseTime(const float InReleaseTimeMsec);
-	void SetFilterEnvelopeSustainGain(const float InSustainGain);
-	void SetFrequency(const float FrequencyHz);
-	void SetFrequencyPitchBend(const float FrequencyOffsetCents);
-	void SetFrequencyWithMidiNote(const float InMidiNote);
-	void SetLowPassFilterResonance(float InNewQ);
-	void SetPositionEnvelopeAttackTime(const float InAttackTimeMsec);
-	void SetPositionEnvelopeBiasDepth(const float InDepth);
-	void SetPositionEnvelopeBiasInvert(const bool bInBiasInvert);
-	void SetPositionEnvelopeDecayTime(const float InDecayTimeMsec);
-	void SetPositionEnvelopeDepth(const float InDepth);
-	void SetPositionEnvelopeInvert(const bool bInInvert);
-	void SetPositionEnvelopeReleaseTime(const float InReleaseTimeMsec);
-	void SetPositionEnvelopeSustainGain(const float InSustainGain);
-	void SetPosLfoDepth(const float InLfoDepth);
-	void SetPosLfoFrequency(const float InLfoFrequency);
-	void SetPosLfoType(const ESynthLFOType InLfoType);
-	void SetSustainPedalState(bool InSustainPedalState);
-	void SetWaveTablePosition(float InPosition);
-
-	TArray<float> GetKeyFrameValuesForTable(float TableIndex) const;
-	int32 GetMaxTableIndex() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SynthComponentMonoWaveTable")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SynthComponentMonoWaveTable")
-	}
-	static class USynthComponentMonoWaveTable* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USynthComponentMonoWaveTable>();
-	}
-};
-DUMPER7_ASSERTS_USynthComponentMonoWaveTable;
-
 // Class Synthesis.SubmixEffectFlexiverbPreset
 // 0x0048 (0x00B0 - 0x0068)
 class USubmixEffectFlexiverbPreset final : public USoundEffectSubmixPreset
@@ -975,57 +902,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_USubmixEffectStereoToQuadPreset;
-
-// Class Synthesis.Synth2DSlider
-// 0x0490 (0x0620 - 0x0190)
-class USynth2DSlider final : public UWidget
-{
-public:
-	float                                         ValueX;                                            // 0x0190(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ValueY;                                            // 0x0194(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             ValueXDelegate;                                    // 0x0198(0x0018)(ZeroConstructor, InstancedReference, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TDelegate<void()>                             ValueYDelegate;                                    // 0x01B0(0x0018)(ZeroConstructor, InstancedReference, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C8[0x8];                                      // 0x01C8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSynth2DSliderStyle                    WidgetStyle;                                       // 0x01D0(0x0390)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
-	struct FLinearColor                           SliderHandleColor;                                 // 0x0560(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          IndentHandle;                                      // 0x0570(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          Locked;                                            // 0x0571(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_572[0x2];                                      // 0x0572(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         StepSize;                                          // 0x0574(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          IsFocusable;                                       // 0x0578(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_579[0x7];                                      // 0x0579(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TMulticastInlineDelegate<void()>              OnMouseCaptureBegin;                               // 0x0580(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnMouseCaptureEnd;                                 // 0x0598(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnControllerCaptureBegin;                          // 0x05B0(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void()>              OnControllerCaptureEnd;                            // 0x05C8(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(float Value)>   OnValueChangedX;                                   // 0x05E0(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	TMulticastInlineDelegate<void(float Value)>   OnValueChangedY;                                   // 0x05F8(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_610[0x10];                                     // 0x0610(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetIndentHandle(bool InValue);
-	void SetLocked(bool InValue);
-	void SetSliderHandleColor(const struct FLinearColor& InValue);
-	void SetStepSize(float InValue);
-	void SetValue(const struct FVector2D& InValue);
-
-	struct FVector2D GetValue() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("Synth2DSlider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"Synth2DSlider")
-	}
-	static class USynth2DSlider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USynth2DSlider>();
-	}
-};
-DUMPER7_ASSERTS_USynth2DSlider;
 
 // Class Synthesis.SubmixEffectTapDelayPreset
 // 0x0070 (0x00D8 - 0x0068)
@@ -1140,6 +1016,79 @@ public:
 };
 DUMPER7_ASSERTS_UMonoWaveTableSynthPreset;
 
+// Class Synthesis.SynthComponentMonoWaveTable
+// 0x0760 (0x1020 - 0x08C0)
+class USynthComponentMonoWaveTable final : public USynthComponent
+{
+public:
+	TMulticastInlineDelegate<void(int32 TableIndex)> OnTableAltered;                                 // 0x08C0(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnNumTablesChanged;                                // 0x08D8(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	class UMonoWaveTableSynthPreset*              CurrentPreset;                                     // 0x08F0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_8F8[0x728];                                    // 0x08F8(0x0728)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	float GetCurveTangent(int32 TableIndex);
+	int32 GetNumTableEntries();
+	void NoteOff(const float InMidiNote);
+	void NoteOn(const float InMidiNote, const float InVelocity);
+	void RefreshAllWaveTables();
+	void RefreshWaveTable(int32 Index_0);
+	void SetAmpEnvelopeAttackTime(const float InAttackTimeMsec);
+	void SetAmpEnvelopeBiasDepth(const float InDepth);
+	void SetAmpEnvelopeBiasInvert(const bool bInBiasInvert);
+	void SetAmpEnvelopeDecayTime(const float InDecayTimeMsec);
+	void SetAmpEnvelopeDepth(const float InDepth);
+	void SetAmpEnvelopeInvert(const bool bInInvert);
+	void SetAmpEnvelopeReleaseTime(const float InReleaseTimeMsec);
+	void SetAmpEnvelopeSustainGain(const float InSustainGain);
+	bool SetCurveInterpolationType(ECurveInterpolationType InterpolationType, int32 TableIndex);
+	bool SetCurveTangent(int32 TableIndex, float InNewTangent);
+	bool SetCurveValue(int32 TableIndex, int32 KeyframeIndex, const float NewValue);
+	void SetFilterEnvelopeAttackTime(const float InAttackTimeMsec);
+	void SetFilterEnvelopeBiasDepth(const float InDepth);
+	void SetFilterEnvelopeBiasInvert(const bool bInBiasInvert);
+	void SetFilterEnvelopeDepth(const float InDepth);
+	void SetFilterEnvelopeInvert(const bool bInInvert);
+	void SetFilterEnvelopenDecayTime(const float InDecayTimeMsec);
+	void SetFilterEnvelopeReleaseTime(const float InReleaseTimeMsec);
+	void SetFilterEnvelopeSustainGain(const float InSustainGain);
+	void SetFrequency(const float FrequencyHz);
+	void SetFrequencyPitchBend(const float FrequencyOffsetCents);
+	void SetFrequencyWithMidiNote(const float InMidiNote);
+	void SetLowPassFilterResonance(float InNewQ);
+	void SetPositionEnvelopeAttackTime(const float InAttackTimeMsec);
+	void SetPositionEnvelopeBiasDepth(const float InDepth);
+	void SetPositionEnvelopeBiasInvert(const bool bInBiasInvert);
+	void SetPositionEnvelopeDecayTime(const float InDecayTimeMsec);
+	void SetPositionEnvelopeDepth(const float InDepth);
+	void SetPositionEnvelopeInvert(const bool bInInvert);
+	void SetPositionEnvelopeReleaseTime(const float InReleaseTimeMsec);
+	void SetPositionEnvelopeSustainGain(const float InSustainGain);
+	void SetPosLfoDepth(const float InLfoDepth);
+	void SetPosLfoFrequency(const float InLfoFrequency);
+	void SetPosLfoType(const ESynthLFOType InLfoType);
+	void SetSustainPedalState(bool InSustainPedalState);
+	void SetWaveTablePosition(float InPosition);
+
+	TArray<float> GetKeyFrameValuesForTable(float TableIndex) const;
+	int32 GetMaxTableIndex() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SynthComponentMonoWaveTable")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SynthComponentMonoWaveTable")
+	}
+	static class USynthComponentMonoWaveTable* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USynthComponentMonoWaveTable>();
+	}
+};
+DUMPER7_ASSERTS_USynthComponentMonoWaveTable;
+
 // Class Synthesis.SynthComponentToneGenerator
 // 0x00F0 (0x09B0 - 0x08C0)
 class USynthComponentToneGenerator final : public USynthComponent
@@ -1233,6 +1182,57 @@ public:
 	}
 };
 DUMPER7_ASSERTS_USynthesisUtilitiesBlueprintFunctionLibrary;
+
+// Class Synthesis.Synth2DSlider
+// 0x0490 (0x0620 - 0x0190)
+class USynth2DSlider final : public UWidget
+{
+public:
+	float                                         ValueX;                                            // 0x0190(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ValueY;                                            // 0x0194(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             ValueXDelegate;                                    // 0x0198(0x0018)(ZeroConstructor, InstancedReference, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TDelegate<void()>                             ValueYDelegate;                                    // 0x01B0(0x0018)(ZeroConstructor, InstancedReference, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C8[0x8];                                      // 0x01C8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSynth2DSliderStyle                    WidgetStyle;                                       // 0x01D0(0x0390)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
+	struct FLinearColor                           SliderHandleColor;                                 // 0x0560(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          IndentHandle;                                      // 0x0570(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          Locked;                                            // 0x0571(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_572[0x2];                                      // 0x0572(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         StepSize;                                          // 0x0574(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          IsFocusable;                                       // 0x0578(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_579[0x7];                                      // 0x0579(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TMulticastInlineDelegate<void()>              OnMouseCaptureBegin;                               // 0x0580(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnMouseCaptureEnd;                                 // 0x0598(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnControllerCaptureBegin;                          // 0x05B0(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void()>              OnControllerCaptureEnd;                            // 0x05C8(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(float Value)>   OnValueChangedX;                                   // 0x05E0(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	TMulticastInlineDelegate<void(float Value)>   OnValueChangedY;                                   // 0x05F8(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_610[0x10];                                     // 0x0610(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetIndentHandle(bool InValue);
+	void SetLocked(bool InValue);
+	void SetSliderHandleColor(const struct FLinearColor& InValue);
+	void SetStepSize(float InValue);
+	void SetValue(const struct FVector2D& InValue);
+
+	struct FVector2D GetValue() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("Synth2DSlider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"Synth2DSlider")
+	}
+	static class USynth2DSlider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USynth2DSlider>();
+	}
+};
+DUMPER7_ASSERTS_USynth2DSlider;
 
 // Class Synthesis.SynthKnob
 // 0x03C0 (0x0550 - 0x0190)

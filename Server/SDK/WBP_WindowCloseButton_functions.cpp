@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void UWBP_WindowCloseButton_C::OnButtonClicked()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_WindowCloseButton_C", "OnButtonClicked");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnButtonClicked", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void UWBP_WindowCloseButton_C::OnButtonClicked()
 
 void UWBP_WindowCloseButton_C::ExecuteUbergraph_WBP_WindowCloseButton(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_WindowCloseButton_C", "ExecuteUbergraph_WBP_WindowCloseButton");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "WBP_WindowCloseButton_C", "ExecuteUbergraph_WBP_WindowCloseButton", FuncInfo);
 
 	Params::WBP_WindowCloseButton_C_ExecuteUbergraph_WBP_WindowCloseButton Parms{};
 
@@ -55,10 +51,8 @@ void UWBP_WindowCloseButton_C::ExecuteUbergraph_WBP_WindowCloseButton(int32 Entr
 
 void UWBP_WindowCloseButton_C::CustomEvent_2()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_WindowCloseButton_C", "CustomEvent_2");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CustomEvent_2", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -69,10 +63,8 @@ void UWBP_WindowCloseButton_C::CustomEvent_2()
 
 void UWBP_WindowCloseButton_C::CustomEvent_1()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_WindowCloseButton_C", "CustomEvent_1");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CustomEvent_1", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -83,10 +75,8 @@ void UWBP_WindowCloseButton_C::CustomEvent_1()
 
 void UWBP_WindowCloseButton_C::CustomEvent_0()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_WindowCloseButton_C", "CustomEvent_0");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CustomEvent_0", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -97,10 +87,8 @@ void UWBP_WindowCloseButton_C::CustomEvent_0()
 
 void UWBP_WindowCloseButton_C::CustomEvent()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_WindowCloseButton_C", "CustomEvent");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CustomEvent", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -111,10 +99,8 @@ void UWBP_WindowCloseButton_C::CustomEvent()
 
 void UWBP_WindowCloseButton_C::Construct()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_WindowCloseButton_C", "Construct");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Construct", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }

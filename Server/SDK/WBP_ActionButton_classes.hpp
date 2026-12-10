@@ -13,8 +13,8 @@
 #include "CommonInput_structs.hpp"
 #include "Engine_structs.hpp"
 #include "SlateCore_structs.hpp"
-#include "CoreUObject_structs.hpp"
 #include "ChimeraUI_classes.hpp"
+#include "CoreUObject_structs.hpp"
 #include "UMG_structs.hpp"
 
 
@@ -38,6 +38,7 @@ public:
 	struct FLinearColor                           HighlightColor;                                    // 0x0B70(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	bool                                          IsEnabled;                                         // 0x0B80(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	bool                                          NewVar;                                            // 0x0B81(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          UseStyleColorsForText;                             // 0x0B82(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void SetTextStyle(int32 FontSize, bool ToUpper, bool BlackFont, const struct FLinearColor& FontColor);
@@ -48,6 +49,7 @@ public:
 	void SetDefault(bool bInDefault);
 	void SetColors(const class UCrCommonUIColorsDevSettings* Settings_SetColors);
 	void SetButtonEnabled(bool bEnabled_SetButtonEnabled);
+	void SetAndApplayUseStyleColorsForText(bool InUseStyleColorsForText);
 	void SetAlignment(EHorizontalAlignment Alignment);
 	void SetActionNamePadding(bool bSet_SetActionNamePadding);
 	void PreConstruct(bool IsDesignTime_PreConstruct);

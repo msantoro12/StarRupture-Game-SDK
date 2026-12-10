@@ -24,10 +24,8 @@ SDK_NAMESPACE_START
 
 void UBTT_Exploder_Tier3_ResetExcludedLocations_C::ReceiveExecuteAI(class AAIController* OwnerController_ReceiveExecuteAI, class APawn* ControlledPawn_ReceiveExecuteAI)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTT_Exploder_Tier3_ResetExcludedLocations_C", "ReceiveExecuteAI");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveExecuteAI", FnName));
 
 	Params::BTT_Exploder_Tier3_ResetExcludedLocations_C_ReceiveExecuteAI Parms{};
 
@@ -45,10 +43,8 @@ void UBTT_Exploder_Tier3_ResetExcludedLocations_C::ReceiveExecuteAI(class AAICon
 
 void UBTT_Exploder_Tier3_ResetExcludedLocations_C::ExecuteUbergraph_BTT_Exploder_Tier3_ResetExcludedLocations(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTT_Exploder_Tier3_ResetExcludedLocations_C", "ExecuteUbergraph_BTT_Exploder_Tier3_ResetExcludedLocations");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BTT_Exploder_Tier3_ResetExcludedLocations_C", "ExecuteUbergraph_BTT_Exploder_Tier3_ResetExcludedLocations", FuncInfo);
 
 	Params::BTT_Exploder_Tier3_ResetExcludedLocations_C_ExecuteUbergraph_BTT_Exploder_Tier3_ResetExcludedLocations Parms{};
 

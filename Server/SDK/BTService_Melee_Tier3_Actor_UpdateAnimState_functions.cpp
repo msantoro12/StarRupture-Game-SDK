@@ -25,10 +25,8 @@ SDK_NAMESPACE_START
 
 void UBTService_Melee_Tier3_Actor_UpdateAnimState_C::ReceiveTickAI(class AAIController* OwnerController_ReceiveTickAI, class APawn* ControlledPawn_ReceiveTickAI, float DeltaSeconds_ReceiveTickAI)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTService_Melee_Tier3_Actor_UpdateAnimState_C", "ReceiveTickAI");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveTickAI", FnName));
 
 	Params::BTService_Melee_Tier3_Actor_UpdateAnimState_C_ReceiveTickAI Parms{};
 
@@ -47,10 +45,8 @@ void UBTService_Melee_Tier3_Actor_UpdateAnimState_C::ReceiveTickAI(class AAICont
 
 void UBTService_Melee_Tier3_Actor_UpdateAnimState_C::ExecuteUbergraph_BTService_Melee_Tier3_Actor_UpdateAnimState(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTService_Melee_Tier3_Actor_UpdateAnimState_C", "ExecuteUbergraph_BTService_Melee_Tier3_Actor_UpdateAnimState");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BTService_Melee_Tier3_Actor_UpdateAnimState_C", "ExecuteUbergraph_BTService_Melee_Tier3_Actor_UpdateAnimState", FuncInfo);
 
 	Params::BTService_Melee_Tier3_Actor_UpdateAnimState_C_ExecuteUbergraph_BTService_Melee_Tier3_Actor_UpdateAnimState Parms{};
 

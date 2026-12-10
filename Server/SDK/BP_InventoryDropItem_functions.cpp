@@ -23,10 +23,8 @@ SDK_NAMESPACE_START
 
 void ABP_InventoryDropItem_C::ReceiveEndPlay(EEndPlayReason EndPlayReason_ReceiveEndPlay)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_InventoryDropItem_C", "ReceiveEndPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveEndPlay", FnName));
 
 	Params::BP_InventoryDropItem_C_ReceiveEndPlay Parms{};
 
@@ -41,10 +39,8 @@ void ABP_InventoryDropItem_C::ReceiveEndPlay(EEndPlayReason EndPlayReason_Receiv
 
 void ABP_InventoryDropItem_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_InventoryDropItem_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -57,10 +53,8 @@ void ABP_InventoryDropItem_C::ReceiveBeginPlay()
 
 bool ABP_InventoryDropItem_C::OnStorageEmptied()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_InventoryDropItem_C", "OnStorageEmptied");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnStorageEmptied", FnName));
 
 	Params::BP_InventoryDropItem_C_OnStorageEmptied Parms{};
 
@@ -75,10 +69,8 @@ bool ABP_InventoryDropItem_C::OnStorageEmptied()
 
 void ABP_InventoryDropItem_C::OnItemAddedToStorage()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_InventoryDropItem_C", "OnItemAddedToStorage");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnItemAddedToStorage", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -89,10 +81,8 @@ void ABP_InventoryDropItem_C::OnItemAddedToStorage()
 
 void ABP_InventoryDropItem_C::InitItemTextureInDynamicMaterial()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_InventoryDropItem_C", "InitItemTextureInDynamicMaterial");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InitItemTextureInDynamicMaterial", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -105,10 +95,8 @@ void ABP_InventoryDropItem_C::InitItemTextureInDynamicMaterial()
 
 void ABP_InventoryDropItem_C::ExecuteUbergraph_BP_InventoryDropItem(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_InventoryDropItem_C", "ExecuteUbergraph_BP_InventoryDropItem");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_InventoryDropItem_C", "ExecuteUbergraph_BP_InventoryDropItem", FuncInfo);
 
 	Params::BP_InventoryDropItem_C_ExecuteUbergraph_BP_InventoryDropItem Parms{};
 
@@ -125,10 +113,8 @@ void ABP_InventoryDropItem_C::ExecuteUbergraph_BP_InventoryDropItem(int32 EntryP
 
 void ABP_InventoryDropItem_C::CanPlaySound(bool* bRet)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_InventoryDropItem_C", "CanPlaySound");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CanPlaySound", FnName));
 
 	Params::BP_InventoryDropItem_C_CanPlaySound Parms{};
 

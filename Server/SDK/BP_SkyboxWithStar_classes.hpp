@@ -11,23 +11,27 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
+#include "S_CosmoBreachSet_structs.hpp"
+#include "S_SpaceStationSet_structs.hpp"
 #include "Chimera_classes.hpp"
 
 
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass BP_SkyboxWithStar.BP_SkyboxWithStar_C
-// 0x0008 (0x0300 - 0x02F8)
+// 0x0028 (0x0328 - 0x0300)
 class ABP_SkyboxWithStar_C final : public ACrEnviroSkyboxActor
 {
 public:
-	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x02F8(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0300(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	TArray<struct FS_CosmoBreachSet>              Cosmo_Breach_Variants;                             // 0x0308(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance)
+	TArray<struct FS_SpaceStationSet>             Space_Station_Variants;                            // 0x0318(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance)
 
 public:
-	void UpdateSunPosition();
-	void UpdateCosmoBreach();
 	void ReceiveBeginPlay();
 	void ExecuteUbergraph_BP_SkyboxWithStar(int32 EntryPoint);
+	void ChangeSpaceStationVariant(int32 InputPin);
+	void ChangeComsoBreachVariant(int32 Index_0);
 
 public:
 	static class UClass* StaticClass()

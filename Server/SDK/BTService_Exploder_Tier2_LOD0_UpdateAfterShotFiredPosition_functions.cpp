@@ -16,23 +16,19 @@
 
 SDK_NAMESPACE_START
 
-// Function BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition.BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C.UpdateAfterShotFiredPosition
-// (Public, BlueprintCallable, BlueprintEvent)
+// Function BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition.BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C.ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition
+// (Final, UbergraphFunction)
 // Parameters:
-// class AActor*                           Pawn                                                   (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
-// class AAIController*                    Controller                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void UBTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C::UpdateAfterShotFiredPosition(class AActor* Pawn, class AAIController* Controller)
+void UBTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C::ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C", "ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition", FuncInfo);
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C", "UpdateAfterShotFiredPosition");
+	Params::BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C_ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition Parms{};
 
-	Params::BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C_UpdateAfterShotFiredPosition Parms{};
-
-	Parms.Pawn = Pawn;
-	Parms.Controller = Controller;
+	Parms.EntryPoint = EntryPoint;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -41,40 +37,38 @@ void UBTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C::UpdateAfterS
 // Function BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition.BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C.ReceiveActivationAI
 // (Event, Protected, BlueprintEvent)
 // Parameters:
-// class AAIController*                    OwnerController_ReceiveActivationAI                    (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
-// class APawn*                            ControlledPawn_ReceiveActivationAI                     (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+// class AAIController*                    OwnerController                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+// class APawn*                            ControlledPawn                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
 
-void UBTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C::ReceiveActivationAI(class AAIController* OwnerController_ReceiveActivationAI, class APawn* ControlledPawn_ReceiveActivationAI)
+void UBTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C::ReceiveActivationAI(class AAIController* OwnerController, class APawn* ControlledPawn)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C", "ReceiveActivationAI");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveActivationAI", FnName));
 
 	Params::BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C_ReceiveActivationAI Parms{};
 
-	Parms.OwnerController_ReceiveActivationAI = OwnerController_ReceiveActivationAI;
-	Parms.ControlledPawn_ReceiveActivationAI = ControlledPawn_ReceiveActivationAI;
+	Parms.OwnerController = OwnerController;
+	Parms.ControlledPawn = ControlledPawn;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
 
 
-// Function BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition.BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C.ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition
-// (Final, UbergraphFunction)
+// Function BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition.BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C.UpdateAfterShotFiredPosition
+// (Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// class AActor*                           Pawn                                                   (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+// class AAIController*                    Controller                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
 
-void UBTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C::ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition(int32 EntryPoint)
+void UBTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C::UpdateAfterShotFiredPosition(class AActor* Pawn, class AAIController* Controller)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateAfterShotFiredPosition", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C", "ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition");
+	Params::BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C_UpdateAfterShotFiredPosition Parms{};
 
-	Params::BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition_C_ExecuteUbergraph_BTService_Exploder_Tier2_LOD0_UpdateAfterShotFiredPosition Parms{};
-
-	Parms.EntryPoint = EntryPoint;
+	Parms.Pawn = Pawn;
+	Parms.Controller = Controller;
 
 	UObject::ProcessEvent(Func, &Parms);
 }

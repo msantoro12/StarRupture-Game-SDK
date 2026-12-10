@@ -25,10 +25,8 @@ SDK_NAMESPACE_START
 
 bool UBTDecorator_IsMoving_C::PerformConditionCheckAI(class AAIController* OwnerController_PerformConditionCheckAI, class APawn* ControlledPawn_PerformConditionCheckAI)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTDecorator_IsMoving_C", "PerformConditionCheckAI");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PerformConditionCheckAI", FnName));
 
 	Params::BTDecorator_IsMoving_C_PerformConditionCheckAI Parms{};
 

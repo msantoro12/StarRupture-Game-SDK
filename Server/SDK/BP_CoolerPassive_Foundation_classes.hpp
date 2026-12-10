@@ -17,12 +17,12 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass BP_CoolerPassive_Foundation.BP_CoolerPassive_Foundation_C
-// 0x0010 (0x08C8 - 0x08B8)
+// 0x0010 (0x08D8 - 0x08C8)
 class ABP_CoolerPassive_Foundation_C final : public ABP_Modular_Foundation_Base_C
 {
 public:
-	struct FPointerToUberGraphFrame               UberGraphFrame_BP_CoolerPassive_Foundation_C;      // 0x08B8(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
-	class UBoxComponent*                          PillarCollisions;                                  // 0x08C0(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	struct FPointerToUberGraphFrame               UberGraphFrame_BP_CoolerPassive_Foundation_C;      // 0x08C8(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	class UBoxComponent*                          PillarCollisions;                                  // 0x08D0(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void ReceiveTick(float DeltaSeconds_ReceiveTick);

@@ -27,10 +27,8 @@ SDK_NAMESPACE_START
 
 bool UBP_Animal_Crab_AnimNotify_Rotate_C::Received_NotifyTick(class USkeletalMeshComponent* MeshComp_Received_NotifyTick, class UAnimSequenceBase* Animation_Received_NotifyTick, float FrameDeltaTime_Received_NotifyTick, const struct FAnimNotifyEventReference& EventReference_Received_NotifyTick) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Animal_Crab_AnimNotify_Rotate_C", "Received_NotifyTick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Received_NotifyTick", FnName));
 
 	Params::BP_Animal_Crab_AnimNotify_Rotate_C_Received_NotifyTick Parms{};
 

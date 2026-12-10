@@ -25,12 +25,16 @@ public:
 DUMPER7_ASSERTS_BP_Foundable_OutsDeadBody_4_C_UpdateFoundableVisibilityForStorageState;
 
 // Function BP_Foundable_OutsDeadBody_4.BP_Foundable_OutsDeadBody_4_C.OnStorageEmptied
-// 0x0002 (0x0002 - 0x0000)
+// 0x0018 (0x0018 - 0x0000)
 struct BP_Foundable_OutsDeadBody_4_C_OnStorageEmptied final
 {
 public:
 	bool                                          ReturnValue_OnStorageEmptied;                      // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	bool                                          CallFunc_OnStorageEmptied_ReturnValue;             // 0x0001(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class APawn*                                  CallFunc_GetPlayerPawn_ReturnValue;                // 0x0008(0x0008)(ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+	bool                                          CallFunc_IsValid_ReturnValue;                      // 0x0010(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          CallFunc_ExecuteContextualEvent_ReturnValue;       // 0x0011(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          CallFunc_OnStorageEmptied_ReturnValue;             // 0x0012(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
 DUMPER7_ASSERTS_BP_Foundable_OutsDeadBody_4_C_OnStorageEmptied;
 

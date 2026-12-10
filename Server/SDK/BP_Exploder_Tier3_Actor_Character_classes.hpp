@@ -18,7 +18,7 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass BP_Exploder_Tier3_Actor_Character.BP_Exploder_Tier3_Actor_Character_C
-// 0x0080 (0x0DA0 - 0x0D20)
+// 0x0090 (0x0DB0 - 0x0D20)
 class ABP_Exploder_Tier3_Actor_Character_C final : public ABP_BaseAI_C
 {
 public:
@@ -35,15 +35,20 @@ public:
 	TArray<class AExploderT3CystActor*>           Cysts;                                             // 0x0D70(0x0010)(Edit, BlueprintVisible, DisableEditOnTemplate, DisableEditOnInstance)
 	TArray<struct FVector>                        ExcludedLocations;                                 // 0x0D80(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance)
 	int32                                         MaxCystsNum;                                       // 0x0D90(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_D94[0x4];                                      // 0x0D94(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class UMaterialInstanceDynamic*>       Materials;                                         // 0x0D98(0x0010)(Edit, BlueprintVisible, DisableEditOnInstance)
 
 public:
+	void UserConstructionScript();
 	void ResetExcludedLocations();
 	void RegisterCyst(class AExploderT3CystActor* Cyst);
 	void ReceiveTick(float DeltaSeconds_ReceiveTick);
 	void ReceiveBeginPlay();
+	void OnPrepareForPooling();
+	void OnPrepareForGame();
 	void OnExitActorPool();
 	void OnEnterActorPool();
-	void OnCystDestroyed(class AExploderT3CystActor* Cyst);
+	void OnCystDestroyed(class AExploderT3CystActor* Cyst, bool KilledManually);
 	void GetNiagaraEyeSystem(class UNiagaraComponent** NewParam_GetNiagaraEyeSystem);
 	void GetCystsLocations(TArray<struct FVector>* Result);
 	void ExecuteUbergraph_BP_Exploder_Tier3_Actor_Character(int32 EntryPoint);

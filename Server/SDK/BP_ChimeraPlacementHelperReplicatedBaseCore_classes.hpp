@@ -17,15 +17,15 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass BP_ChimeraPlacementHelperReplicatedBaseCore.BP_ChimeraPlacementHelperReplicatedBaseCore_C
-// 0x0020 (0x0A50 - 0x0A30)
+// 0x0020 (0x0BB0 - 0x0B90)
 class ABP_ChimeraPlacementHelperReplicatedBaseCore_C : public ABP_ChimeraPlacementHelperReplicatedBase_C
 {
 public:
-	struct FPointerToUberGraphFrame               UberGraphFrame_BP_ChimeraPlacementHelperReplicatedBaseCore_C; // 0x0A28(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
-	class UDecalComponent*                        RangeOutline;                                      // 0x0A30(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class UStaticMeshComponent*                   RangeVis;                                          // 0x0A38(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class UMaterialInstanceDynamic*               RangeDecalMaterial;                                // 0x0A40(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
-	class UMaterialInstanceDynamic*               RangeVisMaterial;                                  // 0x0A48(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
+	struct FPointerToUberGraphFrame               UberGraphFrame_BP_ChimeraPlacementHelperReplicatedBaseCore_C; // 0x0B88(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	class UDecalComponent*                        RangeOutline;                                      // 0x0B90(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class UStaticMeshComponent*                   RangeVis;                                          // 0x0B98(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class UMaterialInstanceDynamic*               RangeDecalMaterial;                                // 0x0BA0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
+	class UMaterialInstanceDynamic*               RangeVisMaterial;                                  // 0x0BA8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
 
 public:
 	void UserConstructionScript();

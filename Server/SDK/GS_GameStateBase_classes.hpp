@@ -11,26 +11,26 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "Chimera_classes.hpp"
 #include "ContextualDialog_structs.hpp"
+#include "Chimera_classes.hpp"
 
 
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass GS_GameStateBase.GS_GameStateBase_C
-// 0x0150 (0x0D10 - 0x0BC0)
+// 0x0150 (0x0D60 - 0x0C10)
 class AGS_GameStateBase_C final : public ACrGameStateBase
 {
 public:
-	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0BC0(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
-	class USharedQuestItemsListComponent*         SharedQuestItemsList;                              // 0x0BC8(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class UPropertiesHolderComponent*             PropertiesHolder;                                  // 0x0BD0(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	class USceneComponent*                        DefaultSceneRoot;                                  // 0x0BD8(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
-	bool                                          bTalking;                                          // 0x0BE0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_BE1[0x7];                                      // 0x0BE1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UDialogueWave*                          DialogueWave;                                      // 0x0BE8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, Transient, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
-	double                                        CurrentDialogueDuration;                           // 0x0BF0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FContextualResponsePayload             CurrentDialoguePayload;                            // 0x0BF8(0x0118)(Edit, BlueprintVisible, DisableEditOnInstance)
+	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0C10(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	class USharedQuestItemsListComponent*         SharedQuestItemsList;                              // 0x0C18(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class UPropertiesHolderComponent*             PropertiesHolder;                                  // 0x0C20(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	class USceneComponent*                        DefaultSceneRoot;                                  // 0x0C28(0x0008)(BlueprintVisible, ZeroConstructor, InstancedReference, NonTransactional, NoDestructor, HasGetValueTypeHash)
+	bool                                          bTalking;                                          // 0x0C30(0x0001)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_C31[0x7];                                      // 0x0C31(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UDialogueWave*                          DialogueWave;                                      // 0x0C38(0x0008)(Edit, BlueprintVisible, ZeroConstructor, Transient, DisableEditOnInstance, NoDestructor, HasGetValueTypeHash)
+	double                                        CurrentDialogueDuration;                           // 0x0C40(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FContextualResponsePayload             CurrentDialoguePayload;                            // 0x0C48(0x0118)(Edit, BlueprintVisible, DisableEditOnInstance)
 
 public:
 	void TalkingFinished();
@@ -39,6 +39,7 @@ public:
 	bool OnResponseFinished(const struct FContextualResponsePayload& ResponseData, class FName RuleNameContainingResponseData);
 	void OnNoReplyDialogueRuleFound();
 	void OnLoaded_A12FDB953A422BD9EAFD018D9BCB7500(class UObject* Loaded);
+	void NoResponseRuleFound();
 	bool IsCharacterTalking();
 	void InitAvailableWeaponMods();
 	void ExecuteUbergraph_GS_GameStateBase(int32 EntryPoint);

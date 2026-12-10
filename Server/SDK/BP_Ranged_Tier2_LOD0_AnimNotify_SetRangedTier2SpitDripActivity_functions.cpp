@@ -26,10 +26,8 @@ SDK_NAMESPACE_START
 
 bool UBP_Ranged_Tier2_LOD0_AnimNotify_SetRangedTier2SpitDripActivity_C::Received_Notify(class USkeletalMeshComponent* MeshComp_Received_Notify, class UAnimSequenceBase* Animation_Received_Notify, const struct FAnimNotifyEventReference& EventReference_Received_Notify) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Ranged_Tier2_LOD0_AnimNotify_SetRangedTier2SpitDripActivity_C", "Received_Notify");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Received_Notify", FnName));
 
 	Params::BP_Ranged_Tier2_LOD0_AnimNotify_SetRangedTier2SpitDripActivity_C_Received_Notify Parms{};
 

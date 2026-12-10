@@ -53,37 +53,6 @@ public:
 };
 DUMPER7_ASSERTS_FScalarVertexPropertyGroup;
 
-// ScriptStruct DataflowNodes.DataflowSkinWeightData
-// 0x0020 (0x0020 - 0x0000)
-struct FDataflowSkinWeightData final
-{
-public:
-	TArray<float>                                 BoneWeights;                                       // 0x0000(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<int32>                                 BoneIndices;                                       // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FDataflowSkinWeightData;
-
-// ScriptStruct DataflowNodes.DataflowCollectionEditSkinWeightsNode
-// 0x0170 (0x03F8 - 0x0288)
-struct FDataflowCollectionEditSkinWeightsNode final : public FDataflowPrimitiveNode
-{
-public:
-	struct FManagedArrayCollection                Collection;                                        // 0x0288(0x00B0)(NativeAccessSpecifierPublic)
-	class FString                                 BoneIndicesName;                                   // 0x0338(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 BoneWeightsName;                                   // 0x0348(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FScalarVertexPropertyGroup             VertexGroup;                                       // 0x0358(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FCollectionAttributeKey                BoneIndicesKey;                                    // 0x0360(0x0020)(NativeAccessSpecifierPublic)
-	struct FCollectionAttributeKey                BoneWeightsKey;                                    // 0x0380(0x0020)(NativeAccessSpecifierPublic)
-	class USkeleton*                              ObjectSkeleton;                                    // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	bool                                          bCompressSkinWeights;                              // 0x03A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3A9[0x7];                                      // 0x03A9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FDataflowSkinWeightData>        SkinWeights;                                       // 0x03B0(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3C0[0x20];                                     // 0x03C0(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class USkeletalMesh*>                  SkeletalMeshes;                                    // 0x03E0(0x0010)(ZeroConstructor, Transient, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_3F0[0x8];                                      // 0x03F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FDataflowCollectionEditSkinWeightsNode;
-
 // ScriptStruct DataflowNodes.DataflowCollectionAddScalarVertexPropertyNode
 // 0x0100 (0x0388 - 0x0288)
 struct FDataflowCollectionAddScalarVertexPropertyNode final : public FDataflowNode
@@ -120,6 +89,37 @@ public:
 	class FString                                 GroupOut;                                          // 0x02B8(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FBreakAttributeKeyDataflowNode;
+
+// ScriptStruct DataflowNodes.DataflowSkinWeightData
+// 0x0020 (0x0020 - 0x0000)
+struct FDataflowSkinWeightData final
+{
+public:
+	TArray<float>                                 BoneWeights;                                       // 0x0000(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<int32>                                 BoneIndices;                                       // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FDataflowSkinWeightData;
+
+// ScriptStruct DataflowNodes.DataflowCollectionEditSkinWeightsNode
+// 0x0170 (0x03F8 - 0x0288)
+struct FDataflowCollectionEditSkinWeightsNode final : public FDataflowPrimitiveNode
+{
+public:
+	struct FManagedArrayCollection                Collection;                                        // 0x0288(0x00B0)(NativeAccessSpecifierPublic)
+	class FString                                 BoneIndicesName;                                   // 0x0338(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 BoneWeightsName;                                   // 0x0348(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FScalarVertexPropertyGroup             VertexGroup;                                       // 0x0358(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FCollectionAttributeKey                BoneIndicesKey;                                    // 0x0360(0x0020)(NativeAccessSpecifierPublic)
+	struct FCollectionAttributeKey                BoneWeightsKey;                                    // 0x0380(0x0020)(NativeAccessSpecifierPublic)
+	class USkeleton*                              ObjectSkeleton;                                    // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	bool                                          bCompressSkinWeights;                              // 0x03A8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3A9[0x7];                                      // 0x03A9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FDataflowSkinWeightData>        SkinWeights;                                       // 0x03B0(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3C0[0x20];                                     // 0x03C0(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class USkeletalMesh*>                  SkeletalMeshes;                                    // 0x03E0(0x0010)(ZeroConstructor, Transient, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_3F0[0x8];                                      // 0x03F0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FDataflowCollectionEditSkinWeightsNode;
 
 // ScriptStruct DataflowNodes.FloatOverrideDataflowNode
 // 0x0018 (0x02A0 - 0x0288)

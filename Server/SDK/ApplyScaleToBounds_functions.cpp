@@ -25,10 +25,8 @@ SDK_NAMESPACE_START
 
 void UApplyScaleToBounds_C::ExecuteWithContext(struct FPCGContext& InContext_ExecuteWithContext, const struct FPCGDataCollection& Input_ExecuteWithContext, struct FPCGDataCollection* Output_ExecuteWithContext)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("ApplyScaleToBounds_C", "ExecuteWithContext");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ExecuteWithContext", FnName));
 
 	Params::ApplyScaleToBounds_C_ExecuteWithContext Parms{};
 
@@ -57,10 +55,8 @@ void UApplyScaleToBounds_C::ExecuteWithContext(struct FPCGContext& InContext_Exe
 
 bool UApplyScaleToBounds_C::PointLoopBody(const struct FPCGContext& InContext_PointLoopBody, const class UPCGPointData* InData_PointLoopBody, const struct FPCGPoint& InPoint_PointLoopBody, struct FPCGPoint* OutPoint_PointLoopBody, class UPCGMetadata* OutMetadata_PointLoopBody, int64 Iteration_PointLoopBody) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("ApplyScaleToBounds_C", "PointLoopBody");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PointLoopBody", FnName));
 
 	Params::ApplyScaleToBounds_C_PointLoopBody Parms{};
 
@@ -86,10 +82,8 @@ bool UApplyScaleToBounds_C::PointLoopBody(const struct FPCGContext& InContext_Po
 
 class FName UApplyScaleToBounds_C::NodeTitleOverride() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("ApplyScaleToBounds_C", "NodeTitleOverride");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"NodeTitleOverride", FnName));
 
 	Params::ApplyScaleToBounds_C_NodeTitleOverride Parms{};
 
@@ -106,10 +100,8 @@ class FName UApplyScaleToBounds_C::NodeTitleOverride() const
 
 struct FLinearColor UApplyScaleToBounds_C::NodeColorOverride() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("ApplyScaleToBounds_C", "NodeColorOverride");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"NodeColorOverride", FnName));
 
 	Params::ApplyScaleToBounds_C_NodeColorOverride Parms{};
 

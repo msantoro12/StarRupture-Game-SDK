@@ -59,6 +59,15 @@ public:
 };
 DUMPER7_ASSERTS_SelectiveTessellationProperties_GetMaterialIDsFunc;
 
+// Function MeshModelingTools.ExistingMeshMaterialProperties.GetUVChannelNamesFunc
+// 0x0010 (0x0010 - 0x0000)
+struct ExistingMeshMaterialProperties_GetUVChannelNamesFunc final
+{
+public:
+	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_ExistingMeshMaterialProperties_GetUVChannelNamesFunc;
+
 // Function MeshModelingTools.MeshAttributePaintToolProperties.GetAttributeNames
 // 0x0010 (0x0010 - 0x0000)
 struct MeshAttributePaintToolProperties_GetAttributeNames final
@@ -67,6 +76,15 @@ public:
 	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_MeshAttributePaintToolProperties_GetAttributeNames;
+
+// Function MeshModelingTools.MeshUVChannelProperties.GetUVChannelNamesFunc
+// 0x0010 (0x0010 - 0x0000)
+struct MeshUVChannelProperties_GetUVChannelNamesFunc final
+{
+public:
+	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_MeshUVChannelProperties_GetUVChannelNamesFunc;
 
 // Function MeshModelingTools.MeshVertexPaintToolUtilityActions.GetWeightMapsFunc
 // 0x0010 (0x0010 - 0x0000)
@@ -85,24 +103,6 @@ public:
 	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_MeshVertexPaintToolUtilityActions_GetLODNamesFunc;
-
-// Function MeshModelingTools.ExistingMeshMaterialProperties.GetUVChannelNamesFunc
-// 0x0010 (0x0010 - 0x0000)
-struct ExistingMeshMaterialProperties_GetUVChannelNamesFunc final
-{
-public:
-	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_ExistingMeshMaterialProperties_GetUVChannelNamesFunc;
-
-// Function MeshModelingTools.MeshUVChannelProperties.GetUVChannelNamesFunc
-// 0x0010 (0x0010 - 0x0000)
-struct MeshUVChannelProperties_GetUVChannelNamesFunc final
-{
-public:
-	TArray<class FString>                         ReturnValue;                                       // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_MeshUVChannelProperties_GetUVChannelNamesFunc;
 
 SDK_PARAM_NAMESPACE_END
 SDK_NAMESPACE_END

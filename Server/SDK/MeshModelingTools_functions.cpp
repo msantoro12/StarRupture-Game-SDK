@@ -91,6 +91,44 @@ TArray<class FString> UConvertToPolygonsToolProperties::GetGroupOptionsList()
 }
 
 
+// Function MeshModelingTools.MeshSculptLayerProperties.AddLayer
+// (Final, Native, Public)
+
+void UMeshSculptLayerProperties::AddLayer()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MeshSculptLayerProperties", "AddLayer");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function MeshModelingTools.MeshSculptLayerProperties.RemoveLayer
+// (Final, Native, Public)
+
+void UMeshSculptLayerProperties::RemoveLayer()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MeshSculptLayerProperties", "RemoveLayer");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function MeshModelingTools.DisplaceMeshCommonProperties.GetWeightMapsFunc
 // (Final, RequiredAPI, Native, Public)
 // Parameters:
@@ -129,6 +167,31 @@ TArray<class FString> USelectiveTessellationProperties::GetMaterialIDsFunc()
 		Func = Class->GetFunction("SelectiveTessellationProperties", "GetMaterialIDsFunc");
 
 	Params::SelectiveTessellationProperties_GetMaterialIDsFunc Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function MeshModelingTools.ExistingMeshMaterialProperties.GetUVChannelNamesFunc
+// (Final, RequiredAPI, Native, Public, Const)
+// Parameters:
+// const TArray<class FString>             ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+const TArray<class FString> UExistingMeshMaterialProperties::GetUVChannelNamesFunc() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("ExistingMeshMaterialProperties", "GetUVChannelNamesFunc");
+
+	Params::ExistingMeshMaterialProperties_GetUVChannelNamesFunc Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -1211,6 +1274,31 @@ const TArray<class FString> UMeshAttributePaintToolProperties::GetAttributeNames
 }
 
 
+// Function MeshModelingTools.MeshUVChannelProperties.GetUVChannelNamesFunc
+// (Final, RequiredAPI, Native, Public, Const)
+// Parameters:
+// const TArray<class FString>             ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+const TArray<class FString> UMeshUVChannelProperties::GetUVChannelNamesFunc() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MeshUVChannelProperties", "GetUVChannelNamesFunc");
+
+	Params::MeshUVChannelProperties_GetUVChannelNamesFunc Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
 // Function MeshModelingTools.MeshGroupPaintToolFreezeActions.ClearAll
 // (Final, Native, Public)
 
@@ -1515,94 +1603,6 @@ const TArray<class FString> UMeshVertexPaintToolUtilityActions::GetLODNamesFunc(
 		Func = Class->GetFunction("MeshVertexPaintToolUtilityActions", "GetLODNamesFunc");
 
 	Params::MeshVertexPaintToolUtilityActions_GetLODNamesFunc Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function MeshModelingTools.ExistingMeshMaterialProperties.GetUVChannelNamesFunc
-// (Final, RequiredAPI, Native, Public, Const)
-// Parameters:
-// const TArray<class FString>             ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-const TArray<class FString> UExistingMeshMaterialProperties::GetUVChannelNamesFunc() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("ExistingMeshMaterialProperties", "GetUVChannelNamesFunc");
-
-	Params::ExistingMeshMaterialProperties_GetUVChannelNamesFunc Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function MeshModelingTools.MeshSculptLayerProperties.AddLayer
-// (Final, Native, Public)
-
-void UMeshSculptLayerProperties::AddLayer()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MeshSculptLayerProperties", "AddLayer");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function MeshModelingTools.MeshSculptLayerProperties.RemoveLayer
-// (Final, Native, Public)
-
-void UMeshSculptLayerProperties::RemoveLayer()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MeshSculptLayerProperties", "RemoveLayer");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function MeshModelingTools.MeshUVChannelProperties.GetUVChannelNamesFunc
-// (Final, RequiredAPI, Native, Public, Const)
-// Parameters:
-// const TArray<class FString>             ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-const TArray<class FString> UMeshUVChannelProperties::GetUVChannelNamesFunc() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MeshUVChannelProperties", "GetUVChannelNamesFunc");
-
-	Params::MeshUVChannelProperties_GetUVChannelNamesFunc Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;

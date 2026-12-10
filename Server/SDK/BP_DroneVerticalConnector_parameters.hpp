@@ -24,13 +24,12 @@ public:
 DUMPER7_ASSERTS_BP_DroneVerticalConnector_C_OnTierSet;
 
 // Function BP_DroneVerticalConnector.BP_DroneVerticalConnector_C.ExecuteUbergraph_BP_DroneVerticalConnector
-// 0x0018 (0x0018 - 0x0000)
+// 0x0008 (0x0008 - 0x0000)
 struct BP_DroneVerticalConnector_C_ExecuteUbergraph_BP_DroneVerticalConnector final
 {
 public:
 	int32                                         EntryPoint;                                        // 0x0000(0x0004)(BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	int32                                         K2Node_Event_NewTier;                              // 0x0004(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	class FText                                   CallFunc_Conv_IntToText_ReturnValue;               // 0x0008(0x0010)()
 };
 DUMPER7_ASSERTS_BP_DroneVerticalConnector_C_ExecuteUbergraph_BP_DroneVerticalConnector;
 

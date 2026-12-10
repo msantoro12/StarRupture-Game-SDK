@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
-#include "Engine_structs.hpp"
 #include "Chimera_structs.hpp"
 #include "Chimera_classes.hpp"
+#include "Engine_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -45,9 +45,11 @@ public:
 	void OnResourceDepletedCosmeticsStart();
 	void GetCurrentGrowbackSubstage(EEnviroWaveGrowbackSubstage* GrowbackSubstage);
 	void GetCurrentFadeoutSubstage(EEnviroWaveFadeoutSubstage* GrowbackSubstage);
+	void GetCurrentEnvironmentalWaveType(EEnviroWave* CurrentEnviroWaveType);
 	void GetCurrentEnvironmentalWaveStage(EEnviroWaveStage* CurrentEnviroWaveStage);
 	void ExecuteUbergraph_BP_StandaloneMeteOreChunkBase(int32 EntryPoint);
 	void BP_OnSpawnedWithResourceDepleted();
+	void BP_OnEnviroWaveStarted(EEnviroWave InWaveType, EEnviroWaveStage InWaveStage, const struct FCrEnviroWaveSettings& InWaveSettings, float InWaveProgress);
 
 public:
 	static class UClass* StaticClass()

@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_HabitatWindowsFireBig_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatWindowsFireBig_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -40,10 +38,8 @@ void ABP_HabitatWindowsFireBig_C::ReceiveBeginPlay()
 
 void ABP_HabitatWindowsFireBig_C::OnEnviroWaveTick(EEnviroWave WaveType_OnEnviroWaveTick, EEnviroWaveStage WaveStage_OnEnviroWaveTick, const struct FCrEnviroWaveSettings& WaveSettings_OnEnviroWaveTick, float WaveProgress_OnEnviroWaveTick)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatWindowsFireBig_C", "OnEnviroWaveTick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnviroWaveTick", FnName));
 
 	Params::BP_HabitatWindowsFireBig_C_OnEnviroWaveTick Parms{};
 
@@ -66,10 +62,8 @@ void ABP_HabitatWindowsFireBig_C::OnEnviroWaveTick(EEnviroWave WaveType_OnEnviro
 
 void ABP_HabitatWindowsFireBig_C::OnEnviroWaveStarted(EEnviroWave WaveType_OnEnviroWaveStarted, EEnviroWaveStage WaveStage_OnEnviroWaveStarted, const struct FCrEnviroWaveSettings& WaveSettings_OnEnviroWaveStarted, float WaveProgress_OnEnviroWaveStarted)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatWindowsFireBig_C", "OnEnviroWaveStarted");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnviroWaveStarted", FnName));
 
 	Params::BP_HabitatWindowsFireBig_C_OnEnviroWaveStarted Parms{};
 
@@ -92,10 +86,8 @@ void ABP_HabitatWindowsFireBig_C::OnEnviroWaveStarted(EEnviroWave WaveType_OnEnv
 
 void ABP_HabitatWindowsFireBig_C::OnEnviroWaveForced(EEnviroWave WaveType_OnEnviroWaveForced, EEnviroWaveStage WaveStage_OnEnviroWaveForced, const struct FCrEnviroWaveSettings& WaveSettings_OnEnviroWaveForced, float WaveProgress_OnEnviroWaveForced)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatWindowsFireBig_C", "OnEnviroWaveForced");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnviroWaveForced", FnName));
 
 	Params::BP_HabitatWindowsFireBig_C_OnEnviroWaveForced Parms{};
 
@@ -116,10 +108,8 @@ void ABP_HabitatWindowsFireBig_C::OnEnviroWaveForced(EEnviroWave WaveType_OnEnvi
 
 void ABP_HabitatWindowsFireBig_C::OnEnviroWaveFinished(EEnviroWave WaveType_OnEnviroWaveFinished, const struct FCrEnviroWaveSettings& WaveSettings_OnEnviroWaveFinished)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatWindowsFireBig_C", "OnEnviroWaveFinished");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnviroWaveFinished", FnName));
 
 	Params::BP_HabitatWindowsFireBig_C_OnEnviroWaveFinished Parms{};
 
@@ -139,10 +129,8 @@ void ABP_HabitatWindowsFireBig_C::OnEnviroWaveFinished(EEnviroWave WaveType_OnEn
 
 void ABP_HabitatWindowsFireBig_C::OnEnviroWaveCanceled(EEnviroWave WaveType_OnEnviroWaveCanceled, EEnviroWaveStage WaveStage_OnEnviroWaveCanceled, const struct FCrEnviroWaveSettings& WaveSettings_OnEnviroWaveCanceled)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatWindowsFireBig_C", "OnEnviroWaveCanceled");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnviroWaveCanceled", FnName));
 
 	Params::BP_HabitatWindowsFireBig_C_OnEnviroWaveCanceled Parms{};
 
@@ -161,10 +149,8 @@ void ABP_HabitatWindowsFireBig_C::OnEnviroWaveCanceled(EEnviroWave WaveType_OnEn
 
 void ABP_HabitatWindowsFireBig_C::ExecuteUbergraph_BP_HabitatWindowsFireBig(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatWindowsFireBig_C", "ExecuteUbergraph_BP_HabitatWindowsFireBig");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_HabitatWindowsFireBig_C", "ExecuteUbergraph_BP_HabitatWindowsFireBig", FuncInfo);
 
 	Params::BP_HabitatWindowsFireBig_C_ExecuteUbergraph_BP_HabitatWindowsFireBig Parms{};
 

@@ -108,34 +108,23 @@ enum class EMassFragmentPresence : uint8
 	MAX                                      = 4,
 };
 
-// ScriptStruct MassEntity.MassFragment
-// 0x0000 (0x0000 - 0x0000)
-#pragma pack(push, 0x1)
-struct SDK_ALIGN(0x01) FMassFragment
-{
-};
-#pragma pack(pop)
-DUMPER7_ASSERTS_FMassFragment;
-
-// ScriptStruct MassEntity.MassDebugLogFragment
-// 0x0008 (0x0008 - 0x0000)
-struct FMassDebugLogFragment final : public FMassFragment
+// ScriptStruct MassEntity.MassProcessorClassCollection
+// 0x0010 (0x0010 - 0x0000)
+struct FMassProcessorClassCollection final
 {
 public:
-	TWeakObjectPtr<class UObject>                 LogOwner;                                          // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<TSubclassOf<class UMassProcessor>>     ClassCollection;                                   // 0x0000(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FMassDebugLogFragment;
+DUMPER7_ASSERTS_FMassProcessorClassCollection;
 
-// ScriptStruct MassEntity.MassProcessorExecutionOrder
-// 0x0028 (0x0028 - 0x0000)
-struct FMassProcessorExecutionOrder final
+// ScriptStruct MassEntity.MassEntityObserverClassesMap
+// 0x0050 (0x0050 - 0x0000)
+struct FMassEntityObserverClassesMap final
 {
 public:
-	class FName                                   ExecuteInGroup;                                    // 0x0000(0x0008)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class FName>                           ExecuteBefore;                                     // 0x0008(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
-	TArray<class FName>                           ExecuteAfter;                                      // 0x0018(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
+	TMap<class UScriptStruct*, struct FMassProcessorClassCollection> Container;                      // 0x0000(0x0050)(NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FMassProcessorExecutionOrder;
+DUMPER7_ASSERTS_FMassEntityObserverClassesMap;
 
 // ScriptStruct MassEntity.MassEntityHandle
 // 0x0008 (0x0008 - 0x0000)
@@ -155,6 +144,64 @@ public:
 	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassGenericDebugEvent;
+
+// ScriptStruct MassEntity.MassRuntimePipeline
+// 0x0018 (0x0018 - 0x0000)
+struct FMassRuntimePipeline final
+{
+public:
+	TArray<class UMassProcessor*>                 Processors;                                        // 0x0000(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_10[0x8];                                       // 0x0010(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassRuntimePipeline;
+
+// ScriptStruct MassEntity.MassObserversMap
+// 0x0050 (0x0050 - 0x0000)
+struct FMassObserversMap final
+{
+public:
+	TMap<class UScriptStruct*, struct FMassRuntimePipeline> Container;                               // 0x0000(0x0050)(NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FMassObserversMap;
+
+// ScriptStruct MassEntity.MassObserverManager
+// 0x01F0 (0x01F0 - 0x0000)
+struct FMassObserverManager final
+{
+public:
+	uint8                                         Pad_0[0xA8];                                       // 0x0000(0x00A8)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMassObserversMap                      FragmentObservers[0x2];                            // 0x00A8(0x0050)(Protected, NativeAccessSpecifierProtected)
+	struct FMassObserversMap                      TagObservers[0x2];                                 // 0x0148(0x0050)(Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1E8[0x8];                                      // 0x01E8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassObserverManager;
+
+// ScriptStruct MassEntity.MassFragment
+// 0x0000 (0x0000 - 0x0000)
+#pragma pack(push, 0x1)
+struct SDK_ALIGN(0x01) FMassFragment
+{
+};
+#pragma pack(pop)
+DUMPER7_ASSERTS_FMassFragment;
+
+// ScriptStruct MassEntity.MassSubsystemRequirements
+// 0x0048 (0x0048 - 0x0000)
+struct alignas(0x08) FMassSubsystemRequirements final
+{
+public:
+	uint8                                         Pad_0[0x48];                                       // 0x0000(0x0048)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassSubsystemRequirements;
+
+// ScriptStruct MassEntity.MassDebugLogFragment
+// 0x0008 (0x0008 - 0x0000)
+struct FMassDebugLogFragment final : public FMassFragment
+{
+public:
+	TWeakObjectPtr<class UObject>                 LogOwner;                                          // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FMassDebugLogFragment;
 
 // ScriptStruct MassEntity.MassTag
 // 0x0001 (0x0001 - 0x0000)
@@ -219,55 +266,6 @@ public:
 };
 DUMPER7_ASSERTS_FMassEntityView;
 
-// ScriptStruct MassEntity.MassRuntimePipeline
-// 0x0018 (0x0018 - 0x0000)
-struct FMassRuntimePipeline final
-{
-public:
-	TArray<class UMassProcessor*>                 Processors;                                        // 0x0000(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_10[0x8];                                       // 0x0010(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMassRuntimePipeline;
-
-// ScriptStruct MassEntity.MassObserversMap
-// 0x0050 (0x0050 - 0x0000)
-struct FMassObserversMap final
-{
-public:
-	TMap<class UScriptStruct*, struct FMassRuntimePipeline> Container;                               // 0x0000(0x0050)(NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FMassObserversMap;
-
-// ScriptStruct MassEntity.MassObserverManager
-// 0x01F0 (0x01F0 - 0x0000)
-struct FMassObserverManager final
-{
-public:
-	uint8                                         Pad_0[0xA8];                                       // 0x0000(0x00A8)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMassObserversMap                      FragmentObservers[0x2];                            // 0x00A8(0x0050)(Protected, NativeAccessSpecifierProtected)
-	struct FMassObserversMap                      TagObservers[0x2];                                 // 0x0148(0x0050)(Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1E8[0x8];                                      // 0x01E8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMassObserverManager;
-
-// ScriptStruct MassEntity.MassProcessorClassCollection
-// 0x0010 (0x0010 - 0x0000)
-struct FMassProcessorClassCollection final
-{
-public:
-	TArray<TSubclassOf<class UMassProcessor>>     ClassCollection;                                   // 0x0000(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FMassProcessorClassCollection;
-
-// ScriptStruct MassEntity.MassEntityObserverClassesMap
-// 0x0050 (0x0050 - 0x0000)
-struct FMassEntityObserverClassesMap final
-{
-public:
-	TMap<class UScriptStruct*, struct FMassProcessorClassCollection> Container;                      // 0x0000(0x0050)(NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FMassEntityObserverClassesMap;
-
 // ScriptStruct MassEntity.MassProcessingPhaseConfig
 // 0x0020 (0x0020 - 0x0000)
 struct FMassProcessingPhaseConfig final
@@ -301,13 +299,15 @@ public:
 };
 DUMPER7_ASSERTS_FMassProcessingContext_DEPRECATED;
 
-// ScriptStruct MassEntity.MassSubsystemRequirements
-// 0x0048 (0x0048 - 0x0000)
-struct alignas(0x08) FMassSubsystemRequirements final
+// ScriptStruct MassEntity.MassProcessorExecutionOrder
+// 0x0028 (0x0028 - 0x0000)
+struct FMassProcessorExecutionOrder final
 {
 public:
-	uint8                                         Pad_0[0x48];                                       // 0x0000(0x0048)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class FName                                   ExecuteInGroup;                                    // 0x0000(0x0008)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class FName>                           ExecuteBefore;                                     // 0x0008(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
+	TArray<class FName>                           ExecuteAfter;                                      // 0x0018(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FMassSubsystemRequirements;
+DUMPER7_ASSERTS_FMassProcessorExecutionOrder;
 
 SDK_NAMESPACE_END

@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Crafter_C::SetupSkeletalMesh()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Crafter_C", "SetupSkeletalMesh");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupSkeletalMesh", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void ABP_Crafter_C::SetupSkeletalMesh()
 
 void ABP_Crafter_C::OnItemCraftingComplete()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Crafter_C", "OnItemCraftingComplete");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnItemCraftingComplete", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -51,10 +47,8 @@ void ABP_Crafter_C::OnItemCraftingComplete()
 
 void ABP_Crafter_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildingStateChanged)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Crafter_C", "OnBuildingStateChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnBuildingStateChanged", FnName));
 
 	Params::BP_Crafter_C_OnBuildingStateChanged Parms{};
 
@@ -73,10 +67,8 @@ void ABP_Crafter_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildingSt
 
 void ABP_Crafter_C::Get_Meshes(class USceneComponent* Static, class USceneComponent* Animated, TArray<class UMeshComponent*>* NewParam)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Crafter_C", "Get Meshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Get Meshes", FnName));
 
 	Params::BP_Crafter_C_Get_Meshes Parms{};
 
@@ -97,10 +89,8 @@ void ABP_Crafter_C::Get_Meshes(class USceneComponent* Static, class USceneCompon
 
 void ABP_Crafter_C::ExecuteUbergraph_BP_Crafter(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Crafter_C", "ExecuteUbergraph_BP_Crafter");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Crafter_C", "ExecuteUbergraph_BP_Crafter", FuncInfo);
 
 	Params::BP_Crafter_C_ExecuteUbergraph_BP_Crafter Parms{};
 

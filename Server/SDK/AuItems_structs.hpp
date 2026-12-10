@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "CoreUObject_structs.hpp"
 #include "JsonUtilities_structs.hpp"
 #include "NetCore_structs.hpp"
 #include "GameplayTags_structs.hpp"
+#include "CoreUObject_structs.hpp"
 #include "GameplayAbilities_structs.hpp"
 #include "Engine_structs.hpp"
 
@@ -90,101 +90,25 @@ enum class ENxItemStatType : uint8
 	ENxItemStatType_MAX                      = 4,
 };
 
-// ScriptStruct AuItems.AuItemStatRandomRange
-// 0x0008 (0x0008 - 0x0000)
-struct FAuItemStatRandomRange final
+// ScriptStruct AuItems.AuItemEntryInternal
+// 0x001C (0x0028 - 0x000C)
+struct FAuItemEntryInternal final : public FFastArraySerializerItem
 {
 public:
-	float                                         Min;                                               // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Max;                                               // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x14];                                       // 0x000C(0x0014)(Fixing Size After Last Property [ Dumper-7 ])
+	class UAuItemDataBase*                        ItemTypeGCHolder;                                  // 0x0020(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 };
-DUMPER7_ASSERTS_FAuItemStatRandomRange;
+DUMPER7_ASSERTS_FAuItemEntryInternal;
 
-// ScriptStruct AuItems.AuItemStatFloat
-// 0x0004 (0x0004 - 0x0000)
-struct FAuItemStatFloat final
+// ScriptStruct AuItems.AuItemsArray
+// 0x0068 (0x0170 - 0x0108)
+struct FAuItemsArray final : public FFastArraySerializer
 {
 public:
-	float                                         Value;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FAuItemEntryInternal>           Items;                                             // 0x0108(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_118[0x58];                                     // 0x0118(0x0058)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FAuItemStatFloat;
-
-// ScriptStruct AuItems.AuItemStatCustom
-// 0x0008 (0x0008 - 0x0000)
-struct FAuItemStatCustom final
-{
-public:
-	TSubclassOf<class UAuCustomItemStat>          Custom;                                            // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemStatCustom;
-
-// ScriptStruct AuItems.AuItemAttribute
-// 0x0048 (0x0048 - 0x0000)
-struct FAuItemAttribute final
-{
-public:
-	ENxItemStatType                               StatType;                                          // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FScalableFloat                         CurveTable;                                        // 0x0008(0x0028)(Edit, NativeAccessSpecifierPublic)
-	struct FAuItemStatFloat                       StatFloat;                                         // 0x0030(0x0004)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FAuItemStatRandomRange                 RandomRange;                                       // 0x0034(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FAuItemStatCustom                      Custom;                                            // 0x0040(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemAttribute;
-
-// ScriptStruct AuItems.AuGameplayAttribute
-// 0x0008 (0x0040 - 0x0038)
-struct FAuGameplayAttribute final : public FGameplayAttribute
-{
-public:
-	bool                                          bIsAttributeSet;                                   // 0x0038(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuGameplayAttribute;
-
-// ScriptStruct AuItems.AuItemDataAttributeStat
-// 0x00B0 (0x00B0 - 0x0000)
-struct FAuItemDataAttributeStat final
-{
-public:
-	struct FAuItemAttribute                       Magnitude;                                         // 0x0000(0x0048)(Edit, Config, NativeAccessSpecifierPublic)
-	ENxModType                                    Type;                                              // 0x0048(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_49[0x7];                                       // 0x0049(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGameplayTagContainer                  RequiredTag;                                       // 0x0050(0x0020)(Edit, Config, NativeAccessSpecifierPublic)
-	struct FAuGameplayAttribute                   Attribute;                                         // 0x0070(0x0040)(Edit, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemDataAttributeStat;
-
-// ScriptStruct AuItems.AuItemDataAttributeContainer
-// 0x0010 (0x0010 - 0x0000)
-struct FAuItemDataAttributeContainer final
-{
-public:
-	TArray<struct FAuItemDataAttributeStat>       Stats;                                             // 0x0000(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemDataAttributeContainer;
-
-// ScriptStruct AuItems.AuGameplayAttributeComboPool
-// 0x0018 (0x0018 - 0x0000)
-struct FAuGameplayAttributeComboPool final
-{
-public:
-	class FName                                   ComboName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class UAuEquipmentAttributePool*>      Attributes;                                        // 0x0008(0x0010)(Edit, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
-};
-DUMPER7_ASSERTS_FAuGameplayAttributeComboPool;
-
-// ScriptStruct AuItems.AuGameplayAttributeCombo
-// 0x0028 (0x0028 - 0x0000)
-struct FAuGameplayAttributeCombo final
-{
-public:
-	class FName                                   ComboName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<struct FAuItemDataAttributeContainer>  Attributes;                                        // 0x0008(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<struct FAuGameplayAttributeComboPool>  AttributesPool;                                    // 0x0018(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuGameplayAttributeCombo;
+DUMPER7_ASSERTS_FAuItemsArray;
 
 // ScriptStruct AuItems.AuBarID
 // 0x0004 (0x0004 - 0x0000)
@@ -195,14 +119,73 @@ public:
 };
 DUMPER7_ASSERTS_FAuBarID;
 
-// ScriptStruct AuItems.AuBarSlotID
-// 0x0004 (0x0004 - 0x0000)
-struct FAuBarSlotID final
+// ScriptStruct AuItems.AuRandomAttribute
+// 0x0010 (0x0010 - 0x0000)
+struct FAuRandomAttribute final
 {
 public:
-	uint32                                        SlotID;                                            // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   PoolName;                                          // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UAuEquipmentAttributePool*              StatsPool;                                         // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 };
-DUMPER7_ASSERTS_FAuBarSlotID;
+DUMPER7_ASSERTS_FAuRandomAttribute;
+
+// ScriptStruct AuItems.AuAddItemBatch
+// 0x0010 (0x0010 - 0x0000)
+struct FAuAddItemBatch final
+{
+public:
+	TSubclassOf<class UAuItemDataBase>            ItemDataBase;                                      // 0x0000(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Amount;                                            // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuAddItemBatch;
+
+// ScriptStruct AuItems.AuItemId
+// 0x0010 (0x0010 - 0x0000)
+struct FAuItemId final
+{
+public:
+	struct FGuid                                  Handle;                                            // 0x0000(0x0010)(ZeroConstructor, SaveGame, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+};
+DUMPER7_ASSERTS_FAuItemId;
+
+// ScriptStruct AuItems.AuSimpleItem
+// 0x0024 (0x0030 - 0x000C)
+struct FAuSimpleItem final : public FFastArraySerializerItem
+{
+public:
+	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(Edit, SaveGame, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UAuItemDataBase*                        ItemDataBase;                                      // 0x0020(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, SaveGame, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	int32                                         Count;                                             // 0x0028(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, SaveGame, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuSimpleItem;
+
+// ScriptStruct AuItems.AuFloatRowBase
+// 0x0000 (0x0008 - 0x0008)
+struct FAuFloatRowBase final : public FTableRowBase
+{
+};
+DUMPER7_ASSERTS_FAuFloatRowBase;
+
+// ScriptStruct AuItems.AuItemGameplayCue
+// 0x0008 (0x0008 - 0x0000)
+struct FAuItemGameplayCue final
+{
+public:
+	struct FGameplayTag                           CueTag;                                            // 0x0000(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemGameplayCue;
+
+// ScriptStruct AuItems.AuItemGameplayCueContainer
+// 0x0010 (0x0010 - 0x0000)
+struct FAuItemGameplayCueContainer final
+{
+public:
+	TArray<struct FAuItemGameplayCue>             Cues;                                              // 0x0000(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemGameplayCueContainer;
 
 // ScriptStruct AuItems.AuItemSlot
 // 0x0030 (0x0030 - 0x0000)
@@ -216,44 +199,15 @@ public:
 };
 DUMPER7_ASSERTS_FAuItemSlot;
 
-// ScriptStruct AuItems.AuAbilitiesBar
-// 0x0058 (0x0058 - 0x0000)
-struct FAuAbilitiesBar final
+// ScriptStruct AuItems.AuGameplayAttribute
+// 0x0008 (0x0040 - 0x0038)
+struct FAuGameplayAttribute final : public FGameplayAttribute
 {
 public:
-	TMap<struct FAuBarSlotID, struct FAuItemSlot> ItemSlots;                                         // 0x0000(0x0050)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
-	bool                                          bActive;                                           // 0x0050(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	bool                                          bIsAttributeSet;                                   // 0x0038(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_39[0x7];                                       // 0x0039(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FAuAbilitiesBar;
-
-// ScriptStruct AuItems.AuAbilitiesBarContainer
-// 0x0050 (0x0050 - 0x0000)
-struct FAuAbilitiesBarContainer final
-{
-public:
-	TMap<struct FAuBarID, struct FAuAbilitiesBar> Bars;                                              // 0x0000(0x0050)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuAbilitiesBarContainer;
-
-// ScriptStruct AuItems.AuItemId
-// 0x0010 (0x0010 - 0x0000)
-struct FAuItemId final
-{
-public:
-	struct FGuid                                  Handle;                                            // 0x0000(0x0010)(ZeroConstructor, SaveGame, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-};
-DUMPER7_ASSERTS_FAuItemId;
-
-// ScriptStruct AuItems.AuItemDefaultComponent
-// 0x0038 (0x0038 - 0x0000)
-struct FAuItemDefaultComponent final
-{
-public:
-	struct FAuItemSlot                            ComponentSlot;                                     // 0x0000(0x0030)(SaveGame, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UAuItemComponentData>       Component;                                         // 0x0030(0x0008)(ZeroConstructor, SaveGame, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemDefaultComponent;
+DUMPER7_ASSERTS_FAuGameplayAttribute;
 
 // ScriptStruct AuItems.AuItemAttributeStat
 // 0x0070 (0x0070 - 0x0000)
@@ -268,6 +222,16 @@ public:
 	struct FGameplayTag                           SetByCallerTag;                                    // 0x0068(0x0008)(Edit, SaveGame, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FAuItemAttributeStat;
+
+// ScriptStruct AuItems.AuItemDefaultComponent
+// 0x0038 (0x0038 - 0x0000)
+struct FAuItemDefaultComponent final
+{
+public:
+	struct FAuItemSlot                            ComponentSlot;                                     // 0x0000(0x0030)(SaveGame, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UAuItemComponentData>       Component;                                         // 0x0030(0x0008)(ZeroConstructor, SaveGame, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemDefaultComponent;
 
 // ScriptStruct AuItems.AuItemAttributeStatPool
 // 0x0030 (0x0030 - 0x0000)
@@ -350,6 +314,15 @@ public:
 };
 DUMPER7_ASSERTS_FAuItemsStoreComponentState;
 
+// ScriptStruct AuItems.AuBarSlotID
+// 0x0004 (0x0004 - 0x0000)
+struct FAuBarSlotID final
+{
+public:
+	uint32                                        SlotID;                                            // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuBarSlotID;
+
 // ScriptStruct AuItems.AuBarItem
 // 0x0008 (0x0008 - 0x0000)
 struct FAuBarItem final
@@ -360,37 +333,178 @@ public:
 };
 DUMPER7_ASSERTS_FAuBarItem;
 
-// ScriptStruct AuItems.AuReplicatedAttribute
-// 0x0020 (0x0020 - 0x0000)
-struct FAuReplicatedAttribute final
+// ScriptStruct AuItems.AuItemIdItem
+// 0x0010 (0x001C - 0x000C)
+struct FAuItemIdItem final : public FFastArraySerializerItem
 {
 public:
-	TFieldPath<class FProperty>                   Attribute;                                         // 0x0000(0x0020)(HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(SaveGame, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FAuReplicatedAttribute;
+DUMPER7_ASSERTS_FAuItemIdItem;
 
-// ScriptStruct AuItems.AuSimpleItem
-// 0x0024 (0x0030 - 0x000C)
-struct FAuSimpleItem final : public FFastArraySerializerItem
+// ScriptStruct AuItems.AuItemsIdContainer
+// 0x0018 (0x0120 - 0x0108)
+struct FAuItemsIdContainer final : public FFastArraySerializer
 {
 public:
-	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(Edit, SaveGame, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UAuItemDataBase*                        ItemDataBase;                                      // 0x0020(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, SaveGame, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	int32                                         Count;                                             // 0x0028(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, SaveGame, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TArray<struct FAuItemIdItem>                  Items;                                             // 0x0108(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	class UAuItemsComponent*                      Owner;                                             // 0x0118(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 };
-DUMPER7_ASSERTS_FAuSimpleItem;
+DUMPER7_ASSERTS_FAuItemsIdContainer;
 
-// ScriptStruct AuItems.AuRandomAttribute
+// ScriptStruct AuItems.AuAbilitiesBar
+// 0x0058 (0x0058 - 0x0000)
+struct FAuAbilitiesBar final
+{
+public:
+	TMap<struct FAuBarSlotID, struct FAuItemSlot> ItemSlots;                                         // 0x0000(0x0050)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
+	bool                                          bActive;                                           // 0x0050(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuAbilitiesBar;
+
+// ScriptStruct AuItems.AuAbilitiesBarContainer
+// 0x0050 (0x0050 - 0x0000)
+struct FAuAbilitiesBarContainer final
+{
+public:
+	TMap<struct FAuBarID, struct FAuAbilitiesBar> Bars;                                              // 0x0000(0x0050)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuAbilitiesBarContainer;
+
+// ScriptStruct AuItems.AuGameplayAttributeComboPool
+// 0x0018 (0x0018 - 0x0000)
+struct FAuGameplayAttributeComboPool final
+{
+public:
+	class FName                                   ComboName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class UAuEquipmentAttributePool*>      Attributes;                                        // 0x0008(0x0010)(Edit, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
+};
+DUMPER7_ASSERTS_FAuGameplayAttributeComboPool;
+
+// ScriptStruct AuItems.AuRandomAttriuteResult
+// 0x0030 (0x0030 - 0x0000)
+struct FAuRandomAttriuteResult final
+{
+public:
+	class FName                                   PoolName;                                          // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UGameplayEffect>            StatsEffect;                                       // 0x0008(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FAuItemAttributeStat>           Attributes;                                        // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<struct FAuItemAttributeStat>           ItemStats;                                         // 0x0020(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuRandomAttriuteResult;
+
+// ScriptStruct AuItems.AuItemStatFloat
+// 0x0004 (0x0004 - 0x0000)
+struct FAuItemStatFloat final
+{
+public:
+	float                                         Value;                                             // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemStatFloat;
+
+// ScriptStruct AuItems.AuItemStatRandomRange
+// 0x0008 (0x0008 - 0x0000)
+struct FAuItemStatRandomRange final
+{
+public:
+	float                                         Min;                                               // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Max;                                               // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemStatRandomRange;
+
+// ScriptStruct AuItems.AuItemStatCustom
+// 0x0008 (0x0008 - 0x0000)
+struct FAuItemStatCustom final
+{
+public:
+	TSubclassOf<class UAuCustomItemStat>          Custom;                                            // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemStatCustom;
+
+// ScriptStruct AuItems.AuItemAttribute
+// 0x0048 (0x0048 - 0x0000)
+struct FAuItemAttribute final
+{
+public:
+	ENxItemStatType                               StatType;                                          // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FScalableFloat                         CurveTable;                                        // 0x0008(0x0028)(Edit, NativeAccessSpecifierPublic)
+	struct FAuItemStatFloat                       StatFloat;                                         // 0x0030(0x0004)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FAuItemStatRandomRange                 RandomRange;                                       // 0x0034(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FAuItemStatCustom                      Custom;                                            // 0x0040(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemAttribute;
+
+// ScriptStruct AuItems.AuItemDataAttributeStat
+// 0x00B0 (0x00B0 - 0x0000)
+struct FAuItemDataAttributeStat final
+{
+public:
+	struct FAuItemAttribute                       Magnitude;                                         // 0x0000(0x0048)(Edit, Config, NativeAccessSpecifierPublic)
+	ENxModType                                    Type;                                              // 0x0048(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_49[0x7];                                       // 0x0049(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGameplayTagContainer                  RequiredTag;                                       // 0x0050(0x0020)(Edit, Config, NativeAccessSpecifierPublic)
+	struct FAuGameplayAttribute                   Attribute;                                         // 0x0070(0x0040)(Edit, Config, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemDataAttributeStat;
+
+// ScriptStruct AuItems.AuItemDataAttributeContainer
 // 0x0010 (0x0010 - 0x0000)
-struct FAuRandomAttribute final
+struct FAuItemDataAttributeContainer final
 {
 public:
-	class FName                                   PoolName;                                          // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UAuEquipmentAttributePool*              StatsPool;                                         // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	TArray<struct FAuItemDataAttributeStat>       Stats;                                             // 0x0000(0x0010)(Edit, ZeroConstructor, Config, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FAuRandomAttribute;
+DUMPER7_ASSERTS_FAuItemDataAttributeContainer;
+
+// ScriptStruct AuItems.AuGameplayAttributeCombo
+// 0x0028 (0x0028 - 0x0000)
+struct FAuGameplayAttributeCombo final
+{
+public:
+	class FName                                   ComboName;                                         // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FAuItemDataAttributeContainer>  Attributes;                                        // 0x0008(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<struct FAuGameplayAttributeComboPool>  AttributesPool;                                    // 0x0018(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuGameplayAttributeCombo;
+
+// ScriptStruct AuItems.AuItemSlotEntry
+// 0x00BC (0x00C8 - 0x000C)
+struct FAuItemSlotEntry final : public FFastArraySerializerItem
+{
+public:
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UAuItemsComponent*                      OwnerComponent;                                    // 0x0010(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	struct FGuid                                  ItemsComponentId;                                  // 0x0018(0x0010)(ZeroConstructor, SaveGame, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FAuItemSlot                            Slot;                                              // 0x0028(0x0030)(SaveGame, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FAuItemId                              Handle;                                            // 0x0058(0x0010)(SaveGame, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FGameplayEffectSpecHandle              StatsToGiveSpecHandle;                             // 0x0068(0x0010)(RepSkip, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_78[0x8];                                       // 0x0078(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FGameplayEffectSpecHandle              RandomAttributesSpecHandle;                        // 0x0080(0x0010)(RepSkip, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_90[0x38];                                      // 0x0090(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuItemSlotEntry;
+
+// ScriptStruct AuItems.AuItemsComponentState
+// 0x0020 (0x0020 - 0x0000)
+struct FAuItemsComponentState
+{
+public:
+	TArray<struct FAuItemIdItem>                  OwnedItems;                                        // 0x0000(0x0010)(ZeroConstructor, SaveGame, NativeAccessSpecifierPublic)
+	TArray<struct FAuItemSlotEntry>               SlottedItems;                                      // 0x0010(0x0010)(ZeroConstructor, SaveGame, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemsComponentState;
+
+// ScriptStruct AuItems.AuEffectItem
+// 0x0008 (0x0008 - 0x0000)
+struct FAuEffectItem final
+{
+public:
+	TSubclassOf<class UGameplayEffect>            Effect;                                            // 0x0000(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuEffectItem;
 
 // ScriptStruct AuItems.AuRandomStat
 // 0x0010 (0x0010 - 0x0000)
@@ -402,6 +516,27 @@ public:
 };
 DUMPER7_ASSERTS_FAuRandomStat;
 
+// ScriptStruct AuItems.AuItemStatContext
+// 0x0030 (0x0030 - 0x0000)
+struct alignas(0x08) FAuItemStatContext final
+{
+public:
+	uint8                                         Pad_0[0x30];                                       // 0x0000(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuItemStatContext;
+
+// ScriptStruct AuItems.AuItemDataEntry
+// 0x002C (0x0038 - 0x000C)
+struct FAuItemDataEntry final : public FFastArraySerializerItem
+{
+public:
+	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UScriptStruct*                          Layout;                                            // 0x0020(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuItemDataEntry;
+
 // ScriptStruct AuItems.AuRandomEffectsPool
 // 0x0010 (0x0010 - 0x0000)
 struct FAuRandomEffectsPool final
@@ -411,6 +546,15 @@ public:
 	class UAuEquipmentEffectsPool*                EffectsPool;                                       // 0x0008(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 };
 DUMPER7_ASSERTS_FAuRandomEffectsPool;
+
+// ScriptStruct AuItems.AuOnResourceDepleted
+// 0x0001 (0x0001 - 0x0000)
+struct FAuOnResourceDepleted final
+{
+public:
+	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuOnResourceDepleted;
 
 // ScriptStruct AuItems.AuItemComponentsArray
 // 0x0068 (0x0170 - 0x0108)
@@ -423,6 +567,17 @@ public:
 };
 DUMPER7_ASSERTS_FAuItemComponentsArray;
 
+// ScriptStruct AuItems.AuItemPickupClass
+// 0x0010 (0x0010 - 0x0000)
+struct FAuItemPickupClass final
+{
+public:
+	TSubclassOf<class UAuItemDataBase>            ItemClass;                                         // 0x0000(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ItemAmount;                                        // 0x0008(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuItemPickupClass;
+
 // ScriptStruct AuItems.AuSystemAbilityContainer
 // 0x0050 (0x0050 - 0x0000)
 struct FAuSystemAbilityContainer final
@@ -431,6 +586,15 @@ public:
 	TMap<struct FGameplayTag, TSubclassOf<class UGameplayAbility>> AbilityClasses;                   // 0x0000(0x0050)(Edit, UObjectWrapper, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FAuSystemAbilityContainer;
+
+// ScriptStruct AuItems.AuEffectSpecItem
+// 0x0090 (0x0090 - 0x0000)
+struct alignas(0x08) FAuEffectSpecItem final
+{
+public:
+	uint8                                         Pad_0[0x90];                                       // 0x0000(0x0090)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuEffectSpecItem;
 
 // ScriptStruct AuItems.AuUseSfxSet
 // 0x0058 (0x0058 - 0x0000)
@@ -448,13 +612,6 @@ public:
 };
 DUMPER7_ASSERTS_FAuUseSfxSet;
 
-// ScriptStruct AuItems.AuFloatRowBase
-// 0x0000 (0x0008 - 0x0008)
-struct FAuFloatRowBase final : public FTableRowBase
-{
-};
-DUMPER7_ASSERTS_FAuFloatRowBase;
-
 // ScriptStruct AuItems.AuFloatRow
 // 0x0008 (0x0010 - 0x0008)
 struct FAuFloatRow final : public FTableRowBase
@@ -464,103 +621,6 @@ public:
 	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FAuFloatRow;
-
-// ScriptStruct AuItems.AuItemDataProvider
-// 0x0018 (0x0018 - 0x0000)
-struct FAuItemDataProvider
-{
-public:
-	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UAuItemDataBind*                        DataBind;                                          // 0x0010(0x0008)(Edit, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, PersistentInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-};
-DUMPER7_ASSERTS_FAuItemDataProvider;
-
-// ScriptStruct AuItems.AuItemFloatDataProvider
-// 0x0008 (0x0020 - 0x0018)
-struct FAuItemFloatDataProvider final : public FAuItemDataProvider
-{
-public:
-	uint8                                         Pad_18[0x8];                                       // 0x0018(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemFloatDataProvider;
-
-// ScriptStruct AuItems.AuItemDataProperty
-// 0x0020 (0x0020 - 0x0000)
-struct FAuItemDataProperty final
-{
-public:
-	TFieldPath<class FStructProperty>             StructProp;                                        // 0x0000(0x0020)(Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-};
-DUMPER7_ASSERTS_FAuItemDataProperty;
-
-// ScriptStruct AuItems.AuAddedItem
-// 0x0014 (0x0014 - 0x0000)
-struct FAuAddedItem final
-{
-public:
-	struct FAuItemId                              Item;                                              // 0x0000(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Amount;                                            // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuAddedItem;
-
-// ScriptStruct AuItems.AuItemEntryInternal
-// 0x001C (0x0028 - 0x000C)
-struct FAuItemEntryInternal final : public FFastArraySerializerItem
-{
-public:
-	uint8                                         Pad_C[0x14];                                       // 0x000C(0x0014)(Fixing Size After Last Property [ Dumper-7 ])
-	class UAuItemDataBase*                        ItemTypeGCHolder;                                  // 0x0020(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-};
-DUMPER7_ASSERTS_FAuItemEntryInternal;
-
-// ScriptStruct AuItems.AuItemsArray
-// 0x0068 (0x0170 - 0x0108)
-struct FAuItemsArray final : public FFastArraySerializer
-{
-public:
-	TArray<struct FAuItemEntryInternal>           Items;                                             // 0x0108(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_118[0x58];                                     // 0x0118(0x0058)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemsArray;
-
-// ScriptStruct AuItems.AuItemEntryData
-// 0x00B4 (0x00C0 - 0x000C)
-struct FAuItemEntryData final : public FFastArraySerializerItem
-{
-public:
-	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Amount;                                            // 0x001C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Level;                                             // 0x0020(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FAuItemId>                      ComponentHandles;                                  // 0x0028(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	struct FSoftClassPath                         ItemData;                                          // 0x0038(0x0020)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_58[0x8];                                       // 0x0058(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FAuItemAttributeStat>           ItemStats;                                         // 0x0060(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<struct FAuItemAttributeStat>           StatsToGive;                                       // 0x0070(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	struct FAuRandomAttributesContainer           RandomItemStats;                                   // 0x0080(0x0010)(NativeAccessSpecifierPublic)
-	struct FAuRandomAttributesContainer           RandomAttributes;                                  // 0x0090(0x0010)(NativeAccessSpecifierPublic)
-	TArray<TSubclassOf<class UGameplayEffect>>    GeneratedGrantedEffects;                           // 0x00A0(0x0010)(ZeroConstructor, SaveGame, UObjectWrapper, NativeAccessSpecifierPublic)
-	TArray<TSubclassOf<class UGameplayAbility>>   GeneratedGrantedPassiveAbilities;                  // 0x00B0(0x0010)(ZeroConstructor, SaveGame, UObjectWrapper, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemEntryData;
-
-// ScriptStruct AuItems.AuItemGiveCommand
-// 0x0038 (0x0038 - 0x0000)
-struct alignas(0x08) FAuItemGiveCommand final
-{
-public:
-	uint8                                         Pad_0[0x38];                                       // 0x0000(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemGiveCommand;
-
-// ScriptStruct AuItems.AuOnResourceDepleted
-// 0x0001 (0x0001 - 0x0000)
-struct FAuOnResourceDepleted final
-{
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuOnResourceDepleted;
 
 // ScriptStruct AuItems.AuItemIdSlot
 // 0x0014 (0x0014 - 0x0000)
@@ -572,48 +632,15 @@ public:
 };
 DUMPER7_ASSERTS_FAuItemIdSlot;
 
-// ScriptStruct AuItems.AuItemInstance
-// 0x0020 (0x0020 - 0x0000)
-struct alignas(0x08) FAuItemInstance
+// ScriptStruct AuItems.AuItemDataProvider
+// 0x0018 (0x0018 - 0x0000)
+struct FAuItemDataProvider
 {
 public:
-	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class UAuItemDataBind*                        DataBind;                                          // 0x0010(0x0008)(Edit, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, PersistentInstance, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 };
-DUMPER7_ASSERTS_FAuItemInstance;
-
-// ScriptStruct AuItems.AuItemDataEntry
-// 0x002C (0x0038 - 0x000C)
-struct FAuItemDataEntry final : public FFastArraySerializerItem
-{
-public:
-	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UScriptStruct*                          Layout;                                            // 0x0020(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemDataEntry;
-
-// ScriptStruct AuItems.AuItemDataArray
-// 0x0068 (0x0170 - 0x0108)
-struct FAuItemDataArray final : public FFastArraySerializer
-{
-public:
-	TArray<struct FAuItemDataEntry>               Items;                                             // 0x0108(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	class UAuItemsStoreComponent*                 Owner;                                             // 0x0118(0x0008)(ExportObject, ZeroConstructor, InstancedReference, RepSkip, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	uint8                                         Pad_120[0x50];                                     // 0x0120(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemDataArray;
-
-// ScriptStruct AuItems.AuItemPickupClass
-// 0x0010 (0x0010 - 0x0000)
-struct FAuItemPickupClass final
-{
-public:
-	TSubclassOf<class UAuItemDataBase>            ItemClass;                                         // 0x0000(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ItemAmount;                                        // 0x0008(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemPickupClass;
+DUMPER7_ASSERTS_FAuItemDataProvider;
 
 // ScriptStruct AuItems.AuEquipmentSlotConfig
 // 0x0030 (0x0030 - 0x0000)
@@ -648,62 +675,83 @@ public:
 };
 DUMPER7_ASSERTS_FAuEquipmentItemContainer;
 
-// ScriptStruct AuItems.AuItemIdItem
-// 0x0010 (0x001C - 0x000C)
-struct FAuItemIdItem final : public FFastArraySerializerItem
+// ScriptStruct AuItems.AuItemFloatDataProvider
+// 0x0008 (0x0020 - 0x0018)
+struct FAuItemFloatDataProvider final : public FAuItemDataProvider
 {
 public:
-	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(SaveGame, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_18[0x8];                                       // 0x0018(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FAuItemIdItem;
+DUMPER7_ASSERTS_FAuItemFloatDataProvider;
 
-// ScriptStruct AuItems.AuItemsIdContainer
-// 0x0018 (0x0120 - 0x0108)
-struct FAuItemsIdContainer final : public FFastArraySerializer
-{
-public:
-	TArray<struct FAuItemIdItem>                  Items;                                             // 0x0108(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	class UAuItemsComponent*                      Owner;                                             // 0x0118(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-};
-DUMPER7_ASSERTS_FAuItemsIdContainer;
-
-// ScriptStruct AuItems.AuAddItemBatch
-// 0x0010 (0x0010 - 0x0000)
-struct FAuAddItemBatch final
-{
-public:
-	TSubclassOf<class UAuItemDataBase>            ItemDataBase;                                      // 0x0000(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Amount;                                            // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuAddItemBatch;
-
-// ScriptStruct AuItems.AuItemSlotEntry
-// 0x00BC (0x00C8 - 0x000C)
-struct FAuItemSlotEntry final : public FFastArraySerializerItem
-{
-public:
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UAuItemsComponent*                      OwnerComponent;                                    // 0x0010(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	struct FGuid                                  ItemsComponentId;                                  // 0x0018(0x0010)(ZeroConstructor, SaveGame, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FAuItemSlot                            Slot;                                              // 0x0028(0x0030)(SaveGame, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FAuItemId                              Handle;                                            // 0x0058(0x0010)(SaveGame, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FGameplayEffectSpecHandle              StatsToGiveSpecHandle;                             // 0x0068(0x0010)(RepSkip, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_78[0x8];                                       // 0x0078(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FGameplayEffectSpecHandle              RandomAttributesSpecHandle;                        // 0x0080(0x0010)(RepSkip, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_90[0x38];                                      // 0x0090(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemSlotEntry;
-
-// ScriptStruct AuItems.AuItemsComponentState
+// ScriptStruct AuItems.AuItemDataProperty
 // 0x0020 (0x0020 - 0x0000)
-struct FAuItemsComponentState
+struct FAuItemDataProperty final
 {
 public:
-	TArray<struct FAuItemIdItem>                  OwnedItems;                                        // 0x0000(0x0010)(ZeroConstructor, SaveGame, NativeAccessSpecifierPublic)
-	TArray<struct FAuItemSlotEntry>               SlottedItems;                                      // 0x0010(0x0010)(ZeroConstructor, SaveGame, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	TFieldPath<class FStructProperty>             StructProp;                                        // 0x0000(0x0020)(Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 };
-DUMPER7_ASSERTS_FAuItemsComponentState;
+DUMPER7_ASSERTS_FAuItemDataProperty;
+
+// ScriptStruct AuItems.AuAddedItem
+// 0x0014 (0x0014 - 0x0000)
+struct FAuAddedItem final
+{
+public:
+	struct FAuItemId                              Item;                                              // 0x0000(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Amount;                                            // 0x0010(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuAddedItem;
+
+// ScriptStruct AuItems.AuItemEntryData
+// 0x00B4 (0x00C0 - 0x000C)
+struct FAuItemEntryData final : public FFastArraySerializerItem
+{
+public:
+	struct FAuItemId                              ItemId;                                            // 0x000C(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Amount;                                            // 0x001C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Level;                                             // 0x0020(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FAuItemId>                      ComponentHandles;                                  // 0x0028(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	struct FSoftClassPath                         ItemData;                                          // 0x0038(0x0020)(ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_58[0x8];                                       // 0x0058(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FAuItemAttributeStat>           ItemStats;                                         // 0x0060(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<struct FAuItemAttributeStat>           StatsToGive;                                       // 0x0070(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	struct FAuRandomAttributesContainer           RandomItemStats;                                   // 0x0080(0x0010)(NativeAccessSpecifierPublic)
+	struct FAuRandomAttributesContainer           RandomAttributes;                                  // 0x0090(0x0010)(NativeAccessSpecifierPublic)
+	TArray<TSubclassOf<class UGameplayEffect>>    GeneratedGrantedEffects;                           // 0x00A0(0x0010)(ZeroConstructor, SaveGame, UObjectWrapper, NativeAccessSpecifierPublic)
+	TArray<TSubclassOf<class UGameplayAbility>>   GeneratedGrantedPassiveAbilities;                  // 0x00B0(0x0010)(ZeroConstructor, SaveGame, UObjectWrapper, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuItemEntryData;
+
+// ScriptStruct AuItems.AuItemGiveCommand
+// 0x0038 (0x0038 - 0x0000)
+struct alignas(0x08) FAuItemGiveCommand final
+{
+public:
+	uint8                                         Pad_0[0x38];                                       // 0x0000(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuItemGiveCommand;
+
+// ScriptStruct AuItems.AuItemInstance
+// 0x0020 (0x0020 - 0x0000)
+struct alignas(0x08) FAuItemInstance
+{
+public:
+	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuItemInstance;
+
+// ScriptStruct AuItems.AuItemDataArray
+// 0x0068 (0x0170 - 0x0108)
+struct FAuItemDataArray final : public FFastArraySerializer
+{
+public:
+	TArray<struct FAuItemDataEntry>               Items;                                             // 0x0108(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	class UAuItemsStoreComponent*                 Owner;                                             // 0x0118(0x0008)(ExportObject, ZeroConstructor, InstancedReference, RepSkip, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	uint8                                         Pad_120[0x50];                                     // 0x0120(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuItemDataArray;
 
 // ScriptStruct AuItems.AuItemSlotArray
 // 0x0180 (0x0288 - 0x0108)
@@ -717,6 +765,15 @@ public:
 };
 DUMPER7_ASSERTS_FAuItemSlotArray;
 
+// ScriptStruct AuItems.AuReplicatedAttribute
+// 0x0020 (0x0020 - 0x0000)
+struct FAuReplicatedAttribute final
+{
+public:
+	TFieldPath<class FProperty>                   Attribute;                                         // 0x0000(0x0020)(HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuReplicatedAttribute;
+
 // ScriptStruct AuItems.AuItemGrantedAbility
 // 0x0008 (0x0008 - 0x0000)
 struct FAuItemGrantedAbility final
@@ -725,33 +782,6 @@ public:
 	TSubclassOf<class UGameplayAbility>           Ability;                                           // 0x0000(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FAuItemGrantedAbility;
-
-// ScriptStruct AuItems.AuItemGameplayCue
-// 0x0008 (0x0008 - 0x0000)
-struct FAuItemGameplayCue final
-{
-public:
-	struct FGameplayTag                           CueTag;                                            // 0x0000(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemGameplayCue;
-
-// ScriptStruct AuItems.AuItemGameplayCueContainer
-// 0x0010 (0x0010 - 0x0000)
-struct FAuItemGameplayCueContainer final
-{
-public:
-	TArray<struct FAuItemGameplayCue>             Cues;                                              // 0x0000(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuItemGameplayCueContainer;
-
-// ScriptStruct AuItems.AuItemStatContext
-// 0x0030 (0x0030 - 0x0000)
-struct alignas(0x08) FAuItemStatContext final
-{
-public:
-	uint8                                         Pad_0[0x30];                                       // 0x0000(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuItemStatContext;
 
 // ScriptStruct AuItems.AuGeneratedItemEffects
 // 0x0018 (0x0018 - 0x0000)
@@ -762,27 +792,6 @@ public:
 	TArray<TSubclassOf<class UGameplayEffect>>    Effects;                                           // 0x0008(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, SaveGame, UObjectWrapper, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FAuGeneratedItemEffects;
-
-// ScriptStruct AuItems.AuRandomAttriuteResult
-// 0x0030 (0x0030 - 0x0000)
-struct FAuRandomAttriuteResult final
-{
-public:
-	class FName                                   PoolName;                                          // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UGameplayEffect>            StatsEffect;                                       // 0x0008(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<struct FAuItemAttributeStat>           Attributes;                                        // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<struct FAuItemAttributeStat>           ItemStats;                                         // 0x0020(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuRandomAttriuteResult;
-
-// ScriptStruct AuItems.AuEffectItem
-// 0x0008 (0x0008 - 0x0000)
-struct FAuEffectItem final
-{
-public:
-	TSubclassOf<class UGameplayEffect>            Effect;                                            // 0x0000(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuEffectItem;
 
 // ScriptStruct AuItems.AuArrayEffectItem
 // 0x0030 (0x0030 - 0x0000)
@@ -824,15 +833,6 @@ public:
 	TMap<struct FGameplayTag, struct FAuMapEffectItem> Effects;                                      // 0x0000(0x0050)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FAuMapEffectContainer;
-
-// ScriptStruct AuItems.AuEffectSpecItem
-// 0x0090 (0x0090 - 0x0000)
-struct alignas(0x08) FAuEffectSpecItem final
-{
-public:
-	uint8                                         Pad_0[0x90];                                       // 0x0000(0x0090)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuEffectSpecItem;
 
 // ScriptStruct AuItems.AuMapAbilityEffectContainer
 // 0x0050 (0x0050 - 0x0000)

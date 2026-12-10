@@ -16,287 +16,38 @@
 
 SDK_NAMESPACE_START
 
-// Function BP_BaseAI.BP_BaseAI_C.SetIsJumpEyeBehaviour
-// (Event, Public, BlueprintCallable, BlueprintEvent)
+// Function BP_BaseAI.BP_BaseAI_C.CanChangeEyeColor
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// bool                                    NewIsJumpEyeBehaviour                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool*                                   Result                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void ABP_BaseAI_C::SetIsJumpEyeBehaviour(bool NewIsJumpEyeBehaviour)
+void ABP_BaseAI_C::CanChangeEyeColor(bool* Result)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CanChangeEyeColor", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "SetIsJumpEyeBehaviour");
-
-	Params::BP_BaseAI_C_SetIsJumpEyeBehaviour Parms{};
-
-	Parms.NewIsJumpEyeBehaviour = NewIsJumpEyeBehaviour;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.SetIsBoostedEyeColor
-// (Event, Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool                                    NewIsBoosted                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABP_BaseAI_C::SetIsBoostedEyeColor(bool NewIsBoosted)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "SetIsBoostedEyeColor");
-
-	Params::BP_BaseAI_C_SetIsBoostedEyeColor Parms{};
-
-	Parms.NewIsBoosted = NewIsBoosted;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.SetIsAggroEyeColor
-// (Event, Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool                                    NewIsAggro                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABP_BaseAI_C::SetIsAggroEyeColor(bool NewIsAggro)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "SetIsAggroEyeColor");
-
-	Params::BP_BaseAI_C_SetIsAggroEyeColor Parms{};
-
-	Parms.NewIsAggro = NewIsAggro;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.SetBoostFlare
-// (Event, Public, BlueprintCallable, BlueprintEvent)
-
-void ABP_BaseAI_C::SetBoostFlare()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "SetBoostFlare");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.SetAggroFlare
-// (Event, Public, BlueprintCallable, BlueprintEvent)
-
-void ABP_BaseAI_C::SetAggroFlare()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "SetAggroFlare");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.ReceiveBeginPlay
-// (Event, Protected, BlueprintEvent)
-
-void ABP_BaseAI_C::ReceiveBeginPlay()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "ReceiveBeginPlay");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.PostSetupPooledActorData
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bNewIsInPool                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABP_BaseAI_C::PostSetupPooledActorData(bool bNewIsInPool)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "PostSetupPooledActorData");
-
-	Params::BP_BaseAI_C_PostSetupPooledActorData Parms{};
-
-	Parms.bNewIsInPool = bNewIsInPool;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.OnPrepareForPooling
-// (Event, Public, BlueprintEvent)
-
-void ABP_BaseAI_C::OnPrepareForPooling()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "OnPrepareForPooling");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.OnPrepareForGame
-// (Event, Public, BlueprintEvent)
-
-void ABP_BaseAI_C::OnPrepareForGame()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "OnPrepareForGame");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.OnEyeStateColorGradientChanged
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// float                                   NewGetEyeStateColorGradientCoord                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABP_BaseAI_C::OnEyeStateColorGradientChanged(float NewGetEyeStateColorGradientCoord)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "OnEyeStateColorGradientChanged");
-
-	Params::BP_BaseAI_C_OnEyeStateColorGradientChanged Parms{};
-
-	Parms.NewGetEyeStateColorGradientCoord = NewGetEyeStateColorGradientCoord;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.OnExitActorPool
-// (Public, BlueprintCallable, BlueprintEvent)
-
-void ABP_BaseAI_C::OnExitActorPool()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "OnExitActorPool");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.OnEnterActorPool
-// (Public, BlueprintCallable, BlueprintEvent)
-
-void ABP_BaseAI_C::OnEnterActorPool()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "OnEnterActorPool");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.OnDamage
-// (Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// class AActor*                           Actor                                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
-// const struct FHitResult&                HitResult                                              (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
-// float                                   InDamage                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABP_BaseAI_C::OnDamage(class AActor* Actor, const struct FHitResult& HitResult, float InDamage)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "OnDamage");
-
-	Params::BP_BaseAI_C_OnDamage Parms{};
-
-	Parms.Actor = Actor;
-	Parms.HitResult = std::move(HitResult);
-	Parms.InDamage = InDamage;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.OnAiDied
-// (Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const struct FHitResult&                HitResult                                              (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
-// const struct FGameplayTag&              KillingDamageTag                                       (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash)
-
-void ABP_BaseAI_C::OnAiDied(const struct FHitResult& HitResult, const struct FGameplayTag& KillingDamageTag)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "OnAiDied");
-
-	Params::BP_BaseAI_C_OnAiDied Parms{};
-
-	Parms.HitResult = std::move(HitResult);
-	Parms.KillingDamageTag = std::move(KillingDamageTag);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_BaseAI.BP_BaseAI_C.NotifyNearbyPlayerCharactersAboutSpawn
-// (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-bool ABP_BaseAI_C::NotifyNearbyPlayerCharactersAboutSpawn()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "NotifyNearbyPlayerCharactersAboutSpawn");
-
-	Params::BP_BaseAI_C_NotifyNearbyPlayerCharactersAboutSpawn Parms{};
+	Params::BP_BaseAI_C_CanChangeEyeColor Parms{};
 
 	UObject::ProcessEvent(Func, &Parms);
 
-	return Parms.ReturnValue;
+	if (Result != nullptr)
+		*Result = Parms.Result;
 }
 
 
-// Function BP_BaseAI.BP_BaseAI_C.NotifyAggroTargetChanged
-// (Event, Public, BlueprintEvent)
+// Function BP_BaseAI.BP_BaseAI_C.ExecuteUbergraph_BP_BaseAI
+// (Final, UbergraphFunction, HasDefaults)
 // Parameters:
-// bool                                    bHasAggroTarget                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-// bool                                    bSetAggroFlare                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void ABP_BaseAI_C::NotifyAggroTargetChanged(bool bHasAggroTarget, bool bSetAggroFlare)
+void ABP_BaseAI_C::ExecuteUbergraph_BP_BaseAI(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_BaseAI_C", "ExecuteUbergraph_BP_BaseAI", FuncInfo);
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "NotifyAggroTargetChanged");
+	Params::BP_BaseAI_C_ExecuteUbergraph_BP_BaseAI Parms{};
 
-	Params::BP_BaseAI_C_NotifyAggroTargetChanged Parms{};
-
-	Parms.bHasAggroTarget = bHasAggroTarget;
-	Parms.bSetAggroFlare = bSetAggroFlare;
+	Parms.EntryPoint = EntryPoint;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -309,10 +60,8 @@ void ABP_BaseAI_C::NotifyAggroTargetChanged(bool bHasAggroTarget, bool bSetAggro
 
 void ABP_BaseAI_C::GetNiagaraEyeSystem(class UNiagaraComponent** NewParam)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "GetNiagaraEyeSystem");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetNiagaraEyeSystem", FnName));
 
 	Params::BP_BaseAI_C_GetNiagaraEyeSystem Parms{};
 
@@ -323,44 +72,257 @@ void ABP_BaseAI_C::GetNiagaraEyeSystem(class UNiagaraComponent** NewParam)
 }
 
 
-// Function BP_BaseAI.BP_BaseAI_C.ExecuteUbergraph_BP_BaseAI
-// (Final, UbergraphFunction, HasDefaults)
+// Function BP_BaseAI.BP_BaseAI_C.NotifyAggroTargetChanged
+// (Event, Public, BlueprintEvent)
 // Parameters:
-// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    bHasAggroTarget                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    bSetAggroFlare                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void ABP_BaseAI_C::ExecuteUbergraph_BP_BaseAI(int32 EntryPoint)
+void ABP_BaseAI_C::NotifyAggroTargetChanged(bool bHasAggroTarget, bool bSetAggroFlare)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"NotifyAggroTargetChanged", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "ExecuteUbergraph_BP_BaseAI");
+	Params::BP_BaseAI_C_NotifyAggroTargetChanged Parms{};
 
-	Params::BP_BaseAI_C_ExecuteUbergraph_BP_BaseAI Parms{};
-
-	Parms.EntryPoint = EntryPoint;
+	Parms.bHasAggroTarget = bHasAggroTarget;
+	Parms.bSetAggroFlare = bSetAggroFlare;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
 
 
-// Function BP_BaseAI.BP_BaseAI_C.CanChangeEyeColor
-// (Public, HasOutParams, BlueprintCallable, BlueprintEvent)
+// Function BP_BaseAI.BP_BaseAI_C.NotifyNearbyPlayerCharactersAboutSpawn
+// (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// bool*                                   Result                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void ABP_BaseAI_C::CanChangeEyeColor(bool* Result)
+bool ABP_BaseAI_C::NotifyNearbyPlayerCharactersAboutSpawn()
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"NotifyNearbyPlayerCharactersAboutSpawn", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "CanChangeEyeColor");
-
-	Params::BP_BaseAI_C_CanChangeEyeColor Parms{};
+	Params::BP_BaseAI_C_NotifyNearbyPlayerCharactersAboutSpawn Parms{};
 
 	UObject::ProcessEvent(Func, &Parms);
 
-	if (Result != nullptr)
-		*Result = Parms.Result;
+	return Parms.ReturnValue;
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.OnAiDied
+// (Event, Public, HasOutParams, BlueprintEvent)
+// Parameters:
+// const struct FHitResult&                HitResult                                              (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
+// const struct FGameplayTag&              KillingDamageTag                                       (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, NoDestructor, HasGetValueTypeHash)
+
+void ABP_BaseAI_C::OnAiDied(const struct FHitResult& HitResult, const struct FGameplayTag& KillingDamageTag)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnAiDied", FnName));
+
+	Params::BP_BaseAI_C_OnAiDied Parms{};
+
+	Parms.HitResult = std::move(HitResult);
+	Parms.KillingDamageTag = std::move(KillingDamageTag);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.OnDamage
+// (Event, Public, HasOutParams, BlueprintEvent)
+// Parameters:
+// class AActor*                           Actor                                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+// const struct FHitResult&                HitResult                                              (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
+// float                                   InDamage                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_BaseAI_C::OnDamage(class AActor* Actor, const struct FHitResult& HitResult, float InDamage)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnDamage", FnName));
+
+	Params::BP_BaseAI_C_OnDamage Parms{};
+
+	Parms.Actor = Actor;
+	Parms.HitResult = std::move(HitResult);
+	Parms.InDamage = InDamage;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.OnEnterActorPool
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void ABP_BaseAI_C::OnEnterActorPool()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnterActorPool", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.OnExitActorPool
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void ABP_BaseAI_C::OnExitActorPool()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnExitActorPool", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.OnEyeStateColorGradientChanged
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// float                                   NewGetEyeStateColorGradientCoord                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_BaseAI_C::OnEyeStateColorGradientChanged(float NewGetEyeStateColorGradientCoord)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEyeStateColorGradientChanged", FnName));
+
+	Params::BP_BaseAI_C_OnEyeStateColorGradientChanged Parms{};
+
+	Parms.NewGetEyeStateColorGradientCoord = NewGetEyeStateColorGradientCoord;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.OnPrepareForGame
+// (Event, Public, BlueprintEvent)
+
+void ABP_BaseAI_C::OnPrepareForGame()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnPrepareForGame", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.OnPrepareForPooling
+// (Event, Public, BlueprintEvent)
+
+void ABP_BaseAI_C::OnPrepareForPooling()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnPrepareForPooling", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.PostSetupPooledActorData
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    bNewIsInPool                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_BaseAI_C::PostSetupPooledActorData(bool bNewIsInPool)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PostSetupPooledActorData", FnName));
+
+	Params::BP_BaseAI_C_PostSetupPooledActorData Parms{};
+
+	Parms.bNewIsInPool = bNewIsInPool;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void ABP_BaseAI_C::ReceiveBeginPlay()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.SetAggroFlare
+// (Event, Public, BlueprintCallable, BlueprintEvent)
+
+void ABP_BaseAI_C::SetAggroFlare()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetAggroFlare", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.SetBoostFlare
+// (Event, Public, BlueprintCallable, BlueprintEvent)
+
+void ABP_BaseAI_C::SetBoostFlare()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBoostFlare", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.SetIsAggroEyeColor
+// (Event, Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    NewIsAggro                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_BaseAI_C::SetIsAggroEyeColor(bool NewIsAggro)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetIsAggroEyeColor", FnName));
+
+	Params::BP_BaseAI_C_SetIsAggroEyeColor Parms{};
+
+	Parms.NewIsAggro = NewIsAggro;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.SetIsBoostedEyeColor
+// (Event, Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    NewIsBoosted                                           (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_BaseAI_C::SetIsBoostedEyeColor(bool NewIsBoosted)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetIsBoostedEyeColor", FnName));
+
+	Params::BP_BaseAI_C_SetIsBoostedEyeColor Parms{};
+
+	Parms.NewIsBoosted = NewIsBoosted;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_BaseAI.BP_BaseAI_C.SetIsJumpEyeBehaviour
+// (Event, Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    NewIsJumpEyeBehaviour                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_BaseAI_C::SetIsJumpEyeBehaviour(bool NewIsJumpEyeBehaviour)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetIsJumpEyeBehaviour", FnName));
+
+	Params::BP_BaseAI_C_SetIsJumpEyeBehaviour Parms{};
+
+	Parms.NewIsJumpEyeBehaviour = NewIsJumpEyeBehaviour;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -371,10 +333,8 @@ void ABP_BaseAI_C::CanChangeEyeColor(bool* Result)
 
 struct FColor ABP_BaseAI_C::GetIdleEyeColor() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BaseAI_C", "GetIdleEyeColor");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetIdleEyeColor", FnName));
 
 	Params::BP_BaseAI_C_GetIdleEyeColor Parms{};
 

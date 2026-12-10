@@ -72,10 +72,9 @@ DUMPER7_ASSERTS_UOptimusGroomAttributeReadDataProvider;
 
 // Class HairStrandsDeformer.OptimusGroomExecDataInterface
 // 0x0010 (0x0038 - 0x0028)
-class UOptimusGroomExecDataInterface final : public UOptimusComputeDataInterface
+class UOptimusGroomExecDataInterface final : public UOptimusComputeDataInterface, public IOptimusDeprecatedExecutionDataInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	EOptimusGroomExecDomain                       Domain;                                            // 0x0030(0x0001)(Edit, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
@@ -94,6 +93,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UOptimusGroomExecDataInterface;
+
+// Class HairStrandsDeformer.OptimusGroomStrandsReadDataInterface
+// 0x0000 (0x0028 - 0x0028)
+class UOptimusGroomStrandsReadDataInterface final : public UOptimusComputeDataInterface
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("OptimusGroomStrandsReadDataInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"OptimusGroomStrandsReadDataInterface")
+	}
+	static class UOptimusGroomStrandsReadDataInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UOptimusGroomStrandsReadDataInterface>();
+	}
+};
+DUMPER7_ASSERTS_UOptimusGroomStrandsReadDataInterface;
 
 // Class HairStrandsDeformer.OptimusGroomExecDataProvider
 // 0x0010 (0x0038 - 0x0028)
@@ -315,10 +334,9 @@ DUMPER7_ASSERTS_UOptimusGroomSolverReadDataInterface;
 
 // Class HairStrandsDeformer.OptimusGroomSolverReadDataProvider
 // 0x0028 (0x0050 - 0x0028)
-class UOptimusGroomSolverReadDataProvider final : public UComputeDataProvider
+class UOptimusGroomSolverReadDataProvider final : public UComputeDataProvider, public IOptimusDeformerInstanceAccessor
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class UGroomSolverComponent*                  SolverComponent;                                   // 0x0030(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	class UOptimusDeformerInstance*               DeformerInstance;                                  // 0x0038(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	uint8                                         Pad_40[0x10];                                      // 0x0040(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
@@ -338,26 +356,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UOptimusGroomSolverReadDataProvider;
-
-// Class HairStrandsDeformer.OptimusGroomStrandsReadDataInterface
-// 0x0000 (0x0028 - 0x0028)
-class UOptimusGroomStrandsReadDataInterface final : public UOptimusComputeDataInterface
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("OptimusGroomStrandsReadDataInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"OptimusGroomStrandsReadDataInterface")
-	}
-	static class UOptimusGroomStrandsReadDataInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UOptimusGroomStrandsReadDataInterface>();
-	}
-};
-DUMPER7_ASSERTS_UOptimusGroomStrandsReadDataInterface;
 
 // Class HairStrandsDeformer.OptimusGroomStrandsReadDataProvider
 // 0x0008 (0x0030 - 0x0028)

@@ -10,24 +10,28 @@
 
 #include "Basic.hpp"
 
+#include "AudioPlatformConfiguration_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "Engine_structs.hpp"
-#include "FieldNotification_structs.hpp"
+#include "RenderCore_structs.hpp"
 #include "InputCore_structs.hpp"
 #include "PhysicsCore_structs.hpp"
 #include "PhysicsCore_classes.hpp"
 #include "ClothingSystemRuntimeInterface_structs.hpp"
-#include "RenderCore_structs.hpp"
 #include "AudioExtensions_structs.hpp"
 #include "AudioExtensions_classes.hpp"
-#include "AudioPlatformConfiguration_structs.hpp"
+#include "FieldNotification_structs.hpp"
 #include "DeveloperSettings_structs.hpp"
 #include "DeveloperSettings_classes.hpp"
 #include "Chaos_structs.hpp"
 #include "IrisCore_classes.hpp"
 #include "MeshDescription_classes.hpp"
+#include "TypedElementRuntime_structs.hpp"
+#include "TypedElementRuntime_classes.hpp"
+#include "TypedElementFramework_classes.hpp"
 #include "SlateCore_structs.hpp"
+#include "SlateCore_classes.hpp"
 #include "NetCore_structs.hpp"
 #include "NetCore_classes.hpp"
 #include "PacketHandler_classes.hpp"
@@ -659,9 +663,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionCustomOutput;
 
 // Class Engine.Interface_AnimCurveMetaData
-// 0x0000 (0x0000 - 0x0000)
-class IInterface_AnimCurveMetaData final
+// 0x0008 (0x0008 - 0x0000)
+class IInterface_AnimCurveMetaData
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -709,10 +716,9 @@ DUMPER7_ASSERTS_UAssetUserData;
 
 // Class Engine.AnimCurveMetaData
 // 0x0080 (0x00A8 - 0x0028)
-class UAnimCurveMetaData final : public UAssetUserData
+class UAnimCurveMetaData final : public UAssetUserData, public IInterface_AnimCurveMetaData
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TMap<class FName, struct FCurveMetaData>      CurveMetaData;                                     // 0x0030(0x0050)(NativeAccessSpecifierPrivate)
 	uint8                                         Pad_80[0x28];                                      // 0x0080(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
@@ -732,12 +738,81 @@ public:
 };
 DUMPER7_ASSERTS_UAnimCurveMetaData;
 
-// Class Engine.ActorComponent
-// 0x0090 (0x00B8 - 0x0028)
-class UActorComponent : public UObject
+// Class Engine.Interface_AsyncCompilation
+// 0x0008 (0x0008 - 0x0000)
+class IInterface_AsyncCompilation
 {
 public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("Interface_AsyncCompilation")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"Interface_AsyncCompilation")
+	}
+	static class IInterface_AsyncCompilation* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IInterface_AsyncCompilation>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IInterface_AsyncCompilation;
+
+// Class Engine.Interface_AssetUserData
+// 0x0008 (0x0008 - 0x0000)
+class IInterface_AssetUserData
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("Interface_AssetUserData")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"Interface_AssetUserData")
+	}
+	static class IInterface_AssetUserData* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IInterface_AssetUserData>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IInterface_AssetUserData;
+
+// Class Engine.ActorComponent
+// 0x0090 (0x00B8 - 0x0028)
+class UActorComponent : public UObject, public IInterface_AssetUserData
+{
+public:
+	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FActorComponentTickFunction            PrimaryComponentTick;                              // 0x0038(0x0030)(Edit, DisableEditOnInstance, NativeAccessSpecifierPublic)
 	TArray<class FName>                           ComponentTags;                                     // 0x0068(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
 	TArray<class UAssetUserData*>                 AssetUserData;                                     // 0x0078(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, AdvancedDisplay, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
@@ -806,6 +881,11 @@ public:
 	{
 		return GetDefaultObjImpl<UActorComponent>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_UActorComponent;
 
@@ -931,12 +1011,75 @@ public:
 };
 DUMPER7_ASSERTS_USceneComponent;
 
-// Class Engine.PrimitiveComponent
-// 0x02C0 (0x0510 - 0x0250)
-class UPrimitiveComponent : public USceneComponent
+// Class Engine.NavRelevantInterface
+// 0x0008 (0x0008 - 0x0000)
+class INavRelevantInterface
 {
 public:
-	uint8                                         Pad_250[0x18];                                     // 0x0250(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NavRelevantInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NavRelevantInterface")
+	}
+	static class INavRelevantInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<INavRelevantInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_INavRelevantInterface;
+
+// Class Engine.PhysicsComponent
+// 0x0008 (0x0008 - 0x0000)
+class IPhysicsComponent
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("PhysicsComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"PhysicsComponent")
+	}
+	static class IPhysicsComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IPhysicsComponent>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IPhysicsComponent;
+
+// Class Engine.PrimitiveComponent
+// 0x02C0 (0x0510 - 0x0250)
+class UPrimitiveComponent : public USceneComponent, public INavRelevantInterface, public IInterface_AsyncCompilation, public IPhysicsComponent
+{
+public:
 	float                                         MinDrawDistance;                                   // 0x0268(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	float                                         LDMaxDrawDistance;                                 // 0x026C(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	float                                         CachedMaxDrawDistance;                             // 0x0270(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -1856,12 +1999,44 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionIfThenElse;
 
-// Class Engine.SkinnedMeshComponent
-// 0x0390 (0x08F0 - 0x0560)
-class USkinnedMeshComponent : public UMeshComponent
+// Class Engine.LODSyncInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILODSyncInterface
 {
 public:
-	uint8                                         Pad_558[0x10];                                     // 0x0558(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LODSyncInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LODSyncInterface")
+	}
+	static class ILODSyncInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILODSyncInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILODSyncInterface;
+
+// Class Engine.SkinnedMeshComponent
+// 0x0390 (0x08F0 - 0x0560)
+class USkinnedMeshComponent : public UMeshComponent, public ILODSyncInterface
+{
+public:
+	uint8                                         Pad_560[0x8];                                      // 0x0560(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class USkeletalMesh*                          SkeletalMesh;                                      // 0x0568(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	class USkinnedAsset*                          SkinnedAsset;                                      // 0x0570(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 	TWeakObjectPtr<class USkinnedMeshComponent>   LeaderPoseComponent;                               // 0x0578(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -2035,12 +2210,75 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionPerInstanceRandom;
 
-// Class Engine.RuntimeHashExternalStreamingObjectBase
-// 0x01A0 (0x01C8 - 0x0028)
-class URuntimeHashExternalStreamingObjectBase : public UObject
+// Class Engine.WorldPartitionCookPackageObject
+// 0x0008 (0x0008 - 0x0000)
+class IWorldPartitionCookPackageObject
 {
 public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("WorldPartitionCookPackageObject")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"WorldPartitionCookPackageObject")
+	}
+	static class IWorldPartitionCookPackageObject* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IWorldPartitionCookPackageObject>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IWorldPartitionCookPackageObject;
+
+// Class Engine.DataLayerInstanceProvider
+// 0x0008 (0x0008 - 0x0000)
+class IDataLayerInstanceProvider
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("DataLayerInstanceProvider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"DataLayerInstanceProvider")
+	}
+	static class IDataLayerInstanceProvider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IDataLayerInstanceProvider>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IDataLayerInstanceProvider;
+
+// Class Engine.RuntimeHashExternalStreamingObjectBase
+// 0x01A0 (0x01C8 - 0x0028)
+class URuntimeHashExternalStreamingObjectBase : public UObject, public IWorldPartitionCookPackageObject, public IDataLayerInstanceProvider
+{
+public:
 	TMap<class FName, class FName>                SubObjectsToCellRemapping;                         // 0x0038(0x0050)(NativeAccessSpecifierPublic)
 	struct FWorldPartitionRuntimeContainerResolver ContainerResolver;                                // 0x0088(0x0058)(NativeAccessSpecifierPublic)
 	uint8                                         Pad_E0[0x10];                                      // 0x00E0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
@@ -2954,9 +3192,12 @@ public:
 DUMPER7_ASSERTS_UAutoRTFMTestPrimitiveComponent;
 
 // Class Engine.DeformableInterface
-// 0x0000 (0x0000 - 0x0000)
-class IDeformableInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IDeformableInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -3671,10 +3912,9 @@ DUMPER7_ASSERTS_UMaterialExpressionModulo;
 
 // Class Engine.Texture
 // 0x0070 (0x0140 - 0x00D0)
-class UTexture : public UStreamableRenderAsset
+class UTexture : public UStreamableRenderAsset, public IInterface_AssetUserData, public IInterface_AsyncCompilation
 {
 public:
-	uint8                                         Pad_D0[0x10];                                      // 0x00D0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FGuid                                  LightingGuid;                                      // 0x00E0(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	int32                                         LevelIndex;                                        // 0x00F0(0x0004)(ZeroConstructor, Transient, DuplicateTransient, IsPlainOldData, NonTransactional, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	int32                                         LODBias;                                           // 0x00F4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, AssetRegistrySearchable, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -3726,6 +3966,11 @@ public:
 	{
 		return GetDefaultObjImpl<UTexture>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_UTexture;
 
@@ -4147,10 +4392,9 @@ DUMPER7_ASSERTS_USparseVolumeTexture;
 
 // Class Engine.StreamableSparseVolumeTexture
 // 0x0088 (0x00B0 - 0x0028)
-class UStreamableSparseVolumeTexture : public USparseVolumeTexture
+class UStreamableSparseVolumeTexture : public USparseVolumeTexture, public IInterface_AssetUserData
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FIntVector                             VolumeResolution;                                  // 0x0030(0x000C)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, AssetRegistrySearchable, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	int32                                         NumMipLevels;                                      // 0x003C(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, AssetRegistrySearchable, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	int32                                         NumFrames;                                         // 0x0040(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, AssetRegistrySearchable, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -4185,6 +4429,11 @@ public:
 	{
 		return GetDefaultObjImpl<UStreamableSparseVolumeTexture>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_UStreamableSparseVolumeTexture;
 
@@ -4208,12 +4457,43 @@ public:
 };
 DUMPER7_ASSERTS_UStaticSparseVolumeTexture;
 
-// Class Engine.InstancedStaticMeshComponent
-// 0x0390 (0x09A0 - 0x0610)
-class UInstancedStaticMeshComponent : public UStaticMeshComponent
+// Class Engine.SMInstanceManager
+// 0x0008 (0x0008 - 0x0000)
+class ISMInstanceManager
 {
 public:
-	uint8                                         Pad_608[0x8];                                      // 0x0608(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SMInstanceManager")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SMInstanceManager")
+	}
+	static class ISMInstanceManager* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ISMInstanceManager>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ISMInstanceManager;
+
+// Class Engine.InstancedStaticMeshComponent
+// 0x0390 (0x09A0 - 0x0610)
+class UInstancedStaticMeshComponent : public UStaticMeshComponent, public ISMInstanceManager
+{
+public:
 	TArray<struct FInstancedStaticMeshInstanceData> PerInstanceSMData;                               // 0x0610(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
 	TArray<struct FMatrix>                        PerInstancePrevTransform;                          // 0x0620(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPublic)
 	struct FTransform                             PreviousComponentTransform;                        // 0x0630(0x0060)(Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -4414,9 +4694,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionFloor;
 
 // Class Engine.Interface_ActorSubobject
-// 0x0000 (0x0000 - 0x0000)
-class IInterface_ActorSubobject final
+// 0x0008 (0x0008 - 0x0000)
+class IInterface_ActorSubobject
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -4524,10 +4807,9 @@ DUMPER7_ASSERTS_APartitionActor;
 
 // Class Engine.ActorElementAssetDataInterface
 // 0x0008 (0x0030 - 0x0028)
-class UActorElementAssetDataInterface final : public UObject
+class UActorElementAssetDataInterface final : public UObject, public ITypedElementAssetDataInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -4542,6 +4824,10 @@ public:
 	{
 		return GetDefaultObjImpl<UActorElementAssetDataInterface>();
 	}
+
+public:
+	TArray<struct FAssetData> GetAllReferencedAssetDatas(const struct FScriptTypedElementHandle& InElementHandle);
+	struct FAssetData GetAssetData(const struct FScriptTypedElementHandle& InElementHandle);
 };
 DUMPER7_ASSERTS_UActorElementAssetDataInterface;
 
@@ -4572,9 +4858,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionMin;
 
 // Class Engine.WorldPartitionActorLoaderInterface
-// 0x0000 (0x0000 - 0x0000)
-class IWorldPartitionActorLoaderInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IWorldPartitionActorLoaderInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -4624,12 +4913,43 @@ public:
 };
 DUMPER7_ASSERTS_UParticleSystemReplay;
 
-// Class Engine.ISMPartitionActor
-// 0x0010 (0x02B8 - 0x02A8)
-class AISMPartitionActor : public APartitionActor
+// Class Engine.SMInstanceManagerProvider
+// 0x0008 (0x0008 - 0x0000)
+class ISMInstanceManagerProvider
 {
 public:
-	uint8                                         Pad_2A8[0x10];                                     // 0x02A8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SMInstanceManagerProvider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SMInstanceManagerProvider")
+	}
+	static class ISMInstanceManagerProvider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ISMInstanceManagerProvider>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ISMInstanceManagerProvider;
+
+// Class Engine.ISMPartitionActor
+// 0x0010 (0x02B8 - 0x02A8)
+class AISMPartitionActor : public APartitionActor, public ISMInstanceManager, public ISMInstanceManagerProvider
+{
+public:
 
 public:
 	static class UClass* StaticClass()
@@ -4882,9 +5202,12 @@ public:
 DUMPER7_ASSERTS_UTickableWorldSubsystem;
 
 // Class Engine.ISMPartitionInstanceManager
-// 0x0000 (0x0000 - 0x0000)
-class IISMPartitionInstanceManager final
+// 0x0008 (0x0008 - 0x0000)
+class IISMPartitionInstanceManager
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -4948,10 +5271,9 @@ DUMPER7_ASSERTS_ABrush;
 
 // Class Engine.ComponentElementObjectInterface
 // 0x0008 (0x0030 - 0x0028)
-class UComponentElementObjectInterface final : public UObject
+class UComponentElementObjectInterface final : public UObject, public ITypedElementObjectInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -4966,13 +5288,20 @@ public:
 	{
 		return GetDefaultObjImpl<UComponentElementObjectInterface>();
 	}
+
+public:
+	class UObject* GetObject(const struct FScriptTypedElementHandle& InElementHandle);
+	class UClass* GetObjectClass(const struct FScriptTypedElementHandle& InElementHandle);
 };
 DUMPER7_ASSERTS_UComponentElementObjectInterface;
 
 // Class Engine.TypedElementWorldInterface
-// 0x0000 (0x0000 - 0x0000)
-class ITypedElementWorldInterface final
+// 0x0008 (0x0008 - 0x0000)
+class ITypedElementWorldInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	bool CanDeleteElement(const struct FScriptTypedElementHandle& InElementHandle);
 	bool CanDuplicateElement(const struct FScriptTypedElementHandle& InElementHandle);
@@ -5190,9 +5519,12 @@ public:
 DUMPER7_ASSERTS_ATriggerBase;
 
 // Class Engine.ActiveSoundUpdateInterface
-// 0x0000 (0x0000 - 0x0000)
-class IActiveSoundUpdateInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IActiveSoundUpdateInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -5635,12 +5967,43 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionArctangentFast;
 
-// Class Engine.MaterialInterface
-// 0x00C0 (0x00E8 - 0x0028)
-class UMaterialInterface : public UObject
+// Class Engine.BlendableInterface
+// 0x0008 (0x0008 - 0x0000)
+class IBlendableInterface
 {
 public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("BlendableInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"BlendableInterface")
+	}
+	static class IBlendableInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IBlendableInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IBlendableInterface;
+
+// Class Engine.MaterialInterface
+// 0x00C0 (0x00E8 - 0x0028)
+class UMaterialInterface : public UObject, public IBlendableInterface, public IInterface_AssetUserData
+{
+public:
 	class USubsurfaceProfile*                     SubsurfaceProfile;                                 // 0x0038(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<class USubsurfaceProfile*>             SubsurfaceProfiles;                                // 0x0040(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<class USpecularProfile*>               SpecularProfiles;                                  // 0x0050(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
@@ -5678,6 +6041,11 @@ public:
 	{
 		return GetDefaultObjImpl<UMaterialInterface>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_UMaterialInterface;
 
@@ -5828,13 +6196,44 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionSubsurfaceMediumMaterialOutput;
 
+// Class Engine.Interface_CollisionDataProvider
+// 0x0008 (0x0008 - 0x0000)
+class IInterface_CollisionDataProvider
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("Interface_CollisionDataProvider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"Interface_CollisionDataProvider")
+	}
+	static class IInterface_CollisionDataProvider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IInterface_CollisionDataProvider>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IInterface_CollisionDataProvider;
+
 // Class Engine.SkeletalMeshComponent
 // 0x0730 (0x1020 - 0x08F0)
 #pragma pack(push, 0x1)
-class SDK_ALIGN(0x10) USkeletalMeshComponent : public USkinnedMeshComponent
+class SDK_ALIGN(0x10) USkeletalMeshComponent : public USkinnedMeshComponent, public IInterface_CollisionDataProvider
 {
 public:
-	uint8                                         Pad_8F0[0x8];                                      // 0x08F0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TSubclassOf<class UAnimInstance>              AnimClass;                                         // 0x08F8(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class UAnimInstance*                          AnimScriptInstance;                                // 0x0900(0x0008)(ZeroConstructor, Transient, NonTransactional, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	TSubclassOf<class UAnimInstance>              OverridePostProcessAnimBP;                         // 0x0908(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -6189,9 +6588,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionFunctionInput;
 
 // Class Engine.PhysicsBodyInstanceOwnerResolver
-// 0x0000 (0x0000 - 0x0000)
-class IPhysicsBodyInstanceOwnerResolver final
+// 0x0008 (0x0008 - 0x0000)
+class IPhysicsBodyInstanceOwnerResolver
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -6254,7 +6656,8 @@ public:
 	TArray<class UStaticMesh*>                    BlockedBuildings;                                  // 0x00A8(0x0010)(Edit, BlueprintVisible, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
 	TMap<class FString, bool>                     ComponentVisibility;                               // 0x00B8(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
 	bool                                          InstanceDependent;                                 // 0x0108(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_109[0x7];                                      // 0x0109(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	bool                                          bInsideWall;                                       // 0x0109(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_10A[0x6];                                      // 0x010A(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -6622,10 +7025,9 @@ DUMPER7_ASSERTS_UCameraShakePattern;
 
 // Class Engine.SMInstanceElementPrimitiveCustomDataInterface
 // 0x0008 (0x0030 - 0x0028)
-class USMInstanceElementPrimitiveCustomDataInterface final : public UObject
+class USMInstanceElementPrimitiveCustomDataInterface final : public UObject, public ITypedElementPrimitiveCustomDataInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -6640,15 +7042,18 @@ public:
 	{
 		return GetDefaultObjImpl<USMInstanceElementPrimitiveCustomDataInterface>();
 	}
+
+public:
+	void SetCustomData(const struct FScriptTypedElementHandle& InElementHandle, const TArray<float>& CustomDataFloats, bool bMarkRenderStateDirty);
+	void SetCustomDataValue(const struct FScriptTypedElementHandle& InElementHandle, int32 CustomDataIndex, float CustomDataValue, bool bMarkRenderStateDirty);
 };
 DUMPER7_ASSERTS_USMInstanceElementPrimitiveCustomDataInterface;
 
 // Class Engine.SoundBase
 // 0x0150 (0x0178 - 0x0028)
-class USoundBase : public UObject
+class USoundBase : public UObject, public IAudioPropertiesSheetAssetUserInterface, public IInterface_AssetUserData
 {
 public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	class USoundClass*                            SoundClassObject;                                  // 0x0038(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, AssetRegistrySearchable, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	uint8                                         bDebug : 1;                                        // 0x0040(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
 	uint8                                         bOverrideConcurrency : 1;                          // 0x0040(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
@@ -6691,15 +7096,19 @@ public:
 	{
 		return GetDefaultObjImpl<USoundBase>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_USoundBase;
 
 // Class Engine.SoundWave
 // 0x0288 (0x0400 - 0x0178)
-class USoundWave : public USoundBase
+class USoundWave : public USoundBase, public MIPad::Pad<0x8, 0x180>, public IInterface_AsyncCompilation
 {
 public:
-	uint8                                         Pad_178[0x10];                                     // 0x0178(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	int32                                         CompressionQuality;                                // 0x0188(0x0004)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, AssetRegistrySearchable, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	int32                                         StreamingPriority;                                 // 0x018C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	ESoundwaveSampleRateSettings                  SampleRateQuality;                                 // 0x0190(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -7390,9 +7799,12 @@ public:
 DUMPER7_ASSERTS_UActorChannel;
 
 // Class Engine.ActorInstanceManagerInterface
-// 0x0000 (0x0000 - 0x0000)
-class IActorInstanceManagerInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IActorInstanceManagerInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -7463,12 +7875,52 @@ public:
 };
 DUMPER7_ASSERTS_UBookMark;
 
-// Class Engine.LevelInstance
-// 0x00A0 (0x0348 - 0x02A8)
-class ALevelInstance : public AActor
+// Class Engine.LevelInstanceInterface
+// 0x0008 (0x0008 - 0x0000)
+class ILevelInstanceInterface
 {
 public:
-	uint8                                         Pad_2A8[0x8];                                      // 0x02A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	void LoadLevelInstance();
+	bool SetWorldAsset(TSoftObjectPtr<class UWorld> WorldAsset);
+	void UnloadLevelInstance();
+
+	class ULevel* GetLoadedLevel() const;
+	const TSoftObjectPtr<class UWorld> GetWorldAsset() const;
+	bool IsLoaded() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LevelInstanceInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LevelInstanceInterface")
+	}
+	static class ILevelInstanceInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ILevelInstanceInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ILevelInstanceInterface;
+
+// Class Engine.LevelInstance
+// 0x00A0 (0x0348 - 0x02A8)
+class ALevelInstance : public AActor, public ILevelInstanceInterface
+{
+public:
 	class ULevelInstanceComponent*                LevelInstanceComponent;                            // 0x02B0(0x0008)(Edit, ExportObject, ZeroConstructor, EditConst, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 	TSoftObjectPtr<class UWorld>                  CookedWorldAsset;                                  // 0x02B8(0x0028)(Net, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	struct FGuid                                  LevelInstanceSpawnGuid;                            // 0x02E0(0x0010)(Net, ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -7487,6 +7939,14 @@ public:
 	{
 		return GetDefaultObjImpl<ALevelInstance>();
 	}
+
+public:
+	void LoadLevelInstance();
+	bool SetWorldAsset(TSoftObjectPtr<class UWorld> WorldAsset);
+	void UnloadLevelInstance();
+	class ULevel* GetLoadedLevel() const;
+	const TSoftObjectPtr<class UWorld> GetWorldAsset() const;
+	bool IsLoaded() const;
 };
 DUMPER7_ASSERTS_ALevelInstance;
 
@@ -7570,9 +8030,12 @@ public:
 DUMPER7_ASSERTS_UAnimationAssetExtensions;
 
 // Class Engine.AnimLayerInterface
-// 0x0000 (0x0000 - 0x0000)
-class IAnimLayerInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IAnimLayerInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -7694,12 +8157,43 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionSubstrateShadingModels;
 
-// Class Engine.AnimationAsset
-// 0x0058 (0x0080 - 0x0028)
-class UAnimationAsset : public UObject
+// Class Engine.Interface_PreviewMeshProvider
+// 0x0008 (0x0008 - 0x0000)
+class IInterface_PreviewMeshProvider
 {
 public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("Interface_PreviewMeshProvider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"Interface_PreviewMeshProvider")
+	}
+	static class IInterface_PreviewMeshProvider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<IInterface_PreviewMeshProvider>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_IInterface_PreviewMeshProvider;
+
+// Class Engine.AnimationAsset
+// 0x0058 (0x0080 - 0x0028)
+class UAnimationAsset : public UObject, public IInterface_AssetUserData, public IInterface_PreviewMeshProvider
+{
+public:
 	class USkeleton*                              Skeleton;                                          // 0x0038(0x0008)(Edit, ZeroConstructor, EditConst, NoDestructor, AssetRegistrySearchable, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 	uint8                                         Pad_40[0x20];                                      // 0x0040(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<class UAnimMetaData*>                  MetaData;                                          // 0x0060(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
@@ -7722,6 +8216,11 @@ public:
 	{
 		return GetDefaultObjImpl<UAnimationAsset>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_UAnimationAsset;
 
@@ -8031,9 +8530,12 @@ public:
 DUMPER7_ASSERTS_UAsyncPhysicsData;
 
 // Class Engine.AudioPanelWidgetInterface
-// 0x0000 (0x0000 - 0x0000)
-class IAudioPanelWidgetInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IAudioPanelWidgetInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	class FText GetEditorName();
 	class FName GetIconBrushName();
@@ -8546,10 +9048,10 @@ DUMPER7_ASSERTS_UMaterialExpressionSubstrateWeight;
 
 // Class Engine.Level
 // 0x03C8 (0x03F0 - 0x0028)
-class ULevel : public UObject
+class ULevel : public UObject, public IInterface_AssetUserData, public IEditorPathObjectInterface
 {
 public:
-	uint8                                         Pad_28[0x78];                                      // 0x0028(0x0078)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_38[0x68];                                      // 0x0038(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
 	class TArray<class AActor*>                   Actors;                                            // 0x00A0(0x0010)(THIS IS THE ARRAY YOU'RE LOOKING FOR! [NOT AUTO-GENERATED PROPERTY])
 	uint8                                         Pad_B0[0x10];                                      // 0x00B0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	class UWorld*                                 OwningWorld;                                       // 0x00C0(0x0008)(ZeroConstructor, Transient, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
@@ -8605,6 +9107,11 @@ public:
 	{
 		return GetDefaultObjImpl<ULevel>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_ULevel;
 
@@ -8830,35 +9337,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMaterialExpressionTextureSampleParameterCube;
-
-// Class Engine.BlendableInterface
-// 0x0000 (0x0000 - 0x0000)
-class IBlendableInterface final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("BlendableInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"BlendableInterface")
-	}
-	static class IBlendableInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IBlendableInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IBlendableInterface;
 
 // Class Engine.AsyncActionHandleSaveGame
 // 0x0040 (0x0070 - 0x0030)
@@ -9121,12 +9599,43 @@ public:
 };
 DUMPER7_ASSERTS_UColorInputDeviceCurveProperty;
 
-// Class Engine.NavigationObjectBase
-// 0x0028 (0x02D0 - 0x02A8)
-class ANavigationObjectBase : public AActor
+// Class Engine.NavAgentInterface
+// 0x0008 (0x0008 - 0x0000)
+class INavAgentInterface
 {
 public:
-	uint8                                         Pad_2A8[0x8];                                      // 0x02A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NavAgentInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NavAgentInterface")
+	}
+	static class INavAgentInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<INavAgentInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_INavAgentInterface;
+
+// Class Engine.NavigationObjectBase
+// 0x0028 (0x02D0 - 0x02A8)
+class ANavigationObjectBase : public AActor, public INavAgentInterface
+{
+public:
 	class UCapsuleComponent*                      CapsuleComponent;                                  // 0x02B0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 	class UBillboardComponent*                    GoodSprite;                                        // 0x02B8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 	class UBillboardComponent*                    BadSprite;                                         // 0x02C0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
@@ -10175,9 +10684,12 @@ public:
 DUMPER7_ASSERTS_UAnimationAttributeIdentifierExtensions;
 
 // Class Engine.WorldPartitionCell
-// 0x0000 (0x0000 - 0x0000)
-class IWorldPartitionCell final
+// 0x0008 (0x0008 - 0x0000)
+class IWorldPartitionCell
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -10225,10 +10737,9 @@ DUMPER7_ASSERTS_UDemoPendingNetGame;
 
 // Class Engine.ActorElementSelectionInterface
 // 0x0008 (0x0030 - 0x0028)
-class UActorElementSelectionInterface final : public UObject
+class UActorElementSelectionInterface final : public UObject, public ITypedElementSelectionInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -10243,6 +10754,15 @@ public:
 	{
 		return GetDefaultObjImpl<UActorElementSelectionInterface>();
 	}
+
+public:
+	bool AllowSelectionModifiers(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet);
+	bool CanDeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool CanSelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool DeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	struct FScriptTypedElementHandle GetSelectionElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InCurrentSelection, const ETypedElementSelectionMethod InSelectionMethod);
+	bool IsElementSelected(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementIsSelectedOptions& InSelectionOptions);
+	bool SelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
 };
 DUMPER7_ASSERTS_UActorElementSelectionInterface;
 
@@ -10817,22 +11337,29 @@ public:
 };
 DUMPER7_ASSERTS_AEmitter;
 
-// Class Engine.LODSyncInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILODSyncInterface final
+// Class Engine.CameraLensEffectInterface
+// 0x0008 (0x0008 - 0x0000)
+class ICameraLensEffectInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	TArray<class UFXSystemComponent*> GetParticleComponents() const;
+	class UFXSystemComponent* GetPrimaryParticleComponent() const;
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("LODSyncInterface")
+		STATIC_CLASS_IMPL("CameraLensEffectInterface")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"LODSyncInterface")
+		STATIC_NAME_IMPL(L"CameraLensEffectInterface")
 	}
-	static class ILODSyncInterface* GetDefaultObj()
+	static class ICameraLensEffectInterface* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<ILODSyncInterface>();
+		return GetDefaultObjImpl<ICameraLensEffectInterface>();
 	}
 
 	class UObject* AsUObject()
@@ -10844,14 +11371,13 @@ public:
 		return reinterpret_cast<const UObject*>(this);
 	}
 };
-DUMPER7_ASSERTS_ILODSyncInterface;
+DUMPER7_ASSERTS_ICameraLensEffectInterface;
 
 // Class Engine.EmitterCameraLensEffectBase
 // 0x0098 (0x03B0 - 0x0318)
-class AEmitterCameraLensEffectBase final : public AEmitter
+class AEmitterCameraLensEffectBase final : public AEmitter, public ICameraLensEffectInterface
 {
 public:
-	uint8                                         Pad_318[0x8];                                      // 0x0318(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class UParticleSystem*                        PS_CameraEffect;                                   // 0x0320(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 	class APlayerCameraManager*                   BaseCamera;                                        // 0x0328(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 	struct FTransform                             RelativeTransform;                                 // 0x0330(0x0060)(Edit, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -10876,6 +11402,10 @@ public:
 	{
 		return GetDefaultObjImpl<AEmitterCameraLensEffectBase>();
 	}
+
+public:
+	TArray<class UFXSystemComponent*> GetParticleComponents() const;
+	class UFXSystemComponent* GetPrimaryParticleComponent() const;
 };
 DUMPER7_ASSERTS_AEmitterCameraLensEffectBase;
 
@@ -11462,12 +11992,57 @@ public:
 };
 DUMPER7_ASSERTS_UMovementComponent;
 
-// Class Engine.NavMovementComponent
-// 0x0060 (0x0180 - 0x0120)
-class UNavMovementComponent : public UMovementComponent
+// Class Engine.NavMovementInterface
+// 0x0008 (0x0008 - 0x0000)
+class INavMovementInterface
 {
 public:
-	uint8                                         Pad_120[0x8];                                      // 0x0120(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	void RequestDirectMove(const struct FVector& MoveVelocity, bool bForceMaxSpeed);
+	void RequestPathMove(const struct FVector& MoveInput);
+	void StopActiveMovement();
+	void StopMovementKeepPathing();
+
+	float GetMaxSpeedForNavMovement() const;
+	struct FVector GetVelocityForNavMovement() const;
+	bool IsCrouching() const;
+	bool IsFalling() const;
+	bool IsFlying() const;
+	bool IsMovingOnGround() const;
+	bool IsSwimming() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NavMovementInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NavMovementInterface")
+	}
+	static class INavMovementInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<INavMovementInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_INavMovementInterface;
+
+// Class Engine.NavMovementComponent
+// 0x0060 (0x0180 - 0x0120)
+class UNavMovementComponent : public UMovementComponent, public INavMovementInterface
+{
+public:
 	float                                         FixedPathBrakingDistance;                          // 0x0128(0x0004)(ZeroConstructor, Deprecated, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         bUpdateNavAgentWithOwnersCollision : 1;            // 0x012C(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Deprecated, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected))
 	uint8                                         bUseAccelerationForPaths : 1;                      // 0x012C(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Config, GlobalConfig, Deprecated, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected))
@@ -11500,6 +12075,13 @@ public:
 	{
 		return GetDefaultObjImpl<UNavMovementComponent>();
 	}
+
+public:
+	void RequestDirectMove(const struct FVector& MoveVelocity, bool bForceMaxSpeed);
+	void RequestPathMove(const struct FVector& MoveInput);
+	void StopActiveMovement();
+	void StopMovementKeepPathing();
+	float GetMaxSpeedForNavMovement() const;
 };
 DUMPER7_ASSERTS_UNavMovementComponent;
 
@@ -12927,10 +13509,9 @@ DUMPER7_ASSERTS_UWorldPartitionHLODSourceActorsFromLevel;
 
 // Class Engine.Controller
 // 0x00B0 (0x0358 - 0x02A8)
-class AController : public AActor
+class AController : public AActor, public INavAgentInterface
 {
 public:
-	uint8                                         Pad_2A8[0x8];                                      // 0x02A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class APlayerState*                           PlayerState;                                       // 0x02B0(0x0008)(BlueprintVisible, BlueprintReadOnly, Net, ZeroConstructor, RepNotify, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	uint8                                         Pad_2B8[0x8];                                      // 0x02B8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TMulticastInlineDelegate<void(float Damage, const class UDamageType* DamageType, class AActor* DamagedActor, class AActor* DamageCauser)> OnInstigatedAnyDamage; // 0x02C0(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
@@ -13017,9 +13598,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionEyeAdaptationInverse;
 
 // Class Engine.AnimationDataController
-// 0x0000 (0x0000 - 0x0000)
-class IAnimationDataController final
+// 0x0008 (0x0008 - 0x0000)
+class IAnimationDataController
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	bool AddAttribute(const struct FAnimationAttributeIdentifier& AttributeIdentifier, bool bShouldTransact);
 	bool AddBoneCurve(class FName BoneName, bool bShouldTransact);
@@ -13090,9 +13674,12 @@ public:
 DUMPER7_ASSERTS_IAnimationDataController;
 
 // Class Engine.AnimationDataModel
-// 0x0000 (0x0000 - 0x0000)
-class IAnimationDataModel final
+// 0x0008 (0x0008 - 0x0000)
+class IAnimationDataModel
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	class UAnimSequence* GetAnimationSequence() const;
 	const TArray<struct FBoneAnimationTrack> GetBoneAnimationTracks() const;
@@ -13191,9 +13778,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionDotProduct;
 
 // Class Engine.AssetRegistryTagProviderInterface
-// 0x0000 (0x0000 - 0x0000)
-class IAssetRegistryTagProviderInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IAssetRegistryTagProviderInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -13273,40 +13863,6 @@ public:
 };
 DUMPER7_ASSERTS_UCollisionProfile;
 
-// Class Engine.Interface_AssetUserData
-// 0x0000 (0x0000 - 0x0000)
-class IInterface_AssetUserData final
-{
-public:
-	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
-	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
-	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("Interface_AssetUserData")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"Interface_AssetUserData")
-	}
-	static class IInterface_AssetUserData* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IInterface_AssetUserData>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IInterface_AssetUserData;
-
 // Class Engine.MaterialExpressionGenericConstant
 // 0x0000 (0x00B0 - 0x00B0)
 class UMaterialExpressionGenericConstant : public UMaterialExpression
@@ -13350,39 +13906,13 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionConstantDouble;
 
-// Class Engine.Interface_AsyncCompilation
-// 0x0000 (0x0000 - 0x0000)
-class IInterface_AsyncCompilation final
+// Class Engine.BoneReferenceSkeletonProvider
+// 0x0008 (0x0008 - 0x0000)
+class IBoneReferenceSkeletonProvider
 {
 public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("Interface_AsyncCompilation")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"Interface_AsyncCompilation")
-	}
-	static class IInterface_AsyncCompilation* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IInterface_AsyncCompilation>();
-	}
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
 
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IInterface_AsyncCompilation;
-
-// Class Engine.BoneReferenceSkeletonProvider
-// 0x0000 (0x0000 - 0x0000)
-class IBoneReferenceSkeletonProvider final
-{
 public:
 	static class UClass* StaticClass()
 	{
@@ -13451,39 +13981,13 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionFontSignedDistance;
 
-// Class Engine.Interface_CollisionDataProvider
-// 0x0000 (0x0000 - 0x0000)
-class IInterface_CollisionDataProvider final
+// Class Engine.Interface_PostProcessVolume
+// 0x0008 (0x0008 - 0x0000)
+class IInterface_PostProcessVolume
 {
 public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("Interface_CollisionDataProvider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"Interface_CollisionDataProvider")
-	}
-	static class IInterface_CollisionDataProvider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IInterface_CollisionDataProvider>();
-	}
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
 
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IInterface_CollisionDataProvider;
-
-// Class Engine.Interface_PostProcessVolume
-// 0x0000 (0x0000 - 0x0000)
-class IInterface_PostProcessVolume final
-{
 public:
 	static class UClass* StaticClass()
 	{
@@ -13557,64 +14061,6 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionFloatToUInt;
 
-// Class Engine.Interface_PreviewMeshProvider
-// 0x0000 (0x0000 - 0x0000)
-class IInterface_PreviewMeshProvider final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("Interface_PreviewMeshProvider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"Interface_PreviewMeshProvider")
-	}
-	static class IInterface_PreviewMeshProvider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IInterface_PreviewMeshProvider>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IInterface_PreviewMeshProvider;
-
-// Class Engine.PhysicsComponent
-// 0x0000 (0x0000 - 0x0000)
-class IPhysicsComponent final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("PhysicsComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"PhysicsComponent")
-	}
-	static class IPhysicsComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IPhysicsComponent>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IPhysicsComponent;
-
 // Class Engine.CachedAnimDataLibrary
 // 0x0000 (0x0028 - 0x0028)
 class UCachedAnimDataLibrary final : public UBlueprintFunctionLibrary
@@ -13650,9 +14096,12 @@ public:
 DUMPER7_ASSERTS_UCachedAnimDataLibrary;
 
 // Class Engine.ISMPartitionInstanceManagerProvider
-// 0x0000 (0x0000 - 0x0000)
-class IISMPartitionInstanceManagerProvider final
+// 0x0008 (0x0008 - 0x0000)
+class IISMPartitionInstanceManagerProvider
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -13709,9 +14158,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionInverseLinearInterpolate;
 
 // Class Engine.ViewportSelectableObject
-// 0x0000 (0x0000 - 0x0000)
-class IViewportSelectableObject final
+// 0x0008 (0x0008 - 0x0000)
+class IViewportSelectableObject
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -13738,9 +14190,12 @@ public:
 DUMPER7_ASSERTS_IViewportSelectableObject;
 
 // Class Engine.WorldPartitionObjectResolver
-// 0x0000 (0x0000 - 0x0000)
-class IWorldPartitionObjectResolver final
+// 0x0008 (0x0008 - 0x0000)
+class IWorldPartitionObjectResolver
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -13937,9 +14392,12 @@ public:
 DUMPER7_ASSERTS_UTypedElementCommonActions;
 
 // Class Engine.LevelInstanceEditorPivotInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILevelInstanceEditorPivotInterface final
+// 0x0008 (0x0008 - 0x0000)
+class ILevelInstanceEditorPivotInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -13966,9 +14424,12 @@ public:
 DUMPER7_ASSERTS_ILevelInstanceEditorPivotInterface;
 
 // Class Engine.PreviewCollectionInterface
-// 0x0000 (0x0000 - 0x0000)
-class IPreviewCollectionInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IPreviewCollectionInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -14070,10 +14531,9 @@ DUMPER7_ASSERTS_UWorldPartitionPropertyOverride;
 
 // Class Engine.ObjectElementObjectInterface
 // 0x0008 (0x0030 - 0x0028)
-class UObjectElementObjectInterface final : public UObject
+class UObjectElementObjectInterface final : public UObject, public ITypedElementObjectInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -14088,6 +14548,10 @@ public:
 	{
 		return GetDefaultObjImpl<UObjectElementObjectInterface>();
 	}
+
+public:
+	class UObject* GetObject(const struct FScriptTypedElementHandle& InElementHandle);
+	class UClass* GetObjectClass(const struct FScriptTypedElementHandle& InElementHandle);
 };
 DUMPER7_ASSERTS_UObjectElementObjectInterface;
 
@@ -14714,9 +15178,12 @@ public:
 DUMPER7_ASSERTS_ULightMapTexture2D;
 
 // Class Engine.AnimClassInterface
-// 0x0000 (0x0000 - 0x0000)
-class IAnimClassInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IAnimClassInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -15334,39 +15801,6 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionArccosine;
 
-// Class Engine.CameraLensEffectInterface
-// 0x0000 (0x0000 - 0x0000)
-class ICameraLensEffectInterface final
-{
-public:
-	TArray<class UFXSystemComponent*> GetParticleComponents() const;
-	class UFXSystemComponent* GetPrimaryParticleComponent() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CameraLensEffectInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CameraLensEffectInterface")
-	}
-	static class ICameraLensEffectInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ICameraLensEffectInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ICameraLensEffectInterface;
-
 // Class Engine.MaterialExpressionArcsine
 // 0x0028 (0x00D8 - 0x00B0)
 class UMaterialExpressionArcsine final : public UMaterialExpression
@@ -15636,9 +16070,12 @@ public:
 DUMPER7_ASSERTS_UParticleModuleColorBase;
 
 // Class Engine.WorldPartitionDestructibleInHLODInterface
-// 0x0000 (0x0000 - 0x0000)
-class IWorldPartitionDestructibleInHLODInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IWorldPartitionDestructibleInHLODInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	void SetHLODDestructionTag(const struct FWorldPartitionHLODDestructionTag& InDestructionTag);
 
@@ -16364,12 +16801,42 @@ public:
 };
 DUMPER7_ASSERTS_UMaterialExpressionChannelMaskParameter;
 
-// Class Engine.AudioComponent
-// 0x0AF0 (0x0D40 - 0x0250)
-class UAudioComponent : public USceneComponent
+// Class Engine.SoundParameterControllerInterface
+// 0x0000 (0x0008 - 0x0008)
+class ISoundParameterControllerInterface : public IAudioParameterControllerInterface
 {
 public:
-	uint8                                         Pad_250[0x248];                                    // 0x0250(0x0248)(Fixing Size After Last Property [ Dumper-7 ])
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SoundParameterControllerInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SoundParameterControllerInterface")
+	}
+	static class ISoundParameterControllerInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ISoundParameterControllerInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ISoundParameterControllerInterface;
+
+// Class Engine.AudioComponent
+// 0x0AF0 (0x0D40 - 0x0250)
+#pragma pack(push, 0x1)
+class SDK_ALIGN(0x10) UAudioComponent : public USceneComponent, public ISoundParameterControllerInterface
+{
+public:
+	uint8                                         Pad_258[0x240];                                    // 0x0258(0x0240)(Fixing Size After Last Property [ Dumper-7 ])
 	class USoundBase*                             Sound;                                             // 0x0498(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<struct FAudioParameter>                DefaultParameters;                                 // 0x04A0(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
 	TArray<struct FAudioParameter>                InstanceParameters;                                // 0x04B0(0x0010)(ZeroConstructor, Transient, NativeAccessSpecifierPublic)
@@ -16434,7 +16901,7 @@ public:
 	uint8                                         Pad_C28[0x10];                                     // 0x0C28(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	TWeakObjectPtr<class USceneComponent>         AutoAttachParent;                                  // 0x0C38(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnTemplate, EditConst, InstancedReference, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	class FName                                   AutoAttachSocketName;                              // 0x0C40(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C48[0xF8];                                     // 0x0C48(0x00F8)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_C48[0xF0];                                     // 0x0C48(0x00F0)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void AddModulationRouting(const TSet<class USoundModulatorBase*>& Modulators, const EModulationDestination Destination);
@@ -16496,7 +16963,20 @@ public:
 	{
 		return GetDefaultObjImpl<UAudioComponent>();
 	}
+
+public:
+	void ResetParameters();
+	void SetBoolArrayParameter(class FName InName, const TArray<bool>& InValue);
+	void SetFloatArrayParameter(class FName InName, const TArray<float>& InValue);
+	void SetIntArrayParameter(class FName InName, const TArray<int32>& InValue);
+	void SetObjectArrayParameter(class FName InName, const TArray<class UObject*>& InValue);
+	void SetObjectParameter(class FName InName, class UObject* InValue);
+	void SetParameters_Blueprint(const TArray<struct FAudioParameter>& InParameters);
+	void SetStringArrayParameter(class FName InName, const TArray<class FString>& InValue);
+	void SetStringParameter(class FName InName, const class FString& InValue);
+	void SetTriggerParameter(class FName InName);
 };
+#pragma pack(pop)
 DUMPER7_ASSERTS_UAudioComponent;
 
 // Class Engine.MaterialExpressionCloudSampleAttribute
@@ -16874,10 +17354,9 @@ DUMPER7_ASSERTS_UMaterialExpressionComposite;
 
 // Class Engine.SkinnedAsset
 // 0x0008 (0x00D8 - 0x00D0)
-class USkinnedAsset : public UStreamableRenderAsset
+class USkinnedAsset : public UStreamableRenderAsset, public IInterface_AsyncCompilation
 {
 public:
-	uint8                                         Pad_D0[0x8];                                       // 0x00D0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	class USkeletalMeshSocket* FindSocket(class FName InSocketName) const;
@@ -17844,8 +18323,8 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionDistanceFieldsRenderingSwitch;
 
 // Class Engine.SoundEffectPresetWidgetInterface
-// 0x0000 (0x0000 - 0x0000)
-class ISoundEffectPresetWidgetInterface final
+// 0x0000 (0x0008 - 0x0008)
+class ISoundEffectPresetWidgetInterface : public IAudioPanelWidgetInterface
 {
 public:
 	TSubclassOf<class USoundEffectPreset> GetClass();
@@ -19674,9 +20153,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionPathTracingBufferTexture;
 
 // Class Engine.StreamingWorldSubsystemInterface
-// 0x0000 (0x0000 - 0x0000)
-class IStreamingWorldSubsystemInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IStreamingWorldSubsystemInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -19882,9 +20364,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionPreviousFrameSwitch;
 
 // Class Engine.ReplicatedObjectInterface
-// 0x0000 (0x0000 - 0x0000)
-class IReplicatedObjectInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IReplicatedObjectInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -21715,9 +22200,12 @@ public:
 DUMPER7_ASSERTS_UMaterialExpressionSubstrateHairBSDF;
 
 // Class Engine.NavEdgeProviderInterface
-// 0x0000 (0x0000 - 0x0000)
-class INavEdgeProviderInterface final
+// 0x0008 (0x0008 - 0x0000)
+class INavEdgeProviderInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -21799,49 +22287,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMaterialExpressionSubstratePostProcess;
-
-// Class Engine.NavMovementInterface
-// 0x0000 (0x0000 - 0x0000)
-class INavMovementInterface final
-{
-public:
-	void RequestDirectMove(const struct FVector& MoveVelocity, bool bForceMaxSpeed);
-	void RequestPathMove(const struct FVector& MoveInput);
-	void StopActiveMovement();
-	void StopMovementKeepPathing();
-
-	float GetMaxSpeedForNavMovement() const;
-	struct FVector GetVelocityForNavMovement() const;
-	bool IsCrouching() const;
-	bool IsFalling() const;
-	bool IsFlying() const;
-	bool IsMovingOnGround() const;
-	bool IsSwimming() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("NavMovementInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"NavMovementInterface")
-	}
-	static class INavMovementInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<INavMovementInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_INavMovementInterface;
 
 // Class Engine.MaterialExpressionSubstrateConvertToDecal
 // 0x0050 (0x0100 - 0x00B0)
@@ -23434,9 +23879,12 @@ public:
 DUMPER7_ASSERTS_UMeshDeformerInstance;
 
 // Class Engine.MeshDeformerProducer
-// 0x0000 (0x0000 - 0x0000)
-class IMeshDeformerProducer final
+// 0x0008 (0x0008 - 0x0000)
+class IMeshDeformerProducer
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -23607,35 +24055,6 @@ public:
 };
 DUMPER7_ASSERTS_UMorphTarget;
 
-// Class Engine.NavAgentInterface
-// 0x0000 (0x0000 - 0x0000)
-class INavAgentInterface final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("NavAgentInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"NavAgentInterface")
-	}
-	static class INavAgentInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<INavAgentInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_INavAgentInterface;
-
 // Class Engine.NavAreaBase
 // 0x0008 (0x0030 - 0x0028)
 class UNavAreaBase : public UObject
@@ -23660,9 +24079,12 @@ public:
 DUMPER7_ASSERTS_UNavAreaBase;
 
 // Class Engine.NavigationDataInterface
-// 0x0000 (0x0000 - 0x0000)
-class INavigationDataInterface final
+// 0x0008 (0x0008 - 0x0000)
+class INavigationDataInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -23689,9 +24111,12 @@ public:
 DUMPER7_ASSERTS_INavigationDataInterface;
 
 // Class Engine.NavigationInvokerInterface
-// 0x0000 (0x0000 - 0x0000)
-class INavigationInvokerInterface final
+// 0x0008 (0x0008 - 0x0000)
+class INavigationInvokerInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -23743,9 +24168,12 @@ public:
 DUMPER7_ASSERTS_UNavLinkDefinition;
 
 // Class Engine.NavPathObserverInterface
-// 0x0000 (0x0000 - 0x0000)
-class INavPathObserverInterface final
+// 0x0008 (0x0008 - 0x0000)
+class INavPathObserverInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -23770,35 +24198,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_INavPathObserverInterface;
-
-// Class Engine.NavRelevantInterface
-// 0x0000 (0x0000 - 0x0000)
-class INavRelevantInterface final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("NavRelevantInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"NavRelevantInterface")
-	}
-	static class INavRelevantInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<INavRelevantInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_INavRelevantInterface;
 
 // Class Engine.NetActorFactory
 // 0x0068 (0x00A0 - 0x0038)
@@ -23856,9 +24255,12 @@ public:
 DUMPER7_ASSERTS_UNetworkPhysicsSettingsComponent;
 
 // Class Engine.NetworkPredictionInterface
-// 0x0000 (0x0000 - 0x0000)
-class INetworkPredictionInterface final
+// 0x0008 (0x0008 - 0x0000)
+class INetworkPredictionInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -24837,10 +25239,10 @@ DUMPER7_ASSERTS_UParticleModuleMeshRotationRateMultiplyLife;
 
 // Class Engine.WorldPartitionSubsystem
 // 0x02C8 (0x0308 - 0x0040)
-class UWorldPartitionSubsystem final : public UTickableWorldSubsystem
+class UWorldPartitionSubsystem final : public UTickableWorldSubsystem, public IStreamingWorldSubsystemInterface
 {
 public:
-	uint8                                         Pad_40[0x2C8];                                     // 0x0040(0x02C8)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_48[0x2C0];                                     // 0x0048(0x02C0)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	bool IsAllStreamingCompleted();
@@ -25677,9 +26079,12 @@ public:
 DUMPER7_ASSERTS_UParticleSpriteEmitter;
 
 // Class Engine.PathFollowingAgentInterface
-// 0x0000 (0x0000 - 0x0000)
-class IPathFollowingAgentInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IPathFollowingAgentInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -26227,9 +26632,12 @@ public:
 DUMPER7_ASSERTS_URuntimePartitionPersistent;
 
 // Class Engine.RVOAvoidanceInterface
-// 0x0000 (0x0000 - 0x0000)
-class IRVOAvoidanceInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IRVOAvoidanceInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -26313,9 +26721,12 @@ public:
 DUMPER7_ASSERTS_ASceneCaptureCube;
 
 // Class Engine.SkeletalMeshHalfEdgeBufferAccessor
-// 0x0000 (0x0000 - 0x0000)
-class ISkeletalMeshHalfEdgeBufferAccessor final
+// 0x0008 (0x0008 - 0x0000)
+class ISkeletalMeshHalfEdgeBufferAccessor
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -26440,64 +26851,6 @@ public:
 };
 DUMPER7_ASSERTS_USkyLightComponent;
 
-// Class Engine.SMInstanceManager
-// 0x0000 (0x0000 - 0x0000)
-class ISMInstanceManager final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SMInstanceManager")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SMInstanceManager")
-	}
-	static class ISMInstanceManager* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ISMInstanceManager>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ISMInstanceManager;
-
-// Class Engine.SMInstanceManagerProvider
-// 0x0000 (0x0000 - 0x0000)
-class ISMInstanceManagerProvider final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SMInstanceManagerProvider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SMInstanceManagerProvider")
-	}
-	static class ISMInstanceManagerProvider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ISMInstanceManagerProvider>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ISMInstanceManagerProvider;
-
 // Class Engine.SoundAttenuation
 // 0x03D0 (0x03F8 - 0x0028)
 class USoundAttenuation final : public UObject
@@ -26565,35 +26918,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_USoundEffectSourcePreset;
-
-// Class Engine.DataLayerInstanceProvider
-// 0x0000 (0x0000 - 0x0000)
-class IDataLayerInstanceProvider final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("DataLayerInstanceProvider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"DataLayerInstanceProvider")
-	}
-	static class IDataLayerInstanceProvider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IDataLayerInstanceProvider>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IDataLayerInstanceProvider;
 
 // Class Engine.SoundEffectSourcePresetChain
 // 0x0018 (0x0040 - 0x0028)
@@ -26669,9 +26993,12 @@ public:
 DUMPER7_ASSERTS_USoundNodeModulatorContinuous;
 
 // Class Engine.SoundSubmixWidgetInterface
-// 0x0000 (0x0000 - 0x0000)
-class ISoundSubmixWidgetInterface final
+// 0x0008 (0x0008 - 0x0000)
+class ISoundSubmixWidgetInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	void OnConstructed(class USoundSubmixBase* SoundSubmix);
 
@@ -26745,10 +27072,9 @@ DUMPER7_ASSERTS_ASphereReflectionCapture;
 
 // Class Engine.WorldPartitionStandaloneHLOD
 // 0x0098 (0x0340 - 0x02A8)
-class AWorldPartitionStandaloneHLOD final : public AActor
+class AWorldPartitionStandaloneHLOD final : public AActor, public ILevelInstanceInterface
 {
 public:
-	uint8                                         Pad_2A8[0x8];                                      // 0x02A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TSoftObjectPtr<class UWorld>                  WorldAsset;                                        // 0x02B0(0x0028)(Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	struct FGuid                                  LevelInstanceSpawnGuid;                            // 0x02D8(0x0010)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         Pad_2E8[0x58];                                     // 0x02E8(0x0058)(Fixing Struct Size After Last Property [ Dumper-7 ])
@@ -26766,6 +27092,14 @@ public:
 	{
 		return GetDefaultObjImpl<AWorldPartitionStandaloneHLOD>();
 	}
+
+public:
+	void LoadLevelInstance();
+	bool SetWorldAsset(TSoftObjectPtr<class UWorld> WorldAsset);
+	void UnloadLevelInstance();
+	class ULevel* GetLoadedLevel() const;
+	const TSoftObjectPtr<class UWorld> GetWorldAsset() const;
+	bool IsLoaded() const;
 };
 DUMPER7_ASSERTS_AWorldPartitionStandaloneHLOD;
 
@@ -27385,44 +27719,6 @@ public:
 };
 DUMPER7_ASSERTS_ATriggerCapsule;
 
-// Class Engine.LevelInstanceInterface
-// 0x0000 (0x0000 - 0x0000)
-class ILevelInstanceInterface final
-{
-public:
-	void LoadLevelInstance();
-	bool SetWorldAsset(TSoftObjectPtr<class UWorld> WorldAsset);
-	void UnloadLevelInstance();
-
-	class ULevel* GetLoadedLevel() const;
-	const TSoftObjectPtr<class UWorld> GetWorldAsset() const;
-	bool IsLoaded() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LevelInstanceInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LevelInstanceInterface")
-	}
-	static class ILevelInstanceInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ILevelInstanceInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ILevelInstanceInterface;
-
 // Class Engine.TriggerSphere
 // 0x0000 (0x02B0 - 0x02B0)
 class ATriggerSphere : public ATriggerBase
@@ -27575,9 +27871,12 @@ public:
 DUMPER7_ASSERTS_UVectorFieldStatic;
 
 // Class Engine.VisualLoggerDebugSnapshotInterface
-// 0x0000 (0x0000 - 0x0000)
-class IVisualLoggerDebugSnapshotInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IVisualLoggerDebugSnapshotInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -27605,10 +27904,9 @@ DUMPER7_ASSERTS_IVisualLoggerDebugSnapshotInterface;
 
 // Class Engine.WorldPartitionEditorLoaderAdapter
 // 0x0008 (0x0030 - 0x0028)
-class UWorldPartitionEditorLoaderAdapter final : public UObject
+class UWorldPartitionEditorLoaderAdapter final : public UObject, public IWorldPartitionActorLoaderInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -27628,10 +27926,9 @@ DUMPER7_ASSERTS_UWorldPartitionEditorLoaderAdapter;
 
 // Class Engine.WorldPartitionRuntimeCell
 // 0x0090 (0x00B8 - 0x0028)
-class UWorldPartitionRuntimeCell : public UObject
+class UWorldPartitionRuntimeCell : public UObject, public IWorldPartitionCell, public IWorldPartitionCookPackageObject
 {
 public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	bool                                          bIsAlwaysLoaded;                                   // 0x0038(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	bool                                          bIsSpatiallyLoaded;                                // 0x0039(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	uint8                                         Pad_3A[0x6];                                       // 0x003A(0x0006)(Fixing Size After Last Property [ Dumper-7 ])
@@ -27714,10 +28011,9 @@ DUMPER7_ASSERTS_UWorldPartitionSettings;
 
 // Class Engine.WorldSettings
 // 0x0230 (0x04D8 - 0x02A8)
-class AWorldSettings : public AInfo
+class AWorldSettings : public AInfo, public IInterface_AssetUserData
 {
 public:
-	uint8                                         Pad_2A8[0x8];                                      // 0x02A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	int32                                         VisibilityCellSize;                                // 0x02B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	EVisibilityAggressiveness                     VisibilityAggressiveness;                          // 0x02B4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         bPrecomputeVisibility : 1;                         // 0x02B5(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
@@ -27804,6 +28100,11 @@ public:
 	{
 		return GetDefaultObjImpl<AWorldSettings>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_AWorldSettings;
 
@@ -28108,10 +28409,10 @@ DUMPER7_ASSERTS_UAnimationSettings;
 
 // Class Engine.AnimBank
 // 0x0090 (0x0110 - 0x0080)
-class UAnimBank final : public UAnimationAsset
+class UAnimBank final : public UAnimationAsset, public IInterface_AsyncCompilation
 {
 public:
-	uint8                                         Pad_80[0x90];                                      // 0x0080(0x0090)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_88[0x88];                                      // 0x0088(0x0088)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -28131,10 +28432,9 @@ DUMPER7_ASSERTS_UAnimBank;
 
 // Class Engine.AnimBlueprintGeneratedClass
 // 0x0268 (0x05C8 - 0x0360)
-class UAnimBlueprintGeneratedClass final : public UBlueprintGeneratedClass
+class UAnimBlueprintGeneratedClass final : public UBlueprintGeneratedClass, public IAnimClassInterface
 {
 public:
-	uint8                                         Pad_360[0x8];                                      // 0x0360(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<struct FBakedAnimationStateMachine>    BakedStateMachines;                                // 0x0368(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
 	class USkeleton*                              TargetSkeleton;                                    // 0x0378(0x0008)(ZeroConstructor, NoDestructor, AssetRegistrySearchable, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<struct FAnimNotifyEvent>               AnimNotifies;                                      // 0x0380(0x0010)(ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
@@ -28752,10 +29052,9 @@ DUMPER7_ASSERTS_UAnimCurveCompressionSettings;
 
 // Class Engine.AnimDataModel
 // 0x00B0 (0x00D8 - 0x0028)
-class UAnimDataModel final : public UObject
+class UAnimDataModel final : public UObject, public IAnimationDataModel
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	int32                                         BracketCounter;                                    // 0x0030(0x0004)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	uint8                                         Pad_34[0x4];                                       // 0x0034(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
 	TMulticastInlineDelegate<void(EAnimDataModelNotifyType NotifType, TScriptInterface<class IAnimationDataModel> Model, const struct FAnimDataModelNotifPayload& Payload)> ModifiedEventDynamic; // 0x0038(0x0018)(ZeroConstructor, Transient, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPrivate)
@@ -28784,6 +29083,24 @@ public:
 	{
 		return GetDefaultObjImpl<UAnimDataModel>();
 	}
+
+public:
+	class UAnimSequence* GetAnimationSequence() const;
+	const TArray<struct FBoneAnimationTrack> GetBoneAnimationTracks() const;
+	const struct FBoneAnimationTrack GetBoneTrackByIndex(int32 TrackIndex) const;
+	const struct FBoneAnimationTrack GetBoneTrackByName(class FName TrackName) const;
+	int32 GetBoneTrackIndex(const struct FBoneAnimationTrack& Track) const;
+	int32 GetBoneTrackIndexByName(class FName TrackName) const;
+	void GetBoneTrackNames(TArray<class FName>* OutNames) const;
+	struct FFrameRate GetFrameRate() const;
+	int32 GetNumberOfFloatCurves() const;
+	int32 GetNumberOfFrames() const;
+	int32 GetNumberOfKeys() const;
+	int32 GetNumberOfTransformCurves() const;
+	int32 GetNumBoneTracks() const;
+	double GetPlayLength() const;
+	bool IsValidBoneTrackIndex(int32 TrackIndex) const;
+	bool IsValidBoneTrackName(const class FName& TrackName) const;
 };
 DUMPER7_ASSERTS_UAnimDataModel;
 
@@ -29325,9 +29642,12 @@ public:
 DUMPER7_ASSERTS_UAssetMappingTable;
 
 // Class Engine.BlendProfileProviderInterface
-// 0x0000 (0x0000 - 0x0000)
-class IBlendProfileProviderInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IBlendProfileProviderInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -29454,9 +29774,12 @@ public:
 DUMPER7_ASSERTS_UAnimationCurveIdentifierExtensions;
 
 // Class Engine.CurveSourceInterface
-// 0x0000 (0x0000 - 0x0000)
-class ICurveSourceInterface final
+// 0x0008 (0x0008 - 0x0000)
+class ICurveSourceInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	class FName GetBindingName() const;
 	void GetCurves(TArray<struct FNamedCurveValue>* OutValues) const;
@@ -29516,10 +29839,9 @@ DUMPER7_ASSERTS_UNodeMappingContainer;
 
 // Class Engine.SoundClass
 // 0x01D8 (0x0200 - 0x0028)
-class USoundClass final : public UObject
+class USoundClass final : public UObject, public IInterface_AssetUserData
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FSoundClassProperties                  Properties;                                        // 0x0030(0x0198)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
 	TArray<class USoundClass*>                    ChildClasses;                                      // 0x01C8(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<struct FPassiveSoundMixModifier>       PassiveSoundMixModifiers;                          // 0x01D8(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NativeAccessSpecifierPublic)
@@ -29539,13 +29861,21 @@ public:
 	{
 		return GetDefaultObjImpl<USoundClass>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_USoundClass;
 
 // Class Engine.NodeMappingProviderInterface
-// 0x0000 (0x0000 - 0x0000)
-class INodeMappingProviderInterface final
+// 0x0008 (0x0008 - 0x0000)
+class INodeMappingProviderInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -29601,10 +29931,9 @@ DUMPER7_ASSERTS_UPoseAsset;
 
 // Class Engine.PreviewMeshCollection
 // 0x0020 (0x0050 - 0x0030)
-class UPreviewMeshCollection final : public UDataAsset
+class UPreviewMeshCollection final : public UDataAsset, public IPreviewCollectionInterface
 {
 public:
-	uint8                                         Pad_30[0x8];                                       // 0x0030(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class USkeleton*                              Skeleton;                                          // 0x0038(0x0008)(Edit, ZeroConstructor, EditConst, NoDestructor, AssetRegistrySearchable, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<struct FPreviewMeshCollectionEntry>    SkeletalMeshes;                                    // 0x0040(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
 
@@ -29662,10 +29991,9 @@ DUMPER7_ASSERTS_ASkeletalMeshActor;
 
 // Class Engine.Skeleton
 // 0x0458 (0x0480 - 0x0028)
-class USkeleton final : public UObject
+class USkeleton final : public UObject, public IInterface_AssetUserData, public IInterface_PreviewMeshProvider
 {
 public:
-	uint8                                         Pad_28[0x10];                                      // 0x0028(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<struct FBoneNode>                      BoneTree;                                          // 0x0038(0x0010)(Edit, ZeroConstructor, EditConst, Protected, NativeAccessSpecifierProtected)
 	uint8                                         Pad_48[0x128];                                     // 0x0048(0x0128)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FGuid                                  VirtualBoneGuid;                                   // 0x0170(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -29700,15 +30028,19 @@ public:
 	{
 		return GetDefaultObjImpl<USkeleton>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_USkeleton;
 
 // Class Engine.AnimBlueprint
 // 0x0028 (0x00D0 - 0x00A8)
-class UAnimBlueprint final : public UBlueprint
+class UAnimBlueprint final : public UBlueprint, public IInterface_PreviewMeshProvider
 {
 public:
-	uint8                                         Pad_A8[0x8];                                       // 0x00A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class USkeleton*                              TargetSkeleton;                                    // 0x00B0(0x0008)(Edit, ZeroConstructor, NoDestructor, AssetRegistrySearchable, AdvancedDisplay, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<struct FAnimGroupInfo>                 Groups;                                            // 0x00B8(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
 	bool                                          bIsTemplate;                                       // 0x00C8(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, AssetRegistrySearchable, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -30140,9 +30472,12 @@ public:
 DUMPER7_ASSERTS_AAudioVolume;
 
 // Class Engine.ActorSoundParameterInterface
-// 0x0000 (0x0000 - 0x0000)
-class IActorSoundParameterInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IActorSoundParameterInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	void GetActorSoundParams(TArray<struct FAudioParameter>* Params_0) const;
 
@@ -30170,35 +30505,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_IActorSoundParameterInterface;
-
-// Class Engine.SoundParameterControllerInterface
-// 0x0000 (0x0000 - 0x0000)
-class ISoundParameterControllerInterface final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SoundParameterControllerInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SoundParameterControllerInterface")
-	}
-	static class ISoundParameterControllerInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ISoundParameterControllerInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ISoundParameterControllerInterface;
 
 // Class Engine.AudioParameterConversionStatics
 // 0x0000 (0x0028 - 0x0028)
@@ -30549,10 +30855,9 @@ DUMPER7_ASSERTS_UCanvasRenderTarget2D;
 
 // Class Engine.Pawn
 // 0x0080 (0x0328 - 0x02A8)
-class APawn : public AActor
+class APawn : public AActor, public INavAgentInterface
 {
 public:
-	uint8                                         Pad_2A8[0x8];                                      // 0x02A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	uint8                                         bUseControllerRotationPitch : 1;                   // 0x02B0(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
 	uint8                                         bUseControllerRotationYaw : 1;                     // 0x02B0(0x0001)(BitIndex: 0x01, PropSize: 0x0001 (Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
 	uint8                                         bUseControllerRotationRoll : 1;                    // 0x02B0(0x0001)(BitIndex: 0x02, PropSize: 0x0001 (Edit, BlueprintVisible, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic))
@@ -31221,10 +31526,9 @@ DUMPER7_ASSERTS_UCapsuleComponent;
 // Class Engine.CharacterMovementComponent
 // 0x0E68 (0x0FF0 - 0x0188)
 #pragma pack(push, 0x1)
-class SDK_ALIGN(0x10) UCharacterMovementComponent : public UPawnMovementComponent
+class SDK_ALIGN(0x10) UCharacterMovementComponent : public UPawnMovementComponent, public IRVOAvoidanceInterface, public INetworkPredictionInterface
 {
 public:
-	uint8                                         Pad_188[0x10];                                     // 0x0188(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	class ACharacter*                             CharacterOwner;                                    // 0x0198(0x0008)(ZeroConstructor, Transient, DuplicateTransient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 	bool                                          bRootMotionMovementEnabled;                        // 0x01A0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	bool                                          bZLocationSmoothingOnClientEnabled;                // 0x01A1(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -32172,10 +32476,10 @@ DUMPER7_ASSERTS_UMaterialBillboardComponent;
 
 // Class Engine.ModelComponent
 // 0x0040 (0x0550 - 0x0510)
-class UModelComponent final : public UPrimitiveComponent
+class UModelComponent final : public UPrimitiveComponent, public IInterface_CollisionDataProvider
 {
 public:
-	uint8                                         Pad_510[0x18];                                     // 0x0510(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_518[0x10];                                     // 0x0518(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	class UBodySetup*                             ModelBodySetup;                                    // 0x0528(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	uint8                                         Pad_530[0x20];                                     // 0x0530(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
@@ -32295,10 +32599,10 @@ DUMPER7_ASSERTS_UPoseableMeshComponent;
 
 // Class Engine.PostProcessComponent
 // 0x0780 (0x09D0 - 0x0250)
-class UPostProcessComponent final : public USceneComponent
+class UPostProcessComponent final : public USceneComponent, public IInterface_PostProcessVolume
 {
 public:
-	uint8                                         Pad_250[0x10];                                     // 0x0250(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_258[0x8];                                      // 0x0258(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FPostProcessSettings                   Settings;                                          // 0x0260(0x0760)(Edit, BlueprintVisible, Interp, NativeAccessSpecifierPublic)
 	float                                         Priority;                                          // 0x09C0(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	float                                         BlendRadius;                                       // 0x09C4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, Interp, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -32680,10 +32984,9 @@ DUMPER7_ASSERTS_USplineComponent;
 
 // Class Engine.SplineMeshComponent
 // 0x0130 (0x0740 - 0x0610)
-class USplineMeshComponent final : public UStaticMeshComponent
+class USplineMeshComponent final : public UStaticMeshComponent, public IInterface_CollisionDataProvider
 {
 public:
-	uint8                                         Pad_608[0x8];                                      // 0x0608(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FSplineMeshParams                      SplineParams;                                      // 0x0610(0x00B0)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 	struct FVector                                SplineUpDir;                                       // 0x06C0(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	float                                         SplineBoundaryMin;                                 // 0x06D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, AdvancedDisplay, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -32885,10 +33188,9 @@ DUMPER7_ASSERTS_UGarbageCollectionSettings;
 
 // Class Engine.LevelInstancePivot
 // 0x0008 (0x02B0 - 0x02A8)
-class ALevelInstancePivot final : public AActor
+class ALevelInstancePivot final : public AActor, public ILevelInstanceEditorPivotInterface
 {
 public:
-	uint8                                         Pad_2A8[0x8];                                      // 0x02A8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33583,9 +33885,12 @@ public:
 DUMPER7_ASSERTS_UDemoNetDriver;
 
 // Class Engine.DestructibleInterface
-// 0x0000 (0x0000 - 0x0000)
-class IDestructibleInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IDestructibleInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -33816,10 +34121,9 @@ DUMPER7_ASSERTS_UAssetImportData;
 
 // Class Engine.ActorElementCounterInterface
 // 0x0008 (0x0030 - 0x0028)
-class UActorElementCounterInterface final : public UObject
+class UActorElementCounterInterface final : public UObject, public ITypedElementCounterInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33839,10 +34143,9 @@ DUMPER7_ASSERTS_UActorElementCounterInterface;
 
 // Class Engine.ActorElementHierarchyInterface
 // 0x0008 (0x0030 - 0x0028)
-class UActorElementHierarchyInterface final : public UObject
+class UActorElementHierarchyInterface final : public UObject, public ITypedElementHierarchyInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33857,15 +34160,18 @@ public:
 	{
 		return GetDefaultObjImpl<UActorElementHierarchyInterface>();
 	}
+
+public:
+	void GetChildElements(const struct FScriptTypedElementHandle& InElementHandle, TArray<struct FScriptTypedElementHandle>* OutElementHandles, const bool bAllowCreate);
+	struct FScriptTypedElementHandle GetParentElement(const struct FScriptTypedElementHandle& InElementHandle, const bool bAllowCreate);
 };
 DUMPER7_ASSERTS_UActorElementHierarchyInterface;
 
 // Class Engine.ActorElementObjectInterface
 // 0x0008 (0x0030 - 0x0028)
-class UActorElementObjectInterface final : public UObject
+class UActorElementObjectInterface final : public UObject, public ITypedElementObjectInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33880,15 +34186,18 @@ public:
 	{
 		return GetDefaultObjImpl<UActorElementObjectInterface>();
 	}
+
+public:
+	class UObject* GetObject(const struct FScriptTypedElementHandle& InElementHandle);
+	class UClass* GetObjectClass(const struct FScriptTypedElementHandle& InElementHandle);
 };
 DUMPER7_ASSERTS_UActorElementObjectInterface;
 
 // Class Engine.ActorElementWorldInterface
 // 0x0008 (0x0030 - 0x0028)
-class UActorElementWorldInterface final : public UObject
+class UActorElementWorldInterface final : public UObject, public ITypedElementWorldInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33903,6 +34212,30 @@ public:
 	{
 		return GetDefaultObjImpl<UActorElementWorldInterface>();
 	}
+
+public:
+	bool CanDeleteElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanDuplicateElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanEditElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanMoveElement(const struct FScriptTypedElementHandle& InElementHandle, const ETypedElementWorldType InWorldType);
+	bool CanPromoteElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanScaleElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool DeleteElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* InWorld, class UTypedElementSelectionSet* InSelectionSet, const struct FTypedElementDeletionOptions& InDeletionOptions);
+	struct FScriptTypedElementHandle DuplicateElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* InWorld, const struct FVector& InLocationOffset);
+	bool GetBounds(const struct FScriptTypedElementHandle& InElementHandle, struct FBoxSphereBounds* OutBounds);
+	class ULevel* GetOwnerLevel(const struct FScriptTypedElementHandle& InElementHandle);
+	class UWorld* GetOwnerWorld(const struct FScriptTypedElementHandle& InElementHandle);
+	bool GetPivotOffset(const struct FScriptTypedElementHandle& InElementHandle, struct FVector* OutPivotOffset);
+	bool GetRelativeTransform(const struct FScriptTypedElementHandle& InElementHandle, struct FTransform* OutTransform);
+	bool GetWorldTransform(const struct FScriptTypedElementHandle& InElementHandle, struct FTransform* OutTransform);
+	bool IsTemplateElement(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementEnded(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementOngoing(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementStarted(const struct FScriptTypedElementHandle& InElementHandle);
+	struct FScriptTypedElementHandle PromoteElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* OverrideWorld);
+	bool SetPivotOffset(const struct FScriptTypedElementHandle& InElementHandle, const struct FVector& InPivotOffset);
+	bool SetRelativeTransform(const struct FScriptTypedElementHandle& InElementHandle, const struct FTransform& InTransform);
+	bool SetWorldTransform(const struct FScriptTypedElementHandle& InElementHandle, const struct FTransform& InTransform);
 };
 DUMPER7_ASSERTS_UActorElementWorldInterface;
 
@@ -33932,10 +34265,9 @@ DUMPER7_ASSERTS_UInheritableComponentHandler;
 
 // Class Engine.ComponentElementCounterInterface
 // 0x0008 (0x0030 - 0x0028)
-class UComponentElementCounterInterface final : public UObject
+class UComponentElementCounterInterface final : public UObject, public ITypedElementCounterInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33955,10 +34287,9 @@ DUMPER7_ASSERTS_UComponentElementCounterInterface;
 
 // Class Engine.ComponentElementHierarchyInterface
 // 0x0008 (0x0030 - 0x0028)
-class UComponentElementHierarchyInterface final : public UObject
+class UComponentElementHierarchyInterface final : public UObject, public ITypedElementHierarchyInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33973,15 +34304,18 @@ public:
 	{
 		return GetDefaultObjImpl<UComponentElementHierarchyInterface>();
 	}
+
+public:
+	void GetChildElements(const struct FScriptTypedElementHandle& InElementHandle, TArray<struct FScriptTypedElementHandle>* OutElementHandles, const bool bAllowCreate);
+	struct FScriptTypedElementHandle GetParentElement(const struct FScriptTypedElementHandle& InElementHandle, const bool bAllowCreate);
 };
 DUMPER7_ASSERTS_UComponentElementHierarchyInterface;
 
 // Class Engine.ComponentElementSelectionInterface
 // 0x0008 (0x0030 - 0x0028)
-class UComponentElementSelectionInterface final : public UObject
+class UComponentElementSelectionInterface final : public UObject, public ITypedElementSelectionInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -33996,15 +34330,23 @@ public:
 	{
 		return GetDefaultObjImpl<UComponentElementSelectionInterface>();
 	}
+
+public:
+	bool AllowSelectionModifiers(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet);
+	bool CanDeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool CanSelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool DeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	struct FScriptTypedElementHandle GetSelectionElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InCurrentSelection, const ETypedElementSelectionMethod InSelectionMethod);
+	bool IsElementSelected(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementIsSelectedOptions& InSelectionOptions);
+	bool SelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
 };
 DUMPER7_ASSERTS_UComponentElementSelectionInterface;
 
 // Class Engine.ComponentElementWorldInterface
 // 0x0008 (0x0030 - 0x0028)
-class UComponentElementWorldInterface final : public UObject
+class UComponentElementWorldInterface final : public UObject, public ITypedElementWorldInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34019,6 +34361,30 @@ public:
 	{
 		return GetDefaultObjImpl<UComponentElementWorldInterface>();
 	}
+
+public:
+	bool CanDeleteElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanDuplicateElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanEditElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanMoveElement(const struct FScriptTypedElementHandle& InElementHandle, const ETypedElementWorldType InWorldType);
+	bool CanPromoteElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanScaleElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool DeleteElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* InWorld, class UTypedElementSelectionSet* InSelectionSet, const struct FTypedElementDeletionOptions& InDeletionOptions);
+	struct FScriptTypedElementHandle DuplicateElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* InWorld, const struct FVector& InLocationOffset);
+	bool GetBounds(const struct FScriptTypedElementHandle& InElementHandle, struct FBoxSphereBounds* OutBounds);
+	class ULevel* GetOwnerLevel(const struct FScriptTypedElementHandle& InElementHandle);
+	class UWorld* GetOwnerWorld(const struct FScriptTypedElementHandle& InElementHandle);
+	bool GetPivotOffset(const struct FScriptTypedElementHandle& InElementHandle, struct FVector* OutPivotOffset);
+	bool GetRelativeTransform(const struct FScriptTypedElementHandle& InElementHandle, struct FTransform* OutTransform);
+	bool GetWorldTransform(const struct FScriptTypedElementHandle& InElementHandle, struct FTransform* OutTransform);
+	bool IsTemplateElement(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementEnded(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementOngoing(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementStarted(const struct FScriptTypedElementHandle& InElementHandle);
+	struct FScriptTypedElementHandle PromoteElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* OverrideWorld);
+	bool SetPivotOffset(const struct FScriptTypedElementHandle& InElementHandle, const struct FVector& InPivotOffset);
+	bool SetRelativeTransform(const struct FScriptTypedElementHandle& InElementHandle, const struct FTransform& InTransform);
+	bool SetWorldTransform(const struct FScriptTypedElementHandle& InElementHandle, const struct FTransform& InTransform);
 };
 DUMPER7_ASSERTS_UComponentElementWorldInterface;
 
@@ -34067,10 +34433,9 @@ DUMPER7_ASSERTS_USoundConcurrency;
 
 // Class Engine.ObjectElementAssetDataInterface
 // 0x0008 (0x0030 - 0x0028)
-class UObjectElementAssetDataInterface final : public UObject
+class UObjectElementAssetDataInterface final : public UObject, public ITypedElementAssetDataInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34085,15 +34450,18 @@ public:
 	{
 		return GetDefaultObjImpl<UObjectElementAssetDataInterface>();
 	}
+
+public:
+	TArray<struct FAssetData> GetAllReferencedAssetDatas(const struct FScriptTypedElementHandle& InElementHandle);
+	struct FAssetData GetAssetData(const struct FScriptTypedElementHandle& InElementHandle);
 };
 DUMPER7_ASSERTS_UObjectElementAssetDataInterface;
 
 // Class Engine.ObjectElementCounterInterface
 // 0x0008 (0x0030 - 0x0028)
-class UObjectElementCounterInterface final : public UObject
+class UObjectElementCounterInterface final : public UObject, public ITypedElementCounterInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34113,10 +34481,9 @@ DUMPER7_ASSERTS_UObjectElementCounterInterface;
 
 // Class Engine.ObjectElementSelectionInterface
 // 0x0008 (0x0030 - 0x0028)
-class UObjectElementSelectionInterface final : public UObject
+class UObjectElementSelectionInterface final : public UObject, public ITypedElementSelectionInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34131,15 +34498,23 @@ public:
 	{
 		return GetDefaultObjImpl<UObjectElementSelectionInterface>();
 	}
+
+public:
+	bool AllowSelectionModifiers(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet);
+	bool CanDeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool CanSelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool DeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	struct FScriptTypedElementHandle GetSelectionElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InCurrentSelection, const ETypedElementSelectionMethod InSelectionMethod);
+	bool IsElementSelected(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementIsSelectedOptions& InSelectionOptions);
+	bool SelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
 };
 DUMPER7_ASSERTS_UObjectElementSelectionInterface;
 
 // Class Engine.SMInstanceElementAssetDataInterface
 // 0x0008 (0x0030 - 0x0028)
-class USMInstanceElementAssetDataInterface final : public UObject
+class USMInstanceElementAssetDataInterface final : public UObject, public ITypedElementAssetDataInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34154,15 +34529,18 @@ public:
 	{
 		return GetDefaultObjImpl<USMInstanceElementAssetDataInterface>();
 	}
+
+public:
+	TArray<struct FAssetData> GetAllReferencedAssetDatas(const struct FScriptTypedElementHandle& InElementHandle);
+	struct FAssetData GetAssetData(const struct FScriptTypedElementHandle& InElementHandle);
 };
 DUMPER7_ASSERTS_USMInstanceElementAssetDataInterface;
 
 // Class Engine.SMInstanceElementHierarchyInterface
 // 0x0008 (0x0030 - 0x0028)
-class USMInstanceElementHierarchyInterface final : public UObject
+class USMInstanceElementHierarchyInterface final : public UObject, public ITypedElementHierarchyInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34177,6 +34555,10 @@ public:
 	{
 		return GetDefaultObjImpl<USMInstanceElementHierarchyInterface>();
 	}
+
+public:
+	void GetChildElements(const struct FScriptTypedElementHandle& InElementHandle, TArray<struct FScriptTypedElementHandle>* OutElementHandles, const bool bAllowCreate);
+	struct FScriptTypedElementHandle GetParentElement(const struct FScriptTypedElementHandle& InElementHandle, const bool bAllowCreate);
 };
 DUMPER7_ASSERTS_USMInstanceElementHierarchyInterface;
 
@@ -34211,10 +34593,9 @@ DUMPER7_ASSERTS_UKismetGuidLibrary;
 
 // Class Engine.SMInstanceElementSelectionInterface
 // 0x0008 (0x0030 - 0x0028)
-class USMInstanceElementSelectionInterface final : public UObject
+class USMInstanceElementSelectionInterface final : public UObject, public ITypedElementSelectionInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34229,15 +34610,23 @@ public:
 	{
 		return GetDefaultObjImpl<USMInstanceElementSelectionInterface>();
 	}
+
+public:
+	bool AllowSelectionModifiers(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet);
+	bool CanDeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool CanSelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	bool DeselectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
+	struct FScriptTypedElementHandle GetSelectionElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InCurrentSelection, const ETypedElementSelectionMethod InSelectionMethod);
+	bool IsElementSelected(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementIsSelectedOptions& InSelectionOptions);
+	bool SelectElement(const struct FScriptTypedElementHandle& InElementHandle, const struct FScriptTypedElementListProxy& InSelectionSet, const struct FTypedElementSelectionOptions& InSelectionOptions);
 };
 DUMPER7_ASSERTS_USMInstanceElementSelectionInterface;
 
 // Class Engine.SMInstanceElementWorldInterface
 // 0x0008 (0x0030 - 0x0028)
-class USMInstanceElementWorldInterface final : public UObject
+class USMInstanceElementWorldInterface final : public UObject, public ITypedElementWorldInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -34252,6 +34641,30 @@ public:
 	{
 		return GetDefaultObjImpl<USMInstanceElementWorldInterface>();
 	}
+
+public:
+	bool CanDeleteElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanDuplicateElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanEditElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanMoveElement(const struct FScriptTypedElementHandle& InElementHandle, const ETypedElementWorldType InWorldType);
+	bool CanPromoteElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool CanScaleElement(const struct FScriptTypedElementHandle& InElementHandle);
+	bool DeleteElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* InWorld, class UTypedElementSelectionSet* InSelectionSet, const struct FTypedElementDeletionOptions& InDeletionOptions);
+	struct FScriptTypedElementHandle DuplicateElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* InWorld, const struct FVector& InLocationOffset);
+	bool GetBounds(const struct FScriptTypedElementHandle& InElementHandle, struct FBoxSphereBounds* OutBounds);
+	class ULevel* GetOwnerLevel(const struct FScriptTypedElementHandle& InElementHandle);
+	class UWorld* GetOwnerWorld(const struct FScriptTypedElementHandle& InElementHandle);
+	bool GetPivotOffset(const struct FScriptTypedElementHandle& InElementHandle, struct FVector* OutPivotOffset);
+	bool GetRelativeTransform(const struct FScriptTypedElementHandle& InElementHandle, struct FTransform* OutTransform);
+	bool GetWorldTransform(const struct FScriptTypedElementHandle& InElementHandle, struct FTransform* OutTransform);
+	bool IsTemplateElement(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementEnded(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementOngoing(const struct FScriptTypedElementHandle& InElementHandle);
+	void NotifyMovementStarted(const struct FScriptTypedElementHandle& InElementHandle);
+	struct FScriptTypedElementHandle PromoteElement(const struct FScriptTypedElementHandle& InElementHandle, class UWorld* OverrideWorld);
+	bool SetPivotOffset(const struct FScriptTypedElementHandle& InElementHandle, const struct FVector& InPivotOffset);
+	bool SetRelativeTransform(const struct FScriptTypedElementHandle& InElementHandle, const struct FTransform& InTransform);
+	bool SetWorldTransform(const struct FScriptTypedElementHandle& InElementHandle, const struct FTransform& InTransform);
 };
 DUMPER7_ASSERTS_USMInstanceElementWorldInterface;
 
@@ -34442,10 +34855,9 @@ DUMPER7_ASSERTS_UViewportStatsSubsystem;
 
 // Class Engine.Font
 // 0x01B0 (0x01D8 - 0x0028)
-class UFont final : public UObject
+class UFont final : public UObject, public IFontProviderInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	EFontCacheType                                FontCacheType;                                     // 0x0030(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_31[0x7];                                       // 0x0031(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<struct FFontCharacter>                 Characters;                                        // 0x0038(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
@@ -34507,10 +34919,9 @@ DUMPER7_ASSERTS_UActorContainer;
 
 // Class Engine.FontFace
 // 0x0068 (0x0090 - 0x0028)
-class UFontFace final : public UObject
+class UFontFace final : public UObject, public IFontFaceInterface
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class FString                                 SourceFilename;                                    // 0x0030(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	EFontHinting                                  Hinting;                                           // 0x0040(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	EFontLoadingPolicy                            LoadingPolicy;                                     // 0x0041(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -35302,9 +35713,12 @@ public:
 DUMPER7_ASSERTS_UHLODProxyDesc;
 
 // Class Engine.ImportantToggleSettingInterface
-// 0x0000 (0x0000 - 0x0000)
-class IImportantToggleSettingInterface final
+// 0x0008 (0x0008 - 0x0000)
+class IImportantToggleSettingInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -36847,10 +37261,10 @@ DUMPER7_ASSERTS_ULevelInstanceEditorObject;
 
 // Class Engine.LevelInstanceSubsystem
 // 0x0198 (0x01C8 - 0x0030)
-class ULevelInstanceSubsystem final : public UWorldSubsystem
+class ULevelInstanceSubsystem final : public UWorldSubsystem, public IStreamingWorldSubsystemInterface
 {
 public:
-	uint8                                         Pad_30[0x198];                                     // 0x0030(0x0198)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_38[0x190];                                     // 0x0038(0x0190)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -36987,10 +37401,10 @@ DUMPER7_ASSERTS_ULightmassPrimitiveSettingsObject;
 
 // Class Engine.LightWeightInstanceManager
 // 0x00B8 (0x0360 - 0x02A8)
-class ALightWeightInstanceManager : public AActor
+class ALightWeightInstanceManager : public AActor, public IActorInstanceManagerInterface
 {
 public:
-	uint8                                         Pad_2A8[0x18];                                     // 0x02A8(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_2B0[0x10];                                     // 0x02B0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
 	TSubclassOf<class AActor>                     RepresentedClass;                                  // 0x02C0(0x0008)(Edit, Net, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	TSubclassOf<class AActor>                     AcceptedClass;                                     // 0x02C8(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	TArray<struct FTransform>                     InstanceTransforms;                                // 0x02D0(0x0010)(Edit, Net, ZeroConstructor, DisableEditOnTemplate, RepNotify, Protected, NativeAccessSpecifierProtected)
@@ -37021,10 +37435,9 @@ DUMPER7_ASSERTS_ALightWeightInstanceManager;
 
 // Class Engine.LightWeightInstanceStaticMeshManager
 // 0x0068 (0x03C8 - 0x0360)
-class ALightWeightInstanceStaticMeshManager final : public ALightWeightInstanceManager
+class ALightWeightInstanceStaticMeshManager final : public ALightWeightInstanceManager, public ISMInstanceManager
 {
 public:
-	uint8                                         Pad_360[0x8];                                      // 0x0360(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TSoftObjectPtr<class UStaticMesh>             StaticMesh;                                        // 0x0368(0x0028)(Edit, BlueprintVisible, BlueprintReadOnly, Net, DisableEditOnTemplate, RepNotify, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 	class UInstancedStaticMeshComponent*          ISMComponent;                                      // 0x0390(0x0008)(Edit, BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, AdvancedDisplay, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 	TArray<int32>                                 RenderingIndicesToDataIndices;                     // 0x0398(0x0010)(Net, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
@@ -37084,10 +37497,9 @@ DUMPER7_ASSERTS_ULocalPlayer;
 
 // Class Engine.LocationVolume
 // 0x0010 (0x02F0 - 0x02E0)
-class ALocationVolume final : public AVolume
+class ALocationVolume final : public AVolume, public IWorldPartitionActorLoaderInterface
 {
 public:
-	uint8                                         Pad_2E0[0x8];                                      // 0x02E0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FColor                                 DebugColor;                                        // 0x02E8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_2EC[0x4];                                      // 0x02EC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
@@ -38391,10 +38803,9 @@ DUMPER7_ASSERTS_UPhysicalMaterialMask;
 
 // Class Engine.PhysicsAsset
 // 0x0128 (0x0150 - 0x0028)
-class UPhysicsAsset final : public UObject
+class UPhysicsAsset final : public UObject, public IInterface_PreviewMeshProvider
 {
 public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	TArray<int32>                                 BoundsBodies;                                      // 0x0030(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
 	TArray<class USkeletalBodySetup*>             SkeletalBodySetups;                                // 0x0040(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
 	TArray<class UPhysicsConstraintTemplate*>     ConstraintSetup;                                   // 0x0050(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
@@ -38909,10 +39320,10 @@ DUMPER7_ASSERTS_APlayerState;
 
 // Class Engine.PostProcessVolume
 // 0x0780 (0x0A60 - 0x02E0)
-class APostProcessVolume final : public AVolume
+class APostProcessVolume final : public AVolume, public IInterface_PostProcessVolume
 {
 public:
-	uint8                                         Pad_2E0[0x10];                                     // 0x02E0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_2E8[0x8];                                      // 0x02E8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FPostProcessSettings                   Settings;                                          // 0x02F0(0x0760)(Edit, BlueprintVisible, Interp, NativeAccessSpecifierPublic)
 	float                                         Priority;                                          // 0x0A50(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	float                                         BlendRadius;                                       // 0x0A54(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, Interp, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
@@ -39532,10 +39943,10 @@ DUMPER7_ASSERTS_USimpleConstructionScript;
 
 // Class Engine.SkeletalMesh
 // 0x0490 (0x0568 - 0x00D8)
-class USkeletalMesh final : public USkinnedAsset
+class USkeletalMesh final : public USkinnedAsset, public IInterface_CollisionDataProvider, public IInterface_AssetUserData, public INodeMappingProviderInterface
 {
 public:
-	uint8                                         Pad_D8[0x20];                                      // 0x00D8(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_F0[0x8];                                       // 0x00F0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	class USkeleton*                              Skeleton;                                          // 0x00F8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, EditConst, NoDestructor, AssetRegistrySearchable, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 	struct FBoxSphereBounds                       ImportedBounds;                                    // 0x0100(0x0038)(ZeroConstructor, Transient, DuplicateTransient, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
 	struct FBoxSphereBounds                       ExtendedBounds;                                    // 0x0138(0x0038)(ZeroConstructor, Transient, DuplicateTransient, IsPlainOldData, NoDestructor, NativeAccessSpecifierPrivate)
@@ -39630,6 +40041,11 @@ public:
 	{
 		return GetDefaultObjImpl<USkeletalMesh>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_USkeletalMesh;
 
@@ -39756,9 +40172,12 @@ public:
 DUMPER7_ASSERTS_USlateBrushAsset;
 
 // Class Engine.SlateTextureAtlasInterface
-// 0x0000 (0x0000 - 0x0000)
-class ISlateTextureAtlasInterface final
+// 0x0008 (0x0008 - 0x0000)
+class ISlateTextureAtlasInterface
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{
@@ -40366,10 +40785,10 @@ DUMPER7_ASSERTS_ASplineMeshActor;
 
 // Class Engine.StaticMesh
 // 0x01C0 (0x0290 - 0x00D0)
-class UStaticMesh final : public UStreamableRenderAsset
+class UStaticMesh final : public UStreamableRenderAsset, public IInterface_CollisionDataProvider, public IInterface_AssetUserData, public IInterface_AsyncCompilation
 {
 public:
-	uint8                                         Pad_D0[0x20];                                      // 0x00D0(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_E8[0x8];                                       // 0x00E8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FPerQualityLevelInt                    MinQualityLevelLOD;                                // 0x00F0(0x0068)(NativeAccessSpecifierPublic)
 	struct FPerPlatformInt                        MinLOD;                                            // 0x0158(0x0004)(NoDestructor, NativeAccessSpecifierPublic)
 	int32                                         ElementToIgnoreForTexFactor;                       // 0x015C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -40449,6 +40868,11 @@ public:
 	{
 		return GetDefaultObjImpl<UStaticMesh>();
 	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
 DUMPER7_ASSERTS_UStaticMesh;
 
@@ -41365,41 +41789,12 @@ public:
 };
 DUMPER7_ASSERTS_UContentBundleManager;
 
-// Class Engine.WorldPartitionCookPackageObject
-// 0x0000 (0x0000 - 0x0000)
-class IWorldPartitionCookPackageObject final
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("WorldPartitionCookPackageObject")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"WorldPartitionCookPackageObject")
-	}
-	static class IWorldPartitionCookPackageObject* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<IWorldPartitionCookPackageObject>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_IWorldPartitionCookPackageObject;
-
 // Class Engine.WorldDataLayers
 // 0x0588 (0x0830 - 0x02A8)
-class AWorldDataLayers final : public AInfo
+class AWorldDataLayers final : public AInfo, public IDataLayerInstanceProvider
 {
 public:
-	uint8                                         Pad_2A8[0xA8];                                     // 0x02A8(0x00A8)(Fixing Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_2B0[0xA0];                                     // 0x02B0(0x00A0)(Fixing Size After Last Property [ Dumper-7 ])
 	class UExternalDataLayerInstance*             RootExternalDataLayerInstance;                     // 0x0350(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 	TSet<class UDataLayerInstance*>               DataLayerInstances;                                // 0x0358(0x0050)(UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
 	TSet<class UDataLayerInstance*>               ExternalPackageDataLayerInstances;                 // 0x03A8(0x0050)(Transient, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
@@ -41673,9 +42068,12 @@ public:
 DUMPER7_ASSERTS_UWorldPartitionDestructibleInHLODSupportLibrary;
 
 // Class Engine.WorldPartitionHLODProvider
-// 0x0000 (0x0000 - 0x0000)
-class IWorldPartitionHLODProvider final
+// 0x0008 (0x0008 - 0x0000)
+class IWorldPartitionHLODProvider
 {
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
 public:
 	static class UClass* StaticClass()
 	{

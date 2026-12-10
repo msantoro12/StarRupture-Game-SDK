@@ -68,30 +68,6 @@ public:
 };
 DUMPER7_ASSERTS_UAudioCaptureFunctionLibrary;
 
-// Class AudioCapture.AudioCaptureComponent
-// 0x00C0 (0x0980 - 0x08C0)
-class UAudioCaptureComponent final : public USynthComponent
-{
-public:
-	int32                                         JitterLatencyFrames;                               // 0x08C0(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_8C4[0xBC];                                     // 0x08C4(0x00BC)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("AudioCaptureComponent")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"AudioCaptureComponent")
-	}
-	static class UAudioCaptureComponent* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UAudioCaptureComponent>();
-	}
-};
-DUMPER7_ASSERTS_UAudioCaptureComponent;
-
 // Class AudioCapture.AudioCaptureBlueprintLibrary
 // 0x0000 (0x0028 - 0x0028)
 class UAudioCaptureBlueprintLibrary final : public UBlueprintFunctionLibrary
@@ -115,5 +91,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UAudioCaptureBlueprintLibrary;
+
+// Class AudioCapture.AudioCaptureComponent
+// 0x00C0 (0x0980 - 0x08C0)
+class UAudioCaptureComponent final : public USynthComponent
+{
+public:
+	int32                                         JitterLatencyFrames;                               // 0x08C0(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_8C4[0xBC];                                     // 0x08C4(0x00BC)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("AudioCaptureComponent")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"AudioCaptureComponent")
+	}
+	static class UAudioCaptureComponent* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UAudioCaptureComponent>();
+	}
+};
+DUMPER7_ASSERTS_UAudioCaptureComponent;
 
 SDK_NAMESPACE_END

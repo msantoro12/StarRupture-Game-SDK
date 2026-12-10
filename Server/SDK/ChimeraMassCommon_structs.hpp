@@ -47,18 +47,6 @@ public:
 };
 DUMPER7_ASSERTS_FCrMassPersistentEntityIDArray;
 
-// ScriptStruct ChimeraMassCommon.CrMassActorReplicationHelper
-// 0x0018 (0x0018 - 0x0000)
-struct alignas(0x08) FCrMassActorReplicationHelper final
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMassNetworkID                         NetID;                                             // 0x0008(0x0004)(NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TWeakObjectPtr<class AActor>                  Actor;                                             // 0x000C(0x0008)(ZeroConstructor, IsPlainOldData, RepSkip, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FCrMassActorReplicationHelper;
-
 // ScriptStruct ChimeraMassCommon.CrMassComponentReplicationHelper
 // 0x0018 (0x0018 - 0x0000)
 struct FCrMassComponentReplicationHelper final
@@ -79,6 +67,18 @@ struct SDK_ALIGN(0x01) FCrMassSavableFragment : public FMassFragment
 };
 #pragma pack(pop)
 DUMPER7_ASSERTS_FCrMassSavableFragment;
+
+// ScriptStruct ChimeraMassCommon.CrMassActorReplicationHelper
+// 0x0018 (0x0018 - 0x0000)
+struct alignas(0x08) FCrMassActorReplicationHelper final
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMassNetworkID                         NetID;                                             // 0x0008(0x0004)(NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TWeakObjectPtr<class AActor>                  Actor;                                             // 0x000C(0x0008)(ZeroConstructor, IsPlainOldData, RepSkip, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_14[0x4];                                       // 0x0014(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FCrMassActorReplicationHelper;
 
 // ScriptStruct ChimeraMassCommon.CrMassSavableTag
 // 0x0000 (0x0001 - 0x0001)

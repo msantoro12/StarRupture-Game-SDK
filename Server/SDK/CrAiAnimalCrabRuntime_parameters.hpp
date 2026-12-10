@@ -13,6 +13,7 @@
 #include "Chimera_structs.hpp"
 #include "AuWeapon_structs.hpp"
 #include "AuAbilities_structs.hpp"
+#include "MassAIPrototypeEnemyRuntime_parameters.hpp"
 
 
 SDK_NAMESPACE_START

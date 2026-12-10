@@ -26,10 +26,8 @@ SDK_NAMESPACE_START
 
 bool UBP_AnimNotifyState_SetVisibilityBasedUpdateRate_C::Received_NotifyEnd(class USkeletalMeshComponent* MeshComp_Received_NotifyEnd, class UAnimSequenceBase* Animation_Received_NotifyEnd, const struct FAnimNotifyEventReference& EventReference_Received_NotifyEnd) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_AnimNotifyState_SetVisibilityBasedUpdateRate_C", "Received_NotifyEnd");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Received_NotifyEnd", FnName));
 
 	Params::BP_AnimNotifyState_SetVisibilityBasedUpdateRate_C_Received_NotifyEnd Parms{};
 
@@ -54,10 +52,8 @@ bool UBP_AnimNotifyState_SetVisibilityBasedUpdateRate_C::Received_NotifyEnd(clas
 
 bool UBP_AnimNotifyState_SetVisibilityBasedUpdateRate_C::Received_NotifyBegin(class USkeletalMeshComponent* MeshComp_Received_NotifyBegin, class UAnimSequenceBase* Animation_Received_NotifyBegin, float TotalDuration_Received_NotifyBegin, const struct FAnimNotifyEventReference& EventReference_Received_NotifyBegin) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_AnimNotifyState_SetVisibilityBasedUpdateRate_C", "Received_NotifyBegin");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Received_NotifyBegin", FnName));
 
 	Params::BP_AnimNotifyState_SetVisibilityBasedUpdateRate_C_Received_NotifyBegin Parms{};
 

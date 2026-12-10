@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Walkway_C::PrepareForGame()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Walkway_C", "PrepareForGame");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PrepareForGame", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void ABP_Walkway_C::PrepareForGame()
 
 void ABP_Walkway_C::OnSplineReady(class USplineComponent* InSpline_OnSplineReady)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Walkway_C", "OnSplineReady");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSplineReady", FnName));
 
 	Params::BP_Walkway_C_OnSplineReady Parms{};
 
@@ -57,10 +53,8 @@ void ABP_Walkway_C::OnSplineReady(class USplineComponent* InSpline_OnSplineReady
 
 bool ABP_Walkway_C::IsRamp()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Walkway_C", "IsRamp");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsRamp", FnName));
 
 	Params::BP_Walkway_C_IsRamp Parms{};
 
@@ -77,10 +71,8 @@ bool ABP_Walkway_C::IsRamp()
 
 bool ABP_Walkway_C::IsLadder()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Walkway_C", "IsLadder");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsLadder", FnName));
 
 	Params::BP_Walkway_C_IsLadder Parms{};
 
@@ -97,10 +89,8 @@ bool ABP_Walkway_C::IsLadder()
 
 double ABP_Walkway_C::GetRampAngle()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Walkway_C", "GetRampAngle");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetRampAngle", FnName));
 
 	Params::BP_Walkway_C_GetRampAngle Parms{};
 
@@ -117,10 +107,8 @@ double ABP_Walkway_C::GetRampAngle()
 
 void ABP_Walkway_C::ExecuteUbergraph_BP_Walkway(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Walkway_C", "ExecuteUbergraph_BP_Walkway");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Walkway_C", "ExecuteUbergraph_BP_Walkway", FuncInfo);
 
 	Params::BP_Walkway_C_ExecuteUbergraph_BP_Walkway Parms{};
 
@@ -137,10 +125,8 @@ void ABP_Walkway_C::ExecuteUbergraph_BP_Walkway(int32 EntryPoint)
 
 bool ABP_Walkway_C::CanBePooled()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Walkway_C", "CanBePooled");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CanBePooled", FnName));
 
 	Params::BP_Walkway_C_CanBePooled Parms{};
 

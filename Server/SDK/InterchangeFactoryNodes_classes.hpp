@@ -10,12 +10,12 @@
 
 #include "Basic.hpp"
 
-#include "InterchangeCommon_structs.hpp"
 #include "InterchangeCore_classes.hpp"
-#include "InterchangeNodes_structs.hpp"
 #include "CinematicCamera_structs.hpp"
-#include "Engine_structs.hpp"
 #include "InterchangeFactoryNodes_structs.hpp"
+#include "Engine_structs.hpp"
+#include "InterchangeNodes_structs.hpp"
+#include "InterchangeCommon_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -57,6 +57,35 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UInterchangeActorFactoryNode;
+
+// Class InterchangeFactoryNodes.InterchangePhysicsAssetFactoryNode
+// 0x0030 (0x01F0 - 0x01C0)
+class UInterchangePhysicsAssetFactoryNode final : public UInterchangeFactoryBaseNode
+{
+public:
+	uint8                                         Pad_1C0[0x30];                                     // 0x01C0(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void InitializePhysicsAssetNode(const class FString& UniqueID, const class FString& DisplayLabel, const class FString& InAssetClass, class UInterchangeBaseNodeContainer* NodeContainer);
+	bool SetCustomSkeletalMeshUid(const class FString& AttributeValue);
+
+	bool GetCustomSkeletalMeshUid(class FString* AttributeValue) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("InterchangePhysicsAssetFactoryNode")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"InterchangePhysicsAssetFactoryNode")
+	}
+	static class UInterchangePhysicsAssetFactoryNode* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UInterchangePhysicsAssetFactoryNode>();
+	}
+};
+DUMPER7_ASSERTS_UInterchangePhysicsAssetFactoryNode;
 
 // Class InterchangeFactoryNodes.InterchangePhysicalCameraFactoryNode
 // 0x0040 (0x02A0 - 0x0260)
@@ -129,6 +158,40 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UInterchangeStandardCameraFactoryNode;
+
+// Class InterchangeFactoryNodes.InterchangeBaseLightFactoryNode
+// 0x0040 (0x02A0 - 0x0260)
+class UInterchangeBaseLightFactoryNode : public UInterchangeActorFactoryNode
+{
+public:
+	uint8                                         Pad_260[0x40];                                     // 0x0260(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	bool SetCustomIntensity(float AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomLightColor(const struct FColor& AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomTemperature(float AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomUseTemperature(bool AttributeValue, bool bAddApplyDelegate);
+
+	bool GetCustomIntensity(float* AttributeValue) const;
+	bool GetCustomLightColor(struct FColor* AttributeValue) const;
+	bool GetCustomTemperature(float* AttributeValue) const;
+	bool GetCustomUseTemperature(bool* AttributeValue) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("InterchangeBaseLightFactoryNode")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"InterchangeBaseLightFactoryNode")
+	}
+	static class UInterchangeBaseLightFactoryNode* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UInterchangeBaseLightFactoryNode>();
+	}
+};
+DUMPER7_ASSERTS_UInterchangeBaseLightFactoryNode;
 
 // Class InterchangeFactoryNodes.InterchangeDecalActorFactoryNode
 // 0x0030 (0x0290 - 0x0260)
@@ -248,6 +311,74 @@ public:
 };
 DUMPER7_ASSERTS_UInterchangeHeterogeneousVolumeActorFactoryNode;
 
+// Class InterchangeFactoryNodes.InterchangeLightFactoryNode
+// 0x0060 (0x0300 - 0x02A0)
+class UInterchangeLightFactoryNode : public UInterchangeBaseLightFactoryNode
+{
+public:
+	uint8                                         Pad_2A0[0x60];                                     // 0x02A0(0x0060)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	bool SetCustomAttenuationRadius(float AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomIESBrightnessScale(const float& AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomIESTexture(const class FString& AttributeValue);
+	bool SetCustomIntensityUnits(ELightUnits AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomRotation(const struct FRotator& AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomUseIESBrightness(const bool& AttributeValue, bool bAddApplyDelegate);
+
+	bool GetCustomAttenuationRadius(float* AttributeValue) const;
+	bool GetCustomIESBrightnessScale(float* AttributeValue) const;
+	bool GetCustomIESTexture(class FString* AttributeValue) const;
+	bool GetCustomIntensityUnits(ELightUnits* AttributeValue) const;
+	bool GetCustomRotation(struct FRotator* AttributeValue) const;
+	bool GetCustomUseIESBrightness(bool* AttributeValue) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("InterchangeLightFactoryNode")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"InterchangeLightFactoryNode")
+	}
+	static class UInterchangeLightFactoryNode* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UInterchangeLightFactoryNode>();
+	}
+};
+DUMPER7_ASSERTS_UInterchangeLightFactoryNode;
+
+// Class InterchangeFactoryNodes.InterchangePointLightFactoryNode
+// 0x0020 (0x0320 - 0x0300)
+class UInterchangePointLightFactoryNode : public UInterchangeLightFactoryNode
+{
+public:
+	uint8                                         Pad_300[0x20];                                     // 0x0300(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	bool SetCustomLightFalloffExponent(float AttributeValue, bool bAddApplyDelegate);
+	bool SetCustomUseInverseSquaredFalloff(bool AttributeValue, bool bAddApplyDelegate);
+
+	bool GetCustomLightFalloffExponent(float* AttributeValue) const;
+	bool GetCustomUseInverseSquaredFalloff(bool* AttributeValue) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("InterchangePointLightFactoryNode")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"InterchangePointLightFactoryNode")
+	}
+	static class UInterchangePointLightFactoryNode* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UInterchangePointLightFactoryNode>();
+	}
+};
+DUMPER7_ASSERTS_UInterchangePointLightFactoryNode;
+
 // Class InterchangeFactoryNodes.InterchangeLevelFactoryNode
 // 0x0060 (0x0220 - 0x01C0)
 class UInterchangeLevelFactoryNode final : public UInterchangeFactoryBaseNode
@@ -346,40 +477,6 @@ public:
 };
 DUMPER7_ASSERTS_UInterchangeLevelSequenceFactoryNode;
 
-// Class InterchangeFactoryNodes.InterchangeBaseLightFactoryNode
-// 0x0040 (0x02A0 - 0x0260)
-class UInterchangeBaseLightFactoryNode : public UInterchangeActorFactoryNode
-{
-public:
-	uint8                                         Pad_260[0x40];                                     // 0x0260(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	bool SetCustomIntensity(float AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomLightColor(const struct FColor& AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomTemperature(float AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomUseTemperature(bool AttributeValue, bool bAddApplyDelegate);
-
-	bool GetCustomIntensity(float* AttributeValue) const;
-	bool GetCustomLightColor(struct FColor* AttributeValue) const;
-	bool GetCustomTemperature(float* AttributeValue) const;
-	bool GetCustomUseTemperature(bool* AttributeValue) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("InterchangeBaseLightFactoryNode")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"InterchangeBaseLightFactoryNode")
-	}
-	static class UInterchangeBaseLightFactoryNode* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UInterchangeBaseLightFactoryNode>();
-	}
-};
-DUMPER7_ASSERTS_UInterchangeBaseLightFactoryNode;
-
 // Class InterchangeFactoryNodes.InterchangeDirectionalLightFactoryNode
 // 0x0000 (0x02A0 - 0x02A0)
 class UInterchangeDirectionalLightFactoryNode final : public UInterchangeBaseLightFactoryNode
@@ -399,44 +496,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UInterchangeDirectionalLightFactoryNode;
-
-// Class InterchangeFactoryNodes.InterchangeLightFactoryNode
-// 0x0060 (0x0300 - 0x02A0)
-class UInterchangeLightFactoryNode : public UInterchangeBaseLightFactoryNode
-{
-public:
-	uint8                                         Pad_2A0[0x60];                                     // 0x02A0(0x0060)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	bool SetCustomAttenuationRadius(float AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomIESBrightnessScale(const float& AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomIESTexture(const class FString& AttributeValue);
-	bool SetCustomIntensityUnits(ELightUnits AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomRotation(const struct FRotator& AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomUseIESBrightness(const bool& AttributeValue, bool bAddApplyDelegate);
-
-	bool GetCustomAttenuationRadius(float* AttributeValue) const;
-	bool GetCustomIESBrightnessScale(float* AttributeValue) const;
-	bool GetCustomIESTexture(class FString* AttributeValue) const;
-	bool GetCustomIntensityUnits(ELightUnits* AttributeValue) const;
-	bool GetCustomRotation(struct FRotator* AttributeValue) const;
-	bool GetCustomUseIESBrightness(bool* AttributeValue) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("InterchangeLightFactoryNode")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"InterchangeLightFactoryNode")
-	}
-	static class UInterchangeLightFactoryNode* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UInterchangeLightFactoryNode>();
-	}
-};
-DUMPER7_ASSERTS_UInterchangeLightFactoryNode;
 
 // Class InterchangeFactoryNodes.InterchangeRectLightFactoryNode
 // 0x0020 (0x0320 - 0x0300)
@@ -468,36 +527,6 @@ public:
 };
 DUMPER7_ASSERTS_UInterchangeRectLightFactoryNode;
 
-// Class InterchangeFactoryNodes.InterchangePointLightFactoryNode
-// 0x0020 (0x0320 - 0x0300)
-class UInterchangePointLightFactoryNode : public UInterchangeLightFactoryNode
-{
-public:
-	uint8                                         Pad_300[0x20];                                     // 0x0300(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	bool SetCustomLightFalloffExponent(float AttributeValue, bool bAddApplyDelegate);
-	bool SetCustomUseInverseSquaredFalloff(bool AttributeValue, bool bAddApplyDelegate);
-
-	bool GetCustomLightFalloffExponent(float* AttributeValue) const;
-	bool GetCustomUseInverseSquaredFalloff(bool* AttributeValue) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("InterchangePointLightFactoryNode")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"InterchangePointLightFactoryNode")
-	}
-	static class UInterchangePointLightFactoryNode* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UInterchangePointLightFactoryNode>();
-	}
-};
-DUMPER7_ASSERTS_UInterchangePointLightFactoryNode;
-
 // Class InterchangeFactoryNodes.InterchangeSpotLightFactoryNode
 // 0x0020 (0x0340 - 0x0320)
 class UInterchangeSpotLightFactoryNode final : public UInterchangePointLightFactoryNode
@@ -527,35 +556,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UInterchangeSpotLightFactoryNode;
-
-// Class InterchangeFactoryNodes.InterchangePhysicsAssetFactoryNode
-// 0x0030 (0x01F0 - 0x01C0)
-class UInterchangePhysicsAssetFactoryNode final : public UInterchangeFactoryBaseNode
-{
-public:
-	uint8                                         Pad_1C0[0x30];                                     // 0x01C0(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void InitializePhysicsAssetNode(const class FString& UniqueID, const class FString& DisplayLabel, const class FString& InAssetClass, class UInterchangeBaseNodeContainer* NodeContainer);
-	bool SetCustomSkeletalMeshUid(const class FString& AttributeValue);
-
-	bool GetCustomSkeletalMeshUid(class FString* AttributeValue) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("InterchangePhysicsAssetFactoryNode")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"InterchangePhysicsAssetFactoryNode")
-	}
-	static class UInterchangePhysicsAssetFactoryNode* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UInterchangePhysicsAssetFactoryNode>();
-	}
-};
-DUMPER7_ASSERTS_UInterchangePhysicsAssetFactoryNode;
 
 // Class InterchangeFactoryNodes.InterchangeSceneVariantSetsFactoryNode
 // 0x0020 (0x01E0 - 0x01C0)

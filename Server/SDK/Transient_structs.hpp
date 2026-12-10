@@ -10,24 +10,15 @@
 
 #include "Basic.hpp"
 
-#include "AnimationCore_structs.hpp"
 #include "ControlRig_structs.hpp"
-#include "CoreUObject_structs.hpp"
 #include "RigVM_structs.hpp"
+#include "AnimationCore_structs.hpp"
+#include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
 #include "PBIK_structs.hpp"
 
 
 SDK_NAMESPACE_START
-
-// PropertyBag Transient.PropertyBag_151752c693c41f4f
-// 0x0008 (0x0008 - 0x0000)
-struct FPropertyBag_151752c693c41f4f final
-{
-public:
-	double                                        EntityRadius;                                      // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-};
-DUMPER7_ASSERTS_FPropertyBag_151752c693c41f4f;
 
 // PropertyBag Transient.PropertyBag_0
 // 0x0000 (0x0000 - 0x0000)
@@ -36,18 +27,27 @@ struct FPropertyBag_0 final
 };
 DUMPER7_ASSERTS_FPropertyBag_0;
 
-// PropertyBag Transient.PropertyBag_6ab6c965e4edd56e
-// 0x0018 (0x0018 - 0x0000)
-struct FPropertyBag_6ab6c965e4edd56e final
+// PropertyBag Transient.PropertyBag_4efda16512feadf0
+// 0x0010 (0x0010 - 0x0000)
+struct FPropertyBag_4efda16512feadf0 final
 {
 public:
-	struct FVector                                TraceHeightOffset;                                 // 0x0000(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TArray<class UClass*>                         Actors;                                            // 0x0000(0x0010)(Edit)
 };
-DUMPER7_ASSERTS_FPropertyBag_6ab6c965e4edd56e;
+DUMPER7_ASSERTS_FPropertyBag_4efda16512feadf0;
 
-// PropertyBag Transient.PropertyBag_e515531dbf783578
+// PropertyBag Transient.PropertyBag_941bc21aa329191
+// 0x0008 (0x0008 - 0x0000)
+struct FPropertyBag_941bc21aa329191 final
+{
+public:
+	double                                        EntityRadius;                                      // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+};
+DUMPER7_ASSERTS_FPropertyBag_941bc21aa329191;
+
+// PropertyBag Transient.PropertyBag_573c30efa4d0ecc8
 // 0x0610 (0x0610 - 0x0000)
-struct FPropertyBag_e515531dbf783578 final
+struct FPropertyBag_573c30efa4d0ecc8 final
 {
 public:
 	struct FRigElementKey                         RigVMModel___Set_Transform_Item__Const;            // 0x0000(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
@@ -101,36 +101,38 @@ public:
 	TArray<struct FConstraintParent>              RigVMModel___ParentConstraint_Parents__Const;      // 0x0268(0x0010)(Edit)
 	double                                        RigVMModel___ProcessFootTrace_SphereRadius__Const; // 0x0278(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FVector                                ProcessFootTrace___ProcessFootTrace_Add_B__Const;  // 0x0280(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FLinearColor                           ProcessFootTrace___ProcessFootTrace_If_True__Const; // 0x0298(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FLinearColor                           ProcessFootTrace___ProcessFootTrace_If_False__Const; // 0x02A8(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         ProcessFootTrace___ProcessFootTrace_RigVMFunction_DebugLineNoSpace_Thickness__Const; // 0x02B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         ProcessFootTrace___ProcessFootTrace_RigVMFunction_DebugTransformMutableNoSpace_Scale__Const; // 0x02BC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         ProcessFootTrace___ProcessFootTrace_SpringInterp_Strength__Const; // 0x02C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         ProcessFootTrace___ProcessFootTrace_Scale_Factor__Const; // 0x02C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector                                ProcessPelvisTrace___ProcessPelvisTrace_Subtract_B__Const; // 0x02C8(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         ProcessPelvisTrace___ProcessPelvisTrace_SpringInterp_Strength__Const; // 0x02E0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	bool                                          ProcessPelvisTrace___ProcessPelvisTrace_SpringInterp_bUseCurrentInput__Const; // 0x02E4(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_2E5[0x3];                                      // 0x02E5(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         RigVMModel___SpringInterp_Strength__Const;         // 0x02E8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         RigVMModel___SpringInterp_Force__Const;            // 0x02EC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         RigVMModel___SpringInterp_TargetVelocityAmount__Const; // 0x02F0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FRigElementKey                         RigVMModel___Set_Transform_3_Item__Const;          // 0x02F4(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
-	ERigVMTransformSpace                          RigVMModel___Set_Transform_3_Space__Const;         // 0x0300(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_301[0x3];                                      // 0x0301(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         RigVMModel___If_1_1_True__Const;                   // 0x0304(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         RigVMModel___AlphaInterp_1_Scale__Const;           // 0x0308(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FInputRange                            RigVMModel___AlphaInterp_1_InRange__Const;         // 0x030C(0x0008)(Edit, NoDestructor)
-	float                                         RigVMModel___AlphaInterp_1_InterpSpeedIncreasing__Const; // 0x0314(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         RigVMModel___MathFloatRemap_SourceMaximum__Const;  // 0x0318(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         RigVMModel___MathFloatRemap_TargetMaximum__Const;  // 0x031C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         RigVMModel___Set_Transform_3_Weight__Const;        // 0x0320(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FRigElementKey                         RigVMModel___OffsetTransformForItem_Item__Const;   // 0x0324(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
-	double                                        RigVMModel___Add_1_B__Const;                       // 0x0330(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	double                                        RigVMModel___Add_4_B__Const;                       // 0x0338(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	double                                        RigVMModel___Add_2_B__Const;                       // 0x0340(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FRigUnit_AimItem_Target                ProcessFootOffset_0___ProcessFootOffset_AimBoneMath_Secondary__Const; // 0x0348(0x0048)(Edit, NoDestructor)
-	struct FVector                                RigVMModel___Multiply_1_B__Const;                  // 0x0390(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	uint8                                         Pad_3A8[0x8];                                      // 0x03A8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	ETraceTypeQuery                               ProcessFootTrace___ProcessFootTrace_SphereTraceByTraceChannel_TraceChannel__Const; // 0x0298(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_299[0x3];                                      // 0x0299(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLinearColor                           ProcessFootTrace___ProcessFootTrace_If_True__Const; // 0x029C(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FLinearColor                           ProcessFootTrace___ProcessFootTrace_If_False__Const; // 0x02AC(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ProcessFootTrace___ProcessFootTrace_RigVMFunction_DebugLineNoSpace_Thickness__Const; // 0x02BC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ProcessFootTrace___ProcessFootTrace_RigVMFunction_DebugTransformMutableNoSpace_Scale__Const; // 0x02C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ProcessFootTrace___ProcessFootTrace_SpringInterp_Strength__Const; // 0x02C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ProcessFootTrace___ProcessFootTrace_Scale_Factor__Const; // 0x02C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_2CC[0x4];                                      // 0x02CC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector                                ProcessPelvisTrace___ProcessPelvisTrace_Subtract_B__Const; // 0x02D0(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ProcessPelvisTrace___ProcessPelvisTrace_SpringInterp_Strength__Const; // 0x02E8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	bool                                          ProcessPelvisTrace___ProcessPelvisTrace_SpringInterp_bUseCurrentInput__Const; // 0x02EC(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_2ED[0x3];                                      // 0x02ED(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         RigVMModel___SpringInterp_Strength__Const;         // 0x02F0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         RigVMModel___SpringInterp_Force__Const;            // 0x02F4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         RigVMModel___SpringInterp_TargetVelocityAmount__Const; // 0x02F8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FRigElementKey                         RigVMModel___Set_Transform_3_Item__Const;          // 0x02FC(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
+	ERigVMTransformSpace                          RigVMModel___Set_Transform_3_Space__Const;         // 0x0308(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	uint8                                         Pad_309[0x3];                                      // 0x0309(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         RigVMModel___If_1_1_True__Const;                   // 0x030C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         RigVMModel___AlphaInterp_1_Scale__Const;           // 0x0310(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FInputRange                            RigVMModel___AlphaInterp_1_InRange__Const;         // 0x0314(0x0008)(Edit, NoDestructor)
+	float                                         RigVMModel___AlphaInterp_1_InterpSpeedIncreasing__Const; // 0x031C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         RigVMModel___MathFloatRemap_SourceMaximum__Const;  // 0x0320(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         RigVMModel___MathFloatRemap_TargetMaximum__Const;  // 0x0324(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         RigVMModel___Set_Transform_3_Weight__Const;        // 0x0328(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FRigElementKey                         RigVMModel___OffsetTransformForItem_Item__Const;   // 0x032C(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
+	double                                        RigVMModel___Add_1_B__Const;                       // 0x0338(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	double                                        RigVMModel___Add_4_B__Const;                       // 0x0340(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	double                                        RigVMModel___Add_2_B__Const;                       // 0x0348(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FRigUnit_AimItem_Target                ProcessFootOffset_0___ProcessFootOffset_AimBoneMath_Secondary__Const; // 0x0350(0x0048)(Edit, NoDestructor)
+	struct FVector                                RigVMModel___Multiply_1_B__Const;                  // 0x0398(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FRigUnit_AimBone_DebugSettings         RigVMModel___AimBoneMath_DebugSettings__Const;     // 0x03B0(0x0070)(Edit, NoDestructor)
 	struct FRigVMDebugDrawSettings                RigVMModel___DebugTransformMutableItemSpace_2_DebugDrawSettings__Const; // 0x0420(0x0008)(Edit, NoDestructor)
 	ERigUnitDebugTransformMode                    RigVMModel___DebugTransformMutableItemSpace_2_Mode__Const; // 0x0428(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
@@ -160,11 +162,20 @@ public:
 	class FName                                   RigVMModel___SetControlOffset_2_Control__Const;    // 0x05F0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FRigElementKey                         RigVMModel___GetTransform_10_Item__Const;          // 0x05F8(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
 };
-DUMPER7_ASSERTS_FPropertyBag_e515531dbf783578;
+DUMPER7_ASSERTS_FPropertyBag_573c30efa4d0ecc8;
 
-// PropertyBag Transient.PropertyBag_113042d41bce8970
+// PropertyBag Transient.PropertyBag_808643a6ee82284f
+// 0x0018 (0x0018 - 0x0000)
+struct FPropertyBag_808643a6ee82284f final
+{
+public:
+	struct FVector                                TraceHeightOffset;                                 // 0x0000(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+};
+DUMPER7_ASSERTS_FPropertyBag_808643a6ee82284f;
+
+// PropertyBag Transient.PropertyBag_deb542e02e61dfdd
 // 0x2F80 (0x2F80 - 0x0000)
-struct FPropertyBag_113042d41bce8970 final
+struct FPropertyBag_deb542e02e61dfdd final
 {
 public:
 	struct FTransform                             RigVMModel___GetTransform_2_Transform;             // 0x0000(0x0060)(Edit, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
@@ -304,11 +315,11 @@ public:
 	struct FVector                                ProcessFootTrace___ProcessFootTrace_Subtract_Result; // 0x0E38(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FLinearColor                           ProcessFootTrace___ProcessFootTrace_If_Result;     // 0x0E50(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FRigVMInstructionSetExecuteState       ProcessFootTracete_2685736755;                     // 0x0E60(0x0050)(Edit)
-	float                                         ProcessFootTrace___ProcessFootTrace_SphereTraceByObjectTypes_Radius; // 0x0EB0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ProcessFootTrace___ProcessFootTrace_SphereTraceByTraceChannel_Radius; // 0x0EB0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	uint8                                         Pad_EB4[0x4];                                      // 0x0EB4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector                                ProcessFootTrace___ProcessFootTrace_SphereTraceByObjectTypes_HitLocation; // 0x0EB8(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector                                ProcessFootTrace___ProcessFootTrace_SphereTraceByObjectTypes_HitNormal; // 0x0ED0(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	TArray<struct FRigUnit_SphereTrace_WorkData>  ProcessFootTrace___ProcessFootTrace_SphereTraceByObjectTypes_WorkData; // 0x0EE8(0x0010)(Edit)
+	struct FVector                                ProcessFootTrace___ProcessFootTrace_SphereTraceByTraceChannel_HitLocation; // 0x0EB8(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector                                ProcessFootTrace___ProcessFootTrace_SphereTraceByTraceChannel_HitNormal; // 0x0ED0(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TArray<struct FRigUnit_SphereTrace_WorkData>  ProcessFootTrace___ProcessFootTrace_SphereTraceByTraceChannel_WorkData; // 0x0EE8(0x0010)(Edit)
 	struct FVector                                ProcessFootTrace___ProcessFootTrace_If_1_Result;   // 0x0EF8(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	bool                                          ProcessFootTrace___ProcessFootTrace_If_1_Condition; // 0x0F10(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	uint8                                         Pad_F11[0xF];                                      // 0x0F11(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
@@ -338,11 +349,11 @@ public:
 	struct FVector                                ProcessFootTrace_1___ProcessFootTrace_Subtract_Result; // 0x1208(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FLinearColor                           ProcessFootTrace_1___ProcessFootTrace_If_Result;   // 0x1220(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FRigVMInstructionSetExecuteState       ProcessFootTrace_1te_2685736755;                   // 0x1230(0x0050)(Edit)
-	float                                         ProcessFootTrace_1___ProcessFootTrace_SphereTraceByObjectTypes_Radius; // 0x1280(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ProcessFootTrace_1___ProcessFootTrace_SphereTraceByTraceChannel_Radius; // 0x1280(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	uint8                                         Pad_1284[0x4];                                     // 0x1284(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector                                ProcessFootTrace_1___ProcessFootTrace_SphereTraceByObjectTypes_HitLocation; // 0x1288(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector                                ProcessFootTrace_1___ProcessFootTrace_SphereTraceByObjectTypes_HitNormal; // 0x12A0(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	TArray<struct FRigUnit_SphereTrace_WorkData>  ProcessFootTrace_1___ProcessFootTrace_SphereTraceByObjectTypes_WorkData; // 0x12B8(0x0010)(Edit)
+	struct FVector                                ProcessFootTrace_1___ProcessFootTrace_SphereTraceByTraceChannel_HitLocation; // 0x1288(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector                                ProcessFootTrace_1___ProcessFootTrace_SphereTraceByTraceChannel_HitNormal; // 0x12A0(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TArray<struct FRigUnit_SphereTrace_WorkData>  ProcessFootTrace_1___ProcessFootTrace_SphereTraceByTraceChannel_WorkData; // 0x12B8(0x0010)(Edit)
 	struct FVector                                ProcessFootTrace_1___ProcessFootTrace_If_1_Result; // 0x12C8(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	bool                                          ProcessFootTrace_1___ProcessFootTrace_If_1_Condition; // 0x12E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	uint8                                         Pad_12E1[0xF];                                     // 0x12E1(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
@@ -597,49 +608,11 @@ public:
 	TArray<struct FCachedRigElement>              RigVMModel___GetTransform_10_CachedIndex;          // 0x2F60(0x0010)(Edit)
 	TArray<struct FCachedRigElement>              RigVMModel___SetControlOffset_2_CachedControlIndex; // 0x2F70(0x0010)(Edit)
 };
-DUMPER7_ASSERTS_FPropertyBag_113042d41bce8970;
+DUMPER7_ASSERTS_FPropertyBag_deb542e02e61dfdd;
 
-// PropertyBag Transient.PropertyBag_3208acb8091e308
-// 0x0040 (0x0040 - 0x0000)
-struct FPropertyBag_3208acb8091e308 final
-{
-public:
-	double                                        InRangeMinDensityValue;                            // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	double                                        InRangeMaxDensityValue;                            // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector                                InRangeMinScaleValue;                              // 0x0010(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector                                InRangeMaxScaleValue;                              // 0x0028(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-};
-DUMPER7_ASSERTS_FPropertyBag_3208acb8091e308;
-
-// ScriptStruct Transient.ChaosDestructionEvent_SWC
-// 0x0044 (0x0044 - 0x0000)
-struct FChaosDestructionEvent_SWC final
-{
-public:
-	struct FVector3f                              Position;                                          // 0x0000(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector3f                              Normal;                                            // 0x000C(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector3f                              Velocity;                                          // 0x0018(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector3f                              AngularVelocity;                                   // 0x0024(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	float                                         ExtentMin;                                         // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ExtentMax;                                         // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ParticleID;                                        // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Time;                                              // 0x003C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Type;                                              // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FChaosDestructionEvent_SWC;
-
-// PropertyBag Transient.PropertyBag_59f2143185d4135a
-// 0x0010 (0x0010 - 0x0000)
-struct FPropertyBag_59f2143185d4135a final
-{
-public:
-	TArray<class UClass*>                         Actors;                                            // 0x0000(0x0010)(Edit)
-};
-DUMPER7_ASSERTS_FPropertyBag_59f2143185d4135a;
-
-// PropertyBag Transient.PropertyBag_569fa03bc4d3358d
+// PropertyBag Transient.PropertyBag_2cae61c9fc23cc58
 // 0x02E0 (0x02E0 - 0x0000)
-struct FPropertyBag_569fa03bc4d3358d final
+struct FPropertyBag_2cae61c9fc23cc58 final
 {
 public:
 	struct FRigElementKey                         RigVMModel___ParentConstraint_3_Child__Const;      // 0x0000(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
@@ -693,11 +666,40 @@ public:
 	struct FPBIKSolverSettings                    RigVMModel___PBIK_Settings__Const;                 // 0x0298(0x0040)(Edit, NoDestructor)
 	struct FPBIKDebug                             RigVMModel___PBIK_Debug__Const;                    // 0x02D8(0x0008)(Edit, NoDestructor)
 };
-DUMPER7_ASSERTS_FPropertyBag_569fa03bc4d3358d;
+DUMPER7_ASSERTS_FPropertyBag_2cae61c9fc23cc58;
 
-// PropertyBag Transient.PropertyBag_d1a1a8ae954f883
+// ScriptStruct Transient.ChaosDestructionEvent_SWC
+// 0x0044 (0x0044 - 0x0000)
+struct FChaosDestructionEvent_SWC final
+{
+public:
+	struct FVector3f                              Position;                                          // 0x0000(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector3f                              Normal;                                            // 0x000C(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector3f                              Velocity;                                          // 0x0018(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector3f                              AngularVelocity;                                   // 0x0024(0x000C)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         ExtentMin;                                         // 0x0030(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ExtentMax;                                         // 0x0034(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ParticleID;                                        // 0x0038(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Time;                                              // 0x003C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Type;                                              // 0x0040(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FChaosDestructionEvent_SWC;
+
+// PropertyBag Transient.PropertyBag_2d3c61639a1d8452
+// 0x0040 (0x0040 - 0x0000)
+struct FPropertyBag_2d3c61639a1d8452 final
+{
+public:
+	double                                        InRangeMinDensityValue;                            // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	double                                        InRangeMaxDensityValue;                            // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector                                InRangeMinScaleValue;                              // 0x0010(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector                                InRangeMaxScaleValue;                              // 0x0028(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+};
+DUMPER7_ASSERTS_FPropertyBag_2d3c61639a1d8452;
+
+// PropertyBag Transient.PropertyBag_7b0f0ec3739861c3
 // 0x0880 (0x0880 - 0x0000)
-struct FPropertyBag_d1a1a8ae954f883 final
+struct FPropertyBag_7b0f0ec3739861c3 final
 {
 public:
 	TArray<struct FCachedRigElement>              RigVMModel___ParentConstraint_3_ChildCache;        // 0x0000(0x0010)(Edit)
@@ -796,6 +798,6 @@ public:
 	TArray<struct FPBIKWorkData>                  RigVMModel___PBIK_WorkData;                        // 0x0868(0x0010)(Edit)
 	class FName                                   RigVMModel___RigVMFunction_ControlFlowBranch_1_BlockToRun; // 0x0878(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
-DUMPER7_ASSERTS_FPropertyBag_d1a1a8ae954f883;
+DUMPER7_ASSERTS_FPropertyBag_7b0f0ec3739861c3;
 
 SDK_NAMESPACE_END

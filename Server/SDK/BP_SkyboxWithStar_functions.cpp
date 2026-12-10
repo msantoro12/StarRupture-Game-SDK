@@ -16,43 +16,13 @@
 
 SDK_NAMESPACE_START
 
-// Function BP_SkyboxWithStar.BP_SkyboxWithStar_C.UpdateSunPosition
-// (Public, BlueprintCallable, BlueprintEvent)
-
-void ABP_SkyboxWithStar_C::UpdateSunPosition()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_SkyboxWithStar_C", "UpdateSunPosition");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function BP_SkyboxWithStar.BP_SkyboxWithStar_C.UpdateCosmoBreach
-// (Public, BlueprintCallable, BlueprintEvent)
-
-void ABP_SkyboxWithStar_C::UpdateCosmoBreach()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_SkyboxWithStar_C", "UpdateCosmoBreach");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
 // Function BP_SkyboxWithStar.BP_SkyboxWithStar_C.ReceiveBeginPlay
 // (Event, Protected, BlueprintEvent)
 
 void ABP_SkyboxWithStar_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_SkyboxWithStar_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -65,14 +35,48 @@ void ABP_SkyboxWithStar_C::ReceiveBeginPlay()
 
 void ABP_SkyboxWithStar_C::ExecuteUbergraph_BP_SkyboxWithStar(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_SkyboxWithStar_C", "ExecuteUbergraph_BP_SkyboxWithStar");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_SkyboxWithStar_C", "ExecuteUbergraph_BP_SkyboxWithStar", FuncInfo);
 
 	Params::BP_SkyboxWithStar_C_ExecuteUbergraph_BP_SkyboxWithStar Parms{};
 
 	Parms.EntryPoint = EntryPoint;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_SkyboxWithStar.BP_SkyboxWithStar_C.ChangeSpaceStationVariant
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   InputPin                                               (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_SkyboxWithStar_C::ChangeSpaceStationVariant(int32 InputPin)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ChangeSpaceStationVariant", FnName));
+
+	Params::BP_SkyboxWithStar_C_ChangeSpaceStationVariant Parms{};
+
+	Parms.InputPin = InputPin;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_SkyboxWithStar.BP_SkyboxWithStar_C.ChangeComsoBreachVariant
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// int32                                   Index_0                                                (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_SkyboxWithStar_C::ChangeComsoBreachVariant(int32 Index_0)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ChangeComsoBreachVariant", FnName));
+
+	Params::BP_SkyboxWithStar_C_ChangeComsoBreachVariant Parms{};
+
+	Parms.Index_0 = Index_0;
 
 	UObject::ProcessEvent(Func, &Parms);
 }

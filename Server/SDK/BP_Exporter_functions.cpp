@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Exporter_C::UserConstructionScript()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exporter_C", "UserConstructionScript");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UserConstructionScript", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void ABP_Exporter_C::UserConstructionScript()
 
 void ABP_Exporter_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exporter_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -49,10 +45,8 @@ void ABP_Exporter_C::ReceiveBeginPlay()
 
 void ABP_Exporter_C::OnItemCraftingComplete()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exporter_C", "OnItemCraftingComplete");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnItemCraftingComplete", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -65,10 +59,8 @@ void ABP_Exporter_C::OnItemCraftingComplete()
 
 void ABP_Exporter_C::OnCorporationChanged(class FName NewCorporation_OnCorporationChanged)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exporter_C", "OnCorporationChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnCorporationChanged", FnName));
 
 	Params::BP_Exporter_C_OnCorporationChanged Parms{};
 
@@ -85,10 +77,8 @@ void ABP_Exporter_C::OnCorporationChanged(class FName NewCorporation_OnCorporati
 
 void ABP_Exporter_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildingStateChanged)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exporter_C", "OnBuildingStateChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnBuildingStateChanged", FnName));
 
 	Params::BP_Exporter_C_OnBuildingStateChanged Parms{};
 
@@ -105,10 +95,8 @@ void ABP_Exporter_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildingS
 
 void ABP_Exporter_C::ExecuteUbergraph_BP_Exporter(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exporter_C", "ExecuteUbergraph_BP_Exporter");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Exporter_C", "ExecuteUbergraph_BP_Exporter", FuncInfo);
 
 	Params::BP_Exporter_C_ExecuteUbergraph_BP_Exporter Parms{};
 
@@ -123,10 +111,8 @@ void ABP_Exporter_C::ExecuteUbergraph_BP_Exporter(int32 EntryPoint)
 
 void ABP_Exporter_C::Attach_meshes()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exporter_C", "Attach_meshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Attach_meshes", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }

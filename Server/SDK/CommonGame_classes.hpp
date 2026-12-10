@@ -16,9 +16,9 @@
 #include "CommonGame_structs.hpp"
 #include "InputCore_structs.hpp"
 #include "CommonUser_structs.hpp"
+#include "SlateCore_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "SlateCore_structs.hpp"
 #include "CommonUI_classes.hpp"
 #include "GameplayTags_structs.hpp"
 

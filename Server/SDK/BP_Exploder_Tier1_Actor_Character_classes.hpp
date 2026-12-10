@@ -37,6 +37,9 @@ public:
 	void StartExplosionTimer();
 	void StartActivationTimer();
 	void ReceiveTick(float DeltaSeconds_ReceiveTick);
+	void OnProjectileLoaded(class FName SocketName, class AActor* Projectile);
+	void OnProjectileLaunched(class FName SocketName);
+	void OnProjectileDestroyed(class FName SocketName);
 	void OnPrepareForPooling();
 	void OnPrepareForGame();
 	void OnExitActorPool();

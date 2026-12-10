@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_ResearchLab_C::SetupSkeletalMesh()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ResearchLab_C", "SetupSkeletalMesh");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupSkeletalMesh", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void ABP_ResearchLab_C::SetupSkeletalMesh()
 
 void ABP_ResearchLab_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildingStateChanged)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ResearchLab_C", "OnBuildingStateChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnBuildingStateChanged", FnName));
 
 	Params::BP_ResearchLab_C_OnBuildingStateChanged Parms{};
 
@@ -59,10 +55,8 @@ void ABP_ResearchLab_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildi
 
 void ABP_ResearchLab_C::Get_Meshes(class USceneComponent* Static, class USceneComponent* Animated, TArray<class UMeshComponent*>* NewParam)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ResearchLab_C", "Get Meshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Get Meshes", FnName));
 
 	Params::BP_ResearchLab_C_Get_Meshes Parms{};
 
@@ -83,10 +77,8 @@ void ABP_ResearchLab_C::Get_Meshes(class USceneComponent* Static, class USceneCo
 
 void ABP_ResearchLab_C::ExecuteUbergraph_BP_ResearchLab(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ResearchLab_C", "ExecuteUbergraph_BP_ResearchLab");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_ResearchLab_C", "ExecuteUbergraph_BP_ResearchLab", FuncInfo);
 
 	Params::BP_ResearchLab_C_ExecuteUbergraph_BP_ResearchLab Parms{};
 

@@ -34,6 +34,7 @@ public:
 	void SetTitleFieldSize(int32 Size);
 	void SetTitle(const class FText& InTitle);
 	void SetTextStyle(bool isHighlight);
+	void SetNoTransformPolicy();
 	void SetLinesEnabled(bool Enabled);
 	void SetColors(const struct FLinearColor& Highlight, const struct FLinearColor& Default);
 

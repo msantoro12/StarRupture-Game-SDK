@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "DeveloperSettings_classes.hpp"
-#include "CinematicCamera_structs.hpp"
 #include "CameraCalibrationCore_structs.hpp"
+#include "CinematicCamera_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "ProceduralMeshComponent_classes.hpp"
@@ -87,6 +87,26 @@ public:
 };
 DUMPER7_ASSERTS_UAnamorphicLensDistortionModelHandler;
 
+// Class CameraCalibrationCore.CameraLensDistortionAlgo
+// 0x0000 (0x0028 - 0x0028)
+class UCameraLensDistortionAlgo final : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CameraLensDistortionAlgo")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CameraLensDistortionAlgo")
+	}
+	static class UCameraLensDistortionAlgo* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCameraLensDistortionAlgo>();
+	}
+};
+DUMPER7_ASSERTS_UCameraLensDistortionAlgo;
+
 // Class CameraCalibrationCore.LensModel
 // 0x0000 (0x0028 - 0x0028)
 class ULensModel : public UObject
@@ -106,6 +126,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_ULensModel;
+
+// Class CameraCalibrationCore.CameraImageCenterAlgo
+// 0x0008 (0x0030 - 0x0028)
+class UCameraImageCenterAlgo final : public UObject
+{
+public:
+	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CameraImageCenterAlgo")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CameraImageCenterAlgo")
+	}
+	static class UCameraImageCenterAlgo* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCameraImageCenterAlgo>();
+	}
+};
+DUMPER7_ASSERTS_UCameraImageCenterAlgo;
 
 // Class CameraCalibrationCore.AnamorphicLensModel
 // 0x0000 (0x0028 - 0x0028)
@@ -317,49 +360,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCameraCalibrationSubsystem;
-
-// Class CameraCalibrationCore.CameraImageCenterAlgo
-// 0x0008 (0x0030 - 0x0028)
-class UCameraImageCenterAlgo final : public UObject
-{
-public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CameraImageCenterAlgo")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CameraImageCenterAlgo")
-	}
-	static class UCameraImageCenterAlgo* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCameraImageCenterAlgo>();
-	}
-};
-DUMPER7_ASSERTS_UCameraImageCenterAlgo;
-
-// Class CameraCalibrationCore.CameraLensDistortionAlgo
-// 0x0000 (0x0028 - 0x0028)
-class UCameraLensDistortionAlgo final : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CameraLensDistortionAlgo")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CameraLensDistortionAlgo")
-	}
-	static class UCameraLensDistortionAlgo* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCameraLensDistortionAlgo>();
-	}
-};
-DUMPER7_ASSERTS_UCameraLensDistortionAlgo;
 
 // Class CameraCalibrationCore.CameraNodalOffsetAlgo
 // 0x0000 (0x0028 - 0x0028)

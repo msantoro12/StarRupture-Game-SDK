@@ -25,10 +25,8 @@ SDK_NAMESPACE_START
 
 void UCreatePoints_C::ExecuteWithContext(struct FPCGContext& InContext_ExecuteWithContext, const struct FPCGDataCollection& Input_ExecuteWithContext, struct FPCGDataCollection* Output_ExecuteWithContext)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CreatePoints_C", "ExecuteWithContext");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ExecuteWithContext", FnName));
 
 	Params::CreatePoints_C_ExecuteWithContext Parms{};
 
@@ -51,10 +49,8 @@ void UCreatePoints_C::ExecuteWithContext(struct FPCGContext& InContext_ExecuteWi
 
 class FName UCreatePoints_C::NodeTitleOverride() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CreatePoints_C", "NodeTitleOverride");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"NodeTitleOverride", FnName));
 
 	Params::CreatePoints_C_NodeTitleOverride Parms{};
 
@@ -71,10 +67,8 @@ class FName UCreatePoints_C::NodeTitleOverride() const
 
 struct FLinearColor UCreatePoints_C::NodeColorOverride() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CreatePoints_C", "NodeColorOverride");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"NodeColorOverride", FnName));
 
 	Params::CreatePoints_C_NodeColorOverride Parms{};
 
@@ -97,10 +91,8 @@ struct FLinearColor UCreatePoints_C::NodeColorOverride() const
 
 bool UCreatePoints_C::IterationLoopBody(const struct FPCGContext& InContext_IterationLoopBody, int64 Iteration_IterationLoopBody, const class UPCGSpatialData* InA_IterationLoopBody, const class UPCGSpatialData* InB_IterationLoopBody, struct FPCGPoint* OutPoint_IterationLoopBody, class UPCGMetadata* OutMetadata_IterationLoopBody) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CreatePoints_C", "IterationLoopBody");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IterationLoopBody", FnName));
 
 	Params::CreatePoints_C_IterationLoopBody Parms{};
 
@@ -126,10 +118,8 @@ bool UCreatePoints_C::IterationLoopBody(const struct FPCGContext& InContext_Iter
 
 bool UCreatePoints_C::IsCacheableOverride() const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CreatePoints_C", "IsCacheableOverride");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsCacheableOverride", FnName));
 
 	Params::CreatePoints_C_IsCacheableOverride Parms{};
 

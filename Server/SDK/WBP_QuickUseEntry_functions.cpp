@@ -23,10 +23,8 @@ SDK_NAMESPACE_START
 
 void UWBP_QuickUseEntry_C::OnDataRefresh(int32 Index_OnDataRefresh)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_QuickUseEntry_C", "OnDataRefresh");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnDataRefresh", FnName));
 
 	Params::WBP_QuickUseEntry_C_OnDataRefresh Parms{};
 
@@ -43,10 +41,8 @@ void UWBP_QuickUseEntry_C::OnDataRefresh(int32 Index_OnDataRefresh)
 
 void UWBP_QuickUseEntry_C::ExecuteUbergraph_WBP_QuickUseEntry(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_QuickUseEntry_C", "ExecuteUbergraph_WBP_QuickUseEntry");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "WBP_QuickUseEntry_C", "ExecuteUbergraph_WBP_QuickUseEntry", FuncInfo);
 
 	Params::WBP_QuickUseEntry_C_ExecuteUbergraph_WBP_QuickUseEntry Parms{};
 

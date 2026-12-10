@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Assembler_C::SetupSkeletalMesh()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Assembler_C", "SetupSkeletalMesh");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupSkeletalMesh", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void ABP_Assembler_C::SetupSkeletalMesh()
 
 void ABP_Assembler_C::OnItemCraftingComplete()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Assembler_C", "OnItemCraftingComplete");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnItemCraftingComplete", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -51,10 +47,8 @@ void ABP_Assembler_C::OnItemCraftingComplete()
 
 void ABP_Assembler_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildingStateChanged)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Assembler_C", "OnBuildingStateChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnBuildingStateChanged", FnName));
 
 	Params::BP_Assembler_C_OnBuildingStateChanged Parms{};
 
@@ -71,10 +65,8 @@ void ABP_Assembler_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuilding
 
 void ABP_Assembler_C::ExecuteUbergraph_BP_Assembler(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Assembler_C", "ExecuteUbergraph_BP_Assembler");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Assembler_C", "ExecuteUbergraph_BP_Assembler", FuncInfo);
 
 	Params::BP_Assembler_C_ExecuteUbergraph_BP_Assembler Parms{};
 
@@ -93,10 +85,8 @@ void ABP_Assembler_C::ExecuteUbergraph_BP_Assembler(int32 EntryPoint)
 
 void ABP_Assembler_C::Get_Meshes(class USceneComponent* Static, class USceneComponent* Animated, TArray<class UMeshComponent*>* NewParam) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Assembler_C", "Get Meshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Get Meshes", FnName));
 
 	Params::BP_Assembler_C_Get_Meshes Parms{};
 

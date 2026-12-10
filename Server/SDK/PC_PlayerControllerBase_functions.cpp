@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void APC_PlayerControllerBase_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PC_PlayerControllerBase_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void APC_PlayerControllerBase_C::ReceiveBeginPlay()
 
 void APC_PlayerControllerBase_C::OnServerExecuteConsoleCommand()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PC_PlayerControllerBase_C", "OnServerExecuteConsoleCommand");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnServerExecuteConsoleCommand", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -49,10 +45,8 @@ void APC_PlayerControllerBase_C::OnServerExecuteConsoleCommand()
 
 void APC_PlayerControllerBase_C::K2_ShowProfessionMenu()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PC_PlayerControllerBase_C", "K2_ShowProfessionMenu");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"K2_ShowProfessionMenu", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -66,10 +60,8 @@ void APC_PlayerControllerBase_C::K2_ShowProfessionMenu()
 
 void APC_PlayerControllerBase_C::InpActEvt_K_K2Node_InputDebugKeyEvent_0(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PC_PlayerControllerBase_C", "InpActEvt_K_K2Node_InputDebugKeyEvent_0");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_K_K2Node_InputDebugKeyEvent_0", FnName));
 
 	Params::PC_PlayerControllerBase_C_InpActEvt_K_K2Node_InputDebugKeyEvent_0 Parms{};
 
@@ -87,10 +79,8 @@ void APC_PlayerControllerBase_C::InpActEvt_K_K2Node_InputDebugKeyEvent_0(const s
 
 void APC_PlayerControllerBase_C::ExecuteUbergraph_PC_PlayerControllerBase(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PC_PlayerControllerBase_C", "ExecuteUbergraph_PC_PlayerControllerBase");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "PC_PlayerControllerBase_C", "ExecuteUbergraph_PC_PlayerControllerBase", FuncInfo);
 
 	Params::PC_PlayerControllerBase_C_ExecuteUbergraph_PC_PlayerControllerBase Parms{};
 
@@ -107,10 +97,8 @@ void APC_PlayerControllerBase_C::ExecuteUbergraph_PC_PlayerControllerBase(int32 
 
 void APC_PlayerControllerBase_C::cheat_Teleport2player(int32 PlayerId)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PC_PlayerControllerBase_C", "cheat_Teleport2player");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"cheat_Teleport2player", FnName));
 
 	Params::PC_PlayerControllerBase_C_cheat_Teleport2player Parms{};
 
@@ -128,10 +116,8 @@ void APC_PlayerControllerBase_C::cheat_Teleport2player(int32 PlayerId)
 
 bool APC_PlayerControllerBase_C::CanInputKeyBePassedFromUIOnlyMode(const struct FKey& Key_CanInputKeyBePassedFromUIOnlyMode)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("PC_PlayerControllerBase_C", "CanInputKeyBePassedFromUIOnlyMode");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CanInputKeyBePassedFromUIOnlyMode", FnName));
 
 	Params::PC_PlayerControllerBase_C_CanInputKeyBePassedFromUIOnlyMode Parms{};
 

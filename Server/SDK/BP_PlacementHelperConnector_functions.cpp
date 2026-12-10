@@ -25,10 +25,8 @@ SDK_NAMESPACE_START
 
 void ABP_PlacementHelperConnector_C::SetSplineSegment(class USplineMeshComponent* SplineMeshComponent, int32 FirstPointIndex, int32 SecondPointIndex)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "SetSplineSegment");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSplineSegment", FnName));
 
 	Params::BP_PlacementHelperConnector_C_SetSplineSegment Parms{};
 
@@ -47,10 +45,8 @@ void ABP_PlacementHelperConnector_C::SetSplineSegment(class USplineMeshComponent
 
 void ABP_PlacementHelperConnector_C::SetMeshColor(const struct FLinearColor& Color_SetMeshColor)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "SetMeshColor");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetMeshColor", FnName));
 
 	Params::BP_PlacementHelperConnector_C_SetMeshColor Parms{};
 
@@ -67,10 +63,8 @@ void ABP_PlacementHelperConnector_C::SetMeshColor(const struct FLinearColor& Col
 
 void ABP_PlacementHelperConnector_C::RemoveSteps(int32 Amount)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "RemoveSteps");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RemoveSteps", FnName));
 
 	Params::BP_PlacementHelperConnector_C_RemoveSteps Parms{};
 
@@ -87,10 +81,8 @@ void ABP_PlacementHelperConnector_C::RemoveSteps(int32 Amount)
 
 void ABP_PlacementHelperConnector_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "ReceiveTick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveTick", FnName));
 
 	Params::BP_PlacementHelperConnector_C_ReceiveTick Parms{};
 
@@ -107,10 +99,8 @@ void ABP_PlacementHelperConnector_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 
 void ABP_PlacementHelperConnector_C::OnSplinePointRemoved(int32 PointIndex_OnSplinePointRemoved)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "OnSplinePointRemoved");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSplinePointRemoved", FnName));
 
 	Params::BP_PlacementHelperConnector_C_OnSplinePointRemoved Parms{};
 
@@ -127,10 +117,8 @@ void ABP_PlacementHelperConnector_C::OnSplinePointRemoved(int32 PointIndex_OnSpl
 
 void ABP_PlacementHelperConnector_C::OnSplinePointAdded(int32 PointIndex_OnSplinePointAdded)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "OnSplinePointAdded");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSplinePointAdded", FnName));
 
 	Params::BP_PlacementHelperConnector_C_OnSplinePointAdded Parms{};
 
@@ -147,10 +135,8 @@ void ABP_PlacementHelperConnector_C::OnSplinePointAdded(int32 PointIndex_OnSplin
 
 bool ABP_PlacementHelperConnector_C::IsRamp()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "IsRamp");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsRamp", FnName));
 
 	Params::BP_PlacementHelperConnector_C_IsRamp Parms{};
 
@@ -167,10 +153,8 @@ bool ABP_PlacementHelperConnector_C::IsRamp()
 
 bool ABP_PlacementHelperConnector_C::IsLadder()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "IsLadder");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsLadder", FnName));
 
 	Params::BP_PlacementHelperConnector_C_IsLadder Parms{};
 
@@ -187,10 +171,8 @@ bool ABP_PlacementHelperConnector_C::IsLadder()
 
 double ABP_PlacementHelperConnector_C::GetRampAngle()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "GetRampAngle");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetRampAngle", FnName));
 
 	Params::BP_PlacementHelperConnector_C_GetRampAngle Parms{};
 
@@ -207,10 +189,8 @@ double ABP_PlacementHelperConnector_C::GetRampAngle()
 
 void ABP_PlacementHelperConnector_C::ExecuteUbergraph_BP_PlacementHelperConnector(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperConnector_C", "ExecuteUbergraph_BP_PlacementHelperConnector");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_PlacementHelperConnector_C", "ExecuteUbergraph_BP_PlacementHelperConnector", FuncInfo);
 
 	Params::BP_PlacementHelperConnector_C_ExecuteUbergraph_BP_PlacementHelperConnector Parms{};
 

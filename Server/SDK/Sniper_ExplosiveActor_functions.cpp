@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ASniper_ExplosiveActor_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("Sniper_ExplosiveActor_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void ASniper_ExplosiveActor_C::ReceiveBeginPlay()
 
 void ASniper_ExplosiveActor_C::Multicast_Explode()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("Sniper_ExplosiveActor_C", "Multicast_Explode");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Multicast_Explode", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -52,10 +48,8 @@ void ASniper_ExplosiveActor_C::Multicast_Explode()
 
 void ASniper_ExplosiveActor_C::IsMultiDamageActor(class AActor* Actor, bool* NewParam)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("Sniper_ExplosiveActor_C", "IsMultiDamageActor");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsMultiDamageActor", FnName));
 
 	Params::Sniper_ExplosiveActor_C_IsMultiDamageActor Parms{};
 
@@ -73,10 +67,8 @@ void ASniper_ExplosiveActor_C::IsMultiDamageActor(class AActor* Actor, bool* New
 
 void ASniper_ExplosiveActor_C::Explosion_logic_on_server_and_standalone()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("Sniper_ExplosiveActor_C", "Explosion logic on server and standalone");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Explosion logic on server and standalone", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -89,10 +81,8 @@ void ASniper_ExplosiveActor_C::Explosion_logic_on_server_and_standalone()
 
 void ASniper_ExplosiveActor_C::ExecuteUbergraph_Sniper_ExplosiveActor(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("Sniper_ExplosiveActor_C", "ExecuteUbergraph_Sniper_ExplosiveActor");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "Sniper_ExplosiveActor_C", "ExecuteUbergraph_Sniper_ExplosiveActor", FuncInfo);
 
 	Params::Sniper_ExplosiveActor_C_ExecuteUbergraph_Sniper_ExplosiveActor Parms{};
 
@@ -110,10 +100,8 @@ void ASniper_ExplosiveActor_C::ExecuteUbergraph_Sniper_ExplosiveActor(int32 Entr
 
 void ASniper_ExplosiveActor_C::CheckOcclusion(const struct FVector& TraceEnd, bool* IsOccluded)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("Sniper_ExplosiveActor_C", "CheckOcclusion");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CheckOcclusion", FnName));
 
 	Params::Sniper_ExplosiveActor_C_CheckOcclusion Parms{};
 

@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Modular_BasePlatformStability_C::UserConstructionScript()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatformStability_C", "UserConstructionScript");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UserConstructionScript", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void ABP_Modular_BasePlatformStability_C::UserConstructionScript()
 
 void ABP_Modular_BasePlatformStability_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatformStability_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -51,10 +47,8 @@ void ABP_Modular_BasePlatformStability_C::ReceiveBeginPlay()
 
 void ABP_Modular_BasePlatformStability_C::ExecuteUbergraph_BP_Modular_BasePlatformStability(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatformStability_C", "ExecuteUbergraph_BP_Modular_BasePlatformStability");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Modular_BasePlatformStability_C", "ExecuteUbergraph_BP_Modular_BasePlatformStability", FuncInfo);
 
 	Params::BP_Modular_BasePlatformStability_C_ExecuteUbergraph_BP_Modular_BasePlatformStability Parms{};
 
@@ -72,10 +66,8 @@ void ABP_Modular_BasePlatformStability_C::ExecuteUbergraph_BP_Modular_BasePlatfo
 
 void ABP_Modular_BasePlatformStability_C::GetBuildingMeshes(class UMeshComponent** MainBody, TArray<class UMeshComponent*>* AdditionalMeshes) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatformStability_C", "GetBuildingMeshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetBuildingMeshes", FnName));
 
 	Params::BP_Modular_BasePlatformStability_C_GetBuildingMeshes Parms{};
 

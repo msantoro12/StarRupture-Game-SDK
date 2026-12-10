@@ -48,7 +48,7 @@ public:
 	void ReceiveBeginPlay();
 	void OnExitActorPool();
 	void OnEnterActorPool();
-	void OnCystDestroyed(class AExploderT3CystActor* Cyst);
+	void OnCystDestroyed(class AExploderT3CystActor* Cyst, bool KilledManually);
 	void HideCysts();
 	void GetNiagaraEyeSystem(class UNiagaraComponent** NewParam_GetNiagaraEyeSystem);
 	void GetExcludedLocations(bool DigIn, TArray<struct FVector>* Result);

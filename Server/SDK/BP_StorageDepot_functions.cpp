@@ -24,10 +24,8 @@ SDK_NAMESPACE_START
 
 void ABP_StorageDepot_C::UpdateItemCount(int32 Count_UpdateItemCount, int32 MaxCount_UpdateItemCount)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "UpdateItemCount");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateItemCount", FnName));
 
 	Params::BP_StorageDepot_C_UpdateItemCount Parms{};
 
@@ -45,10 +43,8 @@ void ABP_StorageDepot_C::UpdateItemCount(int32 Count_UpdateItemCount, int32 MaxC
 
 void ABP_StorageDepot_C::UpdateFilter(const class UAuItemDataBase* ItemFilter_UpdateFilter)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "UpdateFilter");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateFilter", FnName));
 
 	Params::BP_StorageDepot_C_UpdateFilter Parms{};
 
@@ -63,10 +59,8 @@ void ABP_StorageDepot_C::UpdateFilter(const class UAuItemDataBase* ItemFilter_Up
 
 void ABP_StorageDepot_C::Timeline_shelves__UpdateFunc()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "Timeline_shelves__UpdateFunc");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Timeline_shelves__UpdateFunc", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -77,10 +71,8 @@ void ABP_StorageDepot_C::Timeline_shelves__UpdateFunc()
 
 void ABP_StorageDepot_C::Timeline_shelves__FinishedFunc()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "Timeline_shelves__FinishedFunc");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Timeline_shelves__FinishedFunc", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -91,10 +83,8 @@ void ABP_StorageDepot_C::Timeline_shelves__FinishedFunc()
 
 void ABP_StorageDepot_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -107,10 +97,8 @@ void ABP_StorageDepot_C::ReceiveBeginPlay()
 
 void ABP_StorageDepot_C::PostPlayBuildingEffect(bool bWasBuildingEffectPlayed_PostPlayBuildingEffect)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "PostPlayBuildingEffect");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PostPlayBuildingEffect", FnName));
 
 	Params::BP_StorageDepot_C_PostPlayBuildingEffect Parms{};
 
@@ -127,10 +115,8 @@ void ABP_StorageDepot_C::PostPlayBuildingEffect(bool bWasBuildingEffectPlayed_Po
 
 void ABP_StorageDepot_C::GetMaterialInstance(class UMaterialInstanceDynamic** MaterialInstance)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "GetMaterialInstance");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetMaterialInstance", FnName));
 
 	Params::BP_StorageDepot_C_GetMaterialInstance Parms{};
 
@@ -148,10 +134,8 @@ void ABP_StorageDepot_C::GetMaterialInstance(class UMaterialInstanceDynamic** Ma
 
 void ABP_StorageDepot_C::ExecuteUbergraph_BP_StorageDepot(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_StorageDepot_C", "ExecuteUbergraph_BP_StorageDepot");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_StorageDepot_C", "ExecuteUbergraph_BP_StorageDepot", FuncInfo);
 
 	Params::BP_StorageDepot_C_ExecuteUbergraph_BP_StorageDepot Parms{};
 

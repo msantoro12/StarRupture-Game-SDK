@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Modular_Ladder_C::UpdateCharactersHights()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "UpdateCharactersHights");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateCharactersHights", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void ABP_Modular_Ladder_C::UpdateCharactersHights()
 
 void ABP_Modular_Ladder_C::TryTriggerFootstep(class ACrCharacterPlayerBase* Character)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "TryTriggerFootstep");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TryTriggerFootstep", FnName));
 
 	Params::BP_Modular_Ladder_C_TryTriggerFootstep Parms{};
 
@@ -57,10 +53,8 @@ void ABP_Modular_Ladder_C::TryTriggerFootstep(class ACrCharacterPlayerBase* Char
 
 void ABP_Modular_Ladder_C::RemoveCharacterFromLadder(const class ACrCharacterPlayerBase*& Character)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "RemoveCharacterFromLadder");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RemoveCharacterFromLadder", FnName));
 
 	Params::BP_Modular_Ladder_C_RemoveCharacterFromLadder Parms{};
 
@@ -77,10 +71,8 @@ void ABP_Modular_Ladder_C::RemoveCharacterFromLadder(const class ACrCharacterPla
 
 void ABP_Modular_Ladder_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "ReceiveTick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveTick", FnName));
 
 	Params::BP_Modular_Ladder_C_ReceiveTick Parms{};
 
@@ -97,10 +89,8 @@ void ABP_Modular_Ladder_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 
 void ABP_Modular_Ladder_C::ReceiveEndPlay(EEndPlayReason EndPlayReason_ReceiveEndPlay)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "ReceiveEndPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveEndPlay", FnName));
 
 	Params::BP_Modular_Ladder_C_ReceiveEndPlay Parms{};
 
@@ -115,10 +105,8 @@ void ABP_Modular_Ladder_C::ReceiveEndPlay(EEndPlayReason EndPlayReason_ReceiveEn
 
 void ABP_Modular_Ladder_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -131,10 +119,8 @@ void ABP_Modular_Ladder_C::ReceiveBeginPlay()
 
 void ABP_Modular_Ladder_C::ExecuteUbergraph_BP_Modular_Ladder(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "ExecuteUbergraph_BP_Modular_Ladder");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Modular_Ladder_C", "ExecuteUbergraph_BP_Modular_Ladder", FuncInfo);
 
 	Params::BP_Modular_Ladder_C_ExecuteUbergraph_BP_Modular_Ladder Parms{};
 
@@ -154,10 +140,8 @@ void ABP_Modular_Ladder_C::ExecuteUbergraph_BP_Modular_Ladder(int32 EntryPoint)
 
 void ABP_Modular_Ladder_C::BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_3_ComponentEndOverlapSignature__DelegateSignature(class UPrimitiveComponent* OverlappedComponent, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_3_ComponentEndOverlapSignature__DelegateSignature");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_3_ComponentEndOverlapSignature__DelegateSignature", FnName));
 
 	Params::BP_Modular_Ladder_C_BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_3_ComponentEndOverlapSignature__DelegateSignature Parms{};
 
@@ -182,10 +166,8 @@ void ABP_Modular_Ladder_C::BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBound
 
 void ABP_Modular_Ladder_C::BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature(class UPrimitiveComponent* OverlappedComponent, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const struct FHitResult& SweepResult)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature", FnName));
 
 	Params::BP_Modular_Ladder_C_BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature Parms{};
 
@@ -207,10 +189,8 @@ void ABP_Modular_Ladder_C::BndEvt__BP_Ladder_LadderTrigger_K2Node_ComponentBound
 
 void ABP_Modular_Ladder_C::AddCharacterToLadder(const class ACrCharacterPlayerBase*& NewCharacter)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_Ladder_C", "AddCharacterToLadder");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"AddCharacterToLadder", FnName));
 
 	Params::BP_Modular_Ladder_C_AddCharacterToLadder Parms{};
 

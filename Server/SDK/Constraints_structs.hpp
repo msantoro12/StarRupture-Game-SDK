@@ -34,6 +34,16 @@ struct FMovieSceneConstraintChannel final : public FMovieSceneBoolChannel
 };
 DUMPER7_ASSERTS_FMovieSceneConstraintChannel;
 
+// ScriptStruct Constraints.ConstraintAndActiveChannel
+// 0x0128 (0x0128 - 0x0000)
+struct FConstraintAndActiveChannel final
+{
+public:
+	struct FMovieSceneConstraintChannel           ActiveChannel;                                     // 0x0000(0x0120)(NativeAccessSpecifierPublic)
+	class UTickableConstraint*                    ConstraintCopyToSpawn;                             // 0x0120(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+};
+DUMPER7_ASSERTS_FConstraintAndActiveChannel;
+
 // ScriptStruct Constraints.ConstraintsInWorld
 // 0x0028 (0x0028 - 0x0000)
 struct FConstraintsInWorld final
@@ -44,16 +54,6 @@ public:
 	uint8                                         Pad_18[0x10];                                      // 0x0018(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FConstraintsInWorld;
-
-// ScriptStruct Constraints.ConstraintAndActiveChannel
-// 0x0128 (0x0128 - 0x0000)
-struct FConstraintAndActiveChannel final
-{
-public:
-	struct FMovieSceneConstraintChannel           ActiveChannel;                                     // 0x0000(0x0120)(NativeAccessSpecifierPublic)
-	class UTickableConstraint*                    ConstraintCopyToSpawn;                             // 0x0120(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-};
-DUMPER7_ASSERTS_FConstraintAndActiveChannel;
 
 // ScriptStruct Constraints.ConstraintTickFunction
 // 0x0018 (0x0040 - 0x0028)

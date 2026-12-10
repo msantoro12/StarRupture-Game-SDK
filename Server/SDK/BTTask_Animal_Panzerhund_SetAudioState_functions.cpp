@@ -16,26 +16,6 @@
 
 SDK_NAMESPACE_START
 
-// Function BTTask_Animal_Panzerhund_SetAudioState.BTTask_Animal_Panzerhund_SetAudioState_C.ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState
-// (Final, UbergraphFunction)
-// Parameters:
-// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void UBTTask_Animal_Panzerhund_SetAudioState_C::ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState(int32 EntryPoint)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTTask_Animal_Panzerhund_SetAudioState_C", "ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState");
-
-	Params::BTTask_Animal_Panzerhund_SetAudioState_C_ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState Parms{};
-
-	Parms.EntryPoint = EntryPoint;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function BTTask_Animal_Panzerhund_SetAudioState.BTTask_Animal_Panzerhund_SetAudioState_C.ReceiveExecuteAI
 // (Event, Protected, BlueprintEvent)
 // Parameters:
@@ -44,15 +24,31 @@ void UBTTask_Animal_Panzerhund_SetAudioState_C::ExecuteUbergraph_BTTask_Animal_P
 
 void UBTTask_Animal_Panzerhund_SetAudioState_C::ReceiveExecuteAI(class AAIController* OwnerController_ReceiveExecuteAI, class APawn* ControlledPawn_ReceiveExecuteAI)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTTask_Animal_Panzerhund_SetAudioState_C", "ReceiveExecuteAI");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveExecuteAI", FnName));
 
 	Params::BTTask_Animal_Panzerhund_SetAudioState_C_ReceiveExecuteAI Parms{};
 
 	Parms.OwnerController_ReceiveExecuteAI = OwnerController_ReceiveExecuteAI;
 	Parms.ControlledPawn_ReceiveExecuteAI = ControlledPawn_ReceiveExecuteAI;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BTTask_Animal_Panzerhund_SetAudioState.BTTask_Animal_Panzerhund_SetAudioState_C.ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState
+// (Final, UbergraphFunction)
+// Parameters:
+// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UBTTask_Animal_Panzerhund_SetAudioState_C::ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState(int32 EntryPoint)
+{
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BTTask_Animal_Panzerhund_SetAudioState_C", "ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState", FuncInfo);
+
+	Params::BTTask_Animal_Panzerhund_SetAudioState_C_ExecuteUbergraph_BTTask_Animal_Panzerhund_SetAudioState Parms{};
+
+	Parms.EntryPoint = EntryPoint;
 
 	UObject::ProcessEvent(Func, &Parms);
 }

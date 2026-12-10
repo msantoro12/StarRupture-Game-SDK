@@ -15,13 +15,16 @@
 #include "FieldNotification_structs.hpp"
 #include "ImageCore_structs.hpp"
 #include "InputCore_structs.hpp"
+#include "Chaos_structs.hpp"
 #include "PhysicsCore_structs.hpp"
 #include "AudioExtensions_structs.hpp"
-#include "Chaos_structs.hpp"
-#include "NetCore_structs.hpp"
+#include "AudioExtensions_parameters.hpp"
 #include "UniversalObjectLocator_structs.hpp"
 #include "RenderCore_structs.hpp"
 #include "TypedElementFramework_structs.hpp"
+#include "TypedElementRuntime_structs.hpp"
+#include "TypedElementRuntime_parameters.hpp"
+#include "NetCore_structs.hpp"
 #include "SlateCore_structs.hpp"
 #include "Slate_structs.hpp"
 
@@ -1800,6 +1803,38 @@ public:
 	uint8                                         Pad_41[0x7];                                       // 0x0041(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_AnimNotify_Received_Notify;
+
+// Function Engine.Interface_AssetUserData.AddAssetUserDataOfClass
+// 0x0010 (0x0010 - 0x0000)
+struct Interface_AssetUserData_AddAssetUserDataOfClass final
+{
+public:
+	TSubclassOf<class UAssetUserData>             InUserDataClass;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_Interface_AssetUserData_AddAssetUserDataOfClass;
+
+// Function Engine.Interface_AssetUserData.GetAssetUserDataOfClass
+// 0x0010 (0x0010 - 0x0000)
+struct Interface_AssetUserData_GetAssetUserDataOfClass final
+{
+public:
+	TSubclassOf<class UAssetUserData>             InUserDataClass;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UAssetUserData*                         ReturnValue;                                       // 0x0008(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_Interface_AssetUserData_GetAssetUserDataOfClass;
+
+// Function Engine.Interface_AssetUserData.HasAssetUserDataOfClass
+// 0x0010 (0x0010 - 0x0000)
+struct Interface_AssetUserData_HasAssetUserDataOfClass final
+{
+public:
+	TSubclassOf<class UAssetUserData>             InUserDataClass;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_Interface_AssetUserData_HasAssetUserDataOfClass;
 
 // Function Engine.ActorComponent.Activate
 // 0x0001 (0x0001 - 0x0000)
@@ -7990,6 +8025,26 @@ public:
 };
 DUMPER7_ASSERTS_HealthSnapshotBlueprintLibrary_LogPerformanceSnapshot;
 
+// Function TypedElementRuntime.TypedElementAssetDataInterface.GetAllReferencedAssetDatas
+// 0x0018 (0x0018 - 0x0000)
+struct TypedElementAssetDataInterface_GetAllReferencedAssetDatas final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TArray<struct FAssetData>                     ReturnValue;                                       // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TypedElementAssetDataInterface_GetAllReferencedAssetDatas;
+
+// Function TypedElementRuntime.TypedElementAssetDataInterface.GetAssetData
+// 0x0070 (0x0070 - 0x0000)
+struct TypedElementAssetDataInterface_GetAssetData final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FAssetData                             ReturnValue;                                       // 0x0008(0x0068)(Parm, OutParm, ReturnParm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TypedElementAssetDataInterface_GetAssetData;
+
 // Function Engine.StaticMeshActor.SetMobility
 // 0x0001 (0x0001 - 0x0000)
 struct StaticMeshActor_SetMobility final
@@ -7998,6 +8053,26 @@ public:
 	EComponentMobility                            InMobility;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_StaticMeshActor_SetMobility;
+
+// Function TypedElementRuntime.TypedElementObjectInterface.GetObject
+// 0x0010 (0x0010 - 0x0000)
+struct TypedElementObjectInterface_GetObject final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class UObject*                                ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TypedElementObjectInterface_GetObject;
+
+// Function TypedElementRuntime.TypedElementObjectInterface.GetObjectClass
+// 0x0010 (0x0010 - 0x0000)
+struct TypedElementObjectInterface_GetObjectClass final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class UClass*                                 ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TypedElementObjectInterface_GetObjectClass;
 
 // Function Engine.TypedElementWorldInterface.CanDeleteElement
 // 0x0010 (0x0010 - 0x0000)
@@ -9527,6 +9602,31 @@ public:
 };
 DUMPER7_ASSERTS_TimecodeProvider_GetTimecode;
 
+// Function TypedElementRuntime.TypedElementPrimitiveCustomDataInterface.SetCustomData
+// 0x0020 (0x0020 - 0x0000)
+struct TypedElementPrimitiveCustomDataInterface_SetCustomData final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TArray<float>                                 CustomDataFloats;                                  // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+	bool                                          bMarkRenderStateDirty;                             // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementPrimitiveCustomDataInterface_SetCustomData;
+
+// Function TypedElementRuntime.TypedElementPrimitiveCustomDataInterface.SetCustomDataValue
+// 0x0018 (0x0018 - 0x0000)
+struct TypedElementPrimitiveCustomDataInterface_SetCustomDataValue final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	int32                                         CustomDataIndex;                                   // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         CustomDataValue;                                   // 0x000C(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bMarkRenderStateDirty;                             // 0x0010(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x7];                                       // 0x0011(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementPrimitiveCustomDataInterface_SetCustomDataValue;
+
 // Function Engine.SoundBase.IsAttenuationSettingsEditable
 // 0x0001 (0x0001 - 0x0000)
 struct SoundBase_IsAttenuationSettingsEditable final
@@ -9652,6 +9752,44 @@ public:
 	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CameraActor_GetAutoActivatePlayerIndex;
+
+// Function Engine.LevelInstanceInterface.SetWorldAsset
+// 0x0030 (0x0030 - 0x0000)
+struct LevelInstanceInterface_SetWorldAsset final
+{
+public:
+	TSoftObjectPtr<class UWorld>                  WorldAsset;                                        // 0x0000(0x0028)(Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_LevelInstanceInterface_SetWorldAsset;
+
+// Function Engine.LevelInstanceInterface.GetLoadedLevel
+// 0x0008 (0x0008 - 0x0000)
+struct LevelInstanceInterface_GetLoadedLevel final
+{
+public:
+	class ULevel*                                 ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_LevelInstanceInterface_GetLoadedLevel;
+
+// Function Engine.LevelInstanceInterface.GetWorldAsset
+// 0x0028 (0x0028 - 0x0000)
+struct LevelInstanceInterface_GetWorldAsset final
+{
+public:
+	TSoftObjectPtr<class UWorld>                  ReturnValue;                                       // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_LevelInstanceInterface_GetWorldAsset;
+
+// Function Engine.LevelInstanceInterface.IsLoaded
+// 0x0001 (0x0001 - 0x0000)
+struct LevelInstanceInterface_IsLoaded final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_LevelInstanceInterface_IsLoaded;
 
 // Function Engine.TwitterIntegrationBase.AuthorizeAccounts
 // 0x0001 (0x0001 - 0x0000)
@@ -10608,6 +10746,94 @@ public:
 };
 DUMPER7_ASSERTS_AnimationAttributeIdentifierExtensions_IsValid;
 
+// Function TypedElementRuntime.TypedElementSelectionInterface.AllowSelectionModifiers
+// 0x0020 (0x0020 - 0x0000)
+struct TypedElementSelectionInterface_AllowSelectionModifiers final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FScriptTypedElementListProxy           InSelectionSet;                                    // 0x0008(0x0010)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementSelectionInterface_AllowSelectionModifiers;
+
+// Function TypedElementRuntime.TypedElementSelectionInterface.CanDeselectElement
+// 0x0020 (0x0020 - 0x0000)
+struct TypedElementSelectionInterface_CanDeselectElement final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FTypedElementSelectionOptions          InSelectionOptions;                                // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementSelectionInterface_CanDeselectElement;
+
+// Function TypedElementRuntime.TypedElementSelectionInterface.CanSelectElement
+// 0x0020 (0x0020 - 0x0000)
+struct TypedElementSelectionInterface_CanSelectElement final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FTypedElementSelectionOptions          InSelectionOptions;                                // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0018(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementSelectionInterface_CanSelectElement;
+
+// Function TypedElementRuntime.TypedElementSelectionInterface.DeselectElement
+// 0x0030 (0x0030 - 0x0000)
+struct TypedElementSelectionInterface_DeselectElement final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FScriptTypedElementListProxy           InSelectionSet;                                    // 0x0008(0x0010)(Parm, NativeAccessSpecifierPublic)
+	struct FTypedElementSelectionOptions          InSelectionOptions;                                // 0x0018(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementSelectionInterface_DeselectElement;
+
+// Function TypedElementRuntime.TypedElementSelectionInterface.GetSelectionElement
+// 0x0028 (0x0028 - 0x0000)
+struct TypedElementSelectionInterface_GetSelectionElement final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FScriptTypedElementListProxy           InCurrentSelection;                                // 0x0008(0x0010)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	ETypedElementSelectionMethod                  InSelectionMethod;                                 // 0x0018(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FScriptTypedElementHandle              ReturnValue;                                       // 0x0020(0x0008)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TypedElementSelectionInterface_GetSelectionElement;
+
+// Function TypedElementRuntime.TypedElementSelectionInterface.IsElementSelected
+// 0x0028 (0x0028 - 0x0000)
+struct TypedElementSelectionInterface_IsElementSelected final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FScriptTypedElementListProxy           InSelectionSet;                                    // 0x0008(0x0010)(ConstParm, Parm, NativeAccessSpecifierPublic)
+	struct FTypedElementIsSelectedOptions         InSelectionOptions;                                // 0x0018(0x000C)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0024(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementSelectionInterface_IsElementSelected;
+
+// Function TypedElementRuntime.TypedElementSelectionInterface.SelectElement
+// 0x0030 (0x0030 - 0x0000)
+struct TypedElementSelectionInterface_SelectElement final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FScriptTypedElementListProxy           InSelectionSet;                                    // 0x0008(0x0010)(Parm, NativeAccessSpecifierPublic)
+	struct FTypedElementSelectionOptions          InSelectionOptions;                                // 0x0018(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementSelectionInterface_SelectElement;
+
 // Function Engine.Light.SetAffectTranslucentLighting
 // 0x0001 (0x0001 - 0x0000)
 struct Light_SetAffectTranslucentLighting final
@@ -11027,6 +11253,24 @@ public:
 };
 DUMPER7_ASSERTS_Emitter_IsActive;
 
+// Function Engine.CameraLensEffectInterface.GetParticleComponents
+// 0x0010 (0x0010 - 0x0000)
+struct CameraLensEffectInterface_GetParticleComponents final
+{
+public:
+	TArray<class UFXSystemComponent*>             ReturnValue;                                       // 0x0000(0x0010)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraLensEffectInterface_GetParticleComponents;
+
+// Function Engine.CameraLensEffectInterface.GetPrimaryParticleComponent
+// 0x0008 (0x0008 - 0x0000)
+struct CameraLensEffectInterface_GetPrimaryParticleComponent final
+{
+public:
+	class UFXSystemComponent*                     ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraLensEffectInterface_GetPrimaryParticleComponent;
+
 // Function Engine.Exporter.RunAssetExportTask
 // 0x0010 (0x0010 - 0x0000)
 struct Exporter_RunAssetExportTask final
@@ -11287,6 +11531,89 @@ public:
 	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_MovementComponent_IsExceedingMaxSpeed;
+
+// Function Engine.NavMovementInterface.RequestDirectMove
+// 0x0020 (0x0020 - 0x0000)
+struct NavMovementInterface_RequestDirectMove final
+{
+public:
+	struct FVector                                MoveVelocity;                                      // 0x0000(0x0018)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForceMaxSpeed;                                    // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_NavMovementInterface_RequestDirectMove;
+
+// Function Engine.NavMovementInterface.RequestPathMove
+// 0x0018 (0x0018 - 0x0000)
+struct NavMovementInterface_RequestPathMove final
+{
+public:
+	struct FVector                                MoveInput;                                         // 0x0000(0x0018)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_RequestPathMove;
+
+// Function Engine.NavMovementInterface.GetMaxSpeedForNavMovement
+// 0x0004 (0x0004 - 0x0000)
+struct NavMovementInterface_GetMaxSpeedForNavMovement final
+{
+public:
+	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_GetMaxSpeedForNavMovement;
+
+// Function Engine.NavMovementInterface.GetVelocityForNavMovement
+// 0x0018 (0x0018 - 0x0000)
+struct NavMovementInterface_GetVelocityForNavMovement final
+{
+public:
+	struct FVector                                ReturnValue;                                       // 0x0000(0x0018)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_GetVelocityForNavMovement;
+
+// Function Engine.NavMovementInterface.IsCrouching
+// 0x0001 (0x0001 - 0x0000)
+struct NavMovementInterface_IsCrouching final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_IsCrouching;
+
+// Function Engine.NavMovementInterface.IsFalling
+// 0x0001 (0x0001 - 0x0000)
+struct NavMovementInterface_IsFalling final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_IsFalling;
+
+// Function Engine.NavMovementInterface.IsFlying
+// 0x0001 (0x0001 - 0x0000)
+struct NavMovementInterface_IsFlying final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_IsFlying;
+
+// Function Engine.NavMovementInterface.IsMovingOnGround
+// 0x0001 (0x0001 - 0x0000)
+struct NavMovementInterface_IsMovingOnGround final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_IsMovingOnGround;
+
+// Function Engine.NavMovementInterface.IsSwimming
+// 0x0001 (0x0001 - 0x0000)
+struct NavMovementInterface_IsSwimming final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_NavMovementInterface_IsSwimming;
 
 // Function Engine.NavMovementComponent.GetVelocityForNavMovement
 // 0x0018 (0x0018 - 0x0000)
@@ -12837,38 +13164,6 @@ public:
 };
 DUMPER7_ASSERTS_AnimationDataModel_IsValidBoneTrackName;
 
-// Function Engine.Interface_AssetUserData.AddAssetUserDataOfClass
-// 0x0010 (0x0010 - 0x0000)
-struct Interface_AssetUserData_AddAssetUserDataOfClass final
-{
-public:
-	TSubclassOf<class UAssetUserData>             InUserDataClass;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_Interface_AssetUserData_AddAssetUserDataOfClass;
-
-// Function Engine.Interface_AssetUserData.GetAssetUserDataOfClass
-// 0x0010 (0x0010 - 0x0000)
-struct Interface_AssetUserData_GetAssetUserDataOfClass final
-{
-public:
-	TSubclassOf<class UAssetUserData>             InUserDataClass;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UAssetUserData*                         ReturnValue;                                       // 0x0008(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_Interface_AssetUserData_GetAssetUserDataOfClass;
-
-// Function Engine.Interface_AssetUserData.HasAssetUserDataOfClass
-// 0x0010 (0x0010 - 0x0000)
-struct Interface_AssetUserData_HasAssetUserDataOfClass final
-{
-public:
-	TSubclassOf<class UAssetUserData>             InUserDataClass;                                   // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_Interface_AssetUserData_HasAssetUserDataOfClass;
-
 // Function Engine.CachedAnimDataLibrary.StateMachine_GetAssetPlayerTime
 // 0x0028 (0x0028 - 0x0000)
 struct CachedAnimDataLibrary_StateMachine_GetAssetPlayerTime final
@@ -13995,24 +14290,6 @@ public:
 };
 DUMPER7_ASSERTS_BlueprintInstancedStructLibrary_SetInstancedStructValue;
 
-// Function Engine.CameraLensEffectInterface.GetParticleComponents
-// 0x0010 (0x0010 - 0x0000)
-struct CameraLensEffectInterface_GetParticleComponents final
-{
-public:
-	TArray<class UFXSystemComponent*>             ReturnValue;                                       // 0x0000(0x0010)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraLensEffectInterface_GetParticleComponents;
-
-// Function Engine.CameraLensEffectInterface.GetPrimaryParticleComponent
-// 0x0008 (0x0008 - 0x0000)
-struct CameraLensEffectInterface_GetPrimaryParticleComponent final
-{
-public:
-	class UFXSystemComponent*                     ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraLensEffectInterface_GetPrimaryParticleComponent;
-
 // Function Engine.WorldPartitionDestructibleInHLODInterface.SetHLODDestructionTag
 // 0x0010 (0x0010 - 0x0000)
 struct WorldPartitionDestructibleInHLODInterface_SetHLODDestructionTag final
@@ -14482,6 +14759,94 @@ public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_AudioComponent_IsVirtualized;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetBoolArrayParameter
+// 0x0018 (0x0018 - 0x0000)
+struct AudioParameterControllerInterface_SetBoolArrayParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<bool>                                  InValue;                                           // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetBoolArrayParameter;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetFloatArrayParameter
+// 0x0018 (0x0018 - 0x0000)
+struct AudioParameterControllerInterface_SetFloatArrayParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<float>                                 InValue;                                           // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetFloatArrayParameter;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetIntArrayParameter
+// 0x0018 (0x0018 - 0x0000)
+struct AudioParameterControllerInterface_SetIntArrayParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<int32>                                 InValue;                                           // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetIntArrayParameter;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetObjectArrayParameter
+// 0x0018 (0x0018 - 0x0000)
+struct AudioParameterControllerInterface_SetObjectArrayParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class UObject*>                        InValue;                                           // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetObjectArrayParameter;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetObjectParameter
+// 0x0010 (0x0010 - 0x0000)
+struct AudioParameterControllerInterface_SetObjectParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UObject*                                InValue;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetObjectParameter;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetParameters_Blueprint
+// 0x0010 (0x0010 - 0x0000)
+struct AudioParameterControllerInterface_SetParameters_Blueprint final
+{
+public:
+	TArray<struct FAudioParameter>                InParameters;                                      // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetParameters_Blueprint;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetStringArrayParameter
+// 0x0018 (0x0018 - 0x0000)
+struct AudioParameterControllerInterface_SetStringArrayParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class FString>                         InValue;                                           // 0x0008(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetStringArrayParameter;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetStringParameter
+// 0x0018 (0x0018 - 0x0000)
+struct AudioParameterControllerInterface_SetStringParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 InValue;                                           // 0x0008(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetStringParameter;
+
+// Function AudioExtensions.AudioParameterControllerInterface.SetTriggerParameter
+// 0x0008 (0x0008 - 0x0000)
+struct AudioParameterControllerInterface_SetTriggerParameter final
+{
+public:
+	class FName                                   InName;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_AudioParameterControllerInterface_SetTriggerParameter;
 
 // Function Engine.ShapeComponent.SetLineThickness
 // 0x0004 (0x0004 - 0x0000)
@@ -18309,89 +18674,6 @@ public:
 };
 DUMPER7_ASSERTS_PlatformInterfaceWebResponse_GetNumHeaders;
 
-// Function Engine.NavMovementInterface.RequestDirectMove
-// 0x0020 (0x0020 - 0x0000)
-struct NavMovementInterface_RequestDirectMove final
-{
-public:
-	struct FVector                                MoveVelocity;                                      // 0x0000(0x0018)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bForceMaxSpeed;                                    // 0x0018(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_NavMovementInterface_RequestDirectMove;
-
-// Function Engine.NavMovementInterface.RequestPathMove
-// 0x0018 (0x0018 - 0x0000)
-struct NavMovementInterface_RequestPathMove final
-{
-public:
-	struct FVector                                MoveInput;                                         // 0x0000(0x0018)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_RequestPathMove;
-
-// Function Engine.NavMovementInterface.GetMaxSpeedForNavMovement
-// 0x0004 (0x0004 - 0x0000)
-struct NavMovementInterface_GetMaxSpeedForNavMovement final
-{
-public:
-	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_GetMaxSpeedForNavMovement;
-
-// Function Engine.NavMovementInterface.GetVelocityForNavMovement
-// 0x0018 (0x0018 - 0x0000)
-struct NavMovementInterface_GetVelocityForNavMovement final
-{
-public:
-	struct FVector                                ReturnValue;                                       // 0x0000(0x0018)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_GetVelocityForNavMovement;
-
-// Function Engine.NavMovementInterface.IsCrouching
-// 0x0001 (0x0001 - 0x0000)
-struct NavMovementInterface_IsCrouching final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_IsCrouching;
-
-// Function Engine.NavMovementInterface.IsFalling
-// 0x0001 (0x0001 - 0x0000)
-struct NavMovementInterface_IsFalling final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_IsFalling;
-
-// Function Engine.NavMovementInterface.IsFlying
-// 0x0001 (0x0001 - 0x0000)
-struct NavMovementInterface_IsFlying final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_IsFlying;
-
-// Function Engine.NavMovementInterface.IsMovingOnGround
-// 0x0001 (0x0001 - 0x0000)
-struct NavMovementInterface_IsMovingOnGround final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_IsMovingOnGround;
-
-// Function Engine.NavMovementInterface.IsSwimming
-// 0x0001 (0x0001 - 0x0000)
-struct NavMovementInterface_IsSwimming final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_NavMovementInterface_IsSwimming;
-
 // Function Engine.NetworkPhysicsComponent.MulticastReceiveImportantInputData
 // 0x0018 (0x0018 - 0x0000)
 struct NetworkPhysicsComponent_MulticastReceiveImportantInputData final
@@ -20458,44 +20740,6 @@ public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_TimelineComponent_IsReversing;
-
-// Function Engine.LevelInstanceInterface.SetWorldAsset
-// 0x0030 (0x0030 - 0x0000)
-struct LevelInstanceInterface_SetWorldAsset final
-{
-public:
-	TSoftObjectPtr<class UWorld>                  WorldAsset;                                        // 0x0000(0x0028)(Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_LevelInstanceInterface_SetWorldAsset;
-
-// Function Engine.LevelInstanceInterface.GetLoadedLevel
-// 0x0008 (0x0008 - 0x0000)
-struct LevelInstanceInterface_GetLoadedLevel final
-{
-public:
-	class ULevel*                                 ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_LevelInstanceInterface_GetLoadedLevel;
-
-// Function Engine.LevelInstanceInterface.GetWorldAsset
-// 0x0028 (0x0028 - 0x0000)
-struct LevelInstanceInterface_GetWorldAsset final
-{
-public:
-	TSoftObjectPtr<class UWorld>                  ReturnValue;                                       // 0x0000(0x0028)(ConstParm, Parm, OutParm, ReturnParm, ReferenceParm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_LevelInstanceInterface_GetWorldAsset;
-
-// Function Engine.LevelInstanceInterface.IsLoaded
-// 0x0001 (0x0001 - 0x0000)
-struct LevelInstanceInterface_IsLoaded final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_LevelInstanceInterface_IsLoaded;
 
 // Function Engine.UniversalObjectLocatorScriptingExtensions.IsEmpty
 // 0x0018 (0x0018 - 0x0000)
@@ -28757,6 +29001,30 @@ public:
 	float                                         Rate;                                              // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_DefaultPawn_TurnAtRate;
+
+// Function TypedElementRuntime.TypedElementHierarchyInterface.GetChildElements
+// 0x0020 (0x0020 - 0x0000)
+struct TypedElementHierarchyInterface_GetChildElements final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	TArray<struct FScriptTypedElementHandle>      OutElementHandles;                                 // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+	bool                                          bAllowCreate;                                      // 0x0018(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_19[0x7];                                       // 0x0019(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_TypedElementHierarchyInterface_GetChildElements;
+
+// Function TypedElementRuntime.TypedElementHierarchyInterface.GetParentElement
+// 0x0018 (0x0018 - 0x0000)
+struct TypedElementHierarchyInterface_GetParentElement final
+{
+public:
+	struct FScriptTypedElementHandle              InElementHandle;                                   // 0x0000(0x0008)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	bool                                          bAllowCreate;                                      // 0x0008(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FScriptTypedElementHandle              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TypedElementHierarchyInterface_GetParentElement;
 
 // Function Engine.KismetGuidLibrary.Conv_GuidToString
 // 0x0020 (0x0020 - 0x0000)

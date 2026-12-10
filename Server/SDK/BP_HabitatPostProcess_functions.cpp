@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_HabitatPostProcess_C::UserConstructionScript()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatPostProcess_C", "UserConstructionScript");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UserConstructionScript", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -40,10 +38,8 @@ void ABP_HabitatPostProcess_C::UserConstructionScript()
 
 void ABP_HabitatPostProcess_C::OnEnviroWaveTick(EEnviroWave WaveType_OnEnviroWaveTick, EEnviroWaveStage WaveStage_OnEnviroWaveTick, const struct FCrEnviroWaveSettings& WaveSettings_OnEnviroWaveTick, float WaveProgress_OnEnviroWaveTick)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatPostProcess_C", "OnEnviroWaveTick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnviroWaveTick", FnName));
 
 	Params::BP_HabitatPostProcess_C_OnEnviroWaveTick Parms{};
 
@@ -63,10 +59,8 @@ void ABP_HabitatPostProcess_C::OnEnviroWaveTick(EEnviroWave WaveType_OnEnviroWav
 
 void ABP_HabitatPostProcess_C::ExecuteUbergraph_BP_HabitatPostProcess(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HabitatPostProcess_C", "ExecuteUbergraph_BP_HabitatPostProcess");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_HabitatPostProcess_C", "ExecuteUbergraph_BP_HabitatPostProcess", FuncInfo);
 
 	Params::BP_HabitatPostProcess_C_ExecuteUbergraph_BP_HabitatPostProcess Parms{};
 

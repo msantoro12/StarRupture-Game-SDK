@@ -16,41 +16,19 @@
 
 SDK_NAMESPACE_START
 
-// Function BP_Exploder_Tier3_PooledProjectilePiece.BP_Exploder_Tier3_PooledProjectilePiece_C.OnProjectileShot
-// (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
+// Function BP_Exploder_Tier3_PooledProjectilePiece.BP_Exploder_Tier3_PooledProjectilePiece_C.AddInstantInfectionToCharacter
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// const struct FCrAiProjectileParameters& InProjectileParameters_OnProjectileShot                (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, NoDestructor)
+// class ACharacter*                       InCharacter                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
 
-void ABP_Exploder_Tier3_PooledProjectilePiece_C::OnProjectileShot(const struct FCrAiProjectileParameters& InProjectileParameters_OnProjectileShot)
+void ABP_Exploder_Tier3_PooledProjectilePiece_C::AddInstantInfectionToCharacter(class ACharacter* InCharacter)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"AddInstantInfectionToCharacter", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier3_PooledProjectilePiece_C", "OnProjectileShot");
+	Params::BP_Exploder_Tier3_PooledProjectilePiece_C_AddInstantInfectionToCharacter Parms{};
 
-	Params::BP_Exploder_Tier3_PooledProjectilePiece_C_OnProjectileShot Parms{};
-
-	Parms.InProjectileParameters_OnProjectileShot = std::move(InProjectileParameters_OnProjectileShot);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_Exploder_Tier3_PooledProjectilePiece.BP_Exploder_Tier3_PooledProjectilePiece_C.OnHit
-// (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// const struct FHitResult&                HitResult_OnHit                                        (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
-
-void ABP_Exploder_Tier3_PooledProjectilePiece_C::OnHit(const struct FHitResult& HitResult_OnHit)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier3_PooledProjectilePiece_C", "OnHit");
-
-	Params::BP_Exploder_Tier3_PooledProjectilePiece_C_OnHit Parms{};
-
-	Parms.HitResult_OnHit = std::move(HitResult_OnHit);
+	Parms.InCharacter = InCharacter;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -63,10 +41,8 @@ void ABP_Exploder_Tier3_PooledProjectilePiece_C::OnHit(const struct FHitResult& 
 
 void ABP_Exploder_Tier3_PooledProjectilePiece_C::ExecuteUbergraph_BP_Exploder_Tier3_PooledProjectilePiece(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier3_PooledProjectilePiece_C", "ExecuteUbergraph_BP_Exploder_Tier3_PooledProjectilePiece");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Exploder_Tier3_PooledProjectilePiece_C", "ExecuteUbergraph_BP_Exploder_Tier3_PooledProjectilePiece", FuncInfo);
 
 	Params::BP_Exploder_Tier3_PooledProjectilePiece_C_ExecuteUbergraph_BP_Exploder_Tier3_PooledProjectilePiece Parms{};
 
@@ -76,21 +52,37 @@ void ABP_Exploder_Tier3_PooledProjectilePiece_C::ExecuteUbergraph_BP_Exploder_Ti
 }
 
 
-// Function BP_Exploder_Tier3_PooledProjectilePiece.BP_Exploder_Tier3_PooledProjectilePiece_C.AddInstantInfectionToCharacter
-// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Function BP_Exploder_Tier3_PooledProjectilePiece.BP_Exploder_Tier3_PooledProjectilePiece_C.OnHit
+// (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// class ACharacter*                       InCharacter                                            (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+// const struct FHitResult&                HitResult                                              (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
 
-void ABP_Exploder_Tier3_PooledProjectilePiece_C::AddInstantInfectionToCharacter(class ACharacter* InCharacter)
+void ABP_Exploder_Tier3_PooledProjectilePiece_C::OnHit(const struct FHitResult& HitResult)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnHit", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Exploder_Tier3_PooledProjectilePiece_C", "AddInstantInfectionToCharacter");
+	Params::BP_Exploder_Tier3_PooledProjectilePiece_C_OnHit Parms{};
 
-	Params::BP_Exploder_Tier3_PooledProjectilePiece_C_AddInstantInfectionToCharacter Parms{};
+	Parms.HitResult = std::move(HitResult);
 
-	Parms.InCharacter = InCharacter;
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BP_Exploder_Tier3_PooledProjectilePiece.BP_Exploder_Tier3_PooledProjectilePiece_C.OnProjectileShot
+// (Event, Public, HasOutParams, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// const struct FCrAiProjectileParameters& InProjectileParameters                                 (ConstParm, BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, NoDestructor)
+
+void ABP_Exploder_Tier3_PooledProjectilePiece_C::OnProjectileShot(const struct FCrAiProjectileParameters& InProjectileParameters)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnProjectileShot", FnName));
+
+	Params::BP_Exploder_Tier3_PooledProjectilePiece_C_OnProjectileShot Parms{};
+
+	Parms.InProjectileParameters = std::move(InProjectileParameters);
 
 	UObject::ProcessEvent(Func, &Parms);
 }

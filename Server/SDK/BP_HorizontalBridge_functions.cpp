@@ -16,6 +16,36 @@
 
 SDK_NAMESPACE_START
 
+// Function BP_HorizontalBridge.BP_HorizontalBridge_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void ABP_HorizontalBridge_C::ReceiveBeginPlay()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function BP_HorizontalBridge.BP_HorizontalBridge_C.ExecuteUbergraph_BP_HorizontalBridge
+// (Final, UbergraphFunction)
+// Parameters:
+// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABP_HorizontalBridge_C::ExecuteUbergraph_BP_HorizontalBridge(int32 EntryPoint)
+{
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_HorizontalBridge_C", "ExecuteUbergraph_BP_HorizontalBridge", FuncInfo);
+
+	Params::BP_HorizontalBridge_C_ExecuteUbergraph_BP_HorizontalBridge Parms{};
+
+	Parms.EntryPoint = EntryPoint;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function BP_HorizontalBridge.BP_HorizontalBridge_C.GetBuildingMeshes
 // (Public, HasOutParams, BlueprintCallable, BlueprintEvent, Const)
 // Parameters:
@@ -24,10 +54,8 @@ SDK_NAMESPACE_START
 
 void ABP_HorizontalBridge_C::GetBuildingMeshes(class UMeshComponent** MainBody, TArray<class UMeshComponent*>* AdditionalMeshes) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_HorizontalBridge_C", "GetBuildingMeshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetBuildingMeshes", FnName));
 
 	Params::BP_HorizontalBridge_C_GetBuildingMeshes Parms{};
 

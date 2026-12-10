@@ -24,10 +24,8 @@ SDK_NAMESPACE_START
 
 void UBTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C::ReceiveExecuteAI(class AAIController* OwnerController_ReceiveExecuteAI, class APawn* ControlledPawn_ReceiveExecuteAI)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C", "ReceiveExecuteAI");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveExecuteAI", FnName));
 
 	Params::BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C_ReceiveExecuteAI Parms{};
 
@@ -45,10 +43,8 @@ void UBTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C::ReceiveExecuteAI(cla
 
 void UBTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C::ExecuteUbergraph_BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C", "ExecuteUbergraph_BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C", "ExecuteUbergraph_BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp", FuncInfo);
 
 	Params::BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp_C_ExecuteUbergraph_BTTask_Animal_Panzerhund_SaveDangerSignalTimestamp Parms{};
 

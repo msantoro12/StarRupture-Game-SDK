@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Modular_BasePlatform_C::UserConstructionScript()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatform_C", "UserConstructionScript");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UserConstructionScript", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void ABP_Modular_BasePlatform_C::UserConstructionScript()
 
 void ABP_Modular_BasePlatform_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatform_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -51,10 +47,8 @@ void ABP_Modular_BasePlatform_C::ReceiveBeginPlay()
 
 void ABP_Modular_BasePlatform_C::ExecuteUbergraph_BP_Modular_BasePlatform(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatform_C", "ExecuteUbergraph_BP_Modular_BasePlatform");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Modular_BasePlatform_C", "ExecuteUbergraph_BP_Modular_BasePlatform", FuncInfo);
 
 	Params::BP_Modular_BasePlatform_C_ExecuteUbergraph_BP_Modular_BasePlatform Parms{};
 
@@ -72,10 +66,8 @@ void ABP_Modular_BasePlatform_C::ExecuteUbergraph_BP_Modular_BasePlatform(int32 
 
 void ABP_Modular_BasePlatform_C::GetBuildingMeshes(class UMeshComponent** MainBody, TArray<class UMeshComponent*>* AdditionalMeshes) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Modular_BasePlatform_C", "GetBuildingMeshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetBuildingMeshes", FnName));
 
 	Params::BP_Modular_BasePlatform_C_GetBuildingMeshes Parms{};
 

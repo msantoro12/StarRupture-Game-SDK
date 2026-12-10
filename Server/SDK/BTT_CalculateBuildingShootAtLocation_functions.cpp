@@ -16,28 +16,6 @@
 
 SDK_NAMESPACE_START
 
-// Function BTT_CalculateBuildingShootAtLocation.BTT_CalculateBuildingShootAtLocation_C.ReceiveExecuteAI
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// class AAIController*                    OwnerController_ReceiveExecuteAI                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
-// class APawn*                            ControlledPawn_ReceiveExecuteAI                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
-
-void UBTT_CalculateBuildingShootAtLocation_C::ReceiveExecuteAI(class AAIController* OwnerController_ReceiveExecuteAI, class APawn* ControlledPawn_ReceiveExecuteAI)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTT_CalculateBuildingShootAtLocation_C", "ReceiveExecuteAI");
-
-	Params::BTT_CalculateBuildingShootAtLocation_C_ReceiveExecuteAI Parms{};
-
-	Parms.OwnerController_ReceiveExecuteAI = OwnerController_ReceiveExecuteAI;
-	Parms.ControlledPawn_ReceiveExecuteAI = ControlledPawn_ReceiveExecuteAI;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function BTT_CalculateBuildingShootAtLocation.BTT_CalculateBuildingShootAtLocation_C.ExecuteUbergraph_BTT_CalculateBuildingShootAtLocation
 // (Final, UbergraphFunction)
 // Parameters:
@@ -45,14 +23,32 @@ void UBTT_CalculateBuildingShootAtLocation_C::ReceiveExecuteAI(class AAIControll
 
 void UBTT_CalculateBuildingShootAtLocation_C::ExecuteUbergraph_BTT_CalculateBuildingShootAtLocation(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTT_CalculateBuildingShootAtLocation_C", "ExecuteUbergraph_BTT_CalculateBuildingShootAtLocation");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BTT_CalculateBuildingShootAtLocation_C", "ExecuteUbergraph_BTT_CalculateBuildingShootAtLocation", FuncInfo);
 
 	Params::BTT_CalculateBuildingShootAtLocation_C_ExecuteUbergraph_BTT_CalculateBuildingShootAtLocation Parms{};
 
 	Parms.EntryPoint = EntryPoint;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function BTT_CalculateBuildingShootAtLocation.BTT_CalculateBuildingShootAtLocation_C.ReceiveExecuteAI
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// class AAIController*                    OwnerController                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+// class APawn*                            ControlledPawn                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash)
+
+void UBTT_CalculateBuildingShootAtLocation_C::ReceiveExecuteAI(class AAIController* OwnerController, class APawn* ControlledPawn)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveExecuteAI", FnName));
+
+	Params::BTT_CalculateBuildingShootAtLocation_C_ReceiveExecuteAI Parms{};
+
+	Parms.OwnerController = OwnerController;
+	Parms.ControlledPawn = ControlledPawn;
 
 	UObject::ProcessEvent(Func, &Parms);
 }

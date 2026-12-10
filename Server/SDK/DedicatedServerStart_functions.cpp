@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ADedicatedServerStart_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -38,10 +36,8 @@ void ADedicatedServerStart_C::ReceiveBeginPlay()
 
 void ADedicatedServerStart_C::InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_2(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_2");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_2", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_2 Parms{};
 
@@ -60,10 +56,8 @@ void ADedicatedServerStart_C::InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_2(c
 
 void ADedicatedServerStart_C::InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_1(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_1");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_1", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_1 Parms{};
 
@@ -82,10 +76,8 @@ void ADedicatedServerStart_C::InpActEvt_NumPadZero_K2Node_InputDebugKeyEvent_1(c
 
 void ADedicatedServerStart_C::InpActEvt_NumPadOne_K2Node_InputDebugKeyEvent_0(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_NumPadOne_K2Node_InputDebugKeyEvent_0");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_NumPadOne_K2Node_InputDebugKeyEvent_0", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_NumPadOne_K2Node_InputDebugKeyEvent_0 Parms{};
 
@@ -104,10 +96,8 @@ void ADedicatedServerStart_C::InpActEvt_NumPadOne_K2Node_InputDebugKeyEvent_0(co
 
 void ADedicatedServerStart_C::InpActEvt_Insert_K2Node_InputDebugKeyEvent_3(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_Insert_K2Node_InputDebugKeyEvent_3");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_Insert_K2Node_InputDebugKeyEvent_3", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_Insert_K2Node_InputDebugKeyEvent_3 Parms{};
 
@@ -126,10 +116,8 @@ void ADedicatedServerStart_C::InpActEvt_Insert_K2Node_InputDebugKeyEvent_3(const
 
 void ADedicatedServerStart_C::InpActEvt_F9_K2Node_InputDebugKeyEvent_5(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_F9_K2Node_InputDebugKeyEvent_5");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_F9_K2Node_InputDebugKeyEvent_5", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_F9_K2Node_InputDebugKeyEvent_5 Parms{};
 
@@ -148,10 +136,8 @@ void ADedicatedServerStart_C::InpActEvt_F9_K2Node_InputDebugKeyEvent_5(const str
 
 void ADedicatedServerStart_C::InpActEvt_F7_K2Node_InputDebugKeyEvent_4(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_F7_K2Node_InputDebugKeyEvent_4");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_F7_K2Node_InputDebugKeyEvent_4", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_F7_K2Node_InputDebugKeyEvent_4 Parms{};
 
@@ -170,10 +156,8 @@ void ADedicatedServerStart_C::InpActEvt_F7_K2Node_InputDebugKeyEvent_4(const str
 
 void ADedicatedServerStart_C::InpActEvt_F6_K2Node_InputDebugKeyEvent_7(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_F6_K2Node_InputDebugKeyEvent_7");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_F6_K2Node_InputDebugKeyEvent_7", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_F6_K2Node_InputDebugKeyEvent_7 Parms{};
 
@@ -192,10 +176,8 @@ void ADedicatedServerStart_C::InpActEvt_F6_K2Node_InputDebugKeyEvent_7(const str
 
 void ADedicatedServerStart_C::InpActEvt_End_K2Node_InputDebugKeyEvent_6(const struct FKey& Key, const struct FInputActionValue& ActionValue)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "InpActEvt_End_K2Node_InputDebugKeyEvent_6");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_End_K2Node_InputDebugKeyEvent_6", FnName));
 
 	Params::DedicatedServerStart_C_InpActEvt_End_K2Node_InputDebugKeyEvent_6 Parms{};
 
@@ -213,10 +195,8 @@ void ADedicatedServerStart_C::InpActEvt_End_K2Node_InputDebugKeyEvent_6(const st
 
 void ADedicatedServerStart_C::ExecuteUbergraph_DedicatedServerStart(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("DedicatedServerStart_C", "ExecuteUbergraph_DedicatedServerStart");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "DedicatedServerStart_C", "ExecuteUbergraph_DedicatedServerStart", FuncInfo);
 
 	Params::DedicatedServerStart_C_ExecuteUbergraph_DedicatedServerStart Parms{};
 

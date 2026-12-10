@@ -16,6 +16,31 @@
 
 SDK_NAMESPACE_START
 
+// Function ModelingComponents.OctreeDynamicMeshComponent.SetDynamicMesh
+// (Final, RequiredAPI, Native, Public, BlueprintCallable)
+// Parameters:
+// class UDynamicMesh*                     NewMesh                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UOctreeDynamicMeshComponent::SetDynamicMesh(class UDynamicMesh* NewMesh)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("OctreeDynamicMeshComponent", "SetDynamicMesh");
+
+	Params::OctreeDynamicMeshComponent_SetDynamicMesh Parms{};
+
+	Parms.NewMesh = NewMesh;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ModelingComponents.MeshTopologySelectionMechanicProperties.InvertSelection
 // (Final, RequiredAPI, Native, Public)
 
@@ -49,31 +74,6 @@ void UMeshTopologySelectionMechanicProperties::SelectAll()
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ModelingComponents.OctreeDynamicMeshComponent.SetDynamicMesh
-// (Final, RequiredAPI, Native, Public, BlueprintCallable)
-// Parameters:
-// class UDynamicMesh*                     NewMesh                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UOctreeDynamicMeshComponent::SetDynamicMesh(class UDynamicMesh* NewMesh)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("OctreeDynamicMeshComponent", "SetDynamicMesh");
-
-	Params::OctreeDynamicMeshComponent_SetDynamicMesh Parms{};
-
-	Parms.NewMesh = NewMesh;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }

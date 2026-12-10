@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void UWBP_QuickUseMenu_C::OnMenuOpened()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_QuickUseMenu_C", "OnMenuOpened");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnMenuOpened", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -39,10 +37,8 @@ void UWBP_QuickUseMenu_C::OnMenuOpened()
 
 void UWBP_QuickUseMenu_C::OnCurrentEntryIndexChange(int32 Index_OnCurrentEntryIndexChange, int32 NumberOfEntries_OnCurrentEntryIndexChange, bool bActive_OnCurrentEntryIndexChange)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_QuickUseMenu_C", "OnCurrentEntryIndexChange");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnCurrentEntryIndexChange", FnName));
 
 	Params::WBP_QuickUseMenu_C_OnCurrentEntryIndexChange Parms{};
 
@@ -61,10 +57,8 @@ void UWBP_QuickUseMenu_C::OnCurrentEntryIndexChange(int32 Index_OnCurrentEntryIn
 
 void UWBP_QuickUseMenu_C::ExecuteUbergraph_WBP_QuickUseMenu(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_QuickUseMenu_C", "ExecuteUbergraph_WBP_QuickUseMenu");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "WBP_QuickUseMenu_C", "ExecuteUbergraph_WBP_QuickUseMenu", FuncInfo);
 
 	Params::WBP_QuickUseMenu_C_ExecuteUbergraph_WBP_QuickUseMenu Parms{};
 

@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_PlacementHelperZipRail_C::UserConstructionScript()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "UserConstructionScript");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UserConstructionScript", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -39,10 +37,8 @@ void ABP_PlacementHelperZipRail_C::UserConstructionScript()
 
 void ABP_PlacementHelperZipRail_C::SetSplineSegment(class USplineMeshComponent* SplineMeshComponent, int32 FirstPointIndex, int32 SecondPointIndex)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "SetSplineSegment");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSplineSegment", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_SetSplineSegment Parms{};
 
@@ -61,10 +57,8 @@ void ABP_PlacementHelperZipRail_C::SetSplineSegment(class USplineMeshComponent* 
 
 void ABP_PlacementHelperZipRail_C::SetMeshColor(const struct FLinearColor& Color_SetMeshColor)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "SetMeshColor");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetMeshColor", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_SetMeshColor Parms{};
 
@@ -81,10 +75,8 @@ void ABP_PlacementHelperZipRail_C::SetMeshColor(const struct FLinearColor& Color
 
 void ABP_PlacementHelperZipRail_C::RemoveSteps(int32 Amount)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "RemoveSteps");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RemoveSteps", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_RemoveSteps Parms{};
 
@@ -101,10 +93,8 @@ void ABP_PlacementHelperZipRail_C::RemoveSteps(int32 Amount)
 
 void ABP_PlacementHelperZipRail_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "ReceiveTick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveTick", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_ReceiveTick Parms{};
 
@@ -121,10 +111,8 @@ void ABP_PlacementHelperZipRail_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 
 void ABP_PlacementHelperZipRail_C::OnSplinePointRemoved(int32 PointIndex_OnSplinePointRemoved)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "OnSplinePointRemoved");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSplinePointRemoved", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_OnSplinePointRemoved Parms{};
 
@@ -141,10 +129,8 @@ void ABP_PlacementHelperZipRail_C::OnSplinePointRemoved(int32 PointIndex_OnSplin
 
 void ABP_PlacementHelperZipRail_C::OnSplinePointAdded(int32 PointIndex_OnSplinePointAdded)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "OnSplinePointAdded");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSplinePointAdded", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_OnSplinePointAdded Parms{};
 
@@ -161,10 +147,8 @@ void ABP_PlacementHelperZipRail_C::OnSplinePointAdded(int32 PointIndex_OnSplineP
 
 void ABP_PlacementHelperZipRail_C::OnConfirmedPoint(const struct FAuAPConfirmPointData& NewPoint_OnConfirmedPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "OnConfirmedPoint");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnConfirmedPoint", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_OnConfirmedPoint Parms{};
 
@@ -181,10 +165,8 @@ void ABP_PlacementHelperZipRail_C::OnConfirmedPoint(const struct FAuAPConfirmPoi
 
 bool ABP_PlacementHelperZipRail_C::IsRamp()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "IsRamp");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsRamp", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_IsRamp Parms{};
 
@@ -201,10 +183,8 @@ bool ABP_PlacementHelperZipRail_C::IsRamp()
 
 bool ABP_PlacementHelperZipRail_C::IsLadder()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "IsLadder");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsLadder", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_IsLadder Parms{};
 
@@ -221,10 +201,8 @@ bool ABP_PlacementHelperZipRail_C::IsLadder()
 
 double ABP_PlacementHelperZipRail_C::GetRampAngle()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "GetRampAngle");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetRampAngle", FnName));
 
 	Params::BP_PlacementHelperZipRail_C_GetRampAngle Parms{};
 
@@ -241,10 +219,8 @@ double ABP_PlacementHelperZipRail_C::GetRampAngle()
 
 void ABP_PlacementHelperZipRail_C::ExecuteUbergraph_BP_PlacementHelperZipRail(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_PlacementHelperZipRail_C", "ExecuteUbergraph_BP_PlacementHelperZipRail");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_PlacementHelperZipRail_C", "ExecuteUbergraph_BP_PlacementHelperZipRail", FuncInfo);
 
 	Params::BP_PlacementHelperZipRail_C_ExecuteUbergraph_BP_PlacementHelperZipRail Parms{};
 

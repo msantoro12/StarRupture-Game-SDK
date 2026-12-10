@@ -18,16 +18,16 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass BP_DroneVerticalConnector_Helper_T1.BP_DroneVerticalConnector_Helper_T1_C
-// 0x0020 (0x0AC0 - 0x0AA0)
+// 0x0020 (0x0C20 - 0x0C00)
 class ABP_DroneVerticalConnector_Helper_T1_C : public ABP_PlacementHelperReplicated_VerticalConnector_C
 {
 public:
-	struct FPointerToUberGraphFrame               UberGraphFrame_BP_DroneVerticalConnector_Helper_T1_C; // 0x0AA0(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
-	struct FVector                                TRUE_0;                                            // 0x0AA8(0x0018)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FPointerToUberGraphFrame               UberGraphFrame_BP_DroneVerticalConnector_Helper_T1_C; // 0x0C00(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
+	struct FVector                                TRUE_0;                                            // 0x0C08(0x0018)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
-	void ExecuteUbergraph_BP_DroneVerticalConnector_Helper_T1(int32 EntryPoint);
 	void OnSetReplacingExistingActor(bool bSet);
+	void ExecuteUbergraph_BP_DroneVerticalConnector_Helper_T1(int32 EntryPoint);
 
 public:
 	static class UClass* StaticClass()

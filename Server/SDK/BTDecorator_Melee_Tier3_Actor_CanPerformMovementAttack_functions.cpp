@@ -25,10 +25,8 @@ SDK_NAMESPACE_START
 
 bool UBTDecorator_Melee_Tier3_Actor_CanPerformMovementAttack_C::PerformConditionCheckAI(class AAIController* OwnerController_PerformConditionCheckAI, class APawn* ControlledPawn_PerformConditionCheckAI)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BTDecorator_Melee_Tier3_Actor_CanPerformMovementAttack_C", "PerformConditionCheckAI");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PerformConditionCheckAI", FnName));
 
 	Params::BTDecorator_Melee_Tier3_Actor_CanPerformMovementAttack_C_PerformConditionCheckAI Parms{};
 

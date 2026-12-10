@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_Melee_Tier1_Actor_Character_C::UserConstructionScript()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Melee_Tier1_Actor_Character_C", "UserConstructionScript");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UserConstructionScript", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void ABP_Melee_Tier1_Actor_Character_C::UserConstructionScript()
 
 void ABP_Melee_Tier1_Actor_Character_C::OnVisualVariationChanged(const struct FVector& NewVisualVariationSeed_OnVisualVariationChanged)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Melee_Tier1_Actor_Character_C", "OnVisualVariationChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnVisualVariationChanged", FnName));
 
 	Params::BP_Melee_Tier1_Actor_Character_C_OnVisualVariationChanged Parms{};
 
@@ -55,10 +51,8 @@ void ABP_Melee_Tier1_Actor_Character_C::OnVisualVariationChanged(const struct FV
 
 void ABP_Melee_Tier1_Actor_Character_C::OnExitActorPool()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Melee_Tier1_Actor_Character_C", "OnExitActorPool");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnExitActorPool", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -69,10 +63,8 @@ void ABP_Melee_Tier1_Actor_Character_C::OnExitActorPool()
 
 void ABP_Melee_Tier1_Actor_Character_C::OnEnterActorPool()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Melee_Tier1_Actor_Character_C", "OnEnterActorPool");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnEnterActorPool", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -85,10 +77,8 @@ void ABP_Melee_Tier1_Actor_Character_C::OnEnterActorPool()
 
 void ABP_Melee_Tier1_Actor_Character_C::GetNiagaraEyeSystem(class UNiagaraComponent** NewParam_GetNiagaraEyeSystem)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Melee_Tier1_Actor_Character_C", "GetNiagaraEyeSystem");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetNiagaraEyeSystem", FnName));
 
 	Params::BP_Melee_Tier1_Actor_Character_C_GetNiagaraEyeSystem Parms{};
 
@@ -106,10 +96,8 @@ void ABP_Melee_Tier1_Actor_Character_C::GetNiagaraEyeSystem(class UNiagaraCompon
 
 void ABP_Melee_Tier1_Actor_Character_C::ExecuteUbergraph_BP_Melee_Tier1_Actor_Character(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Melee_Tier1_Actor_Character_C", "ExecuteUbergraph_BP_Melee_Tier1_Actor_Character");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_Melee_Tier1_Actor_Character_C", "ExecuteUbergraph_BP_Melee_Tier1_Actor_Character", FuncInfo);
 
 	Params::BP_Melee_Tier1_Actor_Character_C_ExecuteUbergraph_BP_Melee_Tier1_Actor_Character Parms{};
 
@@ -126,10 +114,8 @@ void ABP_Melee_Tier1_Actor_Character_C::ExecuteUbergraph_BP_Melee_Tier1_Actor_Ch
 
 void ABP_Melee_Tier1_Actor_Character_C::OnMeshVisibilityUpdated(bool bIsMeshHidden_OnMeshVisibilityUpdated) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Melee_Tier1_Actor_Character_C", "OnMeshVisibilityUpdated");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnMeshVisibilityUpdated", FnName));
 
 	Params::BP_Melee_Tier1_Actor_Character_C_OnMeshVisibilityUpdated Parms{};
 

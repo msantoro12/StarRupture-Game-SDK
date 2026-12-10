@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void UGA_ShowWidget_WhenInputPressed_C::OnWidgetDeactivated()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_ShowWidget_WhenInputPressed_C", "OnWidgetDeactivated");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnWidgetDeactivated", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void UGA_ShowWidget_WhenInputPressed_C::OnWidgetDeactivated()
 
 void UGA_ShowWidget_WhenInputPressed_C::K2_OnEndAbility(bool bWasCancelled)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_ShowWidget_WhenInputPressed_C", "K2_OnEndAbility");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"K2_OnEndAbility", FnName));
 
 	Params::GA_ShowWidget_WhenInputPressed_C_K2_OnEndAbility Parms{};
 
@@ -55,10 +51,8 @@ void UGA_ShowWidget_WhenInputPressed_C::K2_OnEndAbility(bool bWasCancelled)
 
 void UGA_ShowWidget_WhenInputPressed_C::K2_ActivateAbility()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_ShowWidget_WhenInputPressed_C", "K2_ActivateAbility");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"K2_ActivateAbility", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -71,10 +65,8 @@ void UGA_ShowWidget_WhenInputPressed_C::K2_ActivateAbility()
 
 void UGA_ShowWidget_WhenInputPressed_C::ExecuteUbergraph_GA_ShowWidget_WhenInputPressed(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_ShowWidget_WhenInputPressed_C", "ExecuteUbergraph_GA_ShowWidget_WhenInputPressed");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "GA_ShowWidget_WhenInputPressed_C", "ExecuteUbergraph_GA_ShowWidget_WhenInputPressed", FuncInfo);
 
 	Params::GA_ShowWidget_WhenInputPressed_C_ExecuteUbergraph_GA_ShowWidget_WhenInputPressed Parms{};
 
@@ -91,10 +83,8 @@ void UGA_ShowWidget_WhenInputPressed_C::ExecuteUbergraph_GA_ShowWidget_WhenInput
 
 void UGA_ShowWidget_WhenInputPressed_C::BeforePush_07A5E8B54EF4795F874768B89DFB5B45(class UCommonActivatableWidget* UserWidget)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_ShowWidget_WhenInputPressed_C", "BeforePush_07A5E8B54EF4795F874768B89DFB5B45");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"BeforePush_07A5E8B54EF4795F874768B89DFB5B45", FnName));
 
 	Params::GA_ShowWidget_WhenInputPressed_C_BeforePush_07A5E8B54EF4795F874768B89DFB5B45 Parms{};
 
@@ -109,10 +99,8 @@ void UGA_ShowWidget_WhenInputPressed_C::BeforePush_07A5E8B54EF4795F874768B89DFB5
 
 void UGA_ShowWidget_WhenInputPressed_C::AfterPushCheck()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_ShowWidget_WhenInputPressed_C", "AfterPushCheck");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"AfterPushCheck", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -125,10 +113,8 @@ void UGA_ShowWidget_WhenInputPressed_C::AfterPushCheck()
 
 void UGA_ShowWidget_WhenInputPressed_C::AfterPush_07A5E8B54EF4795F874768B89DFB5B45(class UCommonActivatableWidget* UserWidget)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_ShowWidget_WhenInputPressed_C", "AfterPush_07A5E8B54EF4795F874768B89DFB5B45");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"AfterPush_07A5E8B54EF4795F874768B89DFB5B45", FnName));
 
 	Params::GA_ShowWidget_WhenInputPressed_C_AfterPush_07A5E8B54EF4795F874768B89DFB5B45 Parms{};
 

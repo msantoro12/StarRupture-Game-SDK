@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_BuildingCollisionIndicator_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BuildingCollisionIndicator_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -37,10 +35,8 @@ void ABP_BuildingCollisionIndicator_C::ReceiveBeginPlay()
 
 void ABP_BuildingCollisionIndicator_C::ExecuteUbergraph_BP_BuildingCollisionIndicator(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_BuildingCollisionIndicator_C", "ExecuteUbergraph_BP_BuildingCollisionIndicator");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_BuildingCollisionIndicator_C", "ExecuteUbergraph_BP_BuildingCollisionIndicator", FuncInfo);
 
 	Params::BP_BuildingCollisionIndicator_C_ExecuteUbergraph_BP_BuildingCollisionIndicator Parms{};
 

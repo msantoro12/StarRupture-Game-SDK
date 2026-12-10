@@ -23,10 +23,8 @@ SDK_NAMESPACE_START
 
 void ABP_ZipRail_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "ReceiveTick");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveTick", FnName));
 
 	Params::BP_ZipRail_C_ReceiveTick Parms{};
 
@@ -43,10 +41,8 @@ void ABP_ZipRail_C::ReceiveTick(float DeltaSeconds_ReceiveTick)
 
 void ABP_ZipRail_C::ReceiveEndPlay(EEndPlayReason EndPlayReason_ReceiveEndPlay)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "ReceiveEndPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveEndPlay", FnName));
 
 	Params::BP_ZipRail_C_ReceiveEndPlay Parms{};
 
@@ -61,10 +57,8 @@ void ABP_ZipRail_C::ReceiveEndPlay(EEndPlayReason EndPlayReason_ReceiveEndPlay)
 
 void ABP_ZipRail_C::ReceiveBeginPlay()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "ReceiveBeginPlay");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ReceiveBeginPlay", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -75,10 +69,8 @@ void ABP_ZipRail_C::ReceiveBeginPlay()
 
 void ABP_ZipRail_C::PrepareForGame()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "PrepareForGame");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PrepareForGame", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -91,10 +83,8 @@ void ABP_ZipRail_C::PrepareForGame()
 
 void ABP_ZipRail_C::OnSplineReady(class USplineComponent* InSpline_OnSplineReady)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "OnSplineReady");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSplineReady", FnName));
 
 	Params::BP_ZipRail_C_OnSplineReady Parms{};
 
@@ -111,10 +101,8 @@ void ABP_ZipRail_C::OnSplineReady(class USplineComponent* InSpline_OnSplineReady
 
 void ABP_ZipRail_C::OnInteract(class APlayerController* InPc_OnInteract)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "OnInteract");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnInteract", FnName));
 
 	Params::BP_ZipRail_C_OnInteract Parms{};
 
@@ -131,10 +119,8 @@ void ABP_ZipRail_C::OnInteract(class APlayerController* InPc_OnInteract)
 
 bool ABP_ZipRail_C::IsRamp()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "IsRamp");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsRamp", FnName));
 
 	Params::BP_ZipRail_C_IsRamp Parms{};
 
@@ -151,10 +137,8 @@ bool ABP_ZipRail_C::IsRamp()
 
 bool ABP_ZipRail_C::IsLadder()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "IsLadder");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsLadder", FnName));
 
 	Params::BP_ZipRail_C_IsLadder Parms{};
 
@@ -174,10 +158,8 @@ bool ABP_ZipRail_C::IsLadder()
 
 void ABP_ZipRail_C::InpActEvt_Jump_K2Node_EnhancedInputActionEvent_0(const struct FInputActionValue& ActionValue, float ElapsedTime, float TriggeredTime, const class UInputAction* SourceAction)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "InpActEvt_Jump_K2Node_EnhancedInputActionEvent_0");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InpActEvt_Jump_K2Node_EnhancedInputActionEvent_0", FnName));
 
 	Params::BP_ZipRail_C_InpActEvt_Jump_K2Node_EnhancedInputActionEvent_0 Parms{};
 
@@ -197,10 +179,8 @@ void ABP_ZipRail_C::InpActEvt_Jump_K2Node_EnhancedInputActionEvent_0(const struc
 
 double ABP_ZipRail_C::GetRampAngle()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "GetRampAngle");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetRampAngle", FnName));
 
 	Params::BP_ZipRail_C_GetRampAngle Parms{};
 
@@ -217,10 +197,8 @@ double ABP_ZipRail_C::GetRampAngle()
 
 void ABP_ZipRail_C::ExecuteUbergraph_BP_ZipRail(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "ExecuteUbergraph_BP_ZipRail");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_ZipRail_C", "ExecuteUbergraph_BP_ZipRail", FuncInfo);
 
 	Params::BP_ZipRail_C_ExecuteUbergraph_BP_ZipRail Parms{};
 
@@ -237,10 +215,8 @@ void ABP_ZipRail_C::ExecuteUbergraph_BP_ZipRail(int32 EntryPoint)
 
 void ABP_ZipRail_C::EndZiprail(bool Jump_Off)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "EndZiprail");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"EndZiprail", FnName));
 
 	Params::BP_ZipRail_C_EndZiprail Parms{};
 
@@ -257,10 +233,8 @@ void ABP_ZipRail_C::EndZiprail(bool Jump_Off)
 
 bool ABP_ZipRail_C::CanBePooled()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_ZipRail_C", "CanBePooled");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CanBePooled", FnName));
 
 	Params::BP_ZipRail_C_CanBePooled Parms{};
 

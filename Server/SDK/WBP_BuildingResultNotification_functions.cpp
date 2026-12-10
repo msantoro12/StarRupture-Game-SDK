@@ -23,10 +23,8 @@ SDK_NAMESPACE_START
 
 void UWBP_BuildingResultNotification_C::OnPlacementResultNotif(EAuAPPlacementResult PlacementResult_OnPlacementResultNotif)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_BuildingResultNotification_C", "OnPlacementResultNotif");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnPlacementResultNotif", FnName));
 
 	Params::WBP_BuildingResultNotification_C_OnPlacementResultNotif Parms{};
 
@@ -43,10 +41,8 @@ void UWBP_BuildingResultNotification_C::OnPlacementResultNotif(EAuAPPlacementRes
 
 void UWBP_BuildingResultNotification_C::ExecuteUbergraph_WBP_BuildingResultNotification(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("WBP_BuildingResultNotification_C", "ExecuteUbergraph_WBP_BuildingResultNotification");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "WBP_BuildingResultNotification_C", "ExecuteUbergraph_WBP_BuildingResultNotification", FuncInfo);
 
 	Params::WBP_BuildingResultNotification_C_ExecuteUbergraph_WBP_BuildingResultNotification Parms{};
 

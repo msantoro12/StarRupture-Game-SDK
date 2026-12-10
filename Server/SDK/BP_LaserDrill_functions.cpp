@@ -21,10 +21,8 @@ SDK_NAMESPACE_START
 
 void ABP_LaserDrill_C::SetupSkeletalMesh()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_LaserDrill_C", "SetupSkeletalMesh");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupSkeletalMesh", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -35,10 +33,8 @@ void ABP_LaserDrill_C::SetupSkeletalMesh()
 
 void ABP_LaserDrill_C::OnConstructionFinished()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_LaserDrill_C", "OnConstructionFinished");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnConstructionFinished", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -51,10 +47,8 @@ void ABP_LaserDrill_C::OnConstructionFinished()
 
 void ABP_LaserDrill_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildingStateChanged)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_LaserDrill_C", "OnBuildingStateChanged");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnBuildingStateChanged", FnName));
 
 	Params::BP_LaserDrill_C_OnBuildingStateChanged Parms{};
 
@@ -71,10 +65,8 @@ void ABP_LaserDrill_C::OnBuildingStateChanged(ECrBuildingState InState_OnBuildin
 
 void ABP_LaserDrill_C::ExecuteUbergraph_BP_LaserDrill(int32 EntryPoint)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_LaserDrill_C", "ExecuteUbergraph_BP_LaserDrill");
+	static ReloadableFuncInfo FuncInfo;
+	class UFunction* Func = GetStaticFunction(Class, "BP_LaserDrill_C", "ExecuteUbergraph_BP_LaserDrill", FuncInfo);
 
 	Params::BP_LaserDrill_C_ExecuteUbergraph_BP_LaserDrill Parms{};
 
@@ -93,10 +85,8 @@ void ABP_LaserDrill_C::ExecuteUbergraph_BP_LaserDrill(int32 EntryPoint)
 
 void ABP_LaserDrill_C::Get_Meshes(class USceneComponent* Static, class USceneComponent* Animated, TArray<class UMeshComponent*>* NewParam) const
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_LaserDrill_C", "Get Meshes");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Get Meshes", FnName));
 
 	Params::BP_LaserDrill_C_Get_Meshes Parms{};
 

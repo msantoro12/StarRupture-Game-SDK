@@ -23,10 +23,8 @@ SDK_NAMESPACE_START
 
 void ABP_Foundable_DeadBody_H_C::UpdateFoundableVisibilityForStorageState(bool BeginPlay_UpdateFoundableVisibilityForStorageState)
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Foundable_DeadBody_H_C", "UpdateFoundableVisibilityForStorageState");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateFoundableVisibilityForStorageState", FnName));
 
 	Params::BP_Foundable_DeadBody_H_C_UpdateFoundableVisibilityForStorageState Parms{};
 
@@ -43,10 +41,8 @@ void ABP_Foundable_DeadBody_H_C::UpdateFoundableVisibilityForStorageState(bool B
 
 bool ABP_Foundable_DeadBody_H_C::OnStorageEmptied()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Foundable_DeadBody_H_C", "OnStorageEmptied");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnStorageEmptied", FnName));
 
 	Params::BP_Foundable_DeadBody_H_C_OnStorageEmptied Parms{};
 
