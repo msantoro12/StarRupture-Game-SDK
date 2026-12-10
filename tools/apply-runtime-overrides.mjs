@@ -6,8 +6,9 @@
 // Every override starts with a "// runtime-override:" comment. An edit that is
 // already in place is skipped, so the script is safe to run again. Each edit
 // must otherwise find its dumped text exactly once, or nothing is written.
-// The one exception: a client dump that never names FindFunctionChecked has no
-// lookup to override, so that edit is left out and the rest are applied.
+// The one exception: a client or server dump that never names
+// FindFunctionChecked has no lookup to override, so that edit is left out for
+// it and the rest are applied.
 
 import { closeSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -41,8 +42,9 @@ const declarations = lines(
 	'}',
 	'') + declarationsAnchor;
 
+const SDKS = ['Client', 'Server'];
 const LOOKUP = 'FindFunctionChecked';
-const LOOKUP_FILE = 'Client/SDK/Basic.hpp';
+const lookupFile = (sdk) => `${sdk}/SDK/Basic.hpp`;
 
 const findFunctionHead = lines(
 	'\tinline UFunction* FindFunctionChecked(const UObject* Obj, const FName& Name)',
@@ -108,12 +110,9 @@ const getWorldOverride = lines(
 
 const insertInBody = (file, name, head, added, body) => ({ file, name, from: head + body, to: head + added + body });
 
-const edits = ['Client', 'Server'].flatMap((sdk) => [
+const edits = SDKS.flatMap((sdk) => [
 	{ file: `${sdk}/SDK/Basic.hpp`, name: 'declarations', from: declarationsAnchor, to: declarations },
-	// Only the client dump has FindFunctionChecked.
-	...(sdk === 'Client'
-		? [insertInBody(LOOKUP_FILE, LOOKUP, findFunctionHead, findFunctionOverride, findFunctionBody)]
-		: []),
+	{ sdk, ...insertInBody(lookupFile(sdk), LOOKUP, findFunctionHead, findFunctionOverride, findFunctionBody) },
 	insertInBody(`${sdk}/SDK/CoreUObject_classes.hpp`, 'UObject::ProcessEvent', processEventHead, processEventOverride, processEventBody),
 	{ file: `${sdk}/SDK/CoreUObject_classes.hpp`, name: 'UFunction size check', from: sizeCheckAnchor, to: sizeCheck },
 	insertInBody(`${sdk}/SDK/Engine_functions.cpp`, 'UWorld::GetWorld', getWorldHead, getWorldOverride, getWorldBody),
@@ -128,14 +127,14 @@ function positions(text, part) {
 	return found;
 }
 
-// Whether any client source names the lookup. The declarations this script adds
-// name it in a comment, so they don't count.
-function namesLookup(root) {
-	const first = join(root, LOOKUP_FILE);
+// Whether any source of one SDK names the lookup. The declarations this script
+// adds name it in a comment, so they don't count.
+function namesLookup(root, sdk) {
+	const first = join(root, lookupFile(sdk));
 	let paths;
 	try {
 		readFileSync(first);
-		paths = readdirSync(join(root, 'Client'), { recursive: true, withFileTypes: true })
+		paths = readdirSync(join(root, sdk), { recursive: true, withFileTypes: true })
 			.filter((entry) => entry.isFile() && /\.(h|hpp|inl|cpp)$/i.test(entry.name))
 			.map((entry) => join(entry.parentPath, entry.name));
 	} catch {
@@ -176,10 +175,10 @@ function replaceFiles(changed) {
 function apply(root) {
 	const files = new Map();
 	const errors = [];
-	const hasLookup = namesLookup(root);
+	const withoutLookup = SDKS.filter((sdk) => !namesLookup(root, sdk));
 
 	for (const edit of edits) {
-		if (edit.name === LOOKUP && !hasLookup) continue;
+		if (edit.name === LOOKUP && withoutLookup.includes(edit.sdk)) continue;
 
 		let file = files.get(edit.file);
 		if (!file) {
@@ -221,14 +220,16 @@ function apply(root) {
 
 	const changed = [...files].filter(([, file]) => file.text !== file.original);
 	replaceFiles(changed);
-	return { changed: changed.map(([name]) => name), hasLookup };
+	return { changed: changed.map(([name]) => name), withoutLookup };
 }
 
 const root = resolve(process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), '..'));
 try {
-	const { changed, hasLookup } = apply(root);
+	const { changed, withoutLookup } = apply(root);
 	console.log(changed.length ? changed.map((name) => `changed ${name}`).join('\n') : 'Runtime overrides already applied.');
-	if (!hasLookup) console.log(`note: the client dump has no ${LOOKUP}, so there is no function lookup to override.`);
+	for (const sdk of withoutLookup) {
+		console.log(`note: the ${sdk.toLowerCase()} dump has no ${LOOKUP}, so there is no function lookup to override.`);
+	}
 } catch (error) {
 	const outcome = error.replaced?.length
 		? `stopped after replacing ${error.replaced.join(', ')}. Run it again.`

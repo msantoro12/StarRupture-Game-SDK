@@ -74,15 +74,15 @@ const dumped = new Map([
 	['Client/SDK/Basic.hpp', file(offsets, basic(finder))],
 	['Client/SDK/CoreUObject_classes.hpp', coreClasses],
 	['Client/SDK/Engine_functions.cpp', engineFunctions],
-	['Server/SDK/Basic.hpp', file(basic())],
+	['Server/SDK/Basic.hpp', file(offsets, basic(finder))],
 	['Server/SDK/CoreUObject_classes.hpp', coreClasses],
 	['Server/SDK/Engine_functions.cpp', engineFunctions],
 ]);
 const FILES = [...dumped.keys()];
 
-// A client dump from before the SDK had a function lookup.
-const withoutLookup = (name, text) =>
-	name === 'Client/SDK/Basic.hpp' ? text.replace(offsets, '').replace(finder, '') : text;
+// Dumps from before one or both SDKs had a function lookup.
+const withoutLookup = (...sdks) => (name, text) =>
+	sdks.some((sdk) => name === `${sdk}/SDK/Basic.hpp`) ? text.replace(offsets, '').replace(finder, '') : text;
 
 function copy(eol = '\n', change = (name, text) => text, extra = []) {
 	const root = mkdtempSync(join(scratch, 'dump-'));
@@ -123,8 +123,9 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 			assert.match(text, /\/\/ runtime-override:/, name);
 			assertKept(name, original.get(name), text, eol);
 		}
-		assert.match(applied.get('Client/SDK/Basic.hpp'), /if \(FindFunctionOverride\)/);
-		assert.doesNotMatch(applied.get('Server/SDK/Basic.hpp'), /if \(FindFunctionOverride\)/);
+		for (const sdk of ['Client', 'Server']) {
+			assert.match(applied.get(`${sdk}/SDK/Basic.hpp`), /if \(FindFunctionOverride\)/, sdk);
+		}
 		assert.deepEqual(temporaries(root), []);
 
 		const second = run(root);
@@ -133,29 +134,37 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 		assert.deepEqual(snapshot(root), applied);
 	});
 
-	test(`applies the rest to a client dump with no FindFunctionChecked (${label})`, () => {
-		const root = copy(eol, withoutLookup);
-		const original = snapshot(root);
-		const first = run(root);
-		assert.equal(first.status, 0, first.stderr);
-		assert.match(first.stdout, /note: the client dump has no FindFunctionChecked/);
+	for (const missing of [['Client'], ['Server'], ['Client', 'Server']]) {
+		test(`applies the rest with no lookup in ${missing.join(' and ')} (${label})`, () => {
+			const root = copy(eol, withoutLookup(...missing));
+			const original = snapshot(root);
+			const first = run(root);
+			assert.equal(first.status, 0, first.stderr);
 
-		const applied = snapshot(root);
-		for (const [name, text] of applied) {
-			assert.match(text, /\/\/ runtime-override:/, name);
-			assertKept(name, original.get(name), text, eol);
-		}
-		const header = applied.get('Client/SDK/Basic.hpp');
-		assert.match(header, /#define SDK_RUNTIME_OVERRIDES 1/);
-		assert.match(header, /\(\*FindFunctionOverride\)\(const UObject\* Obj, uint64 Name\)/);
-		assert.doesNotMatch(header, /if \(FindFunctionOverride\)/);
+			const applied = snapshot(root);
+			for (const [name, text] of applied) {
+				assert.match(text, /\/\/ runtime-override:/, name);
+				assertKept(name, original.get(name), text, eol);
+			}
 
-		const second = run(root);
-		assert.equal(second.status, 0, second.stderr);
-		assert.match(second.stdout, /already applied/);
-		assert.match(second.stdout, /note:/);
-		assert.deepEqual(snapshot(root), applied);
-	});
+			const second = run(root);
+			assert.equal(second.status, 0, second.stderr);
+			assert.match(second.stdout, /already applied/);
+			assert.deepEqual(snapshot(root), applied);
+
+			for (const sdk of ['Client', 'Server']) {
+				const header = applied.get(`${sdk}/SDK/Basic.hpp`);
+				assert.match(header, /#define SDK_RUNTIME_OVERRIDES 1/, sdk);
+				assert.match(header, /\(\*FindFunctionOverride\)\(const UObject\* Obj, uint64 Name\)/, sdk);
+				const lacks = missing.includes(sdk);
+				assert.equal(header.includes('if (FindFunctionOverride)'), !lacks, sdk);
+				for (const { stdout } of [first, second]) {
+					const note = `note: the ${sdk.toLowerCase()} dump has no FindFunctionChecked`;
+					assert.equal(stdout.includes(note), lacks, sdk);
+				}
+			}
+		});
+	}
 }
 
 function assertRefused(root, expected) {
@@ -172,6 +181,7 @@ for (const [label, name, find, replace] of [
 	['a changed body', 'Server/SDK/Engine_functions.cpp', 'return Engine->GameViewport->World;', 'return nullptr;'],
 	['a changed lookup body', 'Client/SDK/Basic.hpp', 'return CallGameFunction(', 'return Call('],
 	['a lookup offset with no function', 'Client/SDK/Basic.hpp', finder, ''],
+	['a changed server lookup body', 'Server/SDK/Basic.hpp', 'return CallGameFunction(', 'return Call('],
 ]) {
 	test(`writes nothing on ${label}`, () => {
 		const root = copy('\n', (file, text) => {
@@ -183,11 +193,13 @@ for (const [label, name, find, replace] of [
 	});
 }
 
-test('writes nothing when only a wrapper still names the lookup', () => {
-	const wrapper = file('\tFunc = InSDKUtils::FindFunctionChecked(this, Name);');
-	assertRefused(copy('\n', withoutLookup, [['Client/SDK/Some_functions.cpp', wrapper]]),
-		/Client\/SDK\/Basic\.hpp: FindFunctionChecked/);
-});
+for (const sdk of ['Client', 'Server']) {
+	test(`writes nothing when only a ${sdk} wrapper still names the lookup`, () => {
+		const wrapper = file('\tFunc = InSDKUtils::FindFunctionChecked(this, Name);');
+		assertRefused(copy('\n', withoutLookup(sdk), [[`${sdk}/SDK/Some_functions.cpp`, wrapper]]),
+			new RegExp(`${sdk}/SDK/Basic\\.hpp: FindFunctionChecked`));
+	});
+}
 
 test('writes nothing when an output cannot be written', () => {
 	const root = copy();
