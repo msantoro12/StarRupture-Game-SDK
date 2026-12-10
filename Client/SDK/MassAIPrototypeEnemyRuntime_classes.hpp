@@ -10,13 +10,13 @@
 
 #include "Basic.hpp"
 
+#include "MassAIPrototypeEnemyRuntime_structs.hpp"
 #include "Chimera_structs.hpp"
 #include "Chimera_classes.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "MassEntity_structs.hpp"
 #include "MassEntity_classes.hpp"
-#include "MassAIPrototypeEnemyRuntime_structs.hpp"
 #include "AIModule_structs.hpp"
 #include "AIModule_classes.hpp"
 #include "CoreUObject_structs.hpp"
@@ -753,6 +753,30 @@ public:
 };
 DUMPER7_ASSERTS_UCrAiActionBtTaskPlayAnimation;
 
+// Class MassAIPrototypeEnemyRuntime.MassEnemySpawnerConfigurationAsset
+// 0x0018 (0x0048 - 0x0030)
+class UMassEnemySpawnerConfigurationAsset final : public UDataAsset
+{
+public:
+	struct FMassEnemySpawnerConfiguration         SpawnerActorConfiguration;                         // 0x0030(0x0014)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_44[0x4];                                       // 0x0044(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemySpawnerConfigurationAsset")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemySpawnerConfigurationAsset")
+	}
+	static class UMassEnemySpawnerConfigurationAsset* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemySpawnerConfigurationAsset>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemySpawnerConfigurationAsset;
+
 // Class MassAIPrototypeEnemyRuntime.CrAiActionBtTaskTaunt
 // 0x0018 (0x00E8 - 0x00D0)
 class UCrAiActionBtTaskTaunt final : public UBTTask_RunCrAiAction
@@ -807,92 +831,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrAiActionBtTaskDealDamage;
-
-// Class MassAIPrototypeEnemyRuntime.AiFunctionLibrary
-// 0x0000 (0x0028 - 0x0028)
-class UAiFunctionLibrary final : public UBlueprintFunctionLibrary
-{
-public:
-	static void AddLooseGameplayTagToEnemyCharacter(class AMassEnemyCharacterBase* Character, const struct FGameplayTag& Tag);
-	static bool AoEAttack(const class AActor* Attacker, const TArray<class AActor*>& IgnoredActors, const struct FVector& AttackLocation, float AttackRadius, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingDamageAmount, float MaxPushDistance, float PushDuration, float EnemyActorPushVelocity, float EnemyEntityPushVelocity, bool bResetPushZAxis);
-	static bool BPFindClosestPointOnNavmesh(class UObject* WorldContextObject, const struct FVector& OriginalLocation, struct FVector* OutLocationIfSuccess, const struct FVector& Extents, class FName AgentName);
-	static bool BPGetManagedRandomPointOnNavmesh(class AMassEnemyCharacterBase* MassEnemyCharacter, const struct FVector& CenterLocation, struct FVector* OutLocationIfSuccess, float Radius, class FName AgentName, bool bEnsureReachable, class AAIController* AIController, TSubclassOf<class UNavigationQueryFilter> NavFilter);
-	static bool BPGetManagedTargetLocation(const class AMassEnemyCharacterBase* MassEnemyCharacterBase, const class AActor* TargetActor, struct FVector* OutTargetLocation, class FName AgentName);
-	static bool BPGetRandomPointOnNavmesh(class UObject* WorldContextObject, const struct FVector& CenterLocation, struct FVector* OutLocationIfSuccess, float Radius, class FName AgentName, bool bEnsureReachable, class AAIController* AIController, TSubclassOf<class UNavigationQueryFilter> NavFilter);
-	static struct FVector CalculateJumpParabolaParameters(const struct FVector2D& Start, const struct FVector2D& Middle, const struct FVector2D& End);
-	static bool CanActorRunAway(const class AActor* Actor);
-	static bool CanEnemyPlaySpawnAnim(class AMassEnemyCharacterBase* EnemyCharacterBase);
-	static bool CanPerformMovementAttack(class AMassEnemyCharacterBase* Enemy, const class AActor* Target);
-	static struct FCrAiDeathSequenceParameters CreateDeathSequenceParameters(const struct FTransform& EntityWorldTransform, const struct FVector& KillingHitLocation, const struct FVector& KillingHitNormal, float KillingHitDistance, const struct FGameplayTag& KillingDamageTag, const struct FVector& VisualVariationSeed, const struct FCrMassEnemyConfigurationFragment& MassEnemyConfiguration);
-	static bool DealDamageToActor(const class AActor* CallingCActor, class AActor* TargetActor, ECrAggroTargetType TargetAggroType, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingInfectionDamage, float MaxDistance, float ConeHalfAngle);
-	static bool DealDamageToEntityAtProjectileHitLocation(const class AActor* ProjectileActor, const struct FTransform& ProjectileHitTransform, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingInfectionDamage, float EntitySearchExtents, float BuildingSearchExtents);
-	static void DebugSetZeroHPForAllAI(class UObject* WorldContext);
-	static void DebugSetZeroHPForAllEnemies(class UObject* WorldContext);
-	static void DebugSwitchBetweenDefaultAndBigNavmeshVisibility(class UObject* WorldContext);
-	static void DestroyEntity_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle);
-	static TArray<struct FVector> FindPointsForLongAoeAttack(class AActor* Instigator, const float& Distance, const int32& StepsNum, const float& StartAdditionalDistance);
-	static bool FindSpawnPosition(const class UWorld* World, const struct FBox& Bounds, struct FVector* OutSpawnPosition, class FName AgentName);
-	static struct FVector GetClosestPointOnBounds(class UObject* WorldContext, const struct FVector& BoundsCenter, const struct FVector& BoundsExtents, const struct FRotator& BoundsRotation, const struct FVector& SourcePoint, bool PreserveSourceZ);
-	static ECrEnemySpawnType GetCrMassEnemySpawnType(class AMassEnemyCharacterBase* EnemyCharacterBase);
-	static ECrEnemyType GetCrMassEnemyType(class AMassEnemyCharacterBase* EnemyCharacterBase);
-	static TMap<int32, struct FCrDebugEnemyData> GetDebugMassEnemiesData(class UObject* WorldContext);
-	static float GetJumpParabolaY(const struct FVector& ParabolaParameters, float X);
-	static struct FVector GetLootEndLocation(class AActor* Actor);
-	static struct FVector GetLootStartLocation(class AActor* Actor);
-	static EMassEnemyInitializationState GetMassEnemyState(class AMassEnemyCharacterBase* EnemyCharacterBase);
-	static struct FCrMassEnemyBPMassNetworkID GetMassNetworkIDFromEntityHandle_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& EntityHandle);
-	static class ANavigationData* GetNavDataForActor(const class UNavigationSystemV1* NavSys, class AActor* Actor);
-	static class ANavigationData* GetNavigationData(const class UNavigationSystemV1* NavSys, const class FName& AgentName);
-	static float GetPitchAngleFromForwardToPosition(const struct FTransform& SelfTransform, const struct FVector& Position);
-	static TArray<class ACrCharacterPlayerBase*> GetPlayersInRadius(const struct FVector& Center, const float& Radius, class UObject* WorldContext);
-	static float GetYawAngleFromForwardToPosition(const struct FTransform& SelfTransform, const struct FVector& Position);
-	static float GetYawAngleFromForwardToVelocity(const struct FTransform& SelfTransform, const struct FVector& VelocityVector);
-	static bool HasLineOfSightToLocation(class UWorld* World, const class AActor* TestedActor, const struct FVector& TargetLocation, float ConeHalfAngle, bool IgnoreOtherAiCollision, float DebugDrawTime);
-	static bool HasLineOfSightToTarget(class UWorld* World, const class AActor* TestedActor, const class AActor* TargetActor, float ConeHalfAngle, bool IgnoreOtherAiCollision, float DebugDrawTime);
-	static bool IsActorInFence(const class AMassEnemyCharacterBase* MassEnemyCharacterBase);
-	static bool IsEntityValid_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle);
-	static bool IsFenceForcedForActor(const class AMassEnemyCharacterBase* MassEnemyCharacterBase);
-	static bool IsLocalPlayerIsInsideBox(class UWorld* World, const struct FVector& BoxLocation, const struct FVector& ScaledBoxExtent, int32* OutLocalPlayerId);
-	static bool IsLocalPlayerIsInsideSphere(const class UWorld* World, const struct FVector& SphereLocation, float SphereRadius, int32* OutLocalPlayerId);
-	static bool IsLootTriggered(class AActor* Actor);
-	static bool IsNavmeshGenerated(const class UWorld* World, const struct FBox& BoundsToCheck, class FName AgentName);
-	static bool IsNeutralAI(const class AActor* Actor);
-	static bool LongAoEAttack(const class AActor* Attacker, const TArray<class AActor*>& IgnoredActors, const TArray<struct FVector>& AoePoints, float PushZDistance, float AttackRadius, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingDamageAmount, float MaxPushDistance, float PushDuration, float EnemyActorPushVelocity, float EnemyEntityPushVelocity);
-	static bool PushBackEnemyActorFromAttack(const class AActor* Attacker, const class AActor* Target, float PushSpeed, bool bResetZAxis);
-	static bool PushBackPlayerFromAttack(const class AActor* Attacker, const class AActor* Target, float MaxPushDistance, float PushDuration, bool bResetZAxis);
-	static bool PushEnemyActorInDirection(const class AActor* TargetActor, const struct FVector& PushVelocity);
-	static bool PushPlayerInDirection(const class AActor* TargetActor, const struct FVector& Direction, float MaxPushDistance, float PushDuration);
-	static void RemoveLooseGameplayTagFromEnemyCharacter(class AMassEnemyCharacterBase* Character, const struct FGameplayTag& Tag);
-	static void SetEntityLocation_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle, const struct FVector& NewLocation);
-	static void SetIsLootTriggered(class AActor* Actor, bool bNew);
-	static void SetIsStuckForActorEnemy(class AActor* ActorEnemy, bool bIsStuck);
-	static void SetMassEnemyState(class AMassEnemyCharacterBase* EnemyCharacterBase, EMassEnemyInitializationState NewState);
-	static void SetVisualVariationForEnemy(const class AMassEnemyCharacterBase* EnemyCharacter, const struct FVector& NewSeed);
-	static void SignalEntity_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle, class FName Signal);
-	static bool SignalEntityByNetworkID_BP(class AActor* CallingActor, const struct FCrMassEnemyBPMassNetworkID& NetworkID, class FName Signal);
-	static bool SpawnEnemyEntity(class AActor* CallingActor, class AActor* Instigator, const struct FGameplayTagContainer& AiType, const struct FVector& Location, bool bInstantSpawn, bool bSetForcedTargetFromInstigator);
-	static bool SpawnEntityAtLocation(class AActor* CallingActor, const struct FAuAPMassSpawnedEntityType& EntityType, const struct FVector& Location, const struct FVector& Scale);
-	static struct FCrMassEnemyBPEntityHandle SpawnEntityAtLocationGetHandle_BP(class AActor* CallingActor, const struct FAuAPMassSpawnedEntityType& EntityType, const struct FVector& Location);
-	static void SpawnEntityAtLocationWithInitialization_BP(class AActor* CallingActor, const struct FAuAPMassSpawnedEntityType& EntityType, const struct FVector& Location, const struct FVector& Scale, class FName OptionalSignal);
-	static bool StartRagdollForMassEnemy(class UCrAiDeathSequenceSubsystem* DeathSequenceSubsystem, const struct FCrAiDeathSequenceParameters& DeathSequenceParams);
-	static void TrySetForcedTargetForEnemy(class AActor* Enemy, class AActor* Target);
-	static bool TryStartRagdollForMassEnemy(class UMassEnemyEventQueueSubsystem* EventQueueSubsystem, const struct FCrAiDeathSequenceParameters& DeathSequenceParams, struct FMassEnemyStateFragment* StateFragment, const struct FMassEntityHandle& MassEntityHandle);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("AiFunctionLibrary")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"AiFunctionLibrary")
-	}
-	static class UAiFunctionLibrary* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UAiFunctionLibrary>();
-	}
-};
-DUMPER7_ASSERTS_UAiFunctionLibrary;
 
 // Class MassAIPrototypeEnemyRuntime.CrAiActionBtTaskSpawnEntity
 // 0x0080 (0x0150 - 0x00D0)
@@ -2207,6 +2145,26 @@ public:
 };
 DUMPER7_ASSERTS_UCrBaseAttackSpawnIndicatorWaveObserver;
 
+// Class MassAIPrototypeEnemyRuntime.MassEnemyServerRepresentationProcessor
+// 0x0000 (0x0420 - 0x0420)
+class UMassEnemyServerRepresentationProcessor final : public UMassRepresentationProcessor
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemyServerRepresentationProcessor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemyServerRepresentationProcessor")
+	}
+	static class UMassEnemyServerRepresentationProcessor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemyServerRepresentationProcessor>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemyServerRepresentationProcessor;
+
 // Class MassAIPrototypeEnemyRuntime.CrEnvQueryGenerator_NavEdges
 // 0x00D8 (0x0128 - 0x0050)
 class UCrEnvQueryGenerator_NavEdges final : public UEnvQueryGenerator
@@ -2261,28 +2219,34 @@ public:
 };
 DUMPER7_ASSERTS_UCrMassApplyMovementProcessor;
 
-// Class MassAIPrototypeEnemyRuntime.NiagaraVertexAnimTrait
-// 0x0070 (0x0098 - 0x0028)
-class UNiagaraVertexAnimTrait final : public UMassEntityTraitBase
+// Class MassAIPrototypeEnemyRuntime.MassEnemyLodTrait
+// 0x0428 (0x0450 - 0x0028)
+class UMassEnemyLodTrait final : public UMassEntityTraitBase
 {
 public:
-	struct FMassEnemyVertexAnimConfigurationSharedFragment VertexAnimParameters;                     // 0x0028(0x0070)(Edit, NativeAccessSpecifierPublic)
+	struct FMassEnemyNetModeLODConfiguration      Standalone;                                        // 0x0028(0x00D0)(Edit, Protected, NativeAccessSpecifierProtected)
+	bool                                          bShouldReplicate;                                  // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_F9[0x7];                                       // 0x00F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMassEnemyNetModeLODServerConfiguration Server;                                           // 0x0100(0x00F0)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FMassEnemyNetModeLODServerConfiguration ListenServer;                                     // 0x01F0(0x00F0)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FMassEnemyNetModeLODConfiguration      Client;                                            // 0x02E0(0x00D0)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FStaticMeshInstanceVisualizationDesc   StaticMeshInstanceDesc;                            // 0x03B0(0x00A0)(Edit, Protected, NativeAccessSpecifierProtected)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("NiagaraVertexAnimTrait")
+		STATIC_CLASS_IMPL("MassEnemyLodTrait")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"NiagaraVertexAnimTrait")
+		STATIC_NAME_IMPL(L"MassEnemyLodTrait")
 	}
-	static class UNiagaraVertexAnimTrait* GetDefaultObj()
+	static class UMassEnemyLodTrait* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UNiagaraVertexAnimTrait>();
+		return GetDefaultObjImpl<UMassEnemyLodTrait>();
 	}
 };
-DUMPER7_ASSERTS_UNiagaraVertexAnimTrait;
+DUMPER7_ASSERTS_UMassEnemyLodTrait;
 
 // Class MassAIPrototypeEnemyRuntime.CrMassApplyMovementProcessor_CheckCollision
 // 0x0350 (0x0410 - 0x00C0)
@@ -2330,25 +2294,28 @@ public:
 };
 DUMPER7_ASSERTS_UCrMassCrowdAvoidanceProcessor;
 
-// Class MassAIPrototypeEnemyRuntime.MassEnemyEntityTypeTriat
-// 0x0000 (0x0028 - 0x0028)
-class UMassEnemyEntityTypeTriat final : public UMassEntityTraitBase
+// Class MassAIPrototypeEnemyRuntime.MassEnemyVisualLodDebugProcessor
+// 0x06A0 (0x0760 - 0x00C0)
+class UMassEnemyVisualLodDebugProcessor final : public UMassProcessor
 {
+public:
+	uint8                                         Pad_C0[0x6A0];                                     // 0x00C0(0x06A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("MassEnemyEntityTypeTriat")
+		STATIC_CLASS_IMPL("MassEnemyVisualLodDebugProcessor")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"MassEnemyEntityTypeTriat")
+		STATIC_NAME_IMPL(L"MassEnemyVisualLodDebugProcessor")
 	}
-	static class UMassEnemyEntityTypeTriat* GetDefaultObj()
+	static class UMassEnemyVisualLodDebugProcessor* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UMassEnemyEntityTypeTriat>();
+		return GetDefaultObjImpl<UMassEnemyVisualLodDebugProcessor>();
 	}
 };
-DUMPER7_ASSERTS_UMassEnemyEntityTypeTriat;
+DUMPER7_ASSERTS_UMassEnemyVisualLodDebugProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.CrMassAvoidanceStateProcessor
 // 0x0350 (0x0410 - 0x00C0)
@@ -2396,29 +2363,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrMassCrowdDetectionSubsystem;
 
-// Class MassAIPrototypeEnemyRuntime.MassEnemyWaveAffectedProcessor
-// 0x0350 (0x0410 - 0x00C0)
-class UMassEnemyWaveAffectedProcessor final : public UMassProcessor
-{
-public:
-	uint8                                         Pad_C0[0x350];                                     // 0x00C0(0x0350)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyWaveAffectedProcessor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyWaveAffectedProcessor")
-	}
-	static class UMassEnemyWaveAffectedProcessor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyWaveAffectedProcessor>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyWaveAffectedProcessor;
-
 // Class MassAIPrototypeEnemyRuntime.CrMassCrowdDetectionProcessor
 // 0x0350 (0x0410 - 0x00C0)
 class UCrMassCrowdDetectionProcessor final : public UMassProcessor
@@ -2461,6 +2405,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrNavModifierComponent;
+
+// Class MassAIPrototypeEnemyRuntime.NavLinkGenerationExcludedArea
+// 0x0000 (0x02E0 - 0x02E0)
+class ANavLinkGenerationExcludedArea final : public AVolume
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NavLinkGenerationExcludedArea")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NavLinkGenerationExcludedArea")
+	}
+	static class ANavLinkGenerationExcludedArea* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ANavLinkGenerationExcludedArea>();
+	}
+};
+DUMPER7_ASSERTS_ANavLinkGenerationExcludedArea;
 
 // Class MassAIPrototypeEnemyRuntime.CrNavModifierVolume
 // 0x0010 (0x02B8 - 0x02A8)
@@ -2513,30 +2477,28 @@ public:
 };
 DUMPER7_ASSERTS_UCrMassCrowdManagerSubsystem;
 
-// Class MassAIPrototypeEnemyRuntime.NavLinkOwnerBox
-// 0x0038 (0x02E0 - 0x02A8)
-class ANavLinkOwnerBox final : public AActor, public INavLinkHostInterface, public INavRelevantInterface
+// Class MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimProcessor
+// 0x0360 (0x0420 - 0x00C0)
+class UMassEnemyVertexAnimProcessor : public UMassProcessor
 {
 public:
-	TArray<struct FNavigationLink>                PointLinks;                                        // 0x02B8(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2C8[0x10];                                     // 0x02C8(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UBoxComponent*                          BoxComponent;                                      // 0x02D8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_C0[0x360];                                     // 0x00C0(0x0360)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("NavLinkOwnerBox")
+		STATIC_CLASS_IMPL("MassEnemyVertexAnimProcessor")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"NavLinkOwnerBox")
+		STATIC_NAME_IMPL(L"MassEnemyVertexAnimProcessor")
 	}
-	static class ANavLinkOwnerBox* GetDefaultObj()
+	static class UMassEnemyVertexAnimProcessor* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<ANavLinkOwnerBox>();
+		return GetDefaultObjImpl<UMassEnemyVertexAnimProcessor>();
 	}
 };
-DUMPER7_ASSERTS_ANavLinkOwnerBox;
+DUMPER7_ASSERTS_UMassEnemyVertexAnimProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.CrMassEnemyBubbleReplicatedSerializerHolder
 // 0x0348 (0x0600 - 0x02B8)
@@ -2581,25 +2543,36 @@ public:
 };
 DUMPER7_ASSERTS_ACrMassEnemyClientBubbleInfo;
 
-// Class MassAIPrototypeEnemyRuntime.MassEnemyServerRepresentationProcessor
-// 0x0000 (0x0420 - 0x0420)
-class UMassEnemyServerRepresentationProcessor final : public UMassRepresentationProcessor
+// Class MassAIPrototypeEnemyRuntime.PCGSpawnNavLinksSettings
+// 0x0028 (0x00E8 - 0x00C0)
+class UPCGSpawnNavLinksSettings final : public UPCGSettings
 {
+public:
+	int32                                         MaxConnections;                                    // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinZDistance;                                      // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Max2dDistance;                                     // 0x00C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         SimilarNavlinkDistance;                            // 0x00CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MaxAllowedAngleDiff;                               // 0x00D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_D4[0x4];                                       // 0x00D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	double                                        MaxExecutionTimePerFrame;                          // 0x00D8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         TilePosX;                                          // 0x00E0(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         TilePosY;                                          // 0x00E4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("MassEnemyServerRepresentationProcessor")
+		STATIC_CLASS_IMPL("PCGSpawnNavLinksSettings")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"MassEnemyServerRepresentationProcessor")
+		STATIC_NAME_IMPL(L"PCGSpawnNavLinksSettings")
 	}
-	static class UMassEnemyServerRepresentationProcessor* GetDefaultObj()
+	static class UPCGSpawnNavLinksSettings* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UMassEnemyServerRepresentationProcessor>();
+		return GetDefaultObjImpl<UPCGSpawnNavLinksSettings>();
 	}
 };
-DUMPER7_ASSERTS_UMassEnemyServerRepresentationProcessor;
+DUMPER7_ASSERTS_UPCGSpawnNavLinksSettings;
 
 // Class MassAIPrototypeEnemyRuntime.CrMassEnemyBubbleReplicatedSerializerHolderBase
 // 0x02D0 (0x0588 - 0x02B8)
@@ -2644,28 +2617,29 @@ public:
 };
 DUMPER7_ASSERTS_ACrMassEnemyClientBubbleInfoBase;
 
-// Class MassAIPrototypeEnemyRuntime.MassEnemyBaseAttackSpawnConfiguration
-// 0x0010 (0x0040 - 0x0030)
-class UMassEnemyBaseAttackSpawnConfiguration final : public UDataAsset
+// Class MassAIPrototypeEnemyRuntime.MassEnemyTemperatureModificatorTrait
+// 0x0008 (0x0030 - 0x0028)
+class UMassEnemyTemperatureModificatorTrait final : public UMassEntityTraitBase
 {
 public:
-	TArray<struct FMassEnemySpawnerBaseAttackPhase> BaseAttackEnergyThresholds;                      // 0x0030(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, NativeAccessSpecifierPublic)
+	float                                         TemperatureToSet;                                  // 0x0028(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("MassEnemyBaseAttackSpawnConfiguration")
+		STATIC_CLASS_IMPL("MassEnemyTemperatureModificatorTrait")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"MassEnemyBaseAttackSpawnConfiguration")
+		STATIC_NAME_IMPL(L"MassEnemyTemperatureModificatorTrait")
 	}
-	static class UMassEnemyBaseAttackSpawnConfiguration* GetDefaultObj()
+	static class UMassEnemyTemperatureModificatorTrait* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UMassEnemyBaseAttackSpawnConfiguration>();
+		return GetDefaultObjImpl<UMassEnemyTemperatureModificatorTrait>();
 	}
 };
-DUMPER7_ASSERTS_UMassEnemyBaseAttackSpawnConfiguration;
+DUMPER7_ASSERTS_UMassEnemyTemperatureModificatorTrait;
 
 // Class MassAIPrototypeEnemyRuntime.CrMassEnemyReplicationTransformSyncProcessor
 // 0x0350 (0x0410 - 0x00C0)
@@ -2712,34 +2686,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMassEnemyAsyncPathSubsystem;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemyPrototypeTrait
-// 0x0380 (0x03A8 - 0x0028)
-class UMassEnemyPrototypeTrait final : public UMassEntityTraitBase
-{
-public:
-	struct FCrMassEnemyConfigurationFragment      Params_0;                                          // 0x0028(0x0330)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FMassMovementParameters                Movement;                                          // 0x0358(0x0030)(Edit, EditConst, Protected, NativeAccessSpecifierProtected)
-	class UMassEnemyDataAsset*                    ConfigurationAsset;                                // 0x0388(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	struct FMassMovingSteeringParameters          MovingSteering;                                    // 0x0390(0x000C)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_39C[0x4];                                      // 0x039C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TSubclassOf<class UNavigationQueryFilter>     NavmeshFilterClass;                                // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyPrototypeTrait")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyPrototypeTrait")
-	}
-	static class UMassEnemyPrototypeTrait* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyPrototypeTrait>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyPrototypeTrait;
 
 // Class MassAIPrototypeEnemyRuntime.GameFeatureAction_AddAiType
 // 0x0038 (0x00B8 - 0x0080)
@@ -2788,6 +2734,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGameFeatureAction_AddDeathSequenceActor;
+
+// Class MassAIPrototypeEnemyRuntime.MassEnemyWaveAffectedProcessor
+// 0x0350 (0x0410 - 0x00C0)
+class UMassEnemyWaveAffectedProcessor final : public UMassProcessor
+{
+public:
+	uint8                                         Pad_C0[0x350];                                     // 0x00C0(0x0350)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemyWaveAffectedProcessor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemyWaveAffectedProcessor")
+	}
+	static class UMassEnemyWaveAffectedProcessor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemyWaveAffectedProcessor>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemyWaveAffectedProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.GameFeatureAction_AddProjectileActor
 // 0x0028 (0x00A8 - 0x0080)
@@ -2894,26 +2863,6 @@ public:
 };
 DUMPER7_ASSERTS_IMassEnemyActor;
 
-// Class MassAIPrototypeEnemyRuntime.NavLinkGenerationExcludedArea
-// 0x0000 (0x02E0 - 0x02E0)
-class ANavLinkGenerationExcludedArea final : public AVolume
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("NavLinkGenerationExcludedArea")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"NavLinkGenerationExcludedArea")
-	}
-	static class ANavLinkGenerationExcludedArea* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ANavLinkGenerationExcludedArea>();
-	}
-};
-DUMPER7_ASSERTS_ANavLinkGenerationExcludedArea;
-
 // Class MassAIPrototypeEnemyRuntime.MassEnemyActorPoolSubsystem
 // 0x0060 (0x0090 - 0x0030)
 class UMassEnemyActorPoolSubsystem final : public UWorldSubsystem
@@ -2968,6 +2917,29 @@ public:
 };
 DUMPER7_ASSERTS_AMassEnemyAiController;
 
+// Class MassAIPrototypeEnemyRuntime.MassEnemySpawnLocationTrait
+// 0x0008 (0x0030 - 0x0028)
+class UMassEnemySpawnLocationTrait final : public UMassEntityTraitBase
+{
+public:
+	struct FMassEnemySpawnLocationConfigurationSharedFragment SpawnLocationConfiguration;            // 0x0028(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemySpawnLocationTrait")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemySpawnLocationTrait")
+	}
+	static class UMassEnemySpawnLocationTrait* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemySpawnLocationTrait>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemySpawnLocationTrait;
+
 // Class MassAIPrototypeEnemyRuntime.MassEnemyAiHandlerSubsystem
 // 0x0050 (0x0080 - 0x0030)
 class UMassEnemyAiHandlerSubsystem final : public UWorldSubsystem
@@ -3020,29 +2992,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_AMassEnemyAiSpawner;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemyUpdateCastShadowsProcessor
-// 0x0350 (0x0410 - 0x00C0)
-class UMassEnemyUpdateCastShadowsProcessor final : public UMassProcessor
-{
-public:
-	uint8                                         Pad_C0[0x350];                                     // 0x00C0(0x0350)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyUpdateCastShadowsProcessor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyUpdateCastShadowsProcessor")
-	}
-	static class UMassEnemyUpdateCastShadowsProcessor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyUpdateCastShadowsProcessor>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyUpdateCastShadowsProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.MassEnemyAiTypeDefinitionAsset
 // 0x0068 (0x0098 - 0x0030)
@@ -3179,6 +3128,29 @@ public:
 };
 DUMPER7_ASSERTS_UMassEnemyAnimationInstance;
 
+// Class MassAIPrototypeEnemyRuntime.MassEnemyBaseAttackSpawnConfiguration
+// 0x0010 (0x0040 - 0x0030)
+class UMassEnemyBaseAttackSpawnConfiguration final : public UDataAsset
+{
+public:
+	TArray<struct FMassEnemySpawnerBaseAttackPhase> BaseAttackEnergyThresholds;                      // 0x0030(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemyBaseAttackSpawnConfiguration")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemyBaseAttackSpawnConfiguration")
+	}
+	static class UMassEnemyBaseAttackSpawnConfiguration* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemyBaseAttackSpawnConfiguration>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemyBaseAttackSpawnConfiguration;
+
 // Class MassAIPrototypeEnemyRuntime.MassEnemyAnimationUpdateProcessor
 // 0x0370 (0x0430 - 0x00C0)
 class UMassEnemyAnimationUpdateProcessor final : public UMassProcessor
@@ -3235,30 +3207,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMassEnemyAttackSlotSubsystem;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemySpawnerConfigurationAsset
-// 0x0018 (0x0048 - 0x0030)
-class UMassEnemySpawnerConfigurationAsset final : public UDataAsset
-{
-public:
-	struct FMassEnemySpawnerConfiguration         SpawnerActorConfiguration;                         // 0x0030(0x0014)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_44[0x4];                                       // 0x0044(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemySpawnerConfigurationAsset")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemySpawnerConfigurationAsset")
-	}
-	static class UMassEnemySpawnerConfigurationAsset* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemySpawnerConfigurationAsset>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemySpawnerConfigurationAsset;
 
 // Class MassAIPrototypeEnemyRuntime.MassEnemyBaseSpawnerDataAsset
 // 0x0118 (0x0148 - 0x0030)
@@ -3318,6 +3266,29 @@ public:
 };
 DUMPER7_ASSERTS_UMassEnemyBasicReplicator;
 
+// Class MassAIPrototypeEnemyRuntime.NiagaraVertexAnimTrait
+// 0x0070 (0x0098 - 0x0028)
+class UNiagaraVertexAnimTrait final : public UMassEntityTraitBase
+{
+public:
+	struct FMassEnemyVertexAnimConfigurationSharedFragment VertexAnimParameters;                     // 0x0028(0x0070)(Edit, NativeAccessSpecifierPublic)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NiagaraVertexAnimTrait")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NiagaraVertexAnimTrait")
+	}
+	static class UNiagaraVertexAnimTrait* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UNiagaraVertexAnimTrait>();
+	}
+};
+DUMPER7_ASSERTS_UNiagaraVertexAnimTrait;
+
 // Class MassAIPrototypeEnemyRuntime.MassEnemyBasicReplicatorBase
 // 0x0000 (0x0028 - 0x0028)
 class UMassEnemyBasicReplicatorBase final : public UCrMassReplicatorBase
@@ -3357,29 +3328,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UBTDecorator_IsEntityHandleValid;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemyVisualLodDebugProcessor
-// 0x06A0 (0x0760 - 0x00C0)
-class UMassEnemyVisualLodDebugProcessor final : public UMassProcessor
-{
-public:
-	uint8                                         Pad_C0[0x6A0];                                     // 0x00C0(0x06A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyVisualLodDebugProcessor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyVisualLodDebugProcessor")
-	}
-	static class UMassEnemyVisualLodDebugProcessor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyVisualLodDebugProcessor>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyVisualLodDebugProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.BTDecorator_IsWithinDistance
 // 0x0090 (0x0120 - 0x0090)
@@ -3785,6 +3733,92 @@ public:
 };
 DUMPER7_ASSERTS_UBTTask_SetDamageGameEffect;
 
+// Class MassAIPrototypeEnemyRuntime.AiFunctionLibrary
+// 0x0000 (0x0028 - 0x0028)
+class UAiFunctionLibrary final : public UBlueprintFunctionLibrary
+{
+public:
+	static void AddLooseGameplayTagToEnemyCharacter(class AMassEnemyCharacterBase* Character, const struct FGameplayTag& Tag);
+	static bool AoEAttack(const class AActor* Attacker, const TArray<class AActor*>& IgnoredActors, const struct FVector& AttackLocation, float AttackRadius, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingDamageAmount, float MaxPushDistance, float PushDuration, float EnemyActorPushVelocity, float EnemyEntityPushVelocity, bool bResetPushZAxis);
+	static bool BPFindClosestPointOnNavmesh(class UObject* WorldContextObject, const struct FVector& OriginalLocation, struct FVector* OutLocationIfSuccess, const struct FVector& Extents, class FName AgentName);
+	static bool BPGetManagedRandomPointOnNavmesh(class AMassEnemyCharacterBase* MassEnemyCharacter, const struct FVector& CenterLocation, struct FVector* OutLocationIfSuccess, float Radius, class FName AgentName, bool bEnsureReachable, class AAIController* AIController, TSubclassOf<class UNavigationQueryFilter> NavFilter);
+	static bool BPGetManagedTargetLocation(const class AMassEnemyCharacterBase* MassEnemyCharacterBase, const class AActor* TargetActor, struct FVector* OutTargetLocation, class FName AgentName);
+	static bool BPGetRandomPointOnNavmesh(class UObject* WorldContextObject, const struct FVector& CenterLocation, struct FVector* OutLocationIfSuccess, float Radius, class FName AgentName, bool bEnsureReachable, class AAIController* AIController, TSubclassOf<class UNavigationQueryFilter> NavFilter);
+	static struct FVector CalculateJumpParabolaParameters(const struct FVector2D& Start, const struct FVector2D& Middle, const struct FVector2D& End);
+	static bool CanActorRunAway(const class AActor* Actor);
+	static bool CanEnemyPlaySpawnAnim(class AMassEnemyCharacterBase* EnemyCharacterBase);
+	static bool CanPerformMovementAttack(class AMassEnemyCharacterBase* Enemy, const class AActor* Target);
+	static struct FCrAiDeathSequenceParameters CreateDeathSequenceParameters(const struct FTransform& EntityWorldTransform, const struct FVector& KillingHitLocation, const struct FVector& KillingHitNormal, float KillingHitDistance, const struct FGameplayTag& KillingDamageTag, const struct FVector& VisualVariationSeed, const struct FCrMassEnemyConfigurationFragment& MassEnemyConfiguration);
+	static bool DealDamageToActor(const class AActor* CallingCActor, class AActor* TargetActor, ECrAggroTargetType TargetAggroType, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingInfectionDamage, float MaxDistance, float ConeHalfAngle);
+	static bool DealDamageToEntityAtProjectileHitLocation(const class AActor* ProjectileActor, const struct FTransform& ProjectileHitTransform, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingInfectionDamage, float EntitySearchExtents, float BuildingSearchExtents);
+	static void DebugSetZeroHPForAllAI(class UObject* WorldContext);
+	static void DebugSetZeroHPForAllEnemies(class UObject* WorldContext);
+	static void DebugSwitchBetweenDefaultAndBigNavmeshVisibility(class UObject* WorldContext);
+	static void DestroyEntity_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle);
+	static TArray<struct FVector> FindPointsForLongAoeAttack(class AActor* Instigator, const float& Distance, const int32& StepsNum, const float& StartAdditionalDistance);
+	static bool FindSpawnPosition(const class UWorld* World, const struct FBox& Bounds, struct FVector* OutSpawnPosition, class FName AgentName);
+	static struct FVector GetClosestPointOnBounds(class UObject* WorldContext, const struct FVector& BoundsCenter, const struct FVector& BoundsExtents, const struct FRotator& BoundsRotation, const struct FVector& SourcePoint, bool PreserveSourceZ);
+	static ECrEnemySpawnType GetCrMassEnemySpawnType(class AMassEnemyCharacterBase* EnemyCharacterBase);
+	static ECrEnemyType GetCrMassEnemyType(class AMassEnemyCharacterBase* EnemyCharacterBase);
+	static TMap<int32, struct FCrDebugEnemyData> GetDebugMassEnemiesData(class UObject* WorldContext);
+	static float GetJumpParabolaY(const struct FVector& ParabolaParameters, float X);
+	static struct FVector GetLootEndLocation(class AActor* Actor);
+	static struct FVector GetLootStartLocation(class AActor* Actor);
+	static EMassEnemyInitializationState GetMassEnemyState(class AMassEnemyCharacterBase* EnemyCharacterBase);
+	static struct FCrMassEnemyBPMassNetworkID GetMassNetworkIDFromEntityHandle_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& EntityHandle);
+	static class ANavigationData* GetNavDataForActor(const class UNavigationSystemV1* NavSys, class AActor* Actor);
+	static class ANavigationData* GetNavigationData(const class UNavigationSystemV1* NavSys, const class FName& AgentName);
+	static float GetPitchAngleFromForwardToPosition(const struct FTransform& SelfTransform, const struct FVector& Position);
+	static TArray<class ACrCharacterPlayerBase*> GetPlayersInRadius(const struct FVector& Center, const float& Radius, class UObject* WorldContext);
+	static float GetYawAngleFromForwardToPosition(const struct FTransform& SelfTransform, const struct FVector& Position);
+	static float GetYawAngleFromForwardToVelocity(const struct FTransform& SelfTransform, const struct FVector& VelocityVector);
+	static bool HasLineOfSightToLocation(class UWorld* World, const class AActor* TestedActor, const struct FVector& TargetLocation, float ConeHalfAngle, bool IgnoreOtherAiCollision, float DebugDrawTime);
+	static bool HasLineOfSightToTarget(class UWorld* World, const class AActor* TestedActor, const class AActor* TargetActor, float ConeHalfAngle, bool IgnoreOtherAiCollision, float DebugDrawTime);
+	static bool IsActorInFence(const class AMassEnemyCharacterBase* MassEnemyCharacterBase);
+	static bool IsEntityValid_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle);
+	static bool IsFenceForcedForActor(const class AMassEnemyCharacterBase* MassEnemyCharacterBase);
+	static bool IsLocalPlayerIsInsideBox(class UWorld* World, const struct FVector& BoxLocation, const struct FVector& ScaledBoxExtent, int32* OutLocalPlayerId);
+	static bool IsLocalPlayerIsInsideSphere(const class UWorld* World, const struct FVector& SphereLocation, float SphereRadius, int32* OutLocalPlayerId);
+	static bool IsLootTriggered(class AActor* Actor);
+	static bool IsNavmeshGenerated(const class UWorld* World, const struct FBox& BoundsToCheck, class FName AgentName);
+	static bool IsNeutralAI(const class AActor* Actor);
+	static bool LongAoEAttack(const class AActor* Attacker, const TArray<class AActor*>& IgnoredActors, const TArray<struct FVector>& AoePoints, float PushZDistance, float AttackRadius, TSubclassOf<class UGameplayEffect> PlayerDamageEffect, TSubclassOf<class UGameplayEffect> AiDamageEffect, float BuildingDamageAmount, float MaxPushDistance, float PushDuration, float EnemyActorPushVelocity, float EnemyEntityPushVelocity);
+	static bool PushBackEnemyActorFromAttack(const class AActor* Attacker, const class AActor* Target, float PushSpeed, bool bResetZAxis);
+	static bool PushBackPlayerFromAttack(const class AActor* Attacker, const class AActor* Target, float MaxPushDistance, float PushDuration, bool bResetZAxis);
+	static bool PushEnemyActorInDirection(const class AActor* TargetActor, const struct FVector& PushVelocity);
+	static bool PushPlayerInDirection(const class AActor* TargetActor, const struct FVector& Direction, float MaxPushDistance, float PushDuration);
+	static void RemoveLooseGameplayTagFromEnemyCharacter(class AMassEnemyCharacterBase* Character, const struct FGameplayTag& Tag);
+	static void SetEntityLocation_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle, const struct FVector& NewLocation);
+	static void SetIsLootTriggered(class AActor* Actor, bool bNew);
+	static void SetIsStuckForActorEnemy(class AActor* ActorEnemy, bool bIsStuck);
+	static void SetMassEnemyState(class AMassEnemyCharacterBase* EnemyCharacterBase, EMassEnemyInitializationState NewState);
+	static void SetVisualVariationForEnemy(const class AMassEnemyCharacterBase* EnemyCharacter, const struct FVector& NewSeed);
+	static void SignalEntity_BP(class AActor* CallingActor, const struct FCrMassEnemyBPEntityHandle& Handle, class FName Signal);
+	static bool SignalEntityByNetworkID_BP(class AActor* CallingActor, const struct FCrMassEnemyBPMassNetworkID& NetworkID, class FName Signal);
+	static bool SpawnEnemyEntity(class AActor* CallingActor, class AActor* Instigator, const struct FGameplayTagContainer& AiType, const struct FVector& Location, bool bInstantSpawn, bool bSetForcedTargetFromInstigator);
+	static bool SpawnEntityAtLocation(class AActor* CallingActor, const struct FAuAPMassSpawnedEntityType& EntityType, const struct FVector& Location, const struct FVector& Scale);
+	static struct FCrMassEnemyBPEntityHandle SpawnEntityAtLocationGetHandle_BP(class AActor* CallingActor, const struct FAuAPMassSpawnedEntityType& EntityType, const struct FVector& Location);
+	static void SpawnEntityAtLocationWithInitialization_BP(class AActor* CallingActor, const struct FAuAPMassSpawnedEntityType& EntityType, const struct FVector& Location, const struct FVector& Scale, class FName OptionalSignal);
+	static bool StartRagdollForMassEnemy(class UCrAiDeathSequenceSubsystem* DeathSequenceSubsystem, const struct FCrAiDeathSequenceParameters& DeathSequenceParams);
+	static void TrySetForcedTargetForEnemy(class AActor* Enemy, class AActor* Target);
+	static bool TryStartRagdollForMassEnemy(class UMassEnemyEventQueueSubsystem* EventQueueSubsystem, const struct FCrAiDeathSequenceParameters& DeathSequenceParams, struct FMassEnemyStateFragment* StateFragment, const struct FMassEntityHandle& MassEntityHandle);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("AiFunctionLibrary")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"AiFunctionLibrary")
+	}
+	static class UAiFunctionLibrary* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UAiFunctionLibrary>();
+	}
+};
+DUMPER7_ASSERTS_UAiFunctionLibrary;
+
 // Class MassAIPrototypeEnemyRuntime.BTTask_SetArcParamOverride
 // 0x0030 (0x00A0 - 0x0070)
 class UBTTask_SetArcParamOverride final : public UBTTaskNode
@@ -3837,6 +3871,29 @@ public:
 };
 DUMPER7_ASSERTS_UBTTask_SpawnEntity;
 
+// Class MassAIPrototypeEnemyRuntime.MassEnemyTargetUpdateProcessor
+// 0x0350 (0x0410 - 0x00C0)
+class UMassEnemyTargetUpdateProcessor final : public UMassProcessor
+{
+public:
+	uint8                                         Pad_C0[0x350];                                     // 0x00C0(0x0350)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemyTargetUpdateProcessor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemyTargetUpdateProcessor")
+	}
+	static class UMassEnemyTargetUpdateProcessor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemyTargetUpdateProcessor>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemyTargetUpdateProcessor;
+
 // Class MassAIPrototypeEnemyRuntime.BTTask_DestroyEntity
 // 0x0028 (0x0098 - 0x0070)
 class UBTTask_DestroyEntity final : public UBTTaskNode
@@ -3887,30 +3944,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UBTTask_WaitForAnimFinish;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemyTemperatureModificatorTrait
-// 0x0008 (0x0030 - 0x0028)
-class UMassEnemyTemperatureModificatorTrait final : public UMassEntityTraitBase
-{
-public:
-	float                                         TemperatureToSet;                                  // 0x0028(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyTemperatureModificatorTrait")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyTemperatureModificatorTrait")
-	}
-	static class UMassEnemyTemperatureModificatorTrait* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyTemperatureModificatorTrait>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyTemperatureModificatorTrait;
 
 // Class MassAIPrototypeEnemyRuntime.BTTask_FindRandomPositionOnNavmesh
 // 0x0090 (0x0100 - 0x0070)
@@ -3965,6 +3998,34 @@ public:
 };
 DUMPER7_ASSERTS_UBTTask_FindRandomLocationInFence;
 
+// Class MassAIPrototypeEnemyRuntime.MassEnemyPrototypeTrait
+// 0x0380 (0x03A8 - 0x0028)
+class UMassEnemyPrototypeTrait final : public UMassEntityTraitBase
+{
+public:
+	struct FCrMassEnemyConfigurationFragment      Params_0;                                          // 0x0028(0x0330)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FMassMovementParameters                Movement;                                          // 0x0358(0x0030)(Edit, EditConst, Protected, NativeAccessSpecifierProtected)
+	class UMassEnemyDataAsset*                    ConfigurationAsset;                                // 0x0388(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	struct FMassMovingSteeringParameters          MovingSteering;                                    // 0x0390(0x000C)(Edit, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_39C[0x4];                                      // 0x039C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TSubclassOf<class UNavigationQueryFilter>     NavmeshFilterClass;                                // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemyPrototypeTrait")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemyPrototypeTrait")
+	}
+	static class UMassEnemyPrototypeTrait* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemyPrototypeTrait>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemyPrototypeTrait;
+
 // Class MassAIPrototypeEnemyRuntime.BTTask_SaveCurrentTimestampToBB
 // 0x0050 (0x00C0 - 0x0070)
 class UBTTask_SaveCurrentTimestampToBB final : public UBTTaskNode
@@ -4011,35 +4072,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UBTTask_RunEQSQueryWithResult;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemyLodTrait
-// 0x0428 (0x0450 - 0x0028)
-class UMassEnemyLodTrait final : public UMassEntityTraitBase
-{
-public:
-	struct FMassEnemyNetModeLODConfiguration      Standalone;                                        // 0x0028(0x00D0)(Edit, Protected, NativeAccessSpecifierProtected)
-	bool                                          bShouldReplicate;                                  // 0x00F8(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_F9[0x7];                                       // 0x00F9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMassEnemyNetModeLODServerConfiguration Server;                                           // 0x0100(0x00F0)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FMassEnemyNetModeLODServerConfiguration ListenServer;                                     // 0x01F0(0x00F0)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FMassEnemyNetModeLODConfiguration      Client;                                            // 0x02E0(0x00D0)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FStaticMeshInstanceVisualizationDesc   StaticMeshInstanceDesc;                            // 0x03B0(0x00A0)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyLodTrait")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyLodTrait")
-	}
-	static class UMassEnemyLodTrait* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyLodTrait>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyLodTrait;
 
 // Class MassAIPrototypeEnemyRuntime.BTTask_SetMassEnemyState
 // 0x0030 (0x00A0 - 0x0070)
@@ -4089,6 +4121,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UBTTask_CacheSpawnLocation;
+
+// Class MassAIPrototypeEnemyRuntime.MassEnemyEntityTypeTriat
+// 0x0000 (0x0028 - 0x0028)
+class UMassEnemyEntityTypeTriat final : public UMassEntityTraitBase
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemyEntityTypeTriat")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemyEntityTypeTriat")
+	}
+	static class UMassEnemyEntityTypeTriat* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemyEntityTypeTriat>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemyEntityTypeTriat;
 
 // Class MassAIPrototypeEnemyRuntime.BTTask_SignalEntity
 // 0x0030 (0x00A0 - 0x0070)
@@ -4143,29 +4195,6 @@ public:
 };
 DUMPER7_ASSERTS_UBTTask_AddRemoveNavInvoker;
 
-// Class MassAIPrototypeEnemyRuntime.MassEnemySpawnLocationTrait
-// 0x0008 (0x0030 - 0x0028)
-class UMassEnemySpawnLocationTrait final : public UMassEntityTraitBase
-{
-public:
-	struct FMassEnemySpawnLocationConfigurationSharedFragment SpawnLocationConfiguration;            // 0x0028(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemySpawnLocationTrait")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemySpawnLocationTrait")
-	}
-	static class UMassEnemySpawnLocationTrait* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemySpawnLocationTrait>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemySpawnLocationTrait;
-
 // Class MassAIPrototypeEnemyRuntime.BTTask_FindRecoveryJumpLocation
 // 0x0058 (0x00C8 - 0x0070)
 class UBTTask_FindRecoveryJumpLocation final : public UBTTaskNode
@@ -4215,6 +4244,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMassEnemyBuildingAttackSlotSubsystem;
+
+// Class MassAIPrototypeEnemyRuntime.MassEnemyUpdateCastShadowsProcessor
+// 0x0350 (0x0410 - 0x00C0)
+class UMassEnemyUpdateCastShadowsProcessor final : public UMassProcessor
+{
+public:
+	uint8                                         Pad_C0[0x350];                                     // 0x00C0(0x0350)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MassEnemyUpdateCastShadowsProcessor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MassEnemyUpdateCastShadowsProcessor")
+	}
+	static class UMassEnemyUpdateCastShadowsProcessor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMassEnemyUpdateCastShadowsProcessor>();
+	}
+};
+DUMPER7_ASSERTS_UMassEnemyUpdateCastShadowsProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.MassEnemyDamageInterface
 // 0x0008 (0x0008 - 0x0000)
@@ -4476,29 +4528,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMassEnemyCharacterClientRegistrySubsystem;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimProcessor
-// 0x0360 (0x0420 - 0x00C0)
-class UMassEnemyVertexAnimProcessor : public UMassProcessor
-{
-public:
-	uint8                                         Pad_C0[0x360];                                     // 0x00C0(0x0360)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyVertexAnimProcessor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyVertexAnimProcessor")
-	}
-	static class UMassEnemyVertexAnimProcessor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyVertexAnimProcessor>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyVertexAnimProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.MassEnemyCharacterMovementComponent
 // 0x0000 (0x0FF0 - 0x0FF0)
@@ -5570,6 +5599,31 @@ public:
 };
 DUMPER7_ASSERTS_UCrMassEnemyBuildingInfectionObserver;
 
+// Class MassAIPrototypeEnemyRuntime.NavLinkOwnerBox
+// 0x0038 (0x02E0 - 0x02A8)
+class ANavLinkOwnerBox final : public AActor, public INavLinkHostInterface, public INavRelevantInterface
+{
+public:
+	TArray<struct FNavigationLink>                PointLinks;                                        // 0x02B8(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2C8[0x10];                                     // 0x02C8(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class UBoxComponent*                          BoxComponent;                                      // 0x02D8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("NavLinkOwnerBox")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"NavLinkOwnerBox")
+	}
+	static class ANavLinkOwnerBox* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ANavLinkOwnerBox>();
+	}
+};
+DUMPER7_ASSERTS_ANavLinkOwnerBox;
+
 // Class MassAIPrototypeEnemyRuntime.CrMassEnemyLootSpawnerObserver
 // 0x0358 (0x0430 - 0x00D8)
 class UCrMassEnemyLootSpawnerObserver final : public UMassObserverProcessor
@@ -5628,37 +5682,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMassEnemyPluginSettings;
-
-// Class MassAIPrototypeEnemyRuntime.PCGSpawnNavLinksSettings
-// 0x0028 (0x00E8 - 0x00C0)
-class UPCGSpawnNavLinksSettings final : public UPCGSettings
-{
-public:
-	int32                                         MaxConnections;                                    // 0x00C0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinZDistance;                                      // 0x00C4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Max2dDistance;                                     // 0x00C8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         SimilarNavlinkDistance;                            // 0x00CC(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MaxAllowedAngleDiff;                               // 0x00D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_D4[0x4];                                       // 0x00D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	double                                        MaxExecutionTimePerFrame;                          // 0x00D8(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         TilePosX;                                          // 0x00E0(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         TilePosY;                                          // 0x00E4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("PCGSpawnNavLinksSettings")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"PCGSpawnNavLinksSettings")
-	}
-	static class UPCGSpawnNavLinksSettings* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UPCGSpawnNavLinksSettings>();
-	}
-};
-DUMPER7_ASSERTS_UPCGSpawnNavLinksSettings;
 
 // Class MassAIPrototypeEnemyRuntime.MassEnemyPooledActorComponentInterface
 // 0x0008 (0x0008 - 0x0000)
@@ -6259,29 +6282,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMassEnemySteeringProcessor;
-
-// Class MassAIPrototypeEnemyRuntime.MassEnemyTargetUpdateProcessor
-// 0x0350 (0x0410 - 0x00C0)
-class UMassEnemyTargetUpdateProcessor final : public UMassProcessor
-{
-public:
-	uint8                                         Pad_C0[0x350];                                     // 0x00C0(0x0350)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MassEnemyTargetUpdateProcessor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MassEnemyTargetUpdateProcessor")
-	}
-	static class UMassEnemyTargetUpdateProcessor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMassEnemyTargetUpdateProcessor>();
-	}
-};
-DUMPER7_ASSERTS_UMassEnemyTargetUpdateProcessor;
 
 // Class MassAIPrototypeEnemyRuntime.MassEnemyTargetClientDebugProcessor
 // 0x0350 (0x0410 - 0x00C0)

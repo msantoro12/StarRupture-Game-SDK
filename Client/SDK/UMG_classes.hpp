@@ -12,9 +12,9 @@
 
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
-#include "UMG_structs.hpp"
 #include "FieldNotification_classes.hpp"
 #include "SlateCore_structs.hpp"
+#include "UMG_structs.hpp"
 #include "MovieSceneTracks_classes.hpp"
 #include "Slate_structs.hpp"
 #include "Engine_structs.hpp"

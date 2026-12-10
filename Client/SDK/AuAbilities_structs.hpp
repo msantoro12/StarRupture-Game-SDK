@@ -76,26 +76,6 @@ enum class ENxDebugDrawType : uint8
 	ENxDebugDrawType_MAX                     = 2,
 };
 
-// ScriptStruct AuAbilities.AuTargetRequest
-// 0x0014 (0x0014 - 0x0000)
-struct FAuTargetRequest final
-{
-public:
-	struct FGameplayAbilitySpecHandle             AbilityHandle;                                     // 0x0000(0x0004)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FPredictionKey                         Key;                                               // 0x0004(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FAuTargetRequest;
-
-// ScriptStruct AuAbilities.AuCustomTraceDataHandle
-// 0x0018 (0x0018 - 0x0000)
-struct FAuCustomTraceDataHandle final
-{
-public:
-	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UScriptStruct*                          Type;                                              // 0x0010(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-};
-DUMPER7_ASSERTS_FAuCustomTraceDataHandle;
-
 // ScriptStruct AuAbilities.AuTargetDataHandle
 // 0x0002 (0x0002 - 0x0000)
 struct FAuTargetDataHandle final
@@ -130,26 +110,6 @@ public:
 };
 DUMPER7_ASSERTS_FAuTargetData;
 
-// ScriptStruct AuAbilities.AuGameplayTargetDataFilter
-// 0x0020 (0x0020 - 0x0000)
-struct FAuGameplayTargetDataFilter
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TSubclassOf<class AActor>                     RequiredActorClass;                                // 0x0008(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<TSubclassOf<class AActor>>             IgnoreActorClasses;                                // 0x0010(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FAuGameplayTargetDataFilter;
-
-// ScriptStruct AuAbilities.AuGameplayTargetDataFilterHandle
-// 0x0018 (0x0018 - 0x0000)
-struct alignas(0x08) FAuGameplayTargetDataFilterHandle final
-{
-public:
-	uint8                                         Pad_0[0x18];                                       // 0x0000(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuGameplayTargetDataFilterHandle;
-
 // ScriptStruct AuAbilities.AuCustomTargetHandle
 // 0x0001 (0x0001 - 0x0000)
 struct FAuCustomTargetHandle final
@@ -158,6 +118,25 @@ public:
 	uint8                                         ID;                                                // 0x0000(0x0001)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
 };
 DUMPER7_ASSERTS_FAuCustomTargetHandle;
+
+// ScriptStruct AuAbilities.AuMinimalActiveEffectArray
+// 0x0010 (0x0118 - 0x0108)
+struct FAuMinimalActiveEffectArray final : public FFastArraySerializer
+{
+public:
+	uint8                                         Pad_108[0x10];                                     // 0x0108(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuMinimalActiveEffectArray;
+
+// ScriptStruct AuAbilities.AuCustomTraceDataHandle
+// 0x0018 (0x0018 - 0x0000)
+struct FAuCustomTraceDataHandle final
+{
+public:
+	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class UScriptStruct*                          Type;                                              // 0x0010(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+};
+DUMPER7_ASSERTS_FAuCustomTraceDataHandle;
 
 // ScriptStruct AuAbilities.AuGameplayAbilityActorInfo
 // 0x0010 (0x0058 - 0x0048)
@@ -236,15 +215,6 @@ public:
 };
 DUMPER7_ASSERTS_FAuMinimalActiveEffect;
 
-// ScriptStruct AuAbilities.AuMinimalActiveEffectArray
-// 0x0010 (0x0118 - 0x0108)
-struct FAuMinimalActiveEffectArray final : public FFastArraySerializer
-{
-public:
-	uint8                                         Pad_108[0x10];                                     // 0x0108(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FAuMinimalActiveEffectArray;
-
 // ScriptStruct AuAbilities.AuGameplayAttributeChangedData
 // 0x0090 (0x0090 - 0x0000)
 struct FAuGameplayAttributeChangedData final
@@ -318,6 +288,16 @@ public:
 	struct FRotator                               Rotation;                                          // 0x0018(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FAuTargetingCameraNetUpdate;
+
+// ScriptStruct AuAbilities.AuTargetRequest
+// 0x0014 (0x0014 - 0x0000)
+struct FAuTargetRequest final
+{
+public:
+	struct FGameplayAbilitySpecHandle             AbilityHandle;                                     // 0x0000(0x0004)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FPredictionKey                         Key;                                               // 0x0004(0x0010)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FAuTargetRequest;
 
 // ScriptStruct AuAbilities.AuRequestCustomTargetsRPCBatch
 // 0x00A8 (0x00A8 - 0x0000)
@@ -395,12 +375,32 @@ public:
 };
 DUMPER7_ASSERTS_FAuTickTargetingHandle;
 
+// ScriptStruct AuAbilities.AuGameplayTargetDataFilter
+// 0x0020 (0x0020 - 0x0000)
+struct FAuGameplayTargetDataFilter
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TSubclassOf<class AActor>                     RequiredActorClass;                                // 0x0008(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<TSubclassOf<class AActor>>             IgnoreActorClasses;                                // 0x0010(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FAuGameplayTargetDataFilter;
+
 // ScriptStruct AuAbilities.AuFilterClosestToCrosshair
 // 0x0000 (0x0020 - 0x0020)
 struct FAuFilterClosestToCrosshair final : public FAuGameplayTargetDataFilter
 {
 };
 DUMPER7_ASSERTS_FAuFilterClosestToCrosshair;
+
+// ScriptStruct AuAbilities.AuGameplayTargetDataFilterHandle
+// 0x0018 (0x0018 - 0x0000)
+struct alignas(0x08) FAuGameplayTargetDataFilterHandle final
+{
+public:
+	uint8                                         Pad_0[0x18];                                       // 0x0000(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FAuGameplayTargetDataFilterHandle;
 
 // ScriptStruct AuAbilities.AuCustomTraceRequestConfig
 // 0x0038 (0x0038 - 0x0000)

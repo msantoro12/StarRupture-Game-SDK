@@ -130,19 +130,14 @@ public:
 };
 DUMPER7_ASSERTS_FDataflowMathOneInputOperatorNode;
 
-// ScriptStruct DataflowCore.DataflowMathTruncNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathTruncNode final : public FDataflowMathOneInputOperatorNode
+// ScriptStruct DataflowCore.DataflowMathInverseSquareRootNode
+// 0x0008 (0x02A0 - 0x0298)
+struct FDataflowMathInverseSquareRootNode final : public FDataflowMathOneInputOperatorNode
 {
+public:
+	struct FDataflowNumericTypes                  Fallback;                                          // 0x0298(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FDataflowMathTruncNode;
-
-// ScriptStruct DataflowCore.DataflowMathNegateNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathNegateNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathNegateNode;
+DUMPER7_ASSERTS_FDataflowMathInverseSquareRootNode;
 
 // ScriptStruct DataflowCore.DataflowAllTypes
 // 0x0001 (0x0001 - 0x0000)
@@ -162,15 +157,12 @@ public:
 };
 DUMPER7_ASSERTS_FDataflowArrayTypes;
 
-// ScriptStruct DataflowCore.DataflowMathMaximumNode_v2
-// 0x0018 (0x02A0 - 0x0288)
-struct FDataflowMathMaximumNode_v2 final : public FDataflowNode
+// ScriptStruct DataflowCore.DataflowMathCeilNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathCeilNode final : public FDataflowMathOneInputOperatorNode
 {
-public:
-	TArray<struct FDataflowNumericTypes>          Inputs;                                            // 0x0288(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-	struct FDataflowNumericTypes                  Result;                                            // 0x0298(0x0008)(NoDestructor, NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FDataflowMathMaximumNode_v2;
+DUMPER7_ASSERTS_FDataflowMathCeilNode;
 
 // ScriptStruct DataflowCore.DataflowVectorTypes
 // 0x0020 (0x0020 - 0x0000)
@@ -181,13 +173,6 @@ public:
 };
 DUMPER7_ASSERTS_FDataflowVectorTypes;
 
-// ScriptStruct DataflowCore.DataflowMathRoundNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathRoundNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathRoundNode;
-
 // ScriptStruct DataflowCore.DataflowStringTypes
 // 0x0010 (0x0010 - 0x0000)
 struct FDataflowStringTypes final : public FDataflowAnyType
@@ -196,6 +181,13 @@ public:
 	class FString                                 Value;                                             // 0x0000(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FDataflowStringTypes;
+
+// ScriptStruct DataflowCore.DataflowMathCubeNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathCubeNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathCubeNode;
 
 // ScriptStruct DataflowCore.DataflowBoolTypes
 // 0x0001 (0x0001 - 0x0000)
@@ -251,13 +243,6 @@ public:
 };
 DUMPER7_ASSERTS_FDataflowSelectionTypes;
 
-// ScriptStruct DataflowCore.DataflowMathFloorNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathFloorNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathFloorNode;
-
 // ScriptStruct DataflowCore.DataflowVectorArrayTypes
 // 0x0010 (0x0010 - 0x0000)
 struct FDataflowVectorArrayTypes final : public FDataflowAnyType
@@ -276,6 +261,13 @@ public:
 };
 DUMPER7_ASSERTS_FDataflowNumericArrayTypes;
 
+// ScriptStruct DataflowCore.DataflowMathTruncNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathTruncNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathTruncNode;
+
 // ScriptStruct DataflowCore.DataflowStringArrayTypes
 // 0x0010 (0x0010 - 0x0000)
 struct FDataflowStringArrayTypes final : public FDataflowAnyType
@@ -293,6 +285,13 @@ public:
 	TArray<bool>                                  Value;                                             // 0x0000(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FDataflowBoolArrayTypes;
+
+// ScriptStruct DataflowCore.DataflowMathSinNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathSinNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathSinNode;
 
 // ScriptStruct DataflowCore.DataflowTransformArrayTypes
 // 0x0010 (0x0010 - 0x0000)
@@ -322,6 +321,13 @@ public:
 };
 DUMPER7_ASSERTS_FConvertNumericTypesDataflowNode;
 
+// ScriptStruct DataflowCore.DataflowMathArcCosNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathArcCosNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathArcCosNode;
+
 // ScriptStruct DataflowCore.ConvertVectorTypesDataflowNode
 // 0x0048 (0x02D0 - 0x0288)
 struct FConvertVectorTypesDataflowNode final : public FDataflowNode
@@ -333,13 +339,6 @@ public:
 };
 DUMPER7_ASSERTS_FConvertVectorTypesDataflowNode;
 
-// ScriptStruct DataflowCore.DataflowMathArcTanNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathArcTanNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathArcTanNode;
-
 // ScriptStruct DataflowCore.ConvertStringTypesDataflowNode
 // 0x0020 (0x02A8 - 0x0288)
 struct FConvertStringTypesDataflowNode final : public FDataflowNode
@@ -349,6 +348,17 @@ public:
 	struct FDataflowStringTypes                   Out;                                               // 0x0298(0x0010)(NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FConvertStringTypesDataflowNode;
+
+// ScriptStruct DataflowCore.DataflowMathConstantNode
+// 0x0010 (0x0298 - 0x0288)
+struct FDataflowMathConstantNode final : public FDataflowNode
+{
+public:
+	EDataflowMathConstantsEnum                    Constant;                                          // 0x0288(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_289[0x7];                                      // 0x0289(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FDataflowNumericTypes                  Result;                                            // 0x0290(0x0008)(NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FDataflowMathConstantNode;
 
 // ScriptStruct DataflowCore.ConvertBoolTypesDataflowNode
 // 0x0008 (0x0290 - 0x0288)
@@ -382,18 +392,6 @@ public:
 };
 DUMPER7_ASSERTS_FConvertStringConvertibleTypesDataflowNode;
 
-// ScriptStruct DataflowCore.DataflowVectorMakeVec2Node
-// 0x0038 (0x02C0 - 0x0288)
-struct FDataflowVectorMakeVec2Node final : public FDataflowNode
-{
-public:
-	struct FDataflowNumericTypes                  X;                                                 // 0x0288(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataflowNumericTypes                  Y;                                                 // 0x0290(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_298[0x8];                                      // 0x0298(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FDataflowVectorTypes                   Vector2D;                                          // 0x02A0(0x0020)(NoDestructor, NativeAccessSpecifierPrivate)
-};
-DUMPER7_ASSERTS_FDataflowVectorMakeVec2Node;
-
 // ScriptStruct DataflowCore.ConvertUObjectConvertibleTypesDataflowNode
 // 0x0010 (0x0298 - 0x0288)
 struct FConvertUObjectConvertibleTypesDataflowNode final : public FDataflowNode
@@ -416,13 +414,6 @@ public:
 	struct FDataflowSelectionTypes                Out;                                               // 0x0368(0x0028)(NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FConvertSelectionTypesDataflowNode;
-
-// ScriptStruct DataflowCore.DataflowMathArcSinNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathArcSinNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathArcSinNode;
 
 // ScriptStruct DataflowCore.ConvertVectorArrayTypesDataflowNode
 // 0x0020 (0x02A8 - 0x0288)
@@ -548,6 +539,13 @@ public:
 };
 DUMPER7_ASSERTS_FDataflowBaseElement;
 
+// ScriptStruct DataflowCore.DataflowMathSquareNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathSquareNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathSquareNode;
+
 // ScriptStruct DataflowCore.DataflowImage
 // 0x0028 (0x0028 - 0x0000)
 struct alignas(0x08) FDataflowImage final
@@ -568,6 +566,26 @@ public:
 	struct FDataflowImage                         Image;                                             // 0x02A0(0x0028)(NativeAccessSpecifierPrivate)
 };
 DUMPER7_ASSERTS_FDataflowImageFromColorNode;
+
+// ScriptStruct DataflowCore.DataflowMathTwoInputsOperatorNode
+// 0x0018 (0x02A0 - 0x0288)
+struct FDataflowMathTwoInputsOperatorNode : public FDataflowNode
+{
+public:
+	struct FDataflowNumericTypes                  A;                                                 // 0x0288(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FDataflowNumericTypes                  B;                                                 // 0x0290(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+	struct FDataflowNumericTypes                  Result;                                            // 0x0298(0x0008)(NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FDataflowMathTwoInputsOperatorNode;
+
+// ScriptStruct DataflowCore.DataflowMathDivideNode
+// 0x0008 (0x02A8 - 0x02A0)
+struct FDataflowMathDivideNode final : public FDataflowMathTwoInputsOperatorNode
+{
+public:
+	struct FDataflowNumericTypes                  Fallback;                                          // 0x02A0(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FDataflowMathDivideNode;
 
 // ScriptStruct DataflowCore.DataflowImageSplitChannelsNode
 // 0x00C8 (0x0350 - 0x0288)
@@ -597,23 +615,15 @@ public:
 };
 DUMPER7_ASSERTS_FDataflowImageCombineChannelsNode;
 
-// ScriptStruct DataflowCore.DataflowMathAbsNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathAbsNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathAbsNode;
-
-// ScriptStruct DataflowCore.DataflowMathTwoInputsOperatorNode
+// ScriptStruct DataflowCore.DataflowMathMaximumNode_v2
 // 0x0018 (0x02A0 - 0x0288)
-struct FDataflowMathTwoInputsOperatorNode : public FDataflowNode
+struct FDataflowMathMaximumNode_v2 final : public FDataflowNode
 {
 public:
-	struct FDataflowNumericTypes                  A;                                                 // 0x0288(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FDataflowNumericTypes                  B;                                                 // 0x0290(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-	struct FDataflowNumericTypes                  Result;                                            // 0x0298(0x0008)(NoDestructor, NativeAccessSpecifierPublic)
+	TArray<struct FDataflowNumericTypes>          Inputs;                                            // 0x0288(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+	struct FDataflowNumericTypes                  Result;                                            // 0x0298(0x0008)(NoDestructor, NativeAccessSpecifierPrivate)
 };
-DUMPER7_ASSERTS_FDataflowMathTwoInputsOperatorNode;
+DUMPER7_ASSERTS_FDataflowMathMaximumNode_v2;
 
 // ScriptStruct DataflowCore.DataflowMathAddNode
 // 0x0000 (0x02A0 - 0x02A0)
@@ -621,15 +631,6 @@ struct FDataflowMathAddNode final : public FDataflowMathTwoInputsOperatorNode
 {
 };
 DUMPER7_ASSERTS_FDataflowMathAddNode;
-
-// ScriptStruct DataflowCore.DataflowMathReciprocalNode
-// 0x0008 (0x02A0 - 0x0298)
-struct FDataflowMathReciprocalNode final : public FDataflowMathOneInputOperatorNode
-{
-public:
-	struct FDataflowNumericTypes                  Fallback;                                          // 0x0298(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FDataflowMathReciprocalNode;
 
 // ScriptStruct DataflowCore.DataflowMathSubtractNode
 // 0x0000 (0x02A0 - 0x02A0)
@@ -645,30 +646,12 @@ struct FDataflowMathMultiplyNode final : public FDataflowMathTwoInputsOperatorNo
 };
 DUMPER7_ASSERTS_FDataflowMathMultiplyNode;
 
-// ScriptStruct DataflowCore.DataflowMathDivideNode
-// 0x0008 (0x02A8 - 0x02A0)
-struct FDataflowMathDivideNode final : public FDataflowMathTwoInputsOperatorNode
-{
-public:
-	struct FDataflowNumericTypes                  Fallback;                                          // 0x02A0(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FDataflowMathDivideNode;
-
 // ScriptStruct DataflowCore.DataflowMathMinimumNode
 // 0x0000 (0x02A0 - 0x02A0)
 struct FDataflowMathMinimumNode final : public FDataflowMathTwoInputsOperatorNode
 {
 };
 DUMPER7_ASSERTS_FDataflowMathMinimumNode;
-
-// ScriptStruct DataflowCore.DataflowMathInverseSquareRootNode
-// 0x0008 (0x02A0 - 0x0298)
-struct FDataflowMathInverseSquareRootNode final : public FDataflowMathOneInputOperatorNode
-{
-public:
-	struct FDataflowNumericTypes                  Fallback;                                          // 0x0298(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FDataflowMathInverseSquareRootNode;
 
 // ScriptStruct DataflowCore.DataflowMathMinimumNode_v2
 // 0x0018 (0x02A0 - 0x0288)
@@ -687,19 +670,14 @@ struct FDataflowMathMaximumNode final : public FDataflowMathTwoInputsOperatorNod
 };
 DUMPER7_ASSERTS_FDataflowMathMaximumNode;
 
-// ScriptStruct DataflowCore.DataflowMathSquareNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathSquareNode final : public FDataflowMathOneInputOperatorNode
+// ScriptStruct DataflowCore.DataflowMathReciprocalNode
+// 0x0008 (0x02A0 - 0x0298)
+struct FDataflowMathReciprocalNode final : public FDataflowMathOneInputOperatorNode
 {
+public:
+	struct FDataflowNumericTypes                  Fallback;                                          // 0x0298(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FDataflowMathSquareNode;
-
-// ScriptStruct DataflowCore.DataflowMathCubeNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathCubeNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathCubeNode;
+DUMPER7_ASSERTS_FDataflowMathReciprocalNode;
 
 // ScriptStruct DataflowCore.DataflowMathSquareRootNode
 // 0x0000 (0x0298 - 0x0298)
@@ -708,12 +686,33 @@ struct FDataflowMathSquareRootNode final : public FDataflowMathOneInputOperatorN
 };
 DUMPER7_ASSERTS_FDataflowMathSquareRootNode;
 
-// ScriptStruct DataflowCore.DataflowMathCeilNode
+// ScriptStruct DataflowCore.DataflowMathNegateNode
 // 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathCeilNode final : public FDataflowMathOneInputOperatorNode
+struct FDataflowMathNegateNode final : public FDataflowMathOneInputOperatorNode
 {
 };
-DUMPER7_ASSERTS_FDataflowMathCeilNode;
+DUMPER7_ASSERTS_FDataflowMathNegateNode;
+
+// ScriptStruct DataflowCore.DataflowMathAbsNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathAbsNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathAbsNode;
+
+// ScriptStruct DataflowCore.DataflowMathFloorNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathFloorNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathFloorNode;
+
+// ScriptStruct DataflowCore.DataflowMathRoundNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathRoundNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathRoundNode;
 
 // ScriptStruct DataflowCore.DataflowMathFracNode
 // 0x0000 (0x0298 - 0x0298)
@@ -766,17 +765,6 @@ struct FDataflowMathOneMinusNode final : public FDataflowMathOneInputOperatorNod
 };
 DUMPER7_ASSERTS_FDataflowMathOneMinusNode;
 
-// ScriptStruct DataflowCore.DataflowMathConstantNode
-// 0x0010 (0x0298 - 0x0288)
-struct FDataflowMathConstantNode final : public FDataflowNode
-{
-public:
-	EDataflowMathConstantsEnum                    Constant;                                          // 0x0288(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_289[0x7];                                      // 0x0289(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FDataflowNumericTypes                  Result;                                            // 0x0290(0x0008)(NoDestructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FDataflowMathConstantNode;
-
 // ScriptStruct DataflowCore.DataflowMathClampNode
 // 0x0010 (0x02A8 - 0x0298)
 struct FDataflowMathClampNode final : public FDataflowMathOneInputOperatorNode
@@ -786,13 +774,6 @@ public:
 	struct FDataflowNumericTypes                  Max;                                               // 0x02A0(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FDataflowMathClampNode;
-
-// ScriptStruct DataflowCore.DataflowMathSinNode
-// 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathSinNode final : public FDataflowMathOneInputOperatorNode
-{
-};
-DUMPER7_ASSERTS_FDataflowMathSinNode;
 
 // ScriptStruct DataflowCore.DataflowMathCosNode
 // 0x0000 (0x0298 - 0x0298)
@@ -808,12 +789,19 @@ struct FDataflowMathTanNode final : public FDataflowMathOneInputOperatorNode
 };
 DUMPER7_ASSERTS_FDataflowMathTanNode;
 
-// ScriptStruct DataflowCore.DataflowMathArcCosNode
+// ScriptStruct DataflowCore.DataflowMathArcSinNode
 // 0x0000 (0x0298 - 0x0298)
-struct FDataflowMathArcCosNode final : public FDataflowMathOneInputOperatorNode
+struct FDataflowMathArcSinNode final : public FDataflowMathOneInputOperatorNode
 {
 };
-DUMPER7_ASSERTS_FDataflowMathArcCosNode;
+DUMPER7_ASSERTS_FDataflowMathArcSinNode;
+
+// ScriptStruct DataflowCore.DataflowMathArcTanNode
+// 0x0000 (0x0298 - 0x0298)
+struct FDataflowMathArcTanNode final : public FDataflowMathOneInputOperatorNode
+{
+};
+DUMPER7_ASSERTS_FDataflowMathArcTanNode;
 
 // ScriptStruct DataflowCore.DataflowMathArcTan2Node
 // 0x0000 (0x02A0 - 0x02A0)
@@ -835,6 +823,18 @@ struct FDataflowMathRadToDegNode final : public FDataflowMathOneInputOperatorNod
 {
 };
 DUMPER7_ASSERTS_FDataflowMathRadToDegNode;
+
+// ScriptStruct DataflowCore.DataflowVectorMakeVec2Node
+// 0x0038 (0x02C0 - 0x0288)
+struct FDataflowVectorMakeVec2Node final : public FDataflowNode
+{
+public:
+	struct FDataflowNumericTypes                  X;                                                 // 0x0288(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataflowNumericTypes                  Y;                                                 // 0x0290(0x0008)(Edit, NoDestructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_298[0x8];                                      // 0x0298(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FDataflowVectorTypes                   Vector2D;                                          // 0x02A0(0x0020)(NoDestructor, NativeAccessSpecifierPrivate)
+};
+DUMPER7_ASSERTS_FDataflowVectorMakeVec2Node;
 
 // ScriptStruct DataflowCore.DataflowVectorMakeVec3Node
 // 0x0038 (0x02C0 - 0x0288)

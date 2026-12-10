@@ -14,15 +14,15 @@
 #include "ChimeraMassCommon_structs.hpp"
 #include "AuWeapon_structs.hpp"
 #include "CoreUObject_structs.hpp"
-#include "AuItems_structs.hpp"
-#include "ChimeraUI_structs.hpp"
 #include "Chimera_structs.hpp"
+#include "ChimeraUI_structs.hpp"
 #include "MassEntity_structs.hpp"
 #include "Engine_structs.hpp"
 #include "GameplayAbilities_structs.hpp"
 #include "AuActorPlacement_structs.hpp"
 #include "GameplayTags_structs.hpp"
 #include "CommonGame_structs.hpp"
+#include "AuItems_structs.hpp"
 #include "UMG_structs.hpp"
 #include "UMG_parameters.hpp"
 #include "InputCore_structs.hpp"
@@ -36,115 +36,6 @@
 SDK_NAMESPACE_START
 SDK_PARAM_NAMESPACE_START
 
-// Function ChimeraUI.CrUW_BuildingInfoBuildingMenu.SetBuildingName
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_BuildingInfoBuildingMenu_SetBuildingName final
-{
-public:
-	class FText                                   InName;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoBuildingMenu_SetBuildingName;
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetColors
-// 0x0020 (0x0020 - 0x0000)
-struct CrUW_GenericArmorySlot_SetColors final
-{
-public:
-	struct FLinearColor                           Orange;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FLinearColor                           Blue;                                              // 0x0010(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetColors;
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetHasEnoughResources
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_GenericArmorySlot_SetHasEnoughResources final
-{
-public:
-	bool                                          bHas;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetHasEnoughResources;
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetHoldTextVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_GenericArmorySlot_SetHoldTextVisibility final
-{
-public:
-	bool                                          InVisible;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetHoldTextVisibility;
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetInUseStyle
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_GenericArmorySlot_SetInUseStyle final
-{
-public:
-	bool                                          Used;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetInUseStyle;
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetLocked
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_GenericArmorySlot_SetLocked final
-{
-public:
-	bool                                          InLocked;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetLocked;
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetPercent
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_GenericArmorySlot_SetPercent final
-{
-public:
-	float                                         InPercent;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetPercent;
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.ShowCostBox
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_GenericArmorySlot_ShowCostBox final
-{
-public:
-	bool                                          InShow;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_GenericArmorySlot_ShowCostBox;
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostIcon
-// 0x00B0 (0x00B0 - 0x0000)
-struct CrUW_ArmoryWeaponSlot_GetCostIcon final
-{
-public:
-	struct FSlateBrush                            ReturnValue;                                       // 0x0000(0x00B0)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_GetCostIcon;
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostText
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_ArmoryWeaponSlot_GetCostText final
-{
-public:
-	class FText                                   ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_GetCostText;
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.SetWeaponIcon
-// 0x00B0 (0x00B0 - 0x0000)
-struct CrUW_ArmoryWeaponSlot_SetWeaponIcon final
-{
-public:
-	struct FSlateBrush                            InBrush;                                           // 0x0000(0x00B0)(Parm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_SetWeaponIcon;
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.UnlockWeapon
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_ArmoryWeaponSlot_UnlockWeapon final
-{
-public:
-	const class UCrWeaponItemDataBase*            Weapon;                                            // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_UnlockWeapon;
-
 // Function ChimeraUI.CrUW_ActivatableWidget.OnWidgetInitialized
 // 0x0010 (0x0010 - 0x0000)
 struct CrUW_ActivatableWidget_OnWidgetInitialized final
@@ -155,25 +46,245 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_ActivatableWidget_OnWidgetInitialized;
 
-// Function ChimeraUI.CrUW_CheatMenu.OnCategoryLoaded
-// 0x0028 (0x0028 - 0x0000)
-struct CrUW_CheatMenu_OnCategoryLoaded final
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingDisabled
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetBuildingDisabled final
 {
 public:
-	TSoftClassPtr<class UClass>                   SoftClass;                                         // 0x0000(0x0028)(Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bDisabled;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_CheatMenu_OnCategoryLoaded;
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetBuildingDisabled;
 
-// Function ChimeraUI.CrUW_SettingsListEntrySetting_KeyboardInput.GetIconForKey
-// 0x00D0 (0x00D0 - 0x0000)
-struct CrUW_SettingsListEntrySetting_KeyboardInput_GetIconForKey final
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingIcon
+// 0x00B0 (0x00B0 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetBuildingIcon final
 {
 public:
-	struct FKey                                   InKey;                                             // 0x0000(0x0018)(Parm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_18[0x8];                                       // 0x0018(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSlateBrush                            ReturnValue;                                       // 0x0020(0x00B0)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+	struct FSlateBrush                            InIcon;                                            // 0x0000(0x00B0)(Parm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_SettingsListEntrySetting_KeyboardInput_GetIconForKey;
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetBuildingIcon;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingName
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetBuildingName final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetBuildingName;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetCanRename
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetCanRename final
+{
+public:
+	bool                                          CanRename;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetCanRename;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetConnected
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetConnected final
+{
+public:
+	bool                                          IsConnected;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetConnected;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetDisableBuildingVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetDisableBuildingVisibility final
+{
+public:
+	bool                                          bDisabled;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetDisableBuildingVisibility;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPower
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetPower final
+{
+public:
+	bool                                          IsOn;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetPower;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPowerIconVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetPowerIconVisibility final
+{
+public:
+	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetPowerIconVisibility;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResourceIconVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetResourceIconVisibility final
+{
+public:
+	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetResourceIconVisibility;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResources
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetResources final
+{
+public:
+	bool                                          Ok;                                                // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetResources;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetStatus
+// 0x0018 (0x0018 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetStatus final
+{
+public:
+	struct FColor                                 BorderColor;                                       // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   Status;                                            // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetStatus;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperature
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetTemperature final
+{
+public:
+	bool                                          Ok;                                                // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetTemperature;
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperatureIconVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BuildingInfoStatus_SetTemperatureIconVisibility final
+{
+public:
+	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetTemperatureIconVisibility;
+
+// Function ChimeraUI.CrUW_SettingsProxy.AttemptToPopNavigation
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SettingsProxy_AttemptToPopNavigation final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsProxy_AttemptToPopNavigation;
+
+// Function ChimeraUI.CrUW_SettingsProxy.GetSettingCollection
+// 0x0018 (0x0018 - 0x0000)
+struct CrUW_SettingsProxy_GetSettingCollection final
+{
+public:
+	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          HasAnySettings;                                    // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UGameSettingCollection*                 ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsProxy_GetSettingCollection;
+
+// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSetting
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_SettingsProxy_NavigateToSetting final
+{
+public:
+	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsProxy_NavigateToSetting;
+
+// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSettings
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_SettingsProxy_NavigateToSettings final
+{
+public:
+	TArray<class FName>                           SettingDevNames;                                   // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsProxy_NavigateToSettings;
+
+// Function ChimeraUI.CrUW_SettingsProxy.OnSelectedTabEvent
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_SettingsProxy_OnSelectedTabEvent final
+{
+public:
+	class FName                                   TabId;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsProxy_OnSelectedTabEvent;
+
+// Function ChimeraUI.CrUW_SettingsProxy.OnSettingsDirtyStateChanged
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SettingsProxy_OnSettingsDirtyStateChanged final
+{
+public:
+	bool                                          bSettingsDirty;                                    // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsProxy_OnSettingsDirtyStateChanged;
+
+// Function ChimeraUI.CrUW_SettingsProxy.HaveSettingsBeenChanged
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SettingsProxy_HaveSettingsBeenChanged final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsProxy_HaveSettingsBeenChanged;
+
+// Function ChimeraUI.CrUW_SettingScreen.PlayClickSound
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SettingScreen_PlayClickSound final
+{
+public:
+	ESoundToPlay                                  Sound;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingScreen_PlayClickSound;
+
+// Function ChimeraUI.CrUW_SettingScreen.ShowControllLayout
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SettingScreen_ShowControllLayout final
+{
+public:
+	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingScreen_ShowControllLayout;
+
+// Function ChimeraUI.CrWidgetFactory.FindWidgetClassForData
+// 0x0010 (0x0010 - 0x0000)
+struct CrWidgetFactory_FindWidgetClassForData final
+{
+public:
+	const class UObject*                          Data;                                              // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UUserWidget>                ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrWidgetFactory_FindWidgetClassForData;
+
+// Function ChimeraUI.CrHUD.GetProfessionSelectionWidget
+// 0x0008 (0x0008 - 0x0000)
+struct CrHUD_GetProfessionSelectionWidget final
+{
+public:
+	class UCrUW_CharacterSelectionMenu*           ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrHUD_GetProfessionSelectionWidget;
+
+// Function ChimeraUI.CrMainMenuScalabilityOverrides.ApplyScalabilityOverrides
+// 0x0010 (0x0010 - 0x0000)
+struct CrMainMenuScalabilityOverrides_ApplyScalabilityOverrides final
+{
+public:
+	TArray<class FString>                         Commands;                                          // 0x0000(0x0010)(ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrMainMenuScalabilityOverrides_ApplyScalabilityOverrides;
+
+// Function ChimeraUI.CrMainMenuScalabilityOverrides.ResetScalabilityOverrides
+// 0x0010 (0x0010 - 0x0000)
+struct CrMainMenuScalabilityOverrides_ResetScalabilityOverrides final
+{
+public:
+	TArray<class FString>                         Commands;                                          // 0x0000(0x0010)(ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrMainMenuScalabilityOverrides_ResetScalabilityOverrides;
 
 // Function ChimeraUI.CrMapManuSubsystem.AntennaUncoverPlayerFogOfWar
 // 0x0028 (0x0028 - 0x0000)
@@ -224,181 +335,6 @@ public:
 	class AGameStateBase*                         GameState;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrMapManuSubsystem_OnGameStateSetEvent;
-
-// Function ChimeraUI.CrUW_AttributeWarningIcon.OnPossessedPawnChanged
-// 0x0018 (0x0018 - 0x0000)
-struct CrUW_AttributeWarningIcon_OnPossessedPawnChanged final
-{
-public:
-	class APlayerState*                           Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class APawn*                                  NewPawn;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class APawn*                                  OldPawn;                                           // 0x0010(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_AttributeWarningIcon_OnPossessedPawnChanged;
-
-// Function ChimeraUI.CrUW_AttributeWarningIcon.SetPlayerState
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_AttributeWarningIcon_SetPlayerState final
-{
-public:
-	class APlayerState*                           PlayerState_0;                                     // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_AttributeWarningIcon_SetPlayerState;
-
-// Function ChimeraUI.CrUW_CheatAttributeValueSlider.ApplyGameplayEffectSetByCaller
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_CheatAttributeValueSlider_ApplyGameplayEffectSetByCaller final
-{
-public:
-	float                                         Magnitude;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CheatAttributeValueSlider_ApplyGameplayEffectSetByCaller;
-
-// Function ChimeraUI.CrUW_CheatAttributeValueSlider.GetSliderValue
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_CheatAttributeValueSlider_GetSliderValue final
-{
-public:
-	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CheatAttributeValueSlider_GetSliderValue;
-
-// Function ChimeraUI.CrUW_ConfirmationScreen.HandleTapToCloseZoneMouseButtonDown
-// 0x0170 (0x0170 - 0x0000)
-struct CrUW_ConfirmationScreen_HandleTapToCloseZoneMouseButtonDown final
-{
-public:
-	struct FGeometry                              MyGeometry;                                        // 0x0000(0x0038)(Parm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-	struct FPointerEvent                          MouseEvent;                                        // 0x0038(0x0080)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	struct FEventReply                            ReturnValue;                                       // 0x00B8(0x00B8)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ConfirmationScreen_HandleTapToCloseZoneMouseButtonDown;
-
-// Function ChimeraUI.CrUW_ConfirmationScreen.SetColors
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_ConfirmationScreen_SetColors final
-{
-public:
-	struct FLinearColor                           Orange;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ConfirmationScreen_SetColors;
-
-// Function ChimeraUI.CrUW_ConfirmationScreen.SetSaveImage
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ConfirmationScreen_SetSaveImage final
-{
-public:
-	ECrSlotIconType                               IconType;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ConfirmationScreen_SetSaveImage;
-
-// Function ChimeraUI.CrUW_ButtonBase.GetColors
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_ButtonBase_GetColors final
-{
-public:
-	const class UCrCommonUIColorsDevSettings*     ReturnValue;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ButtonBase_GetColors;
-
-// Function ChimeraUI.CrUW_ButtonBase.HandleButtonFocus
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ButtonBase_HandleButtonFocus final
-{
-public:
-	bool                                          bFocused;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ButtonBase_HandleButtonFocus;
-
-// Function ChimeraUI.CrUW_ButtonBase.SetButtonText
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_ButtonBase_SetButtonText final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ButtonBase_SetButtonText;
-
-// Function ChimeraUI.CrUW_ButtonBase.UpdateButton
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ButtonBase_UpdateButton final
-{
-public:
-	ECommonMessagingResult                        Action;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ButtonBase_UpdateButton;
-
-// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonStyle
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ButtonBase_UpdateButtonStyle final
-{
-public:
-	bool                                          bIsFocused;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ButtonBase_UpdateButtonStyle;
-
-// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonText
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_ButtonBase_UpdateButtonText final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ButtonBase_UpdateButtonText;
-
-// Function ChimeraUI.CrTabButtonInterface.SetTabLabelInfo
-// 0x00F0 (0x00F0 - 0x0000)
-struct CrTabButtonInterface_SetTabLabelInfo final
-{
-public:
-	struct FCrTabDescriptor                       TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrTabButtonInterface_SetTabLabelInfo;
-
-// Function ChimeraUI.CrUW_TabButtonBase.SetTabLabelInfo_Implementation
-// 0x00F0 (0x00F0 - 0x0000)
-struct CrUW_TabButtonBase_SetTabLabelInfo_Implementation final
-{
-public:
-	struct FCrTabDescriptor                       TabLabelInfo;                                      // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_TabButtonBase_SetTabLabelInfo_Implementation;
-
-// Function ChimeraUI.CrHUD.GetProfessionSelectionWidget
-// 0x0008 (0x0008 - 0x0000)
-struct CrHUD_GetProfessionSelectionWidget final
-{
-public:
-	class UCrUW_CharacterSelectionMenu*           ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrHUD_GetProfessionSelectionWidget;
-
-// Function ChimeraUI.CrUW_SaveCompatibilityConfirmDialog.SetSaveIcon
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SaveCompatibilityConfirmDialog_SetSaveIcon final
-{
-public:
-	ECrSlotIconType                               IconType;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SaveCompatibilityConfirmDialog_SetSaveIcon;
-
-// Function ChimeraUI.CrMainMenuScalabilityOverrides.ApplyScalabilityOverrides
-// 0x0010 (0x0010 - 0x0000)
-struct CrMainMenuScalabilityOverrides_ApplyScalabilityOverrides final
-{
-public:
-	TArray<class FString>                         Commands;                                          // 0x0000(0x0010)(ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrMainMenuScalabilityOverrides_ApplyScalabilityOverrides;
-
-// Function ChimeraUI.CrMainMenuScalabilityOverrides.ResetScalabilityOverrides
-// 0x0010 (0x0010 - 0x0000)
-struct CrMainMenuScalabilityOverrides_ResetScalabilityOverrides final
-{
-public:
-	TArray<class FString>                         Commands;                                          // 0x0000(0x0010)(ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrMainMenuScalabilityOverrides_ResetScalabilityOverrides;
 
 // Function ChimeraUI.CrUIAudioData.GetSound
 // 0x0010 (0x0010 - 0x0000)
@@ -716,6 +652,70 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_Armory_UpdateAllCost;
 
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetColors
+// 0x0020 (0x0020 - 0x0000)
+struct CrUW_GenericArmorySlot_SetColors final
+{
+public:
+	struct FLinearColor                           Orange;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FLinearColor                           Blue;                                              // 0x0010(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetColors;
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetHasEnoughResources
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_GenericArmorySlot_SetHasEnoughResources final
+{
+public:
+	bool                                          bHas;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetHasEnoughResources;
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetHoldTextVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_GenericArmorySlot_SetHoldTextVisibility final
+{
+public:
+	bool                                          InVisible;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetHoldTextVisibility;
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetInUseStyle
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_GenericArmorySlot_SetInUseStyle final
+{
+public:
+	bool                                          Used;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetInUseStyle;
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetLocked
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_GenericArmorySlot_SetLocked final
+{
+public:
+	bool                                          InLocked;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetLocked;
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetPercent
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_GenericArmorySlot_SetPercent final
+{
+public:
+	float                                         InPercent;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_GenericArmorySlot_SetPercent;
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.ShowCostBox
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_GenericArmorySlot_ShowCostBox final
+{
+public:
+	bool                                          InShow;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_GenericArmorySlot_ShowCostBox;
+
 // Function ChimeraUI.CrUW_ArmorySlot.GetCostIcon
 // 0x00B0 (0x00B0 - 0x0000)
 struct CrUW_ArmorySlot_GetCostIcon final
@@ -764,6 +764,42 @@ public:
 	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_CrUW_ArmoryWeaponDetails_IsWeaponUnlocked;
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostIcon
+// 0x00B0 (0x00B0 - 0x0000)
+struct CrUW_ArmoryWeaponSlot_GetCostIcon final
+{
+public:
+	struct FSlateBrush                            ReturnValue;                                       // 0x0000(0x00B0)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_GetCostIcon;
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostText
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_ArmoryWeaponSlot_GetCostText final
+{
+public:
+	class FText                                   ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_GetCostText;
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.SetWeaponIcon
+// 0x00B0 (0x00B0 - 0x0000)
+struct CrUW_ArmoryWeaponSlot_SetWeaponIcon final
+{
+public:
+	struct FSlateBrush                            InBrush;                                           // 0x0000(0x00B0)(Parm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_SetWeaponIcon;
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.UnlockWeapon
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_ArmoryWeaponSlot_UnlockWeapon final
+{
+public:
+	const class UCrWeaponItemDataBase*            Weapon;                                            // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ArmoryWeaponSlot_UnlockWeapon;
 
 // Function ChimeraUI.CrUW_AttributeBar.NativeGetTooltipWidget
 // 0x0008 (0x0008 - 0x0000)
@@ -862,6 +898,26 @@ public:
 	class UCrUW_AttributeBar*                     ReturnValue;                                       // 0x0008(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_AttributeStatsWidget_SetupPlayerBar;
+
+// Function ChimeraUI.CrUW_AttributeWarningIcon.OnPossessedPawnChanged
+// 0x0018 (0x0018 - 0x0000)
+struct CrUW_AttributeWarningIcon_OnPossessedPawnChanged final
+{
+public:
+	class APlayerState*                           Player;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class APawn*                                  NewPawn;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class APawn*                                  OldPawn;                                           // 0x0010(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_AttributeWarningIcon_OnPossessedPawnChanged;
+
+// Function ChimeraUI.CrUW_AttributeWarningIcon.SetPlayerState
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_AttributeWarningIcon_SetPlayerState final
+{
+public:
+	class APlayerState*                           PlayerState_0;                                     // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_AttributeWarningIcon_SetPlayerState;
 
 // Function ChimeraUI.CrUW_AutosaveNotice.NativeOnAutosaveWarning
 // 0x0004 (0x0004 - 0x0000)
@@ -983,6 +1039,15 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_BaseCoreDeconstruction_SetDeconstructionBlockerInfo;
 
+// Function ChimeraUI.CrTabButtonInterface.SetTabLabelInfo
+// 0x00F0 (0x00F0 - 0x0000)
+struct CrTabButtonInterface_SetTabLabelInfo final
+{
+public:
+	struct FCrTabDescriptor                       TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrTabButtonInterface_SetTabLabelInfo;
+
 // Function ChimeraUI.CrUW_BaseCoreDeconstructionBottomPanel.SetDeconstractionTime
 // 0x0004 (0x0004 - 0x0000)
 struct CrUW_BaseCoreDeconstructionBottomPanel_SetDeconstractionTime final
@@ -992,15 +1057,16 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_BaseCoreDeconstructionBottomPanel_SetDeconstractionTime;
 
-// Function ChimeraUI.CrWidgetFactory.FindWidgetClassForData
-// 0x0010 (0x0010 - 0x0000)
-struct CrWidgetFactory_FindWidgetClassForData final
+// Function ChimeraUI.UIItemTypesColors.GetTypeColor
+// 0x0008 (0x0008 - 0x0000)
+struct UIItemTypesColors_GetTypeColor final
 {
 public:
-	const class UObject*                          Data;                                              // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UUserWidget>                ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EUIItemType                                   Type;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FColor                                 ReturnValue;                                       // 0x0004(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrWidgetFactory_FindWidgetClassForData;
+DUMPER7_ASSERTS_UIItemTypesColors_GetTypeColor;
 
 // Function ChimeraUI.CrUW_BaseCoreDeconstructionProgress.OnBaseCoreDeconstructionCountAborted
 // 0x0008 (0x0008 - 0x0000)
@@ -1076,62 +1142,6 @@ public:
 	bool                                          Constructed;                                       // 0x0001(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_BaseCoreLevelWidget_BP_SetupUpgradeState;
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetActionImageVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BoundActionButton_SetActionImageVisibility final
-{
-public:
-	ESlateVisibility                              InVisibility;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BoundActionButton_SetActionImageVisibility;
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetButtonImageVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BoundActionButton_SetButtonImageVisibility final
-{
-public:
-	ESlateVisibility                              InVisibility;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BoundActionButton_SetButtonImageVisibility;
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetLongIconText
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BoundActionButton_SetLongIconText final
-{
-public:
-	bool                                          bLong;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BoundActionButton_SetLongIconText;
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetModIconData
-// 0x0018 (0x0018 - 0x0000)
-struct CrUW_BoundActionButton_SetModIconData final
-{
-public:
-	bool                                          bLong;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   InName;                                            // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BoundActionButton_SetModIconData;
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconKey
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_BoundActionButton_SetTemporaryIconKey final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BoundActionButton_SetTemporaryIconKey;
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BoundActionButton_SetTemporaryIconVisibility final
-{
-public:
-	bool                                          bVisible;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BoundActionButton_SetTemporaryIconVisibility;
 
 // Function ChimeraUI.CrUW_BaseCoreUpgrade.BP_DisplayCannotUpgradeReason
 // 0x0004 (0x0004 - 0x0000)
@@ -1257,79 +1267,6 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_BTConstrucionHud_SetStabilityText;
 
-// Function ChimeraUI.CrUW_TabListWidgetBase.GetPreregisteredTabInfo
-// 0x0110 (0x0110 - 0x0000)
-struct CrUW_TabListWidgetBase_GetPreregisteredTabInfo final
-{
-public:
-	class FName                                   TabNameID;                                         // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_8[0x8];                                        // 0x0008(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FCrTabDescriptor                       OutTabInfo;                                        // 0x0010(0x00F0)(Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0100(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_101[0xF];                                      // 0x0101(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CrUW_TabListWidgetBase_GetPreregisteredTabInfo;
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.GetVisibleTabCount
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_TabListWidgetBase_GetVisibleTabCount final
-{
-public:
-	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_TabListWidgetBase_GetVisibleTabCount;
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.IsTabVisible
-// 0x000C (0x000C - 0x0000)
-struct CrUW_TabListWidgetBase_IsTabVisible final
-{
-public:
-	class FName                                   TabId;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CrUW_TabListWidgetBase_IsTabVisible;
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.RegisterDynamicTab
-// 0x0100 (0x0100 - 0x0000)
-struct CrUW_TabListWidgetBase_RegisterDynamicTab final
-{
-public:
-	struct FCrTabDescriptor                       TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x00F0(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_F1[0xF];                                       // 0x00F1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CrUW_TabListWidgetBase_RegisterDynamicTab;
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.SetTabHiddenState
-// 0x000C (0x000C - 0x0000)
-struct CrUW_TabListWidgetBase_SetTabHiddenState final
-{
-public:
-	class FName                                   TabNameID;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bHidden;                                           // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CrUW_TabListWidgetBase_SetTabHiddenState;
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.IsFirstTabActive
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_TabListWidgetBase_IsFirstTabActive final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_TabListWidgetBase_IsFirstTabActive;
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.IsLastTabActive
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_TabListWidgetBase_IsLastTabActive final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_TabListWidgetBase_IsLastTabActive;
-
 // Function ChimeraUI.CrUW_BTDeconstrucionHud.OnPawnPossessedChanged
 // 0x0010 (0x0010 - 0x0000)
 struct CrUW_BTDeconstrucionHud_OnPawnPossessedChanged final
@@ -1415,6 +1352,15 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_BuildingInfo_HandleOnConnectionRemoved;
 
+// Function ChimeraUI.CrUW_BuildingInfoBuildingMenu.SetBuildingName
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_BuildingInfoBuildingMenu_SetBuildingName final
+{
+public:
+	class FText                                   InName;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BuildingInfoBuildingMenu_SetBuildingName;
+
 // Function ChimeraUI.CrUW_BuildingInfoRow.InitRowName
 // 0x0010 (0x0010 - 0x0000)
 struct CrUW_BuildingInfoRow_InitRowName final
@@ -1423,125 +1369,6 @@ public:
 	class FText                                   InValue;                                           // 0x0000(0x0010)(Parm, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_BuildingInfoRow_InitRowName;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingDisabled
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetBuildingDisabled final
-{
-public:
-	bool                                          bDisabled;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetBuildingDisabled;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingIcon
-// 0x00B0 (0x00B0 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetBuildingIcon final
-{
-public:
-	struct FSlateBrush                            InIcon;                                            // 0x0000(0x00B0)(Parm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetBuildingIcon;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingName
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetBuildingName final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetBuildingName;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetCanRename
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetCanRename final
-{
-public:
-	bool                                          CanRename;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetCanRename;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetConnected
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetConnected final
-{
-public:
-	bool                                          IsConnected;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetConnected;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetDisableBuildingVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetDisableBuildingVisibility final
-{
-public:
-	bool                                          bDisabled;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetDisableBuildingVisibility;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPower
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetPower final
-{
-public:
-	bool                                          IsOn;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetPower;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPowerIconVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetPowerIconVisibility final
-{
-public:
-	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetPowerIconVisibility;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResourceIconVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetResourceIconVisibility final
-{
-public:
-	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetResourceIconVisibility;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResources
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetResources final
-{
-public:
-	bool                                          Ok;                                                // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetResources;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetStatus
-// 0x0018 (0x0018 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetStatus final
-{
-public:
-	struct FColor                                 BorderColor;                                       // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4[0x4];                                        // 0x0004(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   Status;                                            // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetStatus;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperature
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetTemperature final
-{
-public:
-	bool                                          Ok;                                                // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetTemperature;
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperatureIconVisibility
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_BuildingInfoStatus_SetTemperatureIconVisibility final
-{
-public:
-	bool                                          IsVisible_0;                                       // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_BuildingInfoStatus_SetTemperatureIconVisibility;
 
 // Function ChimeraUI.CrUW_BuildingInGameInfo.OnGridPowerChange
 // 0x0008 (0x0008 - 0x0000)
@@ -1744,6 +1571,60 @@ public:
 	EAuAPlacementConditionResult                  NewState;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_BuildingPlacementIndicator_OnPlaceStateChange;
+
+// Function ChimeraUI.CrUW_ButtonBase.GetColors
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_ButtonBase_GetColors final
+{
+public:
+	const class UCrCommonUIColorsDevSettings*     ReturnValue;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ButtonBase_GetColors;
+
+// Function ChimeraUI.CrUW_ButtonBase.HandleButtonFocus
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ButtonBase_HandleButtonFocus final
+{
+public:
+	bool                                          bFocused;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ButtonBase_HandleButtonFocus;
+
+// Function ChimeraUI.CrUW_ButtonBase.SetButtonText
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_ButtonBase_SetButtonText final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ButtonBase_SetButtonText;
+
+// Function ChimeraUI.CrUW_ButtonBase.UpdateButton
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ButtonBase_UpdateButton final
+{
+public:
+	ECommonMessagingResult                        Action;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ButtonBase_UpdateButton;
+
+// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonStyle
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ButtonBase_UpdateButtonStyle final
+{
+public:
+	bool                                          bIsFocused;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ButtonBase_UpdateButtonStyle;
+
+// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonText
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_ButtonBase_UpdateButtonText final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ButtonBase_UpdateButtonText;
 
 // Function ChimeraUI.CrUW_BuildingPriorityButton.UpdateVisuals
 // 0x0001 (0x0001 - 0x0000)
@@ -2257,6 +2138,24 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CheatBuildTab_OnImmunityStateChanged;
 
+// Function ChimeraUI.CrUW_CheatAttributeValueSlider.ApplyGameplayEffectSetByCaller
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_CheatAttributeValueSlider_ApplyGameplayEffectSetByCaller final
+{
+public:
+	float                                         Magnitude;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CheatAttributeValueSlider_ApplyGameplayEffectSetByCaller;
+
+// Function ChimeraUI.CrUW_CheatAttributeValueSlider.GetSliderValue
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_CheatAttributeValueSlider_GetSliderValue final
+{
+public:
+	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CheatAttributeValueSlider_GetSliderValue;
+
 // Function ChimeraUI.CrUW_CheatAttributeImmunityCheckBox.HandleCheckBoxChanged
 // 0x0001 (0x0001 - 0x0000)
 struct CrUW_CheatAttributeImmunityCheckBox_HandleCheckBoxChanged final
@@ -2329,6 +2228,51 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CheatItemsTab_GetWantedItemAmount;
 
+// Function ChimeraUI.CrUW_RecipeTableCrafter.SetDropDownFocus
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_RecipeTableCrafter_SetDropDownFocus final
+{
+public:
+	bool                                          bHasFocus;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_SetDropDownFocus;
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.SetHovered
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_RecipeTableCrafter_SetHovered final
+{
+public:
+	bool                                          bHovered;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_SetHovered;
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.SetResourceAvailable
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_RecipeTableCrafter_SetResourceAvailable final
+{
+public:
+	bool                                          bAvailable;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_SetResourceAvailable;
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.ShowActionPossibleIcon
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_RecipeTableCrafter_ShowActionPossibleIcon final
+{
+public:
+	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_ShowActionPossibleIcon;
+
+// Function ChimeraUI.CrUW_CheatMenu.OnCategoryLoaded
+// 0x0028 (0x0028 - 0x0000)
+struct CrUW_CheatMenu_OnCategoryLoaded final
+{
+public:
+	TSoftClassPtr<class UClass>                   SoftClass;                                         // 0x0000(0x0028)(Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CheatMenu_OnCategoryLoaded;
+
 // Function ChimeraUI.CrUW_CheatMenuCategoryButton.SetButtonIndex
 // 0x0004 (0x0004 - 0x0000)
 struct CrUW_CheatMenuCategoryButton_SetButtonIndex final
@@ -2355,6 +2299,15 @@ public:
 	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_CheatMenuCategoryButton_GetButtonIndex;
+
+// Function ChimeraUI.CrUW_MapMenu.ZoomValueFromSlider
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_MapMenu_ZoomValueFromSlider final
+{
+public:
+	float                                         ZoomValue;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MapMenu_ZoomValueFromSlider;
 
 // Function ChimeraUI.CrUW_CloningBed.OnActorEndPlay
 // 0x0010 (0x0010 - 0x0000)
@@ -2396,34 +2349,6 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CloningBedPanel_SetColors;
 
-// Function ChimeraUI.CrUW_MapMenuLegendButton.OnFilterButtonChanged
-// 0x0002 (0x0002 - 0x0000)
-struct CrUW_MapMenuLegendButton_OnFilterButtonChanged final
-{
-public:
-	ECrMapMenuMarkerFilter                        Filter;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          Status;                                            // 0x0001(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MapMenuLegendButton_OnFilterButtonChanged;
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.SetRightShift
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_MapMenuLegendButton_SetRightShift final
-{
-public:
-	bool                                          RightShift;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MapMenuLegendButton_SetRightShift;
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.SetTopSpace
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_MapMenuLegendButton_SetTopSpace final
-{
-public:
-	bool                                          TopSpace;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MapMenuLegendButton_SetTopSpace;
-
 // Function ChimeraUI.CrUW_CloningBedPlayerInfo.SetPlayerInfo
 // 0x0001 (0x0001 - 0x0000)
 struct CrUW_CloningBedPlayerInfo_SetPlayerInfo final
@@ -2451,77 +2376,51 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CodeText_SetColor;
 
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetColors
+// Function ChimeraUI.CrUW_RecipeImage.GetTooltipWidget
 // 0x0008 (0x0008 - 0x0000)
-struct CrUW_ResearchLevelWidget_SetColors final
-{
-public:
-	const class UCrCommonUIColorsDevSettings*     Settings;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetColors;
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetExpanded
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ResearchLevelWidget_SetExpanded final
-{
-public:
-	bool                                          bExpand;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetExpanded;
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevel
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_ResearchLevelWidget_SetLevel final
-{
-public:
-	int32                                         InLevel;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetLevel;
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevelButtonFocus
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ResearchLevelWidget_SetLevelButtonFocus final
-{
-public:
-	bool                                          bFocused;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetLevelButtonFocus;
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLinesEnabled
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ResearchLevelWidget_SetLinesEnabled final
-{
-public:
-	bool                                          InEnable;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetLinesEnabled;
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.GetTooltipWidget
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_RecipeTableRecipeItem_GetTooltipWidget final
+struct CrUW_RecipeImage_GetTooltipWidget final
 {
 public:
 	class UUserWidget*                            ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_RecipeTableRecipeItem_GetTooltipWidget;
+DUMPER7_ASSERTS_CrUW_RecipeImage_GetTooltipWidget;
 
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHasEnoughResources
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_RecipeTableRecipeItem_SetHasEnoughResources final
+// Function ChimeraUI.CrUW_MainMenuWidget.ButtonClicked
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_MainMenuWidget_ButtonClicked final
 {
 public:
-	bool                                          bEnough;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Index_0;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_RecipeTableRecipeItem_SetHasEnoughResources;
+DUMPER7_ASSERTS_CrUW_MainMenuWidget_ButtonClicked;
 
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHovered
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_RecipeTableRecipeItem_SetHovered final
+// Function ChimeraUI.CrUW_MainMenuWidget.OnContinueButtonClicked
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_MainMenuWidget_OnContinueButtonClicked final
 {
 public:
-	bool                                          bHovered;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Index_0;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_RecipeTableRecipeItem_SetHovered;
+DUMPER7_ASSERTS_CrUW_MainMenuWidget_OnContinueButtonClicked;
+
+// Function ChimeraUI.CrUW_MainMenuWidget.SetColors
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_MainMenuWidget_SetColors final
+{
+public:
+	struct FLinearColor                           OrangeColor;                                       // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MainMenuWidget_SetColors;
+
+// Function ChimeraUI.CrUW_MainMenuWidget.SetContinueTimestamp
+// 0x0020 (0x0020 - 0x0000)
+struct CrUW_MainMenuWidget_SetContinueTimestamp final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   InSessionName;                                     // 0x0010(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MainMenuWidget_SetContinueTimestamp;
 
 // Function ChimeraUI.CrUW_ConeSpreadPatternEditor.EditPattern
 // 0x0008 (0x0008 - 0x0000)
@@ -2568,14 +2467,14 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_Cooler_SetColors;
 
-// Function ChimeraUI.CrUW_MapMenu.ZoomValueFromSlider
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_MapMenu_ZoomValueFromSlider final
+// Function ChimeraUI.CrUW_LootboxMenu.SetTitleText
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_LootboxMenu_SetTitleText final
 {
 public:
-	float                                         ZoomValue;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_MapMenu_ZoomValueFromSlider;
+DUMPER7_ASSERTS_CrUW_LootboxMenu_SetTitleText;
 
 // Function ChimeraUI.CrUW_CorporationRecipes.EnableLine
 // 0x0001 (0x0001 - 0x0000)
@@ -2685,6 +2584,17 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CorporationScreenWidget_UpdateCorporationPercent;
 
+// Function ChimeraUI.CrUW_MarketingWidget.HighlightDot
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_MarketingWidget_HighlightDot final
+{
+public:
+	int32                                         InIndex;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsHighlighted;                                    // 0x0004(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_CrUW_MarketingWidget_HighlightDot;
+
 // Function ChimeraUI.CrUW_CorporationsList.SetDisabledOpacity
 // 0x0001 (0x0001 - 0x0000)
 struct CrUW_CorporationsList_SetDisabledOpacity final
@@ -2777,33 +2687,6 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CorporationSlot_ShowUnclaimedRewardsIcon;
 
-// Function ChimeraUI.CrUW_MessagesHud.OnAttackedBaseResult
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_MessagesHud_OnAttackedBaseResult final
-{
-public:
-	bool                                          Secured;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MessagesHud_OnAttackedBaseResult;
-
-// Function ChimeraUI.CrUW_MessagesHud.OnPossess
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_MessagesHud_OnPossess final
-{
-public:
-	class APawn*                                  InPawn;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MessagesHud_OnPossess;
-
-// Function ChimeraUI.CrUW_MessagesHud.SetupAttackedBaseInfo
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_MessagesHud_SetupAttackedBaseInfo final
-{
-public:
-	struct FMassEntityHandle                      AttackedBase;                                      // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MessagesHud_SetupAttackedBaseInfo;
-
 // Function ChimeraUI.CrUW_ParamBarHud.OnPossess
 // 0x0008 (0x0008 - 0x0000)
 struct CrUW_ParamBarHud_OnPossess final
@@ -2821,6 +2704,34 @@ public:
 	bool                                          bIsRed;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_ParamBarHud_OnProgressBarChanged;
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.OnFilterButtonChanged
+// 0x0002 (0x0002 - 0x0000)
+struct CrUW_MapMenuLegendButton_OnFilterButtonChanged final
+{
+public:
+	ECrMapMenuMarkerFilter                        Filter;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          Status;                                            // 0x0001(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MapMenuLegendButton_OnFilterButtonChanged;
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.SetRightShift
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_MapMenuLegendButton_SetRightShift final
+{
+public:
+	bool                                          RightShift;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MapMenuLegendButton_SetRightShift;
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.SetTopSpace
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_MapMenuLegendButton_SetTopSpace final
+{
+public:
+	bool                                          TopSpace;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MapMenuLegendButton_SetTopSpace;
 
 // Function ChimeraUI.CrUW_CrafterInterior.NativeGetTooltipWidget
 // 0x0008 (0x0008 - 0x0000)
@@ -2895,6 +2806,26 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CraftingProgressInterior_GetSelectedRecipe;
 
+// Function ChimeraUI.CrUW_MissingPartDevice.SetColors
+// 0x0030 (0x0030 - 0x0000)
+struct CrUW_MissingPartDevice_SetColors final
+{
+public:
+	struct FLinearColor                           NormalOrangeColor;                                 // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FLinearColor                           OrangeHighlightColor;                              // 0x0010(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FLinearColor                           NormalColor;                                       // 0x0020(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MissingPartDevice_SetColors;
+
+// Function ChimeraUI.CrUW_MissingPartDevice.SetProgressPercent
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_MissingPartDevice_SetProgressPercent final
+{
+public:
+	float                                         InPercent;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MissingPartDevice_SetProgressPercent;
+
 // Function ChimeraUI.CrUW_CraftingQueueListViewElement.HandleOnStoppedStatusChanged
 // 0x0001 (0x0001 - 0x0000)
 struct CrUW_CraftingQueueListViewElement_HandleOnStoppedStatusChanged final
@@ -2921,17 +2852,6 @@ public:
 	float                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_CraftingQueue_GetCraftingProgress;
-
-// Function ChimeraUI.CrUW_MarketingWidget.HighlightDot
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_MarketingWidget_HighlightDot final
-{
-public:
-	int32                                         InIndex;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsHighlighted;                                    // 0x0004(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CrUW_MarketingWidget_HighlightDot;
 
 // Function ChimeraUI.CrUW_CraftingRecipeSlot.GetTooltipWidget
 // 0x0008 (0x0008 - 0x0000)
@@ -3025,6 +2945,380 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_CraftingSelectionWidget_SearchBoxTextChanged;
 
+// Function ChimeraUI.CrUW_CraftingStatus.GetCraftingType
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_CraftingStatus_GetCraftingType final
+{
+public:
+	TSubclassOf<class ACrCrafter>                 CraftingClass;                                     // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CraftingStatus_GetCraftingType;
+
+// Function ChimeraUI.CrUW_CraftingStatus.GetSelectedRecipe
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_CraftingStatus_GetSelectedRecipe final
+{
+public:
+	const class UCrItemRecipeData*                ReturnValue;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CraftingStatus_GetSelectedRecipe;
+
+// Function ChimeraUI.CrUW_CrosshairBase.CanShoot
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_CrosshairBase_CanShoot final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CrosshairBase_CanShoot;
+
+// Function ChimeraUI.CrUW_CrosshairBase.GetCrosshairColor
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_CrosshairBase_GetCrosshairColor final
+{
+public:
+	struct FLinearColor                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CrosshairBase_GetCrosshairColor;
+
+// Function ChimeraUI.CrUW_NotificationsHud.OnCheatHUDShowNotification
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_NotificationsHud_OnCheatHUDShowNotification final
+{
+public:
+	EFAuNotificationType                          NotificationType;                                  // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          Show;                                              // 0x0004(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_CrUW_NotificationsHud_OnCheatHUDShowNotification;
+
+// Function ChimeraUI.CrUW_NotificationsHud.OnCorporationQuestItemAdded
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_NotificationsHud_OnCorporationQuestItemAdded final
+{
+public:
+	const class UCrItemDataBase*                  Data;                                              // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_NotificationsHud_OnCorporationQuestItemAdded;
+
+// Function ChimeraUI.CrUW_NotificationsHud.OnPossesed
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_NotificationsHud_OnPossesed final
+{
+public:
+	class APawn*                                  InPawn;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_NotificationsHud_OnPossesed;
+
+// Function ChimeraUI.CrUW_NotificationsHud.OnUnlockedFeaturesChanged
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_NotificationsHud_OnUnlockedFeaturesChanged final
+{
+public:
+	TArray<ECrCorporationUnlockedFeatures>        UnlockedFeatures;                                  // 0x0000(0x0010)(Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_NotificationsHud_OnUnlockedFeaturesChanged;
+
+// Function ChimeraUI.CrUW_CustomGame.AddCategoryLine
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_CustomGame_AddCategoryLine final
+{
+public:
+	ECrCustomGameCategory                         InCategory;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CustomGame_AddCategoryLine;
+
+// Function ChimeraUI.CrUW_CustomGame.ApplayHeaderLineDesctiption
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_CustomGame_ApplayHeaderLineDesctiption final
+{
+public:
+	class FText                                   HeaderText;                                        // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CustomGame_ApplayHeaderLineDesctiption;
+
+// Function ChimeraUI.CrUW_CustomGame.OnOptionChanged
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_CustomGame_OnOptionChanged final
+{
+public:
+	ECrCustomGameOption                           InOption;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         InValue;                                           // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CustomGame_OnOptionChanged;
+
+// Function ChimeraUI.CrUW_CustomGame.OnOptionHighlighted
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_CustomGame_OnOptionHighlighted final
+{
+public:
+	ECrCustomGameOption                           InOption;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         InValue;                                           // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CustomGame_OnOptionHighlighted;
+
+// Function ChimeraUI.CrUW_CustomGame.ShowNewGameOnlyWarning
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_CustomGame_ShowNewGameOnlyWarning final
+{
+public:
+	bool                                          Show;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CustomGame_ShowNewGameOnlyWarning;
+
+// Function ChimeraUI.CrUW_PlayerParamsHud.OnPossess
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_PlayerParamsHud_OnPossess final
+{
+public:
+	class APawn*                                  InPawn;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PlayerParamsHud_OnPossess;
+
+// Function ChimeraUI.CrUW_CutsceneLetterBox.OnAnyInputKeyDetected
+// 0x0018 (0x0018 - 0x0000)
+struct CrUW_CutsceneLetterBox_OnAnyInputKeyDetected final
+{
+public:
+	struct FKey                                   Key;                                               // 0x0000(0x0018)(Parm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_CutsceneLetterBox_OnAnyInputKeyDetected;
+
+// Function ChimeraUI.CrUW_DatapadBaseWidget.OnDatapadRead
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_DatapadBaseWidget_OnDatapadRead final
+{
+public:
+	class FName                                   RowName;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DatapadBaseWidget_OnDatapadRead;
+
+// Function ChimeraUI.CrUW_OnScreenBuildingResultNotification.OnPlacementResultNotif
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_OnScreenBuildingResultNotification_OnPlacementResultNotif final
+{
+public:
+	EAuAPPlacementResult                          PlacementResult;                                   // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_OnScreenBuildingResultNotification_OnPlacementResultNotif;
+
+// Function ChimeraUI.CrUW_DatapadComputer.SetAuthor
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_DatapadComputer_SetAuthor final
+{
+public:
+	class FText                                   Author;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DatapadComputer_SetAuthor;
+
+// Function ChimeraUI.CrUW_DatapadMessage.SetTitle
+// 0x0020 (0x0020 - 0x0000)
+struct CrUW_DatapadMessage_SetTitle final
+{
+public:
+	class FText                                   Author;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   Date;                                              // 0x0010(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DatapadMessage_SetTitle;
+
+// Function ChimeraUI.CrUW_DeathScreen.GetDeathDistanceToHubSpawnPoint
+// 0x0020 (0x0020 - 0x0000)
+struct CrUW_DeathScreen_GetDeathDistanceToHubSpawnPoint final
+{
+public:
+	struct FVector                                DeathLocation;                                     // 0x0000(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ReturnValue;                                       // 0x0018(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_CrUW_DeathScreen_GetDeathDistanceToHubSpawnPoint;
+
+// Function ChimeraUI.CrUW_DeathScreen.HandleSpawnPointRemoved
+// 0x0018 (0x0018 - 0x0000)
+struct CrUW_DeathScreen_HandleSpawnPointRemoved final
+{
+public:
+	struct FCrMassEntityReplicationHelper         InEntity;                                          // 0x0000(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DeathScreen_HandleSpawnPointRemoved;
+
+// Function ChimeraUI.CrUW_DeathScreen.SetDeathScreenCloningBedState
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_DeathScreen_SetDeathScreenCloningBedState final
+{
+public:
+	ECrDeathScreenCloningBedState                 CloningBedState;                                   // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DeathScreen_SetDeathScreenCloningBedState;
+
+// Function ChimeraUI.CrUW_PauseMenuMainScreen.EnableBlur
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_PauseMenuMainScreen_EnableBlur final
+{
+public:
+	bool                                          bEnable;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_EnableBlur;
+
+// Function ChimeraUI.CrUW_PauseMenuMainScreen.EnableUpAndDownFrame
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_PauseMenuMainScreen_EnableUpAndDownFrame final
+{
+public:
+	bool                                          bEnable;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_EnableUpAndDownFrame;
+
+// Function ChimeraUI.CrUW_PauseMenuMainScreen.GetWidgetsData
+// 0x0048 (0x0048 - 0x0000)
+struct CrUW_PauseMenuMainScreen_GetWidgetsData final
+{
+public:
+	ECrMenuType                                   Type;                                              // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FCrMenuConfig                          ReturnValue;                                       // 0x0008(0x0040)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_GetWidgetsData;
+
+// Function ChimeraUI.CrUW_PauseMenuMainScreen.OnActionTriggered
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_PauseMenuMainScreen_OnActionTriggered final
+{
+public:
+	ECrMenuType                                   MenuType;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_OnActionTriggered;
+
+// Function ChimeraUI.CrUW_PauseMenuMainScreen.TabChanged
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_PauseMenuMainScreen_TabChanged final
+{
+public:
+	int32                                         Old;                                               // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         Active;                                            // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_TabChanged;
+
+// Function ChimeraUI.CrUW_DroneJunctionFilterSelection.HandleOnFilterItemSelected
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_DroneJunctionFilterSelection_HandleOnFilterItemSelected final
+{
+public:
+	class UObject*                                ListItem;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DroneJunctionFilterSelection_HandleOnFilterItemSelected;
+
+// Function ChimeraUI.CrUW_DroneJunctionInfo.OnFilterWidgetAdded
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_DroneJunctionInfo_OnFilterWidgetAdded final
+{
+public:
+	class UCrUW_DroneJunctionFilterSelection*     Widget;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         SlotIdx;                                           // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_CrUW_DroneJunctionInfo_OnFilterWidgetAdded;
+
+// Function ChimeraUI.CrUW_QuickUseEntry.OnDataRefresh
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_QuickUseEntry_OnDataRefresh final
+{
+public:
+	int32                                         Index_0;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_QuickUseEntry_OnDataRefresh;
+
+// Function ChimeraUI.CrUW_DroneRailFilterSelection.HandleOnFilterItemSelected
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_DroneRailFilterSelection_HandleOnFilterItemSelected final
+{
+public:
+	class UObject*                                ListItem;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DroneRailFilterSelection_HandleOnFilterItemSelected;
+
+// Function ChimeraUI.CrUW_PlayerPingHud.OnPlayerPingChanged
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_PlayerPingHud_OnPlayerPingChanged final
+{
+public:
+	TArray<struct FCrPlayerPingData>              PlayerPingData;                                    // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PlayerPingHud_OnPlayerPingChanged;
+
+// Function ChimeraUI.TabButton.GetSettings
+// 0x0008 (0x0008 - 0x0000)
+struct TabButton_GetSettings final
+{
+public:
+	const class UCrCommonUIColorsDevSettings*     ReturnValue;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TabButton_GetSettings;
+
+// Function ChimeraUI.TabButton.SetButtonStyle
+// 0x0390 (0x0390 - 0x0000)
+struct TabButton_SetButtonStyle final
+{
+public:
+	struct FButtonStyle                           InStyle;                                           // 0x0000(0x0390)(Parm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TabButton_SetButtonStyle;
+
+// Function ChimeraUI.TabButton.SetButtonText
+// 0x0010 (0x0010 - 0x0000)
+struct TabButton_SetButtonText final
+{
+public:
+	class FText                                   Text;                                              // 0x0000(0x0010)(Parm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TabButton_SetButtonText;
+
+// Function ChimeraUI.TabButton.SetHighlight
+// 0x0001 (0x0001 - 0x0000)
+struct TabButton_SetHighlight final
+{
+public:
+	bool                                          Highlight;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TabButton_SetHighlight;
+
+// Function ChimeraUI.TabButton.SetIndex
+// 0x0004 (0x0004 - 0x0000)
+struct TabButton_SetIndex final
+{
+public:
+	int32                                         InIndex;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TabButton_SetIndex;
+
+// Function ChimeraUI.TabButton.SetSelected
+// 0x0001 (0x0001 - 0x0000)
+struct TabButton_SetSelected final
+{
+public:
+	bool                                          Selected;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TabButton_SetSelected;
+
+// Function ChimeraUI.TabButton.ShowWarningIcon
+// 0x0001 (0x0001 - 0x0000)
+struct TabButton_ShowWarningIcon final
+{
+public:
+	bool                                          Show;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_TabButton_ShowWarningIcon;
+
+// Function ChimeraUI.CrUW_DSSaveButton.CreateIncompatibleSaveTooltip
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_DSSaveButton_CreateIncompatibleSaveTooltip final
+{
+public:
+	class UUserWidget*                            ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_DSSaveButton_CreateIncompatibleSaveTooltip;
+
 // Function ChimeraUI.CrUW_PackageSender.HandleConnectionChanged
 // 0x0018 (0x0018 - 0x0000)
 struct CrUW_PackageSender_HandleConnectionChanged final
@@ -3087,292 +3381,6 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_PackageSender_SetReceiverData;
 
-// Function ChimeraUI.CrUW_CraftingStatus.GetCraftingType
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_CraftingStatus_GetCraftingType final
-{
-public:
-	TSubclassOf<class ACrCrafter>                 CraftingClass;                                     // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CraftingStatus_GetCraftingType;
-
-// Function ChimeraUI.CrUW_CraftingStatus.GetSelectedRecipe
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_CraftingStatus_GetSelectedRecipe final
-{
-public:
-	const class UCrItemRecipeData*                ReturnValue;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CraftingStatus_GetSelectedRecipe;
-
-// Function ChimeraUI.CrUW_CrosshairBase.CanShoot
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_CrosshairBase_CanShoot final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CrosshairBase_CanShoot;
-
-// Function ChimeraUI.CrUW_CrosshairBase.GetCrosshairColor
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_CrosshairBase_GetCrosshairColor final
-{
-public:
-	struct FLinearColor                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CrosshairBase_GetCrosshairColor;
-
-// Function ChimeraUI.CrUW_CustomGame.AddCategoryLine
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_CustomGame_AddCategoryLine final
-{
-public:
-	ECrCustomGameCategory                         InCategory;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CustomGame_AddCategoryLine;
-
-// Function ChimeraUI.CrUW_CustomGame.ApplayHeaderLineDesctiption
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_CustomGame_ApplayHeaderLineDesctiption final
-{
-public:
-	class FText                                   HeaderText;                                        // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CustomGame_ApplayHeaderLineDesctiption;
-
-// Function ChimeraUI.CrUW_CustomGame.OnOptionChanged
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_CustomGame_OnOptionChanged final
-{
-public:
-	ECrCustomGameOption                           InOption;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         InValue;                                           // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CustomGame_OnOptionChanged;
-
-// Function ChimeraUI.CrUW_CustomGame.OnOptionHighlighted
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_CustomGame_OnOptionHighlighted final
-{
-public:
-	ECrCustomGameOption                           InOption;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         InValue;                                           // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CustomGame_OnOptionHighlighted;
-
-// Function ChimeraUI.CrUW_CustomGame.ShowNewGameOnlyWarning
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_CustomGame_ShowNewGameOnlyWarning final
-{
-public:
-	bool                                          Show;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CustomGame_ShowNewGameOnlyWarning;
-
-// Function ChimeraUI.CrUW_OnScreenBuildingResultNotification.OnPlacementResultNotif
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_OnScreenBuildingResultNotification_OnPlacementResultNotif final
-{
-public:
-	EAuAPPlacementResult                          PlacementResult;                                   // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_OnScreenBuildingResultNotification_OnPlacementResultNotif;
-
-// Function ChimeraUI.CrUW_CutsceneLetterBox.OnAnyInputKeyDetected
-// 0x0018 (0x0018 - 0x0000)
-struct CrUW_CutsceneLetterBox_OnAnyInputKeyDetected final
-{
-public:
-	struct FKey                                   Key;                                               // 0x0000(0x0018)(Parm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_CutsceneLetterBox_OnAnyInputKeyDetected;
-
-// Function ChimeraUI.CrUW_DatapadBaseWidget.OnDatapadRead
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_DatapadBaseWidget_OnDatapadRead final
-{
-public:
-	class FName                                   RowName;                                           // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_DatapadBaseWidget_OnDatapadRead;
-
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetSkillIcon
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_PlayerProgressionSkill_SetSkillIcon final
-{
-public:
-	ECrPlayerProgressionSkill                     InSkill;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PlayerProgressionSkill_SetSkillIcon;
-
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateExperience
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_PlayerProgressionSkill_UpdateExperience final
-{
-public:
-	ECrPlayerProgressionSkill                     InSkill;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         InExperience;                                      // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PlayerProgressionSkill_UpdateExperience;
-
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateLevel
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_PlayerProgressionSkill_UpdateLevel final
-{
-public:
-	ECrPlayerProgressionSkill                     InSkill;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         InLevel;                                           // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PlayerProgressionSkill_UpdateLevel;
-
-// Function ChimeraUI.CrUW_DatapadComputer.SetAuthor
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_DatapadComputer_SetAuthor final
-{
-public:
-	class FText                                   Author;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_DatapadComputer_SetAuthor;
-
-// Function ChimeraUI.CrUW_DatapadMessage.SetTitle
-// 0x0020 (0x0020 - 0x0000)
-struct CrUW_DatapadMessage_SetTitle final
-{
-public:
-	class FText                                   Author;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   Date;                                              // 0x0010(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_DatapadMessage_SetTitle;
-
-// Function ChimeraUI.CrUW_PauseMenuMainScreen.EnableBlur
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_PauseMenuMainScreen_EnableBlur final
-{
-public:
-	bool                                          bEnable;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_EnableBlur;
-
-// Function ChimeraUI.CrUW_PauseMenuMainScreen.EnableUpAndDownFrame
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_PauseMenuMainScreen_EnableUpAndDownFrame final
-{
-public:
-	bool                                          bEnable;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_EnableUpAndDownFrame;
-
-// Function ChimeraUI.CrUW_PauseMenuMainScreen.GetWidgetsData
-// 0x0048 (0x0048 - 0x0000)
-struct CrUW_PauseMenuMainScreen_GetWidgetsData final
-{
-public:
-	ECrMenuType                                   Type;                                              // 0x0000(0x0001)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FCrMenuConfig                          ReturnValue;                                       // 0x0008(0x0040)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_GetWidgetsData;
-
-// Function ChimeraUI.CrUW_PauseMenuMainScreen.OnActionTriggered
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_PauseMenuMainScreen_OnActionTriggered final
-{
-public:
-	ECrMenuType                                   MenuType;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_OnActionTriggered;
-
-// Function ChimeraUI.CrUW_PauseMenuMainScreen.TabChanged
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_PauseMenuMainScreen_TabChanged final
-{
-public:
-	int32                                         Old;                                               // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         Active;                                            // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PauseMenuMainScreen_TabChanged;
-
-// Function ChimeraUI.CrUW_DeathScreen.GetDeathDistanceToHubSpawnPoint
-// 0x0020 (0x0020 - 0x0000)
-struct CrUW_DeathScreen_GetDeathDistanceToHubSpawnPoint final
-{
-public:
-	struct FVector                                DeathLocation;                                     // 0x0000(0x0018)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ReturnValue;                                       // 0x0018(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CrUW_DeathScreen_GetDeathDistanceToHubSpawnPoint;
-
-// Function ChimeraUI.CrUW_DeathScreen.HandleSpawnPointRemoved
-// 0x0018 (0x0018 - 0x0000)
-struct CrUW_DeathScreen_HandleSpawnPointRemoved final
-{
-public:
-	struct FCrMassEntityReplicationHelper         InEntity;                                          // 0x0000(0x0018)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_DeathScreen_HandleSpawnPointRemoved;
-
-// Function ChimeraUI.CrUW_DeathScreen.SetDeathScreenCloningBedState
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_DeathScreen_SetDeathScreenCloningBedState final
-{
-public:
-	ECrDeathScreenCloningBedState                 CloningBedState;                                   // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_DeathScreen_SetDeathScreenCloningBedState;
-
-// Function ChimeraUI.CrUW_DroneJunctionFilterSelection.HandleOnFilterItemSelected
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_DroneJunctionFilterSelection_HandleOnFilterItemSelected final
-{
-public:
-	class UObject*                                ListItem;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_DroneJunctionFilterSelection_HandleOnFilterItemSelected;
-
-// Function ChimeraUI.CrUW_DroneJunctionInfo.OnFilterWidgetAdded
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_DroneJunctionInfo_OnFilterWidgetAdded final
-{
-public:
-	class UCrUW_DroneJunctionFilterSelection*     Widget;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         SlotIdx;                                           // 0x0008(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CrUW_DroneJunctionInfo_OnFilterWidgetAdded;
-
-// Function ChimeraUI.CrUW_PlayerPingHud.OnPlayerPingChanged
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_PlayerPingHud_OnPlayerPingChanged final
-{
-public:
-	TArray<struct FCrPlayerPingData>              PlayerPingData;                                    // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_PlayerPingHud_OnPlayerPingChanged;
-
-// Function ChimeraUI.CrUW_DroneRailFilterSelection.HandleOnFilterItemSelected
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_DroneRailFilterSelection_HandleOnFilterItemSelected final
-{
-public:
-	class UObject*                                ListItem;                                          // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_DroneRailFilterSelection_HandleOnFilterItemSelected;
-
-// Function ChimeraUI.CrUW_RecipeImage.GetTooltipWidget
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_RecipeImage_GetTooltipWidget final
-{
-public:
-	class UUserWidget*                            ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_RecipeImage_GetTooltipWidget;
-
 // Function ChimeraUI.CrUW_DynamicCoopWidget.SetStatusVisibility
 // 0x0002 (0x0002 - 0x0000)
 struct CrUW_DynamicCoopWidget_SetStatusVisibility final
@@ -3429,14 +3437,32 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_DynamicFallenCoop_GetWidgetSize;
 
-// Function ChimeraUI.CrUW_PlayerParamsHud.OnPossess
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.GetTooltipWidget
 // 0x0008 (0x0008 - 0x0000)
-struct CrUW_PlayerParamsHud_OnPossess final
+struct CrUW_RecipeTableRecipeItem_GetTooltipWidget final
 {
 public:
-	class APawn*                                  InPawn;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UUserWidget*                            ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_PlayerParamsHud_OnPossess;
+DUMPER7_ASSERTS_CrUW_RecipeTableRecipeItem_GetTooltipWidget;
+
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHasEnoughResources
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_RecipeTableRecipeItem_SetHasEnoughResources final
+{
+public:
+	bool                                          bEnough;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_RecipeTableRecipeItem_SetHasEnoughResources;
+
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHovered
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_RecipeTableRecipeItem_SetHovered final
+{
+public:
+	bool                                          bHovered;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_RecipeTableRecipeItem_SetHovered;
 
 // Function ChimeraUI.CrUW_EffectsHud.OnPossess
 // 0x0008 (0x0008 - 0x0000)
@@ -3474,25 +3500,36 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_EncyclopediaDatapadInfoMenu_SetEntryTitleBP;
 
-// Function ChimeraUI.CrUW_ItemSelectionList.SearchBoxTextChanged
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_ItemSelectionList_SearchBoxTextChanged final
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetSkillIcon
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_PlayerProgressionSkill_SetSkillIcon final
 {
 public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	ECrPlayerProgressionSkill                     InSkill;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_ItemSelectionList_SearchBoxTextChanged;
+DUMPER7_ASSERTS_CrUW_PlayerProgressionSkill_SetSkillIcon;
 
-// Function ChimeraUI.CrUW_ItemSelectionList.SetTitle
-// 0x0018 (0x0018 - 0x0000)
-struct CrUW_ItemSelectionList_SetTitle final
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateExperience
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_PlayerProgressionSkill_UpdateExperience final
 {
 public:
-	bool                                          bVisible;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   InTitle;                                           // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	ECrPlayerProgressionSkill                     InSkill;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         InExperience;                                      // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_ItemSelectionList_SetTitle;
+DUMPER7_ASSERTS_CrUW_PlayerProgressionSkill_UpdateExperience;
+
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateLevel
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_PlayerProgressionSkill_UpdateLevel final
+{
+public:
+	ECrPlayerProgressionSkill                     InSkill;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         InLevel;                                           // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_PlayerProgressionSkill_UpdateLevel;
 
 // Function ChimeraUI.CrUW_EncyclopediaEntryButton.GetIsEntryLocked
 // 0x0001 (0x0001 - 0x0000)
@@ -3512,41 +3549,23 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_EncyclopediaEntryButton_GetIsSelected;
 
-// Function ChimeraUI.CrUW_RecipeTableCrafter.SetDropDownFocus
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_RecipeTableCrafter_SetDropDownFocus final
+// Function ChimeraUI.CrUW_WidgetOptionSlider.OnSliderValueChanged
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_WidgetOptionSlider_OnSliderValueChanged final
 {
 public:
-	bool                                          bHasFocus;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         InValue;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_SetDropDownFocus;
+DUMPER7_ASSERTS_CrUW_WidgetOptionSlider_OnSliderValueChanged;
 
-// Function ChimeraUI.CrUW_RecipeTableCrafter.SetHovered
+// Function ChimeraUI.CrUW_WidgetOptionSlider.SetInternalEnabled
 // 0x0001 (0x0001 - 0x0000)
-struct CrUW_RecipeTableCrafter_SetHovered final
+struct CrUW_WidgetOptionSlider_SetInternalEnabled final
 {
 public:
-	bool                                          bHovered;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bEnabled;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_SetHovered;
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.SetResourceAvailable
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_RecipeTableCrafter_SetResourceAvailable final
-{
-public:
-	bool                                          bAvailable;                                        // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_SetResourceAvailable;
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.ShowActionPossibleIcon
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_RecipeTableCrafter_ShowActionPossibleIcon final
-{
-public:
-	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_RecipeTableCrafter_ShowActionPossibleIcon;
+DUMPER7_ASSERTS_CrUW_WidgetOptionSlider_SetInternalEnabled;
 
 // Function ChimeraUI.CrUW_EncyclopediaInfoMenu.SetEntryAuthorBP
 // 0x00D0 (0x00D0 - 0x0000)
@@ -3629,14 +3648,37 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_EncyclopediaMenu_OnHyperlinkPressed;
 
-// Function ChimeraUI.CrUW_QuickUseEntry.OnDataRefresh
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetCorpoColor
 // 0x0004 (0x0004 - 0x0000)
-struct CrUW_QuickUseEntry_OnDataRefresh final
+struct CrUW_ResearchTerminalInfo_SetCorpoColor final
 {
 public:
-	int32                                         Index_0;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FColor                                 InColor;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_QuickUseEntry_OnDataRefresh;
+DUMPER7_ASSERTS_CrUW_ResearchTerminalInfo_SetCorpoColor;
+
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetItemName
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_ResearchTerminalInfo_SetItemName final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ResearchTerminalInfo_SetItemName;
+
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetupBuildingInCollection
+// 0x00D0 (0x00D0 - 0x0000)
+struct CrUW_ResearchTerminalInfo_SetupBuildingInCollection final
+{
+public:
+	struct FSlateBrush                            Icon;                                              // 0x0000(0x00B0)(Parm, NativeAccessSpecifierPublic)
+	class FText                                   BuildingName;                                      // 0x00B0(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	bool                                          Unlocked;                                          // 0x00C0(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C1[0x3];                                       // 0x00C1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         Reputation;                                        // 0x00C4(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UCrUW_RewardCollectionRow*              ReturnValue;                                       // 0x00C8(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ResearchTerminalInfo_SetupBuildingInCollection;
 
 // Function ChimeraUI.CrUW_EncyclopediaSubcategoryGrid.SetGridExpanded
 // 0x0001 (0x0001 - 0x0000)
@@ -3856,32 +3898,24 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_ExportingSelectionWidget_SetNoCorpoSelectedState;
 
-// Function ChimeraUI.CrUW_Storage.IsUniversalStorage
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_Storage_IsUniversalStorage final
+// Function ChimeraUI.CrUW_WeaponTooltip.SetItemInfo
+// 0x0020 (0x0020 - 0x0000)
+struct CrUW_WeaponTooltip_SetItemInfo final
 {
 public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FText                                   InName;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	class FText                                   InDescription;                                     // 0x0010(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_Storage_IsUniversalStorage;
+DUMPER7_ASSERTS_CrUW_WeaponTooltip_SetItemInfo;
 
-// Function ChimeraUI.CrUW_Storage.SetColors
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_Storage_SetColors final
+// Function ChimeraUI.CrUW_WeaponTooltip.SetItemName
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_WeaponTooltip_SetItemName final
 {
 public:
-	const class UCrCommonUIColorsDevSettings*     Settings;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_Storage_SetColors;
-
-// Function ChimeraUI.CrUW_ResourceRedistributor.UpdateStoragLevelVisuals
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_ResourceRedistributor_UpdateStoragLevelVisuals final
-{
-public:
-	ECrStorageLevel                               StorageLevel;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ResourceRedistributor_UpdateStoragLevelVisuals;
+DUMPER7_ASSERTS_CrUW_WeaponTooltip_SetItemName;
 
 // Function ChimeraUI.CrUW_ExportingWidget.OnExporterRecipeCrafted
 // 0x0004 (0x0004 - 0x0000)
@@ -3984,16 +4018,50 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_ExtractionEncounterFinished_UpdateVisuals;
 
-// Function ChimeraUI.UIItemTypesColors.GetTypeColor
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetColors
 // 0x0008 (0x0008 - 0x0000)
-struct UIItemTypesColors_GetTypeColor final
+struct CrUW_ResearchLevelWidget_SetColors final
 {
 public:
-	EUIItemType                                   Type;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FColor                                 ReturnValue;                                       // 0x0004(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	const class UCrCommonUIColorsDevSettings*     Settings;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_UIItemTypesColors_GetTypeColor;
+DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetColors;
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetExpanded
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ResearchLevelWidget_SetExpanded final
+{
+public:
+	bool                                          bExpand;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetExpanded;
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevel
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_ResearchLevelWidget_SetLevel final
+{
+public:
+	int32                                         InLevel;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetLevel;
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevelButtonFocus
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ResearchLevelWidget_SetLevelButtonFocus final
+{
+public:
+	bool                                          bFocused;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetLevelButtonFocus;
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLinesEnabled
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ResearchLevelWidget_SetLinesEnabled final
+{
+public:
+	bool                                          InEnable;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ResearchLevelWidget_SetLinesEnabled;
 
 // Function ChimeraUI.CrUW_ExtractionEncounterInfo.UpdateWidget
 // 0x0040 (0x0040 - 0x0000)
@@ -4022,14 +4090,25 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_FoodEffectHud_NativeGetTooltipWidget;
 
-// Function ChimeraUI.CrUW_SenderReceiverButton.UpdateVisuals
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SenderReceiverButton_UpdateVisuals final
+// Function ChimeraUI.CrUW_ItemSelectionList.SearchBoxTextChanged
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_ItemSelectionList_SearchBoxTextChanged final
+{
+public:
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ItemSelectionList_SearchBoxTextChanged;
+
+// Function ChimeraUI.CrUW_ItemSelectionList.SetTitle
+// 0x0018 (0x0018 - 0x0000)
+struct CrUW_ItemSelectionList_SetTitle final
 {
 public:
 	bool                                          bVisible;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   InTitle;                                           // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_SenderReceiverButton_UpdateVisuals;
+DUMPER7_ASSERTS_CrUW_ItemSelectionList_SetTitle;
 
 // Function ChimeraUI.CrUW_RewardItem.HighlightSlot
 // 0x0001 (0x0001 - 0x0000)
@@ -4089,37 +4168,23 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_GemInventorySlot_UpdateVisuals;
 
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetCorpoColor
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_ResearchTerminalInfo_SetCorpoColor final
+// Function ChimeraUI.CrUW_SessionWidget.ShowHighlight
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SessionWidget_ShowHighlight final
 {
 public:
-	struct FColor                                 InColor;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_ResearchTerminalInfo_SetCorpoColor;
+DUMPER7_ASSERTS_CrUW_SessionWidget_ShowHighlight;
 
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetItemName
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_ResearchTerminalInfo_SetItemName final
+// Function ChimeraUI.CrUW_SessionWidget.ShowSelection
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SessionWidget_ShowSelection final
 {
 public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_ResearchTerminalInfo_SetItemName;
-
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetupBuildingInCollection
-// 0x00D0 (0x00D0 - 0x0000)
-struct CrUW_ResearchTerminalInfo_SetupBuildingInCollection final
-{
-public:
-	struct FSlateBrush                            Icon;                                              // 0x0000(0x00B0)(Parm, NativeAccessSpecifierPublic)
-	class FText                                   BuildingName;                                      // 0x00B0(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	bool                                          Unlocked;                                          // 0x00C0(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C1[0x3];                                       // 0x00C1(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         Reputation;                                        // 0x00C4(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UCrUW_RewardCollectionRow*              ReturnValue;                                       // 0x00C8(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_ResearchTerminalInfo_SetupBuildingInCollection;
+DUMPER7_ASSERTS_CrUW_SessionWidget_ShowSelection;
 
 // Function ChimeraUI.CrUW_GenericAmmoCounter.SetOwningWeaponType
 // 0x0008 (0x0008 - 0x0000)
@@ -4326,14 +4391,32 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_HealingHud_SetProgress;
 
-// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.OnMediaOpened
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_ShowPlaytestEndVideoWidget_OnMediaOpened final
+// Function ChimeraUI.CrUW_Storage.IsUniversalStorage
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_Storage_IsUniversalStorage final
 {
 public:
-	class FString                                 OpenedUrl;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_ShowPlaytestEndVideoWidget_OnMediaOpened;
+DUMPER7_ASSERTS_CrUW_Storage_IsUniversalStorage;
+
+// Function ChimeraUI.CrUW_Storage.SetColors
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_Storage_SetColors final
+{
+public:
+	const class UCrCommonUIColorsDevSettings*     Settings;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_Storage_SetColors;
+
+// Function ChimeraUI.CrUW_ResourceRedistributor.UpdateStoragLevelVisuals
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ResourceRedistributor_UpdateStoragLevelVisuals final
+{
+public:
+	ECrStorageLevel                               StorageLevel;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ResourceRedistributor_UpdateStoragLevelVisuals;
 
 // Function ChimeraUI.CrUW_HealthHud.OnPossess
 // 0x0008 (0x0008 - 0x0000)
@@ -4639,23 +4722,14 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_HotbarSlot_SetWarningColor;
 
-// Function ChimeraUI.CrUW_StoryItemSlot.OpenTooltip
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_StoryItemSlot_OpenTooltip final
+// Function ChimeraUI.CrUW_SenderReceiverButton.UpdateVisuals
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SenderReceiverButton_UpdateVisuals final
 {
 public:
-	class UUserWidget*                            ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bVisible;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_StoryItemSlot_OpenTooltip;
-
-// Function ChimeraUI.CrUW_StoryItemSlot.SetAmount
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_StoryItemSlot_SetAmount final
-{
-public:
-	int32                                         InAmount;                                          // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_StoryItemSlot_SetAmount;
+DUMPER7_ASSERTS_CrUW_SenderReceiverButton_UpdateVisuals;
 
 // Function ChimeraUI.CrUW_HUDCentralNotification.OnAbandonBaseCompleted
 // 0x0078 (0x0078 - 0x0000)
@@ -4754,23 +4828,14 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_HudRoundTimer_SetProgress;
 
-// Function ChimeraUI.CrUW_SessionWidget.ShowHighlight
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SessionWidget_ShowHighlight final
+// Function ChimeraUI.CrUW_TakeRemainingItems.SetBackgroundColor
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_TakeRemainingItems_SetBackgroundColor final
 {
 public:
-	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FColor                                 Color;                                             // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_SessionWidget_ShowHighlight;
-
-// Function ChimeraUI.CrUW_SessionWidget.ShowSelection
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SessionWidget_ShowSelection final
-{
-public:
-	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SessionWidget_ShowSelection;
+DUMPER7_ASSERTS_CrUW_TakeRemainingItems_SetBackgroundColor;
 
 // Function ChimeraUI.CrUW_MultiplayerWidget.HandleRotatorChangedValue
 // 0x0008 (0x0008 - 0x0000)
@@ -4819,6 +4884,33 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_InGameMenu_SetTargetSessionOnlineMode;
 
+// Function ChimeraUI.CrUW_MessagesHud.OnAttackedBaseResult
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_MessagesHud_OnAttackedBaseResult final
+{
+public:
+	bool                                          Secured;                                           // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MessagesHud_OnAttackedBaseResult;
+
+// Function ChimeraUI.CrUW_MessagesHud.OnPossess
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_MessagesHud_OnPossess final
+{
+public:
+	class APawn*                                  InPawn;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MessagesHud_OnPossess;
+
+// Function ChimeraUI.CrUW_MessagesHud.SetupAttackedBaseInfo
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_MessagesHud_SetupAttackedBaseInfo final
+{
+public:
+	struct FMassEntityHandle                      AttackedBase;                                      // 0x0000(0x0008)(Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_MessagesHud_SetupAttackedBaseInfo;
+
 // Function ChimeraUI.CrUW_InputActionWidget.HandleInputMethodChanged
 // 0x0001 (0x0001 - 0x0000)
 struct CrUW_InputActionWidget_HandleInputMethodChanged final
@@ -4846,63 +4938,50 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_InputTextPopup_InputTextChanged;
 
-// Function ChimeraUI.CrUW_NotificationsHud.OnCheatHUDShowNotification
+// Function ChimeraUI.CrUW_SubObjectiveEntry.OnKeyProfileChanged
 // 0x0008 (0x0008 - 0x0000)
-struct CrUW_NotificationsHud_OnCheatHUDShowNotification final
+struct CrUW_SubObjectiveEntry_OnKeyProfileChanged final
 {
 public:
-	EFAuNotificationType                          NotificationType;                                  // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          Show;                                              // 0x0004(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	const class UEnhancedPlayerMappableKeyProfile* InNewProfile;                                     // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_NotificationsHud_OnCheatHUDShowNotification;
+DUMPER7_ASSERTS_CrUW_SubObjectiveEntry_OnKeyProfileChanged;
 
-// Function ChimeraUI.CrUW_NotificationsHud.OnCorporationQuestItemAdded
+// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUserSettingsChanged
 // 0x0008 (0x0008 - 0x0000)
-struct CrUW_NotificationsHud_OnCorporationQuestItemAdded final
+struct CrUW_SubObjectiveEntry_OnUserSettingsChanged final
 {
 public:
-	const class UCrItemDataBase*                  Data;                                              // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UEnhancedInputUserSettings*             InSettings;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_NotificationsHud_OnCorporationQuestItemAdded;
+DUMPER7_ASSERTS_CrUW_SubObjectiveEntry_OnUserSettingsChanged;
 
-// Function ChimeraUI.CrUW_NotificationsHud.OnPossesed
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_NotificationsHud_OnPossesed final
+// Function ChimeraUI.CrUW_TooltipPrompt.SetShowTooltip
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_TooltipPrompt_SetShowTooltip final
 {
 public:
-	class APawn*                                  InPawn;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_NotificationsHud_OnPossesed;
+DUMPER7_ASSERTS_CrUW_TooltipPrompt_SetShowTooltip;
 
-// Function ChimeraUI.CrUW_NotificationsHud.OnUnlockedFeaturesChanged
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_NotificationsHud_OnUnlockedFeaturesChanged final
+// Function ChimeraUI.CrUW_TooltipPrompt.SetSupportTransfer
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_TooltipPrompt_SetSupportTransfer final
 {
 public:
-	TArray<ECrCorporationUnlockedFeatures>        UnlockedFeatures;                                  // 0x0000(0x0010)(Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+	bool                                          bSupport;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_NotificationsHud_OnUnlockedFeaturesChanged;
+DUMPER7_ASSERTS_CrUW_TooltipPrompt_SetSupportTransfer;
 
-// Function ChimeraUI.CrUW_MissingPartDevice.SetColors
-// 0x0030 (0x0030 - 0x0000)
-struct CrUW_MissingPartDevice_SetColors final
+// Function ChimeraUI.CrUW_TooltipPrompt.SetupExpand
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_TooltipPrompt_SetupExpand final
 {
 public:
-	struct FLinearColor                           NormalOrangeColor;                                 // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FLinearColor                           OrangeHighlightColor;                              // 0x0010(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FLinearColor                           NormalColor;                                       // 0x0020(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bSupport;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_MissingPartDevice_SetColors;
-
-// Function ChimeraUI.CrUW_MissingPartDevice.SetProgressPercent
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_MissingPartDevice_SetProgressPercent final
-{
-public:
-	float                                         InPercent;                                         // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MissingPartDevice_SetProgressPercent;
+DUMPER7_ASSERTS_CrUW_TooltipPrompt_SetupExpand;
 
 // Function ChimeraUI.CrUW_InputPasswordPopup.OnTextChanged
 // 0x0010 (0x0010 - 0x0000)
@@ -4949,50 +5028,23 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_InteractionInfo_OnSetupInfo;
 
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.HandleOnTaskUpgradeTaskCompleted
-// 0x0068 (0x0068 - 0x0000)
-struct CrUW_UpgradeBuildingWidget_HandleOnTaskUpgradeTaskCompleted final
-{
-public:
-	struct FCrBuildingUpgradeTask                 InTask;                                            // 0x0000(0x0068)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_HandleOnTaskUpgradeTaskCompleted;
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.RequiredLevelReached
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_UpgradeBuildingWidget_RequiredLevelReached final
-{
-public:
-	bool                                          bReached;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_RequiredLevelReached;
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetColors
+// Function ChimeraUI.CrUW_StoryItemSlot.OpenTooltip
 // 0x0008 (0x0008 - 0x0000)
-struct CrUW_UpgradeBuildingWidget_SetColors final
+struct CrUW_StoryItemSlot_OpenTooltip final
 {
 public:
-	const class UCrCommonUIColorsDevSettings*     Settings;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UUserWidget*                            ReturnValue;                                       // 0x0000(0x0008)(ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_SetColors;
+DUMPER7_ASSERTS_CrUW_StoryItemSlot_OpenTooltip;
 
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevel
+// Function ChimeraUI.CrUW_StoryItemSlot.SetAmount
 // 0x0004 (0x0004 - 0x0000)
-struct CrUW_UpgradeBuildingWidget_SetLevel final
+struct CrUW_StoryItemSlot_SetAmount final
 {
 public:
-	int32                                         InLevel;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         InAmount;                                          // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_SetLevel;
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevelButtonFocus
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_UpgradeBuildingWidget_SetLevelButtonFocus final
-{
-public:
-	bool                                          bFocused;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_SetLevelButtonFocus;
+DUMPER7_ASSERTS_CrUW_StoryItemSlot_SetAmount;
 
 // Function ChimeraUI.CrUW_InventoryContainer.ExecuteOnDropForSlot
 // 0x00C8 (0x00C8 - 0x0000)
@@ -5054,14 +5106,23 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_InventoryFilterSelection_HandleOnFilterItemSelected;
 
-// Function ChimeraUI.CrUW_TakeRemainingItems.SetBackgroundColor
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_TakeRemainingItems_SetBackgroundColor final
+// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskCompleted
+// 0x0068 (0x0068 - 0x0000)
+struct CrUW_UpgradeStationTask_OnTaskCompleted final
 {
 public:
-	struct FColor                                 Color;                                             // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FCrBuildingUpgradeTask                 InTask;                                            // 0x0000(0x0068)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_TakeRemainingItems_SetBackgroundColor;
+DUMPER7_ASSERTS_CrUW_UpgradeStationTask_OnTaskCompleted;
+
+// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskUpdated
+// 0x0068 (0x0068 - 0x0000)
+struct CrUW_UpgradeStationTask_OnTaskUpdated final
+{
+public:
+	struct FCrBuildingUpgradeTask                 InTask;                                            // 0x0000(0x0068)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_UpgradeStationTask_OnTaskUpdated;
 
 // Function ChimeraUI.CrUW_InventoryScreen.AddAdditionalWidget
 // 0x0008 (0x0008 - 0x0000)
@@ -5192,25 +5253,6 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_InventorySplitWindow_UpdateAmountText;
 
-// Function ChimeraUI.CrUW_WeaponTooltip.SetItemInfo
-// 0x0020 (0x0020 - 0x0000)
-struct CrUW_WeaponTooltip_SetItemInfo final
-{
-public:
-	class FText                                   InName;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   InDescription;                                     // 0x0010(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_WeaponTooltip_SetItemInfo;
-
-// Function ChimeraUI.CrUW_WeaponTooltip.SetItemName
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_WeaponTooltip_SetItemName final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_WeaponTooltip_SetItemName;
-
 // Function ChimeraUI.CrUW_ItemSelectionGroup.EnableLine
 // 0x0001 (0x0001 - 0x0000)
 struct CrUW_ItemSelectionGroup_EnableLine final
@@ -5266,33 +5308,6 @@ public:
 	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_CrUW_UpgradeStationPanel_OnActorEndPlay;
-
-// Function ChimeraUI.CrUW_TooltipPrompt.SetShowTooltip
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_TooltipPrompt_SetShowTooltip final
-{
-public:
-	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_TooltipPrompt_SetShowTooltip;
-
-// Function ChimeraUI.CrUW_TooltipPrompt.SetSupportTransfer
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_TooltipPrompt_SetSupportTransfer final
-{
-public:
-	bool                                          bSupport;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_TooltipPrompt_SetSupportTransfer;
-
-// Function ChimeraUI.CrUW_TooltipPrompt.SetupExpand
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_TooltipPrompt_SetupExpand final
-{
-public:
-	bool                                          bSupport;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_TooltipPrompt_SetupExpand;
 
 // Function ChimeraUI.CrUW_ItemSelectionSlot.GetTooltipWidget
 // 0x0008 (0x0008 - 0x0000)
@@ -5543,16 +5558,50 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_LoadSessionMenu_SetupButtons;
 
-// Function ChimeraUI.SurvivalStatsData.GetStatData
-// 0x0030 (0x0030 - 0x0000)
-struct SurvivalStatsData_GetStatData final
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.HandleOnTaskUpgradeTaskCompleted
+// 0x0068 (0x0068 - 0x0000)
+struct CrUW_UpgradeBuildingWidget_HandleOnTaskUpgradeTaskCompleted final
 {
 public:
-	EAttributeType                                InType;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FCrSurvivalStat                        ReturnValue;                                       // 0x0008(0x0028)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+	struct FCrBuildingUpgradeTask                 InTask;                                            // 0x0000(0x0068)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_SurvivalStatsData_GetStatData;
+DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_HandleOnTaskUpgradeTaskCompleted;
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.RequiredLevelReached
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_UpgradeBuildingWidget_RequiredLevelReached final
+{
+public:
+	bool                                          bReached;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_RequiredLevelReached;
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetColors
+// 0x0008 (0x0008 - 0x0000)
+struct CrUW_UpgradeBuildingWidget_SetColors final
+{
+public:
+	const class UCrCommonUIColorsDevSettings*     Settings;                                          // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_SetColors;
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevel
+// 0x0004 (0x0004 - 0x0000)
+struct CrUW_UpgradeBuildingWidget_SetLevel final
+{
+public:
+	int32                                         InLevel;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_SetLevel;
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevelButtonFocus
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_UpgradeBuildingWidget_SetLevelButtonFocus final
+{
+public:
+	bool                                          bFocused;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_UpgradeBuildingWidget_SetLevelButtonFocus;
 
 // Function ChimeraUI.CrUW_Lobby.ButtonClicked
 // 0x0004 (0x0004 - 0x0000)
@@ -5598,88 +5647,6 @@ public:
 	int32                                         Index_0;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_Lobby_SetCurrentSessionIndex;
-
-// Function ChimeraUI.CrUW_LootboxMenu.SetTitleText
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_LootboxMenu_SetTitleText final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_LootboxMenu_SetTitleText;
-
-// Function ChimeraUI.CrUW_WidgetOptionSlider.OnSliderValueChanged
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_WidgetOptionSlider_OnSliderValueChanged final
-{
-public:
-	float                                         InValue;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_WidgetOptionSlider_OnSliderValueChanged;
-
-// Function ChimeraUI.CrUW_WidgetOptionSlider.SetInternalEnabled
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_WidgetOptionSlider_SetInternalEnabled final
-{
-public:
-	bool                                          bEnabled;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_WidgetOptionSlider_SetInternalEnabled;
-
-// Function ChimeraUI.CrUW_MainMenuWidget.ButtonClicked
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_MainMenuWidget_ButtonClicked final
-{
-public:
-	int32                                         Index_0;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MainMenuWidget_ButtonClicked;
-
-// Function ChimeraUI.CrUW_MainMenuWidget.OnContinueButtonClicked
-// 0x0004 (0x0004 - 0x0000)
-struct CrUW_MainMenuWidget_OnContinueButtonClicked final
-{
-public:
-	int32                                         Index_0;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MainMenuWidget_OnContinueButtonClicked;
-
-// Function ChimeraUI.CrUW_MainMenuWidget.SetColors
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_MainMenuWidget_SetColors final
-{
-public:
-	struct FLinearColor                           OrangeColor;                                       // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MainMenuWidget_SetColors;
-
-// Function ChimeraUI.CrUW_MainMenuWidget.SetContinueTimestamp
-// 0x0020 (0x0020 - 0x0000)
-struct CrUW_MainMenuWidget_SetContinueTimestamp final
-{
-public:
-	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-	class FText                                   InSessionName;                                     // 0x0010(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_MainMenuWidget_SetContinueTimestamp;
-
-// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskCompleted
-// 0x0068 (0x0068 - 0x0000)
-struct CrUW_UpgradeStationTask_OnTaskCompleted final
-{
-public:
-	struct FCrBuildingUpgradeTask                 InTask;                                            // 0x0000(0x0068)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_UpgradeStationTask_OnTaskCompleted;
-
-// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskUpdated
-// 0x0068 (0x0068 - 0x0000)
-struct CrUW_UpgradeStationTask_OnTaskUpdated final
-{
-public:
-	struct FCrBuildingUpgradeTask                 InTask;                                            // 0x0000(0x0068)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_UpgradeStationTask_OnTaskUpdated;
 
 // Function ChimeraUI.CrUW_ManagerServerScreen.ChangeStateToInitial
 // 0x0001 (0x0001 - 0x0000)
@@ -6667,72 +6634,6 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_SenderReceiversList_SetDisabledOpacity;
 
-// Function ChimeraUI.CrUW_SettingsProxy.AttemptToPopNavigation
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SettingsProxy_AttemptToPopNavigation final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SettingsProxy_AttemptToPopNavigation;
-
-// Function ChimeraUI.CrUW_SettingsProxy.GetSettingCollection
-// 0x0018 (0x0018 - 0x0000)
-struct CrUW_SettingsProxy_GetSettingCollection final
-{
-public:
-	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          HasAnySettings;                                    // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UGameSettingCollection*                 ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SettingsProxy_GetSettingCollection;
-
-// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSetting
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_SettingsProxy_NavigateToSetting final
-{
-public:
-	class FName                                   SettingDevName;                                    // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SettingsProxy_NavigateToSetting;
-
-// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSettings
-// 0x0010 (0x0010 - 0x0000)
-struct CrUW_SettingsProxy_NavigateToSettings final
-{
-public:
-	TArray<class FName>                           SettingDevNames;                                   // 0x0000(0x0010)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SettingsProxy_NavigateToSettings;
-
-// Function ChimeraUI.CrUW_SettingsProxy.OnSelectedTabEvent
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_SettingsProxy_OnSelectedTabEvent final
-{
-public:
-	class FName                                   TabId;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SettingsProxy_OnSelectedTabEvent;
-
-// Function ChimeraUI.CrUW_SettingsProxy.OnSettingsDirtyStateChanged
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SettingsProxy_OnSettingsDirtyStateChanged final
-{
-public:
-	bool                                          bSettingsDirty;                                    // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SettingsProxy_OnSettingsDirtyStateChanged;
-
-// Function ChimeraUI.CrUW_SettingsProxy.HaveSettingsBeenChanged
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SettingsProxy_HaveSettingsBeenChanged final
-{
-public:
-	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SettingsProxy_HaveSettingsBeenChanged;
-
 // Function ChimeraUI.CrUW_ShotgunAmmoCounter.GetAmmoText
 // 0x0010 (0x0010 - 0x0000)
 struct CrUW_ShotgunAmmoCounter_GetAmmoText final
@@ -6752,6 +6653,15 @@ public:
 	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_CrUW_ShotgunAmmoCounter_SetBulletState;
+
+// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.OnMediaOpened
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_ShowPlaytestEndVideoWidget_OnMediaOpened final
+{
+public:
+	class FString                                 OpenedUrl;                                         // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ShowPlaytestEndVideoWidget_OnMediaOpened;
 
 // Function ChimeraUI.CrUW_SkillsTab.SetWarningIconColor
 // 0x0010 (0x0010 - 0x0000)
@@ -6798,24 +6708,6 @@ public:
 	int32                                         Minus;                                             // 0x0004(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_CrUW_StorageSizeAdjustment_UpdateElectricityValues;
-
-// Function ChimeraUI.CrUW_SubObjectiveEntry.OnKeyProfileChanged
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_SubObjectiveEntry_OnKeyProfileChanged final
-{
-public:
-	const class UEnhancedPlayerMappableKeyProfile* InNewProfile;                                     // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SubObjectiveEntry_OnKeyProfileChanged;
-
-// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUserSettingsChanged
-// 0x0008 (0x0008 - 0x0000)
-struct CrUW_SubObjectiveEntry_OnUserSettingsChanged final
-{
-public:
-	class UEnhancedInputUserSettings*             InSettings;                                        // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CrUW_SubObjectiveEntry_OnUserSettingsChanged;
 
 // Function ChimeraUI.CrUW_TeleporterMenu.NativeOnTeleporterAdded
 // 0x0018 (0x0018 - 0x0000)
@@ -7113,86 +7005,203 @@ public:
 };
 DUMPER7_ASSERTS_CrUW_WidgetOptionToggle_SetInternalEnabled;
 
-// Function ChimeraUI.TabButton.GetSettings
-// 0x0008 (0x0008 - 0x0000)
-struct TabButton_GetSettings final
+// Function ChimeraUI.SurvivalStatsData.GetStatData
+// 0x0030 (0x0030 - 0x0000)
+struct SurvivalStatsData_GetStatData final
 {
 public:
-	const class UCrCommonUIColorsDevSettings*     ReturnValue;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	EAttributeType                                InType;                                            // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FCrSurvivalStat                        ReturnValue;                                       // 0x0008(0x0028)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_TabButton_GetSettings;
+DUMPER7_ASSERTS_SurvivalStatsData_GetStatData;
 
-// Function ChimeraUI.TabButton.SetButtonStyle
-// 0x0390 (0x0390 - 0x0000)
-struct TabButton_SetButtonStyle final
+// Function ChimeraUI.CrUW_BoundActionButton.SetActionImageVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BoundActionButton_SetActionImageVisibility final
 {
 public:
-	struct FButtonStyle                           InStyle;                                           // 0x0000(0x0390)(Parm, NativeAccessSpecifierPublic)
+	ESlateVisibility                              InVisibility;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_TabButton_SetButtonStyle;
+DUMPER7_ASSERTS_CrUW_BoundActionButton_SetActionImageVisibility;
 
-// Function ChimeraUI.TabButton.SetButtonText
+// Function ChimeraUI.CrUW_BoundActionButton.SetButtonImageVisibility
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BoundActionButton_SetButtonImageVisibility final
+{
+public:
+	ESlateVisibility                              InVisibility;                                      // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BoundActionButton_SetButtonImageVisibility;
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetLongIconText
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_BoundActionButton_SetLongIconText final
+{
+public:
+	bool                                          bLong;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BoundActionButton_SetLongIconText;
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetModIconData
+// 0x0018 (0x0018 - 0x0000)
+struct CrUW_BoundActionButton_SetModIconData final
+{
+public:
+	bool                                          bLong;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x7];                                        // 0x0001(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   InName;                                            // 0x0008(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_BoundActionButton_SetModIconData;
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconKey
 // 0x0010 (0x0010 - 0x0000)
-struct TabButton_SetButtonText final
+struct CrUW_BoundActionButton_SetTemporaryIconKey final
 {
 public:
-	class FText                                   Text;                                              // 0x0000(0x0010)(Parm, NativeAccessSpecifierPublic)
+	class FText                                   InText;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_TabButton_SetButtonText;
+DUMPER7_ASSERTS_CrUW_BoundActionButton_SetTemporaryIconKey;
 
-// Function ChimeraUI.TabButton.SetHighlight
+// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconVisibility
 // 0x0001 (0x0001 - 0x0000)
-struct TabButton_SetHighlight final
+struct CrUW_BoundActionButton_SetTemporaryIconVisibility final
 {
 public:
-	bool                                          Highlight;                                         // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bVisible;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_TabButton_SetHighlight;
+DUMPER7_ASSERTS_CrUW_BoundActionButton_SetTemporaryIconVisibility;
 
-// Function ChimeraUI.TabButton.SetIndex
+// Function ChimeraUI.CrUW_TabButtonBase.SetTabLabelInfo_Implementation
+// 0x00F0 (0x00F0 - 0x0000)
+struct CrUW_TabButtonBase_SetTabLabelInfo_Implementation final
+{
+public:
+	struct FCrTabDescriptor                       TabLabelInfo;                                      // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_TabButtonBase_SetTabLabelInfo_Implementation;
+
+// Function ChimeraUI.CrUW_TabListWidgetBase.GetPreregisteredTabInfo
+// 0x0110 (0x0110 - 0x0000)
+struct CrUW_TabListWidgetBase_GetPreregisteredTabInfo final
+{
+public:
+	class FName                                   TabNameID;                                         // 0x0000(0x0008)(ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_8[0x8];                                        // 0x0008(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FCrTabDescriptor                       OutTabInfo;                                        // 0x0010(0x00F0)(Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0100(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_101[0xF];                                      // 0x0101(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_CrUW_TabListWidgetBase_GetPreregisteredTabInfo;
+
+// Function ChimeraUI.CrUW_TabListWidgetBase.GetVisibleTabCount
 // 0x0004 (0x0004 - 0x0000)
-struct TabButton_SetIndex final
+struct CrUW_TabListWidgetBase_GetVisibleTabCount final
 {
 public:
-	int32                                         InIndex;                                           // 0x0000(0x0004)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ReturnValue;                                       // 0x0000(0x0004)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_TabButton_SetIndex;
+DUMPER7_ASSERTS_CrUW_TabListWidgetBase_GetVisibleTabCount;
 
-// Function ChimeraUI.TabButton.SetSelected
-// 0x0001 (0x0001 - 0x0000)
-struct TabButton_SetSelected final
+// Function ChimeraUI.CrUW_TabListWidgetBase.IsTabVisible
+// 0x000C (0x000C - 0x0000)
+struct CrUW_TabListWidgetBase_IsTabVisible final
 {
 public:
-	bool                                          Selected;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   TabId;                                             // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0008(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_TabButton_SetSelected;
+DUMPER7_ASSERTS_CrUW_TabListWidgetBase_IsTabVisible;
 
-// Function ChimeraUI.TabButton.ShowWarningIcon
-// 0x0001 (0x0001 - 0x0000)
-struct TabButton_ShowWarningIcon final
+// Function ChimeraUI.CrUW_TabListWidgetBase.RegisterDynamicTab
+// 0x0100 (0x0100 - 0x0000)
+struct CrUW_TabListWidgetBase_RegisterDynamicTab final
 {
 public:
-	bool                                          Show;                                              // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FCrTabDescriptor                       TabDescriptor;                                     // 0x0000(0x00F0)(ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x00F0(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_F1[0xF];                                       // 0x00F1(0x000F)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_TabButton_ShowWarningIcon;
+DUMPER7_ASSERTS_CrUW_TabListWidgetBase_RegisterDynamicTab;
 
-// Function ChimeraUI.CrUW_SettingScreen.PlayClickSound
-// 0x0001 (0x0001 - 0x0000)
-struct CrUW_SettingScreen_PlayClickSound final
+// Function ChimeraUI.CrUW_TabListWidgetBase.SetTabHiddenState
+// 0x000C (0x000C - 0x0000)
+struct CrUW_TabListWidgetBase_SetTabHiddenState final
 {
 public:
-	ESoundToPlay                                  Sound;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   TabNameID;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bHidden;                                           // 0x0008(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_CrUW_SettingScreen_PlayClickSound;
+DUMPER7_ASSERTS_CrUW_TabListWidgetBase_SetTabHiddenState;
 
-// Function ChimeraUI.CrUW_SettingScreen.ShowControllLayout
+// Function ChimeraUI.CrUW_TabListWidgetBase.IsFirstTabActive
 // 0x0001 (0x0001 - 0x0000)
-struct CrUW_SettingScreen_ShowControllLayout final
+struct CrUW_TabListWidgetBase_IsFirstTabActive final
 {
 public:
-	bool                                          bShow;                                             // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_CrUW_SettingScreen_ShowControllLayout;
+DUMPER7_ASSERTS_CrUW_TabListWidgetBase_IsFirstTabActive;
+
+// Function ChimeraUI.CrUW_TabListWidgetBase.IsLastTabActive
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_TabListWidgetBase_IsLastTabActive final
+{
+public:
+	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_TabListWidgetBase_IsLastTabActive;
+
+// Function ChimeraUI.CrUW_ConfirmationScreen.HandleTapToCloseZoneMouseButtonDown
+// 0x0170 (0x0170 - 0x0000)
+struct CrUW_ConfirmationScreen_HandleTapToCloseZoneMouseButtonDown final
+{
+public:
+	struct FGeometry                              MyGeometry;                                        // 0x0000(0x0038)(Parm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+	struct FPointerEvent                          MouseEvent;                                        // 0x0038(0x0080)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+	struct FEventReply                            ReturnValue;                                       // 0x00B8(0x00B8)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ConfirmationScreen_HandleTapToCloseZoneMouseButtonDown;
+
+// Function ChimeraUI.CrUW_ConfirmationScreen.SetColors
+// 0x0010 (0x0010 - 0x0000)
+struct CrUW_ConfirmationScreen_SetColors final
+{
+public:
+	struct FLinearColor                           Orange;                                            // 0x0000(0x0010)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ConfirmationScreen_SetColors;
+
+// Function ChimeraUI.CrUW_ConfirmationScreen.SetSaveImage
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_ConfirmationScreen_SetSaveImage final
+{
+public:
+	ECrSlotIconType                               IconType;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_ConfirmationScreen_SetSaveImage;
+
+// Function ChimeraUI.CrUW_SaveCompatibilityConfirmDialog.SetSaveIcon
+// 0x0001 (0x0001 - 0x0000)
+struct CrUW_SaveCompatibilityConfirmDialog_SetSaveIcon final
+{
+public:
+	ECrSlotIconType                               IconType;                                          // 0x0000(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SaveCompatibilityConfirmDialog_SetSaveIcon;
+
+// Function ChimeraUI.CrUW_SettingsListEntrySetting_KeyboardInput.GetIconForKey
+// 0x00D0 (0x00D0 - 0x0000)
+struct CrUW_SettingsListEntrySetting_KeyboardInput_GetIconForKey final
+{
+public:
+	struct FKey                                   InKey;                                             // 0x0000(0x0018)(Parm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_18[0x8];                                       // 0x0018(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSlateBrush                            ReturnValue;                                       // 0x0020(0x00B0)(Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CrUW_SettingsListEntrySetting_KeyboardInput_GetIconForKey;
 
 SDK_PARAM_NAMESPACE_END
 SDK_NAMESPACE_END

@@ -13,8 +13,8 @@
 #include "MovieScene_structs.hpp"
 #include "MovieScene_classes.hpp"
 #include "MovieSceneTracks_classes.hpp"
-#include "MediaAssets_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "MediaAssets_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -43,6 +43,28 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMovieSceneMediaPlayerPropertySection;
+
+// Class MediaCompositing.MovieSceneMediaPlayerPropertyTrack
+// 0x0008 (0x0150 - 0x0148)
+class UMovieSceneMediaPlayerPropertyTrack final : public UMovieScenePropertyTrack, public IMovieSceneTrackTemplateProducer
+{
+public:
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MovieSceneMediaPlayerPropertyTrack")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MovieSceneMediaPlayerPropertyTrack")
+	}
+	static class UMovieSceneMediaPlayerPropertyTrack* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMovieSceneMediaPlayerPropertyTrack>();
+	}
+};
+DUMPER7_ASSERTS_UMovieSceneMediaPlayerPropertyTrack;
 
 // Class MediaCompositing.MovieSceneMediaSection
 // 0x0180 (0x0290 - 0x0110)
@@ -82,28 +104,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMovieSceneMediaSection;
-
-// Class MediaCompositing.MovieSceneMediaPlayerPropertyTrack
-// 0x0008 (0x0150 - 0x0148)
-class UMovieSceneMediaPlayerPropertyTrack final : public UMovieScenePropertyTrack, public IMovieSceneTrackTemplateProducer
-{
-public:
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MovieSceneMediaPlayerPropertyTrack")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MovieSceneMediaPlayerPropertyTrack")
-	}
-	static class UMovieSceneMediaPlayerPropertyTrack* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMovieSceneMediaPlayerPropertyTrack>();
-	}
-};
-DUMPER7_ASSERTS_UMovieSceneMediaPlayerPropertyTrack;
 
 // Class MediaCompositing.MovieSceneMediaTrack
 // 0x0020 (0x0138 - 0x0118)

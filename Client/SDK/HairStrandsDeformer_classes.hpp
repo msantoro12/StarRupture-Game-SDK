@@ -10,16 +10,16 @@
 
 #include "Basic.hpp"
 
+#include "ComputeFramework_classes.hpp"
 #include "HairStrandsDeformer_structs.hpp"
 #include "OptimusCore_classes.hpp"
-#include "ComputeFramework_classes.hpp"
 
 
 SDK_NAMESPACE_START
 
-// Class HairStrandsDeformer.OptimusGroomMeshesReadDataProvider
+// Class HairStrandsDeformer.OptimusGroomGuidesReadDataProvider
 // 0x0008 (0x0030 - 0x0028)
-class UOptimusGroomMeshesReadDataProvider final : public UComputeDataProvider
+class UOptimusGroomGuidesReadDataProvider final : public UComputeDataProvider
 {
 public:
 	class UMeshComponent*                         MeshComponent;                                     // 0x0028(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
@@ -27,18 +27,18 @@ public:
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("OptimusGroomMeshesReadDataProvider")
+		STATIC_CLASS_IMPL("OptimusGroomGuidesReadDataProvider")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"OptimusGroomMeshesReadDataProvider")
+		STATIC_NAME_IMPL(L"OptimusGroomGuidesReadDataProvider")
 	}
-	static class UOptimusGroomMeshesReadDataProvider* GetDefaultObj()
+	static class UOptimusGroomGuidesReadDataProvider* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UOptimusGroomMeshesReadDataProvider>();
+		return GetDefaultObjImpl<UOptimusGroomGuidesReadDataProvider>();
 	}
 };
-DUMPER7_ASSERTS_UOptimusGroomMeshesReadDataProvider;
+DUMPER7_ASSERTS_UOptimusGroomGuidesReadDataProvider;
 
 // Class HairStrandsDeformer.OptimusGroomAttributeReadDataInterface
 // 0x0028 (0x0050 - 0x0028)
@@ -66,6 +66,26 @@ public:
 };
 DUMPER7_ASSERTS_UOptimusGroomAttributeReadDataInterface;
 
+// Class HairStrandsDeformer.OptimusGroomGuidesReadDataInterface
+// 0x0000 (0x0028 - 0x0028)
+class UOptimusGroomGuidesReadDataInterface final : public UOptimusComputeDataInterface
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("OptimusGroomGuidesReadDataInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"OptimusGroomGuidesReadDataInterface")
+	}
+	static class UOptimusGroomGuidesReadDataInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UOptimusGroomGuidesReadDataInterface>();
+	}
+};
+DUMPER7_ASSERTS_UOptimusGroomGuidesReadDataInterface;
+
 // Class HairStrandsDeformer.OptimusGroomAttributeReadDataProvider
 // 0x0018 (0x0040 - 0x0028)
 class UOptimusGroomAttributeReadDataProvider final : public UComputeDataProvider
@@ -92,6 +112,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UOptimusGroomAttributeReadDataProvider;
+
+// Class HairStrandsDeformer.OptimusGroomSolverComponentSource
+// 0x0000 (0x0028 - 0x0028)
+class UOptimusGroomSolverComponentSource final : public UOptimusComponentSource
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("OptimusGroomSolverComponentSource")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"OptimusGroomSolverComponentSource")
+	}
+	static class UOptimusGroomSolverComponentSource* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UOptimusGroomSolverComponentSource>();
+	}
+};
+DUMPER7_ASSERTS_UOptimusGroomSolverComponentSource;
 
 // Class HairStrandsDeformer.OptimusGroomExecDataInterface
 // 0x0010 (0x0038 - 0x0028)
@@ -142,29 +182,6 @@ public:
 };
 DUMPER7_ASSERTS_UOptimusGroomExecDataProvider;
 
-// Class HairStrandsDeformer.OptimusGroomGuidesReadDataProvider
-// 0x0008 (0x0030 - 0x0028)
-class UOptimusGroomGuidesReadDataProvider final : public UComputeDataProvider
-{
-public:
-	class UMeshComponent*                         MeshComponent;                                     // 0x0028(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("OptimusGroomGuidesReadDataProvider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"OptimusGroomGuidesReadDataProvider")
-	}
-	static class UOptimusGroomGuidesReadDataProvider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UOptimusGroomGuidesReadDataProvider>();
-	}
-};
-DUMPER7_ASSERTS_UOptimusGroomGuidesReadDataProvider;
-
 // Class HairStrandsDeformer.OptimusGroomAssetComponentSource
 // 0x0000 (0x0028 - 0x0028)
 class UOptimusGroomAssetComponentSource final : public UOptimusComponentSource
@@ -184,46 +201,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UOptimusGroomAssetComponentSource;
-
-// Class HairStrandsDeformer.OptimusGroomSolverComponentSource
-// 0x0000 (0x0028 - 0x0028)
-class UOptimusGroomSolverComponentSource final : public UOptimusComponentSource
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("OptimusGroomSolverComponentSource")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"OptimusGroomSolverComponentSource")
-	}
-	static class UOptimusGroomSolverComponentSource* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UOptimusGroomSolverComponentSource>();
-	}
-};
-DUMPER7_ASSERTS_UOptimusGroomSolverComponentSource;
-
-// Class HairStrandsDeformer.OptimusGroomGuidesReadDataInterface
-// 0x0000 (0x0028 - 0x0028)
-class UOptimusGroomGuidesReadDataInterface final : public UOptimusComputeDataInterface
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("OptimusGroomGuidesReadDataInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"OptimusGroomGuidesReadDataInterface")
-	}
-	static class UOptimusGroomGuidesReadDataInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UOptimusGroomGuidesReadDataInterface>();
-	}
-};
-DUMPER7_ASSERTS_UOptimusGroomGuidesReadDataInterface;
 
 // Class HairStrandsDeformer.OptimusGroomGuidesWriteDataInterface
 // 0x0000 (0x0028 - 0x0028)
@@ -288,6 +265,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UOptimusGroomMeshesReadDataInterface;
+
+// Class HairStrandsDeformer.OptimusGroomMeshesReadDataProvider
+// 0x0008 (0x0030 - 0x0028)
+class UOptimusGroomMeshesReadDataProvider final : public UComputeDataProvider
+{
+public:
+	class UMeshComponent*                         MeshComponent;                                     // 0x0028(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("OptimusGroomMeshesReadDataProvider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"OptimusGroomMeshesReadDataProvider")
+	}
+	static class UOptimusGroomMeshesReadDataProvider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UOptimusGroomMeshesReadDataProvider>();
+	}
+};
+DUMPER7_ASSERTS_UOptimusGroomMeshesReadDataProvider;
 
 // Class HairStrandsDeformer.OptimusGroomSolverReadDataInterface
 // 0x0008 (0x0030 - 0x0028)

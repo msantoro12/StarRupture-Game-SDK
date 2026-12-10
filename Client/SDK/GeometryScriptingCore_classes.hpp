@@ -1176,6 +1176,41 @@ public:
 };
 DUMPER7_ASSERTS_UGeometryScriptLibrary_MeshVertexColorFunctions;
 
+// Class GeometryScriptingCore.GeometryScriptLibrary_RayFunctions
+// 0x0000 (0x0028 - 0x0028)
+class UGeometryScriptLibrary_RayFunctions final : public UBlueprintFunctionLibrary
+{
+public:
+	static bool GetRayBoxIntersection(const struct FRay& Ray, const struct FBox& Box, double* HitDistance);
+	static struct FVector GetRayClosestPoint(const struct FRay& Ray, const struct FVector& Point);
+	static double GetRayLineClosestPoint(const struct FRay& Ray, const struct FVector& LineOrigin, const struct FVector& LineDirection, double* RayParameter, struct FVector* RayPoint, double* LineParameter, struct FVector* LinePoint);
+	static double GetRayParameter(const struct FRay& Ray, const struct FVector& Point);
+	static bool GetRayPlaneIntersection(const struct FRay& Ray, const struct FPlane& Plane, double* HitDistance);
+	static struct FVector GetRayPoint(const struct FRay& Ray, double Distance);
+	static double GetRayPointDistance(const struct FRay& Ray, const struct FVector& Point);
+	static double GetRaySegmentClosestPoint(const struct FRay& Ray, const struct FVector& SegStartPoint, const struct FVector& SegEndPoint, double* RayParameter, struct FVector* RayPoint, struct FVector* SegPoint);
+	static bool GetRaySphereIntersection(const struct FRay& Ray, const struct FVector& SphereCenter, double SphereRadius, double* Distance1, double* Distance2);
+	static void GetRayStartEnd(const struct FRay& Ray, double StartDistance, double EndDistance, struct FVector* StartPoint, struct FVector* Endpoint);
+	static struct FRay GetTransformedRay(const struct FRay& Ray, const struct FTransform& Transform, bool bInvert);
+	static struct FRay MakeRayFromPointDirection(const struct FVector& Origin, const struct FVector& Direction, bool bDirectionIsNormalized);
+	static struct FRay MakeRayFromPoints(const struct FVector& A, const struct FVector& B);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GeometryScriptLibrary_RayFunctions")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GeometryScriptLibrary_RayFunctions")
+	}
+	static class UGeometryScriptLibrary_RayFunctions* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGeometryScriptLibrary_RayFunctions>();
+	}
+};
+DUMPER7_ASSERTS_UGeometryScriptLibrary_RayFunctions;
+
 // Class GeometryScriptingCore.GeometryScriptLibrary_MeshVoxelFunctions
 // 0x0000 (0x0028 - 0x0028)
 class UGeometryScriptLibrary_MeshVoxelFunctions final : public UBlueprintFunctionLibrary
@@ -1230,30 +1265,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGeometryScriptLibrary_PointSetSamplingFunctions;
-
-// Class GeometryScriptingCore.GeometryScriptLibrary_TextureMapFunctions
-// 0x0000 (0x0028 - 0x0028)
-class UGeometryScriptLibrary_TextureMapFunctions final : public UBlueprintFunctionLibrary
-{
-public:
-	static void SampleTexture2DAtUVPositions(const struct FGeometryScriptUVList& UVList, class UTexture2D* Texture, const struct FGeometryScriptSampleTextureOptions& SampleOptions, struct FGeometryScriptColorList* ColorList, class UGeometryScriptDebug* Debug);
-	static void SampleTextureRenderTarget2DAtUVPositions(const struct FGeometryScriptUVList& UVList, class UTextureRenderTarget2D* Texture, const struct FGeometryScriptSampleTextureOptions& SampleOptions, struct FGeometryScriptColorList* ColorList, class UGeometryScriptDebug* Debug);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GeometryScriptLibrary_TextureMapFunctions")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GeometryScriptLibrary_TextureMapFunctions")
-	}
-	static class UGeometryScriptLibrary_TextureMapFunctions* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGeometryScriptLibrary_TextureMapFunctions>();
-	}
-};
-DUMPER7_ASSERTS_UGeometryScriptLibrary_TextureMapFunctions;
 
 // Class GeometryScriptingCore.GeometryScriptLibrary_SimplePolygonFunctions
 // 0x0000 (0x0028 - 0x0028)
@@ -1335,6 +1346,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGeometryScriptLibrary_PolygonListFunctions;
+
+// Class GeometryScriptingCore.GeometryScriptLibrary_VolumeTextureBakeFunctions
+// 0x0000 (0x0028 - 0x0028)
+class UGeometryScriptLibrary_VolumeTextureBakeFunctions final : public UBlueprintFunctionLibrary
+{
+public:
+	static bool BakeSignedDistanceToVolumeTexture(const class UDynamicMesh* TargetMesh, class UVolumeTexture* VolumeTexture, const struct FComputeDistanceFieldSettings& DistanceSettings, const struct FDistanceFieldToTextureSettings& TextureSettings);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GeometryScriptLibrary_VolumeTextureBakeFunctions")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GeometryScriptLibrary_VolumeTextureBakeFunctions")
+	}
+	static class UGeometryScriptLibrary_VolumeTextureBakeFunctions* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGeometryScriptLibrary_VolumeTextureBakeFunctions>();
+	}
+};
+DUMPER7_ASSERTS_UGeometryScriptLibrary_VolumeTextureBakeFunctions;
 
 // Class GeometryScriptingCore.GeometryScriptLibrary_PolyPathFunctions
 // 0x0000 (0x0028 - 0x0028)
@@ -1433,41 +1467,6 @@ public:
 };
 DUMPER7_ASSERTS_UGeometryScriptLibrary_TransformFunctions;
 
-// Class GeometryScriptingCore.GeometryScriptLibrary_RayFunctions
-// 0x0000 (0x0028 - 0x0028)
-class UGeometryScriptLibrary_RayFunctions final : public UBlueprintFunctionLibrary
-{
-public:
-	static bool GetRayBoxIntersection(const struct FRay& Ray, const struct FBox& Box, double* HitDistance);
-	static struct FVector GetRayClosestPoint(const struct FRay& Ray, const struct FVector& Point);
-	static double GetRayLineClosestPoint(const struct FRay& Ray, const struct FVector& LineOrigin, const struct FVector& LineDirection, double* RayParameter, struct FVector* RayPoint, double* LineParameter, struct FVector* LinePoint);
-	static double GetRayParameter(const struct FRay& Ray, const struct FVector& Point);
-	static bool GetRayPlaneIntersection(const struct FRay& Ray, const struct FPlane& Plane, double* HitDistance);
-	static struct FVector GetRayPoint(const struct FRay& Ray, double Distance);
-	static double GetRayPointDistance(const struct FRay& Ray, const struct FVector& Point);
-	static double GetRaySegmentClosestPoint(const struct FRay& Ray, const struct FVector& SegStartPoint, const struct FVector& SegEndPoint, double* RayParameter, struct FVector* RayPoint, struct FVector* SegPoint);
-	static bool GetRaySphereIntersection(const struct FRay& Ray, const struct FVector& SphereCenter, double SphereRadius, double* Distance1, double* Distance2);
-	static void GetRayStartEnd(const struct FRay& Ray, double StartDistance, double EndDistance, struct FVector* StartPoint, struct FVector* Endpoint);
-	static struct FRay GetTransformedRay(const struct FRay& Ray, const struct FTransform& Transform, bool bInvert);
-	static struct FRay MakeRayFromPointDirection(const struct FVector& Origin, const struct FVector& Direction, bool bDirectionIsNormalized);
-	static struct FRay MakeRayFromPoints(const struct FVector& A, const struct FVector& B);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GeometryScriptLibrary_RayFunctions")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GeometryScriptLibrary_RayFunctions")
-	}
-	static class UGeometryScriptLibrary_RayFunctions* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGeometryScriptLibrary_RayFunctions>();
-	}
-};
-DUMPER7_ASSERTS_UGeometryScriptLibrary_RayFunctions;
-
 // Class GeometryScriptingCore.GeometryScriptLibrary_BoxFunctions
 // 0x0000 (0x0028 - 0x0028)
 class UGeometryScriptLibrary_BoxFunctions final : public UBlueprintFunctionLibrary
@@ -1504,6 +1503,30 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGeometryScriptLibrary_BoxFunctions;
+
+// Class GeometryScriptingCore.GeometryScriptLibrary_TextureMapFunctions
+// 0x0000 (0x0028 - 0x0028)
+class UGeometryScriptLibrary_TextureMapFunctions final : public UBlueprintFunctionLibrary
+{
+public:
+	static void SampleTexture2DAtUVPositions(const struct FGeometryScriptUVList& UVList, class UTexture2D* Texture, const struct FGeometryScriptSampleTextureOptions& SampleOptions, struct FGeometryScriptColorList* ColorList, class UGeometryScriptDebug* Debug);
+	static void SampleTextureRenderTarget2DAtUVPositions(const struct FGeometryScriptUVList& UVList, class UTextureRenderTarget2D* Texture, const struct FGeometryScriptSampleTextureOptions& SampleOptions, struct FGeometryScriptColorList* ColorList, class UGeometryScriptDebug* Debug);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GeometryScriptLibrary_TextureMapFunctions")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GeometryScriptLibrary_TextureMapFunctions")
+	}
+	static class UGeometryScriptLibrary_TextureMapFunctions* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGeometryScriptLibrary_TextureMapFunctions>();
+	}
+};
+DUMPER7_ASSERTS_UGeometryScriptLibrary_TextureMapFunctions;
 
 // Class GeometryScriptingCore.GeometryScriptLibrary_VectorMathFunctions
 // 0x0000 (0x0028 - 0x0028)
@@ -1548,28 +1571,5 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGeometryScriptLibrary_VectorMathFunctions;
-
-// Class GeometryScriptingCore.GeometryScriptLibrary_VolumeTextureBakeFunctions
-// 0x0000 (0x0028 - 0x0028)
-class UGeometryScriptLibrary_VolumeTextureBakeFunctions final : public UBlueprintFunctionLibrary
-{
-public:
-	static bool BakeSignedDistanceToVolumeTexture(const class UDynamicMesh* TargetMesh, class UVolumeTexture* VolumeTexture, const struct FComputeDistanceFieldSettings& DistanceSettings, const struct FDistanceFieldToTextureSettings& TextureSettings);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GeometryScriptLibrary_VolumeTextureBakeFunctions")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GeometryScriptLibrary_VolumeTextureBakeFunctions")
-	}
-	static class UGeometryScriptLibrary_VolumeTextureBakeFunctions* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGeometryScriptLibrary_VolumeTextureBakeFunctions>();
-	}
-};
-DUMPER7_ASSERTS_UGeometryScriptLibrary_VolumeTextureBakeFunctions;
 
 SDK_NAMESPACE_END

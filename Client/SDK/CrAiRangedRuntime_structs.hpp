@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "MassEntity_structs.hpp"
 #include "MassAIPrototypeEnemyRuntime_structs.hpp"
 #include "MassReplication_structs.hpp"
 #include "MassAIBehavior_structs.hpp"
+#include "MassEntity_structs.hpp"
 
 
 SDK_NAMESPACE_START

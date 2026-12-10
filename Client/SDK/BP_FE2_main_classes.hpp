@@ -10,12 +10,12 @@
 
 #include "Basic.hpp"
 
-#include "E_FE2_MainEntrance_states_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "Chimera_structs.hpp"
 #include "E_FE2_Pillar_states_structs.hpp"
+#include "E_FE2_MainEntrance_states_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "Chimera_structs.hpp"
 
 
 SDK_NAMESPACE_START

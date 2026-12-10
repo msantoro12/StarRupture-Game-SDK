@@ -539,6 +539,41 @@ public:
 };
 DUMPER7_ASSERTS_UMovieSceneScriptingFloatChannel;
 
+// Class SequencerScripting.MovieSceneTrackExtensions
+// 0x0000 (0x0028 - 0x0028)
+class UMovieSceneTrackExtensions final : public UBlueprintFunctionLibrary
+{
+public:
+	static class UMovieSceneSection* AddSection(class UMovieSceneTrack* Track);
+	static struct FColor GetColorTint(class UMovieSceneTrack* Track);
+	static class FText GetDisplayName(class UMovieSceneTrack* Track);
+	static TArray<class UMovieSceneSection*> GetSections(class UMovieSceneTrack* Track);
+	static class UMovieSceneSection* GetSectionToKey(class UMovieSceneTrack* Track);
+	static int32 GetSortingOrder(class UMovieSceneTrack* Track);
+	static class FText GetTrackRowDisplayName(class UMovieSceneTrack* Track, int32 RowIndex);
+	static void RemoveSection(class UMovieSceneTrack* Track, class UMovieSceneSection* Section);
+	static void SetColorTint(class UMovieSceneTrack* Track, const struct FColor& ColorTint);
+	static void SetDisplayName(class UMovieSceneTrack* Track, const class FText& InName);
+	static void SetSectionToKey(class UMovieSceneTrack* Track, class UMovieSceneSection* Section);
+	static void SetSortingOrder(class UMovieSceneTrack* Track, int32 SortingOrder);
+	static void SetTrackRowDisplayName(class UMovieSceneTrack* Track, const class FText& InName, int32 RowIndex);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MovieSceneTrackExtensions")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MovieSceneTrackExtensions")
+	}
+	static class UMovieSceneTrackExtensions* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMovieSceneTrackExtensions>();
+	}
+};
+DUMPER7_ASSERTS_UMovieSceneTrackExtensions;
+
 // Class SequencerScripting.MovieSceneScriptingIntegerKey
 // 0x0020 (0x0060 - 0x0040)
 class UMovieSceneScriptingIntegerKey final : public UMovieSceneScriptingKey
@@ -607,30 +642,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMovieSceneScriptingIntegerChannel;
-
-// Class SequencerScripting.MovieSceneDoubleVectorTrackExtensions
-// 0x0000 (0x0028 - 0x0028)
-class UMovieSceneDoubleVectorTrackExtensions final : public UBlueprintFunctionLibrary
-{
-public:
-	static int32 GetNumChannelsUsed(class UMovieSceneDoubleVectorTrack* Track);
-	static void SetNumChannelsUsed(class UMovieSceneDoubleVectorTrack* Track, int32 InNumChannelsUsed);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MovieSceneDoubleVectorTrackExtensions")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MovieSceneDoubleVectorTrackExtensions")
-	}
-	static class UMovieSceneDoubleVectorTrackExtensions* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMovieSceneDoubleVectorTrackExtensions>();
-	}
-};
-DUMPER7_ASSERTS_UMovieSceneDoubleVectorTrackExtensions;
 
 // Class SequencerScripting.MovieSceneScriptingObjectPathKey
 // 0x0020 (0x0060 - 0x0040)
@@ -1182,41 +1193,6 @@ public:
 };
 DUMPER7_ASSERTS_UMovieSceneTimeWarpExtensions;
 
-// Class SequencerScripting.MovieSceneTrackExtensions
-// 0x0000 (0x0028 - 0x0028)
-class UMovieSceneTrackExtensions final : public UBlueprintFunctionLibrary
-{
-public:
-	static class UMovieSceneSection* AddSection(class UMovieSceneTrack* Track);
-	static struct FColor GetColorTint(class UMovieSceneTrack* Track);
-	static class FText GetDisplayName(class UMovieSceneTrack* Track);
-	static TArray<class UMovieSceneSection*> GetSections(class UMovieSceneTrack* Track);
-	static class UMovieSceneSection* GetSectionToKey(class UMovieSceneTrack* Track);
-	static int32 GetSortingOrder(class UMovieSceneTrack* Track);
-	static class FText GetTrackRowDisplayName(class UMovieSceneTrack* Track, int32 RowIndex);
-	static void RemoveSection(class UMovieSceneTrack* Track, class UMovieSceneSection* Section);
-	static void SetColorTint(class UMovieSceneTrack* Track, const struct FColor& ColorTint);
-	static void SetDisplayName(class UMovieSceneTrack* Track, const class FText& InName);
-	static void SetSectionToKey(class UMovieSceneTrack* Track, class UMovieSceneSection* Section);
-	static void SetSortingOrder(class UMovieSceneTrack* Track, int32 SortingOrder);
-	static void SetTrackRowDisplayName(class UMovieSceneTrack* Track, const class FText& InName, int32 RowIndex);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MovieSceneTrackExtensions")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MovieSceneTrackExtensions")
-	}
-	static class UMovieSceneTrackExtensions* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMovieSceneTrackExtensions>();
-	}
-};
-DUMPER7_ASSERTS_UMovieSceneTrackExtensions;
-
 // Class SequencerScripting.MovieSceneFloatVectorTrackExtensions
 // 0x0000 (0x0028 - 0x0028)
 class UMovieSceneFloatVectorTrackExtensions final : public UBlueprintFunctionLibrary
@@ -1240,6 +1216,30 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UMovieSceneFloatVectorTrackExtensions;
+
+// Class SequencerScripting.MovieSceneDoubleVectorTrackExtensions
+// 0x0000 (0x0028 - 0x0028)
+class UMovieSceneDoubleVectorTrackExtensions final : public UBlueprintFunctionLibrary
+{
+public:
+	static int32 GetNumChannelsUsed(class UMovieSceneDoubleVectorTrack* Track);
+	static void SetNumChannelsUsed(class UMovieSceneDoubleVectorTrack* Track, int32 InNumChannelsUsed);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("MovieSceneDoubleVectorTrackExtensions")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"MovieSceneDoubleVectorTrackExtensions")
+	}
+	static class UMovieSceneDoubleVectorTrackExtensions* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UMovieSceneDoubleVectorTrackExtensions>();
+	}
+};
+DUMPER7_ASSERTS_UMovieSceneDoubleVectorTrackExtensions;
 
 // Class SequencerScripting.SequencerScriptingRangeExtensions
 // 0x0000 (0x0028 - 0x0028)

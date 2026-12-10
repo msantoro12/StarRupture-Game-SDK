@@ -14,8 +14,8 @@
 #include "AIModule_structs.hpp"
 #include "AIModule_classes.hpp"
 #include "Chimera_structs.hpp"
-#include "MassAIPrototypeEnemyRuntime_classes.hpp"
 #include "Engine_classes.hpp"
+#include "MassAIPrototypeEnemyRuntime_classes.hpp"
 
 
 SDK_NAMESPACE_START

@@ -61,13 +61,13 @@ using namespace UC;
 */
 namespace Offsets
 {
-	constexpr int32 GObjects             = 0x0E464FC0;
-	constexpr int32 AppendString         = 0x014BA610;
-	constexpr int32 GNames               = 0x0E380BC0;
-	constexpr int32 GWorld               = 0x0E12C6D0;
-	constexpr int32 ProcessEvent         = 0x017857E0;
+	constexpr int32 GObjects             = 0x0E50B2C0;
+	constexpr int32 AppendString         = 0x014BABB0;
+	constexpr int32 GNames               = 0x0E426EC0;
+	constexpr int32 GWorld               = 0x0E1D26D0;
+	constexpr int32 ProcessEvent         = 0x01785D80;
 	constexpr int32 ProcessEventIdx      = 0x0000004C;
-	constexpr int32 FindFunctionChecked  = 0x01780910;
+	constexpr int32 FindFunctionChecked  = 0x01780EB0;
 }
 
 // Forward declarations because in-line forward declarations make the compiler think 'GetStaticClass()' is a class template
@@ -81,6 +81,24 @@ namespace MIPad
 {
 	template<unsigned long long N, unsigned long long Tag>
 	struct alignas(1) Pad { unsigned char _pad[N]; };
+}
+
+// runtime-override: values a host can supply at run time. Left unset, the SDK behaves as dumped.
+#define SDK_RUNTIME_OVERRIDES 1
+
+class UObject;
+class UFunction;
+
+namespace InSDKUtils
+{
+	// Replaces FindFunctionChecked. Name is the FName's 8 bytes. Must never return null.
+	inline UFunction* (*FindFunctionOverride)(const UObject* Obj, uint64 Name) = nullptr;
+
+	// Address of a UWorld pointer that UWorld::GetWorld reads instead of the dumped one.
+	inline void* const* GWorldOverride = nullptr;
+
+	// Writable stand-in for a UFunction the host can't supply. UObject::ProcessEvent skips it.
+	alignas(16) inline thread_local unsigned char InertFunction[0x100]{};
 }
 
 namespace InSDKUtils
@@ -104,6 +122,10 @@ namespace InSDKUtils
 
 	inline UFunction* FindFunctionChecked(const UObject* Obj, const FName& Name)
 	{
+		// runtime-override: ask the host for the function when it has set a lookup.
+		if (FindFunctionOverride)
+			return FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));
+
 		using FFindFunctionCheckedType = UFunction*(__fastcall*)(const UObject*, uint64);
 		auto FindFunctionCheckedAddress = reinterpret_cast<FFindFunctionCheckedType>(GetImageBase() + Offsets::FindFunctionChecked);
 

@@ -910,7 +910,7 @@ public:
 DUMPER7_ASSERTS_FCrNavPathPoint;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.CrNavmeshMovementFragment
-// 0x0280 (0x0280 - 0x0000)
+// 0x02A0 (0x02A0 - 0x0000)
 struct FCrNavmeshMovementFragment final : public FMassFragment
 {
 public:
@@ -945,33 +945,35 @@ public:
 	float                                         LastGroundTraceTimestamp;                          // 0x00E4(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	float                                         LastGroundTracePriority;                           // 0x00E8(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 	uint8                                         Pad_EC[0x4];                                       // 0x00EC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector                                EntityLocationAtLastGroundTrace;                   // 0x00F0(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ReplicatedJumpStartTimestamp;                      // 0x0108(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         JumpStartTimestamp;                                // 0x010C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         JumpTakeOffEndTimestamp;                           // 0x0110(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         JumpFlyEndTimestamp;                               // 0x0114(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         JumpEndTimestamp;                                  // 0x0118(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11C[0x4];                                      // 0x011C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FHitResult                             GroundHitResult;                                   // 0x0120(0x0100)(IsPlainOldData, NoDestructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	uint8                                         Pad_220[0x10];                                     // 0x0220(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          IsRotatingInPlace;                                 // 0x0230(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          IsMovementTaskActive;                              // 0x0231(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_232[0x2];                                      // 0x0232(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         StartRotateInPlaceTimestamp;                       // 0x0234(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         EndRotateInPlaceTimestamp;                         // 0x0238(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsJumpBlocked;                                    // 0x023C(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_23D[0x3];                                      // 0x023D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         LastPathQueryTimestamp;                            // 0x0240(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         LastMovementUpdateTimestamp;                       // 0x0244(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_248[0x8];                                      // 0x0248(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bIsWaitingForAsyncPathResult;                      // 0x0250(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_251[0x3];                                      // 0x0251(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	uint32                                        AsyncPathRequestID;                                // 0x0254(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         FailedAttemptCount;                                // 0x0258(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_25C[0x4];                                      // 0x025C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FVector                                Destination;                                       // 0x0260(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         LastCorrectZPosition;                              // 0x0278(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_27C[0x4];                                      // 0x027C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	struct FVector                                LastNavmeshProjectionLocation;                     // 0x00F0(0x0018)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	double                                        LastNavmeshProjectionTimestamp;                    // 0x0108(0x0008)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                EntityLocationAtLastGroundTrace;                   // 0x0110(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ReplicatedJumpStartTimestamp;                      // 0x0128(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         JumpStartTimestamp;                                // 0x012C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         JumpTakeOffEndTimestamp;                           // 0x0130(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         JumpFlyEndTimestamp;                               // 0x0134(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         JumpEndTimestamp;                                  // 0x0138(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_13C[0x4];                                      // 0x013C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FHitResult                             GroundHitResult;                                   // 0x0140(0x0100)(IsPlainOldData, NoDestructor, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	uint8                                         Pad_240[0x10];                                     // 0x0240(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          IsRotatingInPlace;                                 // 0x0250(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          IsMovementTaskActive;                              // 0x0251(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_252[0x2];                                      // 0x0252(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         StartRotateInPlaceTimestamp;                       // 0x0254(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         EndRotateInPlaceTimestamp;                         // 0x0258(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsJumpBlocked;                                    // 0x025C(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_25D[0x3];                                      // 0x025D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         LastPathQueryTimestamp;                            // 0x0260(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         LastMovementUpdateTimestamp;                       // 0x0264(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_268[0x8];                                      // 0x0268(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bIsWaitingForAsyncPathResult;                      // 0x0270(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_271[0x3];                                      // 0x0271(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	uint32                                        AsyncPathRequestID;                                // 0x0274(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         FailedAttemptCount;                                // 0x0278(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_27C[0x4];                                      // 0x027C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FVector                                Destination;                                       // 0x0280(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         LastCorrectZPosition;                              // 0x0298(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_29C[0x4];                                      // 0x029C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FCrNavmeshMovementFragment;
 
@@ -1718,6 +1720,15 @@ public:
 };
 DUMPER7_ASSERTS_FCrMassEnemyReplicatedTransformFragment;
 
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState
+// 0x0028 (0x0028 - 0x0000)
+struct alignas(0x08) FCrAnimState
+{
+public:
+	uint8                                         Pad_0[0x28];                                       // 0x0000(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FCrAnimState;
+
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyCommonReplicationDataFragment
 // 0x0001 (0x0001 - 0x0000)
 struct FMassEnemyCommonReplicationDataFragment final : public FMassFragment
@@ -1764,40 +1775,6 @@ public:
 };
 DUMPER7_ASSERTS_FStateTreeTimedTaskFragment;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState
-// 0x0028 (0x0028 - 0x0000)
-struct alignas(0x08) FCrAnimState
-{
-public:
-	uint8                                         Pad_0[0x28];                                       // 0x0000(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FCrAnimState;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_SimpleAnimState
-// 0x0040 (0x0068 - 0x0028)
-struct FCrAnimState_SimpleAnimState : public FCrAnimState
-{
-public:
-	uint8                                         Pad_28[0x40];                                      // 0x0028(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FCrAnimState_SimpleAnimState;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Walk
-// 0x0020 (0x0088 - 0x0068)
-struct FCrAnimState_Walk : public FCrAnimState_SimpleAnimState
-{
-public:
-	uint8                                         Pad_68[0x20];                                      // 0x0068(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FCrAnimState_Walk;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_FinishActorMove
-// 0x0000 (0x0088 - 0x0088)
-struct FCrAnimState_FinishActorMove final : public FCrAnimState_Walk
-{
-};
-DUMPER7_ASSERTS_FCrAnimState_FinishActorMove;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.CrMassEnemyCastShadowsFragment
 // 0x000C (0x000C - 0x0000)
 struct FCrMassEnemyCastShadowsFragment final : public FMassFragment
@@ -1809,6 +1786,57 @@ public:
 	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FCrMassEnemyCastShadowsFragment;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimConfigurationNextStateDefinition
+// 0x0008 (0x0008 - 0x0000)
+struct FMassEnemyVertexAnimConfigurationNextStateDefinition final
+{
+public:
+	EMassEnemyVertexAnimState                     State;                                             // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         Weight;                                            // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FMassEnemyVertexAnimConfigurationNextStateDefinition;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyAnimEventData
+// 0x000C (0x000C - 0x0000)
+struct FMassEnemyAnimEventData final
+{
+public:
+	float                                         AnimProgress;                                      // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTag                           EventTag;                                          // 0x0004(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FMassEnemyAnimEventData;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimConfigurationData
+// 0x0038 (0x0038 - 0x0000)
+struct FMassEnemyVertexAnimConfigurationData final
+{
+public:
+	int32                                         AnimIndex;                                         // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         StartFrame;                                        // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         EndFrame;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         Playrate;                                          // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         StartBlendOutProgress;                             // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bLooped;                                           // 0x0014(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_15[0x3];                                       // 0x0015(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FMassEnemyVertexAnimConfigurationNextStateDefinition> NextStates;                  // 0x0018(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<struct FMassEnemyAnimEventData>        Events;                                            // 0x0028(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FMassEnemyVertexAnimConfigurationData;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimParameters
+// 0x0060 (0x0060 - 0x0000)
+struct FMassEnemyVertexAnimParameters final
+{
+public:
+	TMap<EMassEnemyVertexAnimState, struct FMassEnemyVertexAnimConfigurationData> AnimConfigMap;     // 0x0000(0x0050)(Edit, NativeAccessSpecifierPublic)
+	float                                         JumpAnimationMiddleStartFrame;                     // 0x0050(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         JumpAnimationLandingStartFrame;                    // 0x0054(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         AttackAnimDealDamageEventProgress;                 // 0x0058(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_5C[0x4];                                       // 0x005C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassEnemyVertexAnimParameters;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.AiHandlerFragment
 // 0x0028 (0x0028 - 0x0000)
@@ -1830,6 +1858,22 @@ public:
 	struct FBox                                   FenceBox;                                          // 0x0008(0x0038)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FMassEnemySpawnerFenceFragment;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_SimpleAnimState
+// 0x0040 (0x0068 - 0x0028)
+struct FCrAnimState_SimpleAnimState : public FCrAnimState
+{
+public:
+	uint8                                         Pad_28[0x40];                                      // 0x0028(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FCrAnimState_SimpleAnimState;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_AttackBuilding
+// 0x0000 (0x0068 - 0x0068)
+struct FCrAnimState_AttackBuilding final : public FCrAnimState_SimpleAnimState
+{
+};
+DUMPER7_ASSERTS_FCrAnimState_AttackBuilding;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.CrOrientedBox
 // 0x0068 (0x0068 - 0x0000)
@@ -1858,6 +1902,13 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyTargetFragment;
 
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Idle
+// 0x0000 (0x0068 - 0x0068)
+struct FCrAnimState_Idle final : public FCrAnimState_SimpleAnimState
+{
+};
+DUMPER7_ASSERTS_FCrAnimState_Idle;
+
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyActorSyncFragment
 // 0x0040 (0x0040 - 0x0000)
 struct alignas(0x08) FMassEnemyActorSyncFragment final : public FMassFragment
@@ -1885,15 +1936,6 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyVisualVariationDataFragment;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_RotateInPlace
-// 0x0020 (0x0088 - 0x0068)
-struct FCrAnimState_RotateInPlace final : public FCrAnimState_SimpleAnimState
-{
-public:
-	uint8                                         Pad_68[0x20];                                      // 0x0068(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FCrAnimState_RotateInPlace;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyLODScoreConfiguration
 // 0x0028 (0x0028 - 0x0000)
 struct FMassEnemyLODScoreConfiguration final
@@ -1913,6 +1955,15 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyLODScoreConfiguration;
 
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Jump
+// 0x0028 (0x0090 - 0x0068)
+struct FCrAnimState_Jump final : public FCrAnimState_SimpleAnimState
+{
+public:
+	uint8                                         Pad_68[0x28];                                      // 0x0068(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FCrAnimState_Jump;
+
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyInfectionBoostFragment
 // 0x000C (0x000C - 0x0000)
 struct alignas(0x04) FMassEnemyInfectionBoostFragment final : public FMassFragment
@@ -1922,13 +1973,6 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyInfectionBoostFragment;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Attack
-// 0x0000 (0x0068 - 0x0068)
-struct FCrAnimState_Attack final : public FCrAnimState_SimpleAnimState
-{
-};
-DUMPER7_ASSERTS_FCrAnimState_Attack;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyEyeStateFragment
 // 0x0001 (0x0001 - 0x0000)
 struct FMassEnemyEyeStateFragment final : public FMassFragment
@@ -1937,6 +1981,19 @@ public:
 	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyEyeStateFragment;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerSpawnedAiData
+// 0x0010 (0x0010 - 0x0000)
+struct FMassEnemySpawnerSpawnedAiData final
+{
+public:
+	struct FMassEntityHandle                      EntityHandle;                                      // 0x0000(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         BurstIndex;                                        // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsAlive;                                          // 0x000C(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsReserved;                                       // 0x000D(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_E[0x2];                                        // 0x000E(0x0002)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassEnemySpawnerSpawnedAiData;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVFXEventData
 // 0x0008 (0x0008 - 0x0000)
@@ -1956,6 +2013,13 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyOneShotSFXEventData;
 
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Taunt
+// 0x0000 (0x0068 - 0x0068)
+struct FCrAnimState_Taunt : public FCrAnimState_SimpleAnimState
+{
+};
+DUMPER7_ASSERTS_FCrAnimState_Taunt;
+
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyStateSFXEventData
 // 0x0008 (0x0008 - 0x0000)
 struct FMassEnemyStateSFXEventData final
@@ -1965,13 +2029,6 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyStateSFXEventData;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_FinishActorAnim
-// 0x0000 (0x0068 - 0x0068)
-struct FCrAnimState_FinishActorAnim final : public FCrAnimState_SimpleAnimState
-{
-};
-DUMPER7_ASSERTS_FCrAnimState_FinishActorAnim;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyFootstepEventData
 // 0x0008 (0x0008 - 0x0000)
 struct FMassEnemyFootstepEventData final
@@ -1980,6 +2037,22 @@ public:
 	struct FGameplayTag                           FootstepTypeTag;                                   // 0x0000(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FMassEnemyFootstepEventData;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Walk
+// 0x0020 (0x0088 - 0x0068)
+struct FCrAnimState_Walk : public FCrAnimState_SimpleAnimState
+{
+public:
+	uint8                                         Pad_68[0x20];                                      // 0x0068(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FCrAnimState_Walk;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_WalkBack
+// 0x0000 (0x0088 - 0x0088)
+struct FCrAnimState_WalkBack final : public FCrAnimState_Walk
+{
+};
+DUMPER7_ASSERTS_FCrAnimState_WalkBack;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyEventData
 // 0x0040 (0x0040 - 0x0000)
@@ -1993,97 +2066,6 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyEventData;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerSpawnedAiData
-// 0x0010 (0x0010 - 0x0000)
-struct FMassEnemySpawnerSpawnedAiData final
-{
-public:
-	struct FMassEntityHandle                      EntityHandle;                                      // 0x0000(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         BurstIndex;                                        // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsAlive;                                          // 0x000C(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsReserved;                                       // 0x000D(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_E[0x2];                                        // 0x000E(0x0002)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMassEnemySpawnerSpawnedAiData;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerPresetEntryData
-// 0x00B0 (0x00B0 - 0x0000)
-struct FMassEnemySpawnerPresetEntryData final
-{
-public:
-	struct FGuid                                  PresetEntryId;                                     // 0x0000(0x0010)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 CustomName;                                        // 0x0010(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTagContainer                  AiType;                                            // 0x0020(0x0020)(Edit, NativeAccessSpecifierPublic)
-	bool                                          bUseRandomSpawn;                                   // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bCanRandomizeSpawnAmount;                          // 0x0041(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_42[0x2];                                       // 0x0042(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FIntPoint                              RandCountRange;                                    // 0x0044(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_4C[0x4];                                       // 0x004C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FScalableFloat                         SpawnCount;                                        // 0x0050(0x0028)(Edit, NativeAccessSpecifierPublic)
-	bool                                          bUseAllSpawnPositions;                             // 0x0078(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_79[0x3];                                       // 0x0079(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         SpawnPositionIndexesToUse;                         // 0x007C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         BaseRand01;                                        // 0x0080(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ExtraRand01;                                       // 0x0084(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_88[0x10];                                      // 0x0088(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FMassEnemySpawnerSpawnedAiData> SpawnedEntitiesData;                               // 0x0098(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
-	int32                                         KilledCount;                                       // 0x00A8(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_AC[0x4];                                       // 0x00AC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMassEnemySpawnerPresetEntryData;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerPreset
-// 0x00C8 (0x00C8 - 0x0000)
-struct FMassEnemySpawnerPreset final
-{
-public:
-	float                                         PresetSelectProbabilityWeight;                     // 0x0000(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         SpawnPeriodS;                                      // 0x0004(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bSpreadSpawningInTime;                             // 0x0008(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         SpawningSpreadTime;                                // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bForceSpreadInTimeOnPositionCollide;               // 0x0010(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_11[0x3];                                       // 0x0011(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         SpreadTimeOnPositionCollide;                       // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bSpawnAsBursts;                                    // 0x0018(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bInfiniteBursts;                                   // 0x0019(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1A[0x2];                                       // 0x001A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         BurstsCount;                                       // 0x001C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ECrBurstSpawnPolicy                           NextBurstCondition;                                // 0x0020(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x3];                                       // 0x0021(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         KilledEntitiesPercetageThreshold;                  // 0x0024(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         NextBurstDelay;                                    // 0x0028(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         GenericFlags;                                      // 0x002C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2D[0x3];                                       // 0x002D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FMassEnemySpawnerPresetEntryData> AiTypePositionCountMappings;                     // 0x0030(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<struct FCrAISpawnRequestData>          SpawnRequestDataToSpreadInTime;                    // 0x0040(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	int32                                         DesiredSpawnCountInBurst;                          // 0x0050(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         CurrentBurst;                                      // 0x0054(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_58[0x4];                                       // 0x0058(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         NextBurstStartTimestamp;                           // 0x005C(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         LastKilledEnemyTimestamp;                          // 0x0060(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         SpawnStartTimestamp;                               // 0x0064(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         LastSpawnRequestTimestamp;                         // 0x0068(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bDisableSpawnerNearBuildings;                      // 0x006C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_6D[0x3];                                       // 0x006D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         DistToBuilding;                                    // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bCanSpawnAmountBeRandomized;                       // 0x0074(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bUsePlayersNumSpawnMultiplier;                     // 0x0075(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_76[0x52];                                      // 0x0076(0x0052)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMassEnemySpawnerPreset;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerBaseAttackPhase
-// 0x0018 (0x0018 - 0x0000)
-struct FMassEnemySpawnerBaseAttackPhase final
-{
-public:
-	TArray<struct FMassEnemySpawnerPreset>        SpawnPresets;                                      // 0x0000(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, NativeAccessSpecifierPublic)
-	int32                                         BaseCoreLevel;                                     // 0x0010(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         AttackWavesCount;                                  // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FMassEnemySpawnerBaseAttackPhase;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyAudioStateAdditionalData
 // 0x0010 (0x0010 - 0x0000)
 struct FMassEnemyAudioStateAdditionalData final
@@ -2096,6 +2078,16 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyAudioStateAdditionalData;
 
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Death
+// 0x0050 (0x00B8 - 0x0068)
+struct FCrAnimState_Death final : public FCrAnimState_SimpleAnimState
+{
+public:
+	uint8                                         Pad_68[0x48];                                      // 0x0068(0x0048)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrAiDeathSequenceSubsystem*            AiDeathSequenceSubsystem;                          // 0x00B0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+};
+DUMPER7_ASSERTS_FCrAnimState_Death;
+
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyFXEventConfigurationSharedFragment
 // 0x0008 (0x0008 - 0x0000)
 struct FMassEnemyFXEventConfigurationSharedFragment final : public FMassConstSharedFragment
@@ -2105,13 +2097,6 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyFXEventConfigurationSharedFragment;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.NotAffectedByEnviroWaveTag
-// 0x0000 (0x0001 - 0x0001)
-struct FNotAffectedByEnviroWaveTag final : public FMassTag
-{
-};
-DUMPER7_ASSERTS_FNotAffectedByEnviroWaveTag;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyFXEventFragment
 // 0x0020 (0x0020 - 0x0000)
 struct alignas(0x04) FMassEnemyFXEventFragment final : public FMassFragment
@@ -2120,6 +2105,15 @@ public:
 	uint8                                         Pad_0[0x20];                                       // 0x0000(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyFXEventFragment;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrMassEnemyBPMassNetworkID
+// 0x0004 (0x0004 - 0x0000)
+struct FCrMassEnemyBPMassNetworkID final
+{
+public:
+	struct FMassNetworkID                         Handle;                                            // 0x0000(0x0004)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FCrMassEnemyBPMassNetworkID;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyHealthFragment
 // 0x0068 (0x0068 - 0x0000)
@@ -2132,13 +2126,6 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyHealthFragment;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Shoot
-// 0x0000 (0x0068 - 0x0068)
-struct FCrAnimState_Shoot final : public FCrAnimState_SimpleAnimState
-{
-};
-DUMPER7_ASSERTS_FCrAnimState_Shoot;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyPrototypeSpawnData
 // 0x00F8 (0x00F8 - 0x0000)
 struct alignas(0x08) FMassEnemyPrototypeSpawnData final
@@ -2149,6 +2136,34 @@ public:
 	uint8                                         Pad_41[0xB7];                                      // 0x0041(0x00B7)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyPrototypeSpawnData;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerSpawnDataEntry
+// 0x0040 (0x0040 - 0x0000)
+struct FMassEnemySpawnerSpawnDataEntry final
+{
+public:
+	struct FGameplayTagContainer                  AiType;                                            // 0x0000(0x0020)(NativeAccessSpecifierPublic)
+	float                                         ToSpawnCount;                                      // 0x0020(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_24[0x4];                                       // 0x0024(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         SpawnPositionIndexesToUse;                         // 0x0028(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGuid                                  PresetEntryId;                                     // 0x002C(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_3C[0x4];                                       // 0x003C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassEnemySpawnerSpawnDataEntry;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerSpawnData
+// 0x0020 (0x0020 - 0x0000)
+struct FMassEnemySpawnerSpawnData final
+{
+public:
+	float                                         TimeSinceSpawningStartS;                           // 0x0000(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsSpawningFinished;                               // 0x0004(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         AiRemainingToSpawn;                                // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FMassEnemySpawnerSpawnDataEntry> Entries;                                          // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FMassEnemySpawnerSpawnData;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassBasePrototypeSpawnData
 // 0x0010 (0x0010 - 0x0000)
@@ -2167,6 +2182,15 @@ public:
 	uint8                                         Pad_0[0xA0];                                       // 0x0000(0x00A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemySpawnerTriggerData;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Spawn
+// 0x0028 (0x0090 - 0x0068)
+struct FCrAnimState_Spawn final : public FCrAnimState_SimpleAnimState
+{
+public:
+	uint8                                         Pad_68[0x28];                                      // 0x0068(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FCrAnimState_Spawn;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerSpawnPositionBoxData
 // 0x0050 (0x0050 - 0x0000)
@@ -2194,15 +2218,6 @@ public:
 	uint8                                         Pad_20[0x1D0];                                     // 0x0020(0x01D0)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemySpawnerFragment;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrMassEnemyBPEntityHandle
-// 0x0008 (0x0008 - 0x0000)
-struct FCrMassEnemyBPEntityHandle final
-{
-public:
-	struct FMassEntityHandle                      Handle;                                            // 0x0000(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FCrMassEnemyBPEntityHandle;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerEvaluatorInstanceData
 // 0x0014 (0x0014 - 0x0000)
@@ -2234,18 +2249,6 @@ public:
 	uint8                                         Pad_20[0x8];                                       // 0x0020(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemySpawnerEvaluator;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerSpawnDataEntry
-// 0x0038 (0x0038 - 0x0000)
-struct FMassEnemySpawnerSpawnDataEntry final
-{
-public:
-	struct FGameplayTagContainer                  AiType;                                            // 0x0000(0x0020)(NativeAccessSpecifierPublic)
-	float                                         ToSpawnCount;                                      // 0x0020(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         SpawnPositionIndexesToUse;                         // 0x0024(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGuid                                  PresetEntryId;                                     // 0x0028(0x0010)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FMassEnemySpawnerSpawnDataEntry;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerHeartbeatTaskInstanceData
 // 0x0004 (0x0004 - 0x0000)
@@ -2456,20 +2459,20 @@ struct SDK_ALIGN(0x01) FMassEnemyStateTreeTaskBaseInstanceData
 DUMPER7_ASSERTS_FMassEnemyStateTreeTaskBaseInstanceData;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyTimedTaskInstanceData
-// 0x0000 (0x0000 - 0x0000)
+// 0x0001 (0x0001 - 0x0000)
 #pragma pack(push, 0x1)
 struct SDK_ALIGN(0x01) FMassEnemyTimedTaskInstanceData : public FMassEnemyStateTreeTaskBaseInstanceData
 {
+public:
+	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 #pragma pack(pop)
 DUMPER7_ASSERTS_FMassEnemyTimedTaskInstanceData;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyUpdateTargetPositionTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyUpdateTargetPositionTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyUpdateTargetPositionTaskInstanceData;
 
@@ -2507,11 +2510,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemyUpdateTargetPositionTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyLookAtTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyLookAtTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyLookAtTaskInstanceData;
 
@@ -2527,7 +2528,7 @@ public:
 DUMPER7_ASSERTS_FMassEnemyLookAtTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.AttackAggroTargetTaskInstanceData
-// 0x0018 (0x0018 - 0x0000)
+// 0x0017 (0x0018 - 0x0001)
 struct FAttackAggroTargetTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
 public:
@@ -2537,7 +2538,7 @@ public:
 	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
 	TSubclassOf<class UGameplayEffect>            AttackDamageEffect;                                // 0x0010(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FAttackAggroTargetTaskInstanceData;
+//DUMPER7_ASSERTS_FAttackAggroTargetTaskInstanceData;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.AttackAggroTargetTask
 // 0x0010 (0x0060 - 0x0050)
@@ -2549,11 +2550,9 @@ public:
 DUMPER7_ASSERTS_FAttackAggroTargetTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyFollowActorTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyFollowActorTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyFollowActorTaskInstanceData;
 
@@ -2572,11 +2571,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemyFollowActorTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyGoToRandomPositionInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyGoToRandomPositionInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyGoToRandomPositionInstanceData;
 
@@ -2598,11 +2595,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemyGoToRandomPositionTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyRunFromTargetInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyRunFromTargetInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyRunFromTargetInstanceData;
 
@@ -2624,11 +2619,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemyRunFromTargetTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.ShootAtAggroTargetTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FShootAtAggroTargetTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FShootAtAggroTargetTaskInstanceData;
 
@@ -2752,11 +2745,9 @@ struct FWaveImmunityTag final : public FMassTag
 DUMPER7_ASSERTS_FWaveImmunityTag;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySetTagTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemySetTagTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemySetTagTaskInstanceData;
 
@@ -2771,11 +2762,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemySetTagTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyFollowTargetTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyFollowTargetTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyFollowTargetTaskInstanceData;
 
@@ -2795,11 +2784,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemyFollowTargetTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyWanderTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyWanderTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyWanderTaskInstanceData;
 
@@ -2842,6 +2829,21 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyHitReactionAnimationsGlobalTaskInstanceData;
 
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerConfiguration
+// 0x0014 (0x0014 - 0x0000)
+struct FMassEnemySpawnerConfiguration final
+{
+public:
+	ECrSpawnerResetPolicy                         SpawnerResetPolicy;                                // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ECrSpawnFenceType                             FenceType;                                         // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         WaitForNavmeshUpdateTimeS;                         // 0x0008(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForceDisablePCG;                                  // 0x000C(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bShowDebug;                                        // 0x000D(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_E[0x2];                                        // 0x000E(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         ForcedDisableSphereRadius;                         // 0x0010(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FMassEnemySpawnerConfiguration;
+
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyHitReactionAnimationsGlobalTask
 // 0x0020 (0x0048 - 0x0028)
 struct FMassEnemyHitReactionAnimationsGlobalTask final : public FMassStateTreeTaskBase
@@ -2853,11 +2855,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemyHitReactionAnimationsGlobalTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyRotateInPlaceTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyRotateInPlaceTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyRotateInPlaceTaskInstanceData;
 
@@ -2874,11 +2874,9 @@ public:
 DUMPER7_ASSERTS_FMassEnemyRotateInPlaceTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyTimedWithStopMoveTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemyTimedWithStopMoveTaskInstanceData : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyTimedWithStopMoveTaskInstanceData;
 
@@ -2897,6 +2895,73 @@ public:
 	uint8                                         Pad_78[0x18];                                      // 0x0078(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemyAttackTask;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerPresetEntryData
+// 0x00B0 (0x00B0 - 0x0000)
+struct FMassEnemySpawnerPresetEntryData final
+{
+public:
+	struct FGuid                                  PresetEntryId;                                     // 0x0000(0x0010)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 CustomName;                                        // 0x0010(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FGameplayTagContainer                  AiType;                                            // 0x0020(0x0020)(Edit, NativeAccessSpecifierPublic)
+	bool                                          bUseRandomSpawn;                                   // 0x0040(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bCanRandomizeSpawnAmount;                          // 0x0041(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_42[0x2];                                       // 0x0042(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FIntPoint                              RandCountRange;                                    // 0x0044(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_4C[0x4];                                       // 0x004C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FScalableFloat                         SpawnCount;                                        // 0x0050(0x0028)(Edit, NativeAccessSpecifierPublic)
+	bool                                          bUseAllSpawnPositions;                             // 0x0078(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_79[0x3];                                       // 0x0079(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         SpawnPositionIndexesToUse;                         // 0x007C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         BaseRand01;                                        // 0x0080(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ExtraRand01;                                       // 0x0084(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_88[0x10];                                      // 0x0088(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FMassEnemySpawnerSpawnedAiData> SpawnedEntitiesData;                               // 0x0098(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPrivate)
+	int32                                         KilledCount;                                       // 0x00A8(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_AC[0x4];                                       // 0x00AC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassEnemySpawnerPresetEntryData;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerPreset
+// 0x00C8 (0x00C8 - 0x0000)
+struct FMassEnemySpawnerPreset final
+{
+public:
+	float                                         PresetSelectProbabilityWeight;                     // 0x0000(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         SpawnPeriodS;                                      // 0x0004(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bSpreadSpawningInTime;                             // 0x0008(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         SpawningSpreadTime;                                // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bForceSpreadInTimeOnPositionCollide;               // 0x0010(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_11[0x3];                                       // 0x0011(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         SpreadTimeOnPositionCollide;                       // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bSpawnAsBursts;                                    // 0x0018(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bInfiniteBursts;                                   // 0x0019(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1A[0x2];                                       // 0x001A(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         BurstsCount;                                       // 0x001C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ECrBurstSpawnPolicy                           NextBurstCondition;                                // 0x0020(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x3];                                       // 0x0021(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         KilledEntitiesPercetageThreshold;                  // 0x0024(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         NextBurstDelay;                                    // 0x0028(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         GenericFlags;                                      // 0x002C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2D[0x3];                                       // 0x002D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FMassEnemySpawnerPresetEntryData> AiTypePositionCountMappings;                     // 0x0030(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<struct FCrAISpawnRequestData>          SpawnRequestDataToSpreadInTime;                    // 0x0040(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	int32                                         DesiredSpawnCountInBurst;                          // 0x0050(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         CurrentBurst;                                      // 0x0054(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_58[0x4];                                       // 0x0058(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         NextBurstStartTimestamp;                           // 0x005C(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         LastKilledEnemyTimestamp;                          // 0x0060(0x0004)(Edit, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         SpawnStartTimestamp;                               // 0x0064(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         LastSpawnRequestTimestamp;                         // 0x0068(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bDisableSpawnerNearBuildings;                      // 0x006C(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_6D[0x3];                                       // 0x006D(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	float                                         DistToBuilding;                                    // 0x0070(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bCanSpawnAmountBeRandomized;                       // 0x0074(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bUsePlayersNumSpawnMultiplier;                     // 0x0075(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_76[0x52];                                      // 0x0076(0x0052)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FMassEnemySpawnerPreset;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyIdleTaskInstanceData
 // 0x0000 (0x0001 - 0x0001)
@@ -2932,30 +2997,6 @@ struct FMassEnemyJumpTaskInstanceData final : public FMassEnemyTimedWithStopMove
 {
 };
 DUMPER7_ASSERTS_FMassEnemyJumpTaskInstanceData;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyAggroQuery
-// 0x00B0 (0x00B0 - 0x0000)
-struct FMassEnemyAggroQuery final
-{
-public:
-	struct FVector                                QueryCenter;                                       // 0x0000(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         QueryRadius;                                       // 0x0018(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         MinAggro;                                          // 0x001C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         ChangeAggroTargetMultiplier;                       // 0x0020(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ECrEnemyType                                  QueryType;                                         // 0x0024(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FMassEntityHandle                      QuerierEntity;                                     // 0x0028(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FMassEntityHandle                      CurrentTarget;                                     // 0x0030(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<struct FMassEntityHandle>              BannedTargets;                                     // 0x0038(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	ECrSpawnFenceType                             FenceType;                                         // 0x0048(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         TimeSinceLastUpdate;                               // 0x004C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsNonBuildingQuery;                               // 0x0050(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FCrAggroTargetData                     CurrentAggroTargetData;                            // 0x0058(0x0050)(NoDestructor, NativeAccessSpecifierPublic)
-	bool                                          bHasForcedTarget;                                  // 0x00A8(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_A9[0x7];                                       // 0x00A9(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMassEnemyAggroQuery;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyJumpTask
 // 0x0000 (0x0078 - 0x0078)
@@ -2993,11 +3034,9 @@ struct FMassEnemyDeathTask final : public FMassEnemyTimedWithStopMoveTask
 DUMPER7_ASSERTS_FMassEnemyDeathTask;
 
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnTaskInstanceData
-// 0x0001 (0x0001 - 0x0000)
+// 0x0000 (0x0001 - 0x0001)
 struct FMassEnemySpawnTaskInstanceData final : public FMassEnemyTimedTaskInstanceData
 {
-public:
-	uint8                                         Pad_0[0x1];                                        // 0x0000(0x0001)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FMassEnemySpawnTaskInstanceData;
 
@@ -3144,57 +3183,6 @@ public:
 };
 DUMPER7_ASSERTS_FNiagaraVertexAnimFragment;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimConfigurationNextStateDefinition
-// 0x0008 (0x0008 - 0x0000)
-struct FMassEnemyVertexAnimConfigurationNextStateDefinition final
-{
-public:
-	EMassEnemyVertexAnimState                     State;                                             // 0x0000(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1[0x3];                                        // 0x0001(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         Weight;                                            // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FMassEnemyVertexAnimConfigurationNextStateDefinition;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyAnimEventData
-// 0x000C (0x000C - 0x0000)
-struct FMassEnemyAnimEventData final
-{
-public:
-	float                                         AnimProgress;                                      // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FGameplayTag                           EventTag;                                          // 0x0004(0x0008)(Edit, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FMassEnemyAnimEventData;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimConfigurationData
-// 0x0038 (0x0038 - 0x0000)
-struct FMassEnemyVertexAnimConfigurationData final
-{
-public:
-	int32                                         AnimIndex;                                         // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         StartFrame;                                        // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         EndFrame;                                          // 0x0008(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         Playrate;                                          // 0x000C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         StartBlendOutProgress;                             // 0x0010(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bLooped;                                           // 0x0014(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_15[0x3];                                       // 0x0015(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FMassEnemyVertexAnimConfigurationNextStateDefinition> NextStates;                  // 0x0018(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<struct FMassEnemyAnimEventData>        Events;                                            // 0x0028(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FMassEnemyVertexAnimConfigurationData;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimParameters
-// 0x0060 (0x0060 - 0x0000)
-struct FMassEnemyVertexAnimParameters final
-{
-public:
-	TMap<EMassEnemyVertexAnimState, struct FMassEnemyVertexAnimConfigurationData> AnimConfigMap;     // 0x0000(0x0050)(Edit, NativeAccessSpecifierPublic)
-	float                                         JumpAnimationMiddleStartFrame;                     // 0x0050(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         JumpAnimationLandingStartFrame;                    // 0x0054(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         AttackAnimDealDamageEventProgress;                 // 0x0058(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_5C[0x4];                                       // 0x005C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FMassEnemyVertexAnimParameters;
-
 // ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyVertexAnimConfigurationSharedFragment
 // 0x0070 (0x0070 - 0x0000)
 struct FMassEnemyVertexAnimConfigurationSharedFragment final : public FMassConstSharedFragment
@@ -3206,98 +3194,92 @@ public:
 };
 DUMPER7_ASSERTS_FMassEnemyVertexAnimConfigurationSharedFragment;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Idle
-// 0x0000 (0x0068 - 0x0068)
-struct FCrAnimState_Idle final : public FCrAnimState_SimpleAnimState
-{
-};
-DUMPER7_ASSERTS_FCrAnimState_Idle;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_WalkBack
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_FinishActorMove
 // 0x0000 (0x0088 - 0x0088)
-struct FCrAnimState_WalkBack final : public FCrAnimState_Walk
+struct FCrAnimState_FinishActorMove final : public FCrAnimState_Walk
 {
 };
-DUMPER7_ASSERTS_FCrAnimState_WalkBack;
+DUMPER7_ASSERTS_FCrAnimState_FinishActorMove;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Jump
-// 0x0028 (0x0090 - 0x0068)
-struct FCrAnimState_Jump final : public FCrAnimState_SimpleAnimState
-{
-public:
-	uint8                                         Pad_68[0x28];                                      // 0x0068(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FCrAnimState_Jump;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_AttackBuilding
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Attack
 // 0x0000 (0x0068 - 0x0068)
-struct FCrAnimState_AttackBuilding final : public FCrAnimState_SimpleAnimState
+struct FCrAnimState_Attack final : public FCrAnimState_SimpleAnimState
 {
 };
-DUMPER7_ASSERTS_FCrAnimState_AttackBuilding;
+DUMPER7_ASSERTS_FCrAnimState_Attack;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Taunt
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Shoot
 // 0x0000 (0x0068 - 0x0068)
-struct FCrAnimState_Taunt : public FCrAnimState_SimpleAnimState
+struct FCrAnimState_Shoot final : public FCrAnimState_SimpleAnimState
 {
 };
-DUMPER7_ASSERTS_FCrAnimState_Taunt;
+DUMPER7_ASSERTS_FCrAnimState_Shoot;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Spawn
-// 0x0028 (0x0090 - 0x0068)
-struct FCrAnimState_Spawn final : public FCrAnimState_SimpleAnimState
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_FinishActorAnim
+// 0x0000 (0x0068 - 0x0068)
+struct FCrAnimState_FinishActorAnim final : public FCrAnimState_SimpleAnimState
+{
+};
+DUMPER7_ASSERTS_FCrAnimState_FinishActorAnim;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_RotateInPlace
+// 0x0020 (0x0088 - 0x0068)
+struct FCrAnimState_RotateInPlace final : public FCrAnimState_SimpleAnimState
 {
 public:
-	uint8                                         Pad_68[0x28];                                      // 0x0068(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_68[0x20];                                      // 0x0068(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FCrAnimState_Spawn;
+DUMPER7_ASSERTS_FCrAnimState_RotateInPlace;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrAnimState_Death
-// 0x0050 (0x00B8 - 0x0068)
-struct FCrAnimState_Death final : public FCrAnimState_SimpleAnimState
+// ScriptStruct MassAIPrototypeEnemyRuntime.NotAffectedByEnviroWaveTag
+// 0x0000 (0x0001 - 0x0001)
+struct FNotAffectedByEnviroWaveTag final : public FMassTag
+{
+};
+DUMPER7_ASSERTS_FNotAffectedByEnviroWaveTag;
+
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerBaseAttackPhase
+// 0x0018 (0x0018 - 0x0000)
+struct FMassEnemySpawnerBaseAttackPhase final
 {
 public:
-	uint8                                         Pad_68[0x48];                                      // 0x0068(0x0048)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrAiDeathSequenceSubsystem*            AiDeathSequenceSubsystem;                          // 0x00B0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TArray<struct FMassEnemySpawnerPreset>        SpawnPresets;                                      // 0x0000(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, NativeAccessSpecifierPublic)
+	int32                                         BaseCoreLevel;                                     // 0x0010(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         AttackWavesCount;                                  // 0x0014(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FCrAnimState_Death;
+DUMPER7_ASSERTS_FMassEnemySpawnerBaseAttackPhase;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerSpawnData
-// 0x0020 (0x0020 - 0x0000)
-struct FMassEnemySpawnerSpawnData final
+// ScriptStruct MassAIPrototypeEnemyRuntime.CrMassEnemyBPEntityHandle
+// 0x0008 (0x0008 - 0x0000)
+struct FCrMassEnemyBPEntityHandle final
 {
 public:
-	float                                         TimeSinceSpawningStartS;                           // 0x0000(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bIsSpawningFinished;                               // 0x0004(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_5[0x3];                                        // 0x0005(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         AiRemainingToSpawn;                                // 0x0008(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_C[0x4];                                        // 0x000C(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FMassEnemySpawnerSpawnDataEntry> Entries;                                          // 0x0010(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	struct FMassEntityHandle                      Handle;                                            // 0x0000(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
-DUMPER7_ASSERTS_FMassEnemySpawnerSpawnData;
+DUMPER7_ASSERTS_FCrMassEnemyBPEntityHandle;
 
-// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemySpawnerConfiguration
-// 0x0014 (0x0014 - 0x0000)
-struct FMassEnemySpawnerConfiguration final
+// ScriptStruct MassAIPrototypeEnemyRuntime.MassEnemyAggroQuery
+// 0x00B0 (0x00B0 - 0x0000)
+struct FMassEnemyAggroQuery final
 {
 public:
-	ECrSpawnerResetPolicy                         SpawnerResetPolicy;                                // 0x0000(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	ECrSpawnFenceType                             FenceType;                                         // 0x0004(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         WaitForNavmeshUpdateTimeS;                         // 0x0008(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bForceDisablePCG;                                  // 0x000C(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bShowDebug;                                        // 0x000D(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_E[0x2];                                        // 0x000E(0x0002)(Fixing Size After Last Property [ Dumper-7 ])
-	float                                         ForcedDisableSphereRadius;                         // 0x0010(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                QueryCenter;                                       // 0x0000(0x0018)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         QueryRadius;                                       // 0x0018(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         MinAggro;                                          // 0x001C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         ChangeAggroTargetMultiplier;                       // 0x0020(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	ECrEnemyType                                  QueryType;                                         // 0x0024(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_25[0x3];                                       // 0x0025(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FMassEntityHandle                      QuerierEntity;                                     // 0x0028(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FMassEntityHandle                      CurrentTarget;                                     // 0x0030(0x0008)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FMassEntityHandle>              BannedTargets;                                     // 0x0038(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	ECrSpawnFenceType                             FenceType;                                         // 0x0048(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         TimeSinceLastUpdate;                               // 0x004C(0x0004)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bIsNonBuildingQuery;                               // 0x0050(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_51[0x7];                                       // 0x0051(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FCrAggroTargetData                     CurrentAggroTargetData;                            // 0x0058(0x0050)(NoDestructor, NativeAccessSpecifierPublic)
+	bool                                          bHasForcedTarget;                                  // 0x00A8(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_A9[0x7];                                       // 0x00A9(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FMassEnemySpawnerConfiguration;
-
-// ScriptStruct MassAIPrototypeEnemyRuntime.CrMassEnemyBPMassNetworkID
-// 0x0004 (0x0004 - 0x0000)
-struct FCrMassEnemyBPMassNetworkID final
-{
-public:
-	struct FMassNetworkID                         Handle;                                            // 0x0000(0x0004)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FCrMassEnemyBPMassNetworkID;
+DUMPER7_ASSERTS_FMassEnemyAggroQuery;
 
 SDK_NAMESPACE_END

@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "CameraCalibrationCore_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "CameraCalibrationCore_structs.hpp"
 
 
 SDK_NAMESPACE_START
@@ -54,196 +54,6 @@ public:
 	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_LensDistortionModelHandlerBase_IsModelSupported;
-
-// Function CameraCalibrationCore.CalibrationPointComponent.GetNamespacedPointNames
-// 0x0010 (0x0010 - 0x0000)
-struct CalibrationPointComponent_GetNamespacedPointNames final
-{
-public:
-	TArray<class FString>                         OutNamespacedNames;                                // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CalibrationPointComponent_GetNamespacedPointNames;
-
-// Function CameraCalibrationCore.CalibrationPointComponent.GetWorldLocation
-// 0x0030 (0x0030 - 0x0000)
-struct CalibrationPointComponent_GetWorldLocation final
-{
-public:
-	class FString                                 InPointName;                                       // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FVector                                OutLocation;                                       // 0x0010(0x0018)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CalibrationPointComponent_GetWorldLocation;
-
-// Function CameraCalibrationCore.CalibrationPointComponent.NamespacedSubpointName
-// 0x0028 (0x0028 - 0x0000)
-struct CalibrationPointComponent_NamespacedSubpointName final
-{
-public:
-	class FString                                 InSubpointName;                                    // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 OutNamespacedName;                                 // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          ReturnValue;                                       // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_CalibrationPointComponent_NamespacedSubpointName;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.FindOrCreateDistortionModelHandler
-// 0x0038 (0x0038 - 0x0000)
-struct CameraCalibrationSubsystem_FindOrCreateDistortionModelHandler final
-{
-public:
-	struct FDistortionHandlerPicker               DistortionHandlerPicker;                           // 0x0000(0x0028)(Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	TSubclassOf<class ULensModel>                 LensModelClass;                                    // 0x0028(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class ULensDistortionModelHandlerBase*        ReturnValue;                                       // 0x0030(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_FindOrCreateDistortionModelHandler;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetDistortionModelHandlers
-// 0x0018 (0x0018 - 0x0000)
-struct CameraCalibrationSubsystem_GetDistortionModelHandlers final
-{
-public:
-	class UCineCameraComponent*                   Component;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<class ULensDistortionModelHandlerBase*> ReturnValue;                                      // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetDistortionModelHandlers;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.SetDefaultLensFile
-// 0x0008 (0x0008 - 0x0000)
-struct CameraCalibrationSubsystem_SetDefaultLensFile final
-{
-public:
-	class ULensFile*                              NewDefaultLensFile;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_SetDefaultLensFile;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.UnregisterDistortionModelHandler
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_UnregisterDistortionModelHandler final
-{
-public:
-	class UCineCameraComponent*                   Component;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class ULensDistortionModelHandlerBase*        Handler;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_UnregisterDistortionModelHandler;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.FindDistortionModelHandler
-// 0x0038 (0x0038 - 0x0000)
-struct CameraCalibrationSubsystem_FindDistortionModelHandler final
-{
-public:
-	struct FDistortionHandlerPicker               DistortionHandlerPicker;                           // 0x0000(0x0028)(Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-	bool                                          bUpdatePicker;                                     // 0x0028(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class ULensDistortionModelHandlerBase*        ReturnValue;                                       // 0x0030(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_FindDistortionModelHandler;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraCalibrationStep
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetCameraCalibrationStep final
-{
-public:
-	class FName                                   Name_0;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UCameraCalibrationStep>     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraCalibrationStep;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraCalibrationSteps
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetCameraCalibrationSteps final
-{
-public:
-	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraCalibrationSteps;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraImageCenterAlgo
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetCameraImageCenterAlgo final
-{
-public:
-	class FName                                   Name_0;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UCameraImageCenterAlgo>     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraImageCenterAlgo;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraImageCenterAlgos
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetCameraImageCenterAlgos final
-{
-public:
-	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraImageCenterAlgos;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraNodalOffsetAlgo
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetCameraNodalOffsetAlgo final
-{
-public:
-	class FName                                   Name_0;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UCameraNodalOffsetAlgo>     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraNodalOffsetAlgo;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraNodalOffsetAlgos
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetCameraNodalOffsetAlgos final
-{
-public:
-	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraNodalOffsetAlgos;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetDefaultLensFile
-// 0x0008 (0x0008 - 0x0000)
-struct CameraCalibrationSubsystem_GetDefaultLensFile final
-{
-public:
-	class ULensFile*                              ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetDefaultLensFile;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetLensFile
-// 0x0018 (0x0018 - 0x0000)
-struct CameraCalibrationSubsystem_GetLensFile final
-{
-public:
-	struct FLensFilePicker                        Picker;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
-	class ULensFile*                              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetLensFile;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetOverlayMaterial
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetOverlayMaterial final
-{
-public:
-	class FName                                   OverlayName;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UMaterialInterface*                     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetOverlayMaterial;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetOverlayMaterialNames
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetOverlayMaterialNames final
-{
-public:
-	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetOverlayMaterialNames;
-
-// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetRegisteredLensModel
-// 0x0010 (0x0010 - 0x0000)
-struct CameraCalibrationSubsystem_GetRegisteredLensModel final
-{
-public:
-	class FName                                   ModelName;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class ULensModel>                 ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetRegisteredLensModel;
 
 // Function CameraCalibrationCore.LensFile.AddDistortionPoint
 // 0x0028 (0x0028 - 0x0000)
@@ -636,6 +446,196 @@ public:
 	bool                                          ReturnValue;                                       // 0x0001(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_LensFile_HasSamples;
+
+// Function CameraCalibrationCore.CalibrationPointComponent.GetNamespacedPointNames
+// 0x0010 (0x0010 - 0x0000)
+struct CalibrationPointComponent_GetNamespacedPointNames final
+{
+public:
+	TArray<class FString>                         OutNamespacedNames;                                // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CalibrationPointComponent_GetNamespacedPointNames;
+
+// Function CameraCalibrationCore.CalibrationPointComponent.GetWorldLocation
+// 0x0030 (0x0030 - 0x0000)
+struct CalibrationPointComponent_GetWorldLocation final
+{
+public:
+	class FString                                 InPointName;                                       // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                OutLocation;                                       // 0x0010(0x0018)(Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0028(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_CalibrationPointComponent_GetWorldLocation;
+
+// Function CameraCalibrationCore.CalibrationPointComponent.NamespacedSubpointName
+// 0x0028 (0x0028 - 0x0000)
+struct CalibrationPointComponent_NamespacedSubpointName final
+{
+public:
+	class FString                                 InSubpointName;                                    // 0x0000(0x0010)(Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 OutNamespacedName;                                 // 0x0010(0x0010)(Parm, OutParm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          ReturnValue;                                       // 0x0020(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_21[0x7];                                       // 0x0021(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_CalibrationPointComponent_NamespacedSubpointName;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.FindOrCreateDistortionModelHandler
+// 0x0038 (0x0038 - 0x0000)
+struct CameraCalibrationSubsystem_FindOrCreateDistortionModelHandler final
+{
+public:
+	struct FDistortionHandlerPicker               DistortionHandlerPicker;                           // 0x0000(0x0028)(Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	TSubclassOf<class ULensModel>                 LensModelClass;                                    // 0x0028(0x0008)(ConstParm, Parm, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class ULensDistortionModelHandlerBase*        ReturnValue;                                       // 0x0030(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_FindOrCreateDistortionModelHandler;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetDistortionModelHandlers
+// 0x0018 (0x0018 - 0x0000)
+struct CameraCalibrationSubsystem_GetDistortionModelHandlers final
+{
+public:
+	class UCineCameraComponent*                   Component;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<class ULensDistortionModelHandlerBase*> ReturnValue;                                      // 0x0008(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetDistortionModelHandlers;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.SetDefaultLensFile
+// 0x0008 (0x0008 - 0x0000)
+struct CameraCalibrationSubsystem_SetDefaultLensFile final
+{
+public:
+	class ULensFile*                              NewDefaultLensFile;                                // 0x0000(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_SetDefaultLensFile;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.UnregisterDistortionModelHandler
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_UnregisterDistortionModelHandler final
+{
+public:
+	class UCineCameraComponent*                   Component;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class ULensDistortionModelHandlerBase*        Handler;                                           // 0x0008(0x0008)(Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_UnregisterDistortionModelHandler;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.FindDistortionModelHandler
+// 0x0038 (0x0038 - 0x0000)
+struct CameraCalibrationSubsystem_FindDistortionModelHandler final
+{
+public:
+	struct FDistortionHandlerPicker               DistortionHandlerPicker;                           // 0x0000(0x0028)(Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+	bool                                          bUpdatePicker;                                     // 0x0028(0x0001)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_29[0x7];                                       // 0x0029(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class ULensDistortionModelHandlerBase*        ReturnValue;                                       // 0x0030(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_FindDistortionModelHandler;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraCalibrationStep
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetCameraCalibrationStep final
+{
+public:
+	class FName                                   Name_0;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UCameraCalibrationStep>     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraCalibrationStep;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraCalibrationSteps
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetCameraCalibrationSteps final
+{
+public:
+	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraCalibrationSteps;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraImageCenterAlgo
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetCameraImageCenterAlgo final
+{
+public:
+	class FName                                   Name_0;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UCameraImageCenterAlgo>     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraImageCenterAlgo;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraImageCenterAlgos
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetCameraImageCenterAlgos final
+{
+public:
+	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraImageCenterAlgos;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraNodalOffsetAlgo
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetCameraNodalOffsetAlgo final
+{
+public:
+	class FName                                   Name_0;                                            // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UCameraNodalOffsetAlgo>     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraNodalOffsetAlgo;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetCameraNodalOffsetAlgos
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetCameraNodalOffsetAlgos final
+{
+public:
+	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetCameraNodalOffsetAlgos;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetDefaultLensFile
+// 0x0008 (0x0008 - 0x0000)
+struct CameraCalibrationSubsystem_GetDefaultLensFile final
+{
+public:
+	class ULensFile*                              ReturnValue;                                       // 0x0000(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetDefaultLensFile;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetLensFile
+// 0x0018 (0x0018 - 0x0000)
+struct CameraCalibrationSubsystem_GetLensFile final
+{
+public:
+	struct FLensFilePicker                        Picker;                                            // 0x0000(0x0010)(ConstParm, Parm, OutParm, ReferenceParm, NoDestructor, NativeAccessSpecifierPublic)
+	class ULensFile*                              ReturnValue;                                       // 0x0010(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetLensFile;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetOverlayMaterial
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetOverlayMaterial final
+{
+public:
+	class FName                                   OverlayName;                                       // 0x0000(0x0008)(ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UMaterialInterface*                     ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetOverlayMaterial;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetOverlayMaterialNames
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetOverlayMaterialNames final
+{
+public:
+	TArray<class FName>                           ReturnValue;                                       // 0x0000(0x0010)(Parm, OutParm, ZeroConstructor, ReturnParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetOverlayMaterialNames;
+
+// Function CameraCalibrationCore.CameraCalibrationSubsystem.GetRegisteredLensModel
+// 0x0010 (0x0010 - 0x0000)
+struct CameraCalibrationSubsystem_GetRegisteredLensModel final
+{
+public:
+	class FName                                   ModelName;                                         // 0x0000(0x0008)(Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class ULensModel>                 ReturnValue;                                       // 0x0008(0x0008)(Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_CameraCalibrationSubsystem_GetRegisteredLensModel;
 
 SDK_PARAM_NAMESPACE_END
 SDK_NAMESPACE_END

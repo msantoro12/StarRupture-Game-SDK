@@ -13,12 +13,47 @@
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
 #include "Engine_classes.hpp"
+#include "GeometryCache_structs.hpp"
 #include "Niagara_structs.hpp"
 #include "Niagara_classes.hpp"
-#include "GeometryCache_structs.hpp"
 
 
 SDK_NAMESPACE_START
+
+// Class GeometryCache.GeometryCache
+// 0x0078 (0x00A0 - 0x0028)
+class UGeometryCache final : public UObject, public IInterface_AssetUserData
+{
+public:
+	TArray<class UMaterialInterface*>             Materials;                                         // 0x0030(0x0010)(Edit, BlueprintVisible, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
+	TArray<class FName>                           MaterialSlotNames;                                 // 0x0040(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+	TArray<class UGeometryCacheTrack*>            Tracks;                                            // 0x0050(0x0010)(Edit, ZeroConstructor, EditConst, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
+	TArray<class UAssetUserData*>                 AssetUserData;                                     // 0x0060(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, AdvancedDisplay, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
+	uint8                                         Pad_70[0x20];                                      // 0x0070(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	int32                                         StartFrame;                                        // 0x0090(0x0004)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         EndFrame;                                          // 0x0094(0x0004)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint64                                        Hash;                                              // 0x0098(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GeometryCache")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GeometryCache")
+	}
+	static class UGeometryCache* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGeometryCache>();
+	}
+
+public:
+	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
+};
+DUMPER7_ASSERTS_UGeometryCache;
 
 // Class GeometryCache.GeometryCacheTrack
 // 0x0030 (0x0058 - 0x0028)
@@ -71,40 +106,28 @@ public:
 };
 DUMPER7_ASSERTS_UGeometryCacheTrack_FlipbookAnimation;
 
-// Class GeometryCache.GeometryCache
-// 0x0078 (0x00A0 - 0x0028)
-class UGeometryCache final : public UObject, public IInterface_AssetUserData
+// Class GeometryCache.GeometryCacheCodecBase
+// 0x0010 (0x0038 - 0x0028)
+class UGeometryCacheCodecBase : public UObject
 {
 public:
-	TArray<class UMaterialInterface*>             Materials;                                         // 0x0030(0x0010)(Edit, BlueprintVisible, ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
-	TArray<class FName>                           MaterialSlotNames;                                 // 0x0040(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-	TArray<class UGeometryCacheTrack*>            Tracks;                                            // 0x0050(0x0010)(Edit, ZeroConstructor, EditConst, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
-	TArray<class UAssetUserData*>                 AssetUserData;                                     // 0x0060(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, AdvancedDisplay, UObjectWrapper, NativeAccessSpecifierPublic, TObjectPtr)
-	uint8                                         Pad_70[0x20];                                      // 0x0070(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	int32                                         StartFrame;                                        // 0x0090(0x0004)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         EndFrame;                                          // 0x0094(0x0004)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint64                                        Hash;                                              // 0x0098(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<int32>                                 TopologyRanges;                                    // 0x0028(0x0010)(Edit, ZeroConstructor, EditConst, Protected, NativeAccessSpecifierProtected)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GeometryCache")
+		STATIC_CLASS_IMPL("GeometryCacheCodecBase")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GeometryCache")
+		STATIC_NAME_IMPL(L"GeometryCacheCodecBase")
 	}
-	static class UGeometryCache* GetDefaultObj()
+	static class UGeometryCacheCodecBase* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGeometryCache>();
+		return GetDefaultObjImpl<UGeometryCacheCodecBase>();
 	}
-
-public:
-	bool AddAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
-	class UAssetUserData* GetAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
-	bool HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> InUserDataClass);
 };
-DUMPER7_ASSERTS_UGeometryCache;
+DUMPER7_ASSERTS_UGeometryCacheCodecBase;
 
 // Class GeometryCache.GeometryCacheActor
 // 0x0008 (0x02B0 - 0x02A8)
@@ -132,78 +155,6 @@ public:
 };
 DUMPER7_ASSERTS_AGeometryCacheActor;
 
-// Class GeometryCache.GeometryCacheTrack_TransformAnimation
-// 0x00D8 (0x0130 - 0x0058)
-class UGeometryCacheTrack_TransformAnimation final : public UGeometryCacheTrack
-{
-public:
-	uint8                                         Pad_58[0xD8];                                      // 0x0058(0x00D8)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetMesh(const struct FGeometryCacheMeshData& NewMeshData);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GeometryCacheTrack_TransformAnimation")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GeometryCacheTrack_TransformAnimation")
-	}
-	static class UGeometryCacheTrack_TransformAnimation* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGeometryCacheTrack_TransformAnimation>();
-	}
-};
-DUMPER7_ASSERTS_UGeometryCacheTrack_TransformAnimation;
-
-// Class GeometryCache.GeometryCacheCodecBase
-// 0x0010 (0x0038 - 0x0028)
-class UGeometryCacheCodecBase : public UObject
-{
-public:
-	TArray<int32>                                 TopologyRanges;                                    // 0x0028(0x0010)(Edit, ZeroConstructor, EditConst, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GeometryCacheCodecBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GeometryCacheCodecBase")
-	}
-	static class UGeometryCacheCodecBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGeometryCacheCodecBase>();
-	}
-};
-DUMPER7_ASSERTS_UGeometryCacheCodecBase;
-
-// Class GeometryCache.GeometryCacheCodecV1
-// 0x0008 (0x0040 - 0x0038)
-class UGeometryCacheCodecV1 final : public UGeometryCacheCodecBase
-{
-public:
-	uint8                                         Pad_38[0x8];                                       // 0x0038(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("GeometryCacheCodecV1")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"GeometryCacheCodecV1")
-	}
-	static class UGeometryCacheCodecV1* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UGeometryCacheCodecV1>();
-	}
-};
-DUMPER7_ASSERTS_UGeometryCacheCodecV1;
-
 // Class GeometryCache.GeometryCacheCodecRaw
 // 0x0008 (0x0040 - 0x0038)
 class UGeometryCacheCodecRaw final : public UGeometryCacheCodecBase
@@ -227,6 +178,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGeometryCacheCodecRaw;
+
+// Class GeometryCache.GeometryCacheCodecV1
+// 0x0008 (0x0040 - 0x0038)
+class UGeometryCacheCodecV1 final : public UGeometryCacheCodecBase
+{
+public:
+	uint8                                         Pad_38[0x8];                                       // 0x0038(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GeometryCacheCodecV1")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GeometryCacheCodecV1")
+	}
+	static class UGeometryCacheCodecV1* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGeometryCacheCodecV1>();
+	}
+};
+DUMPER7_ASSERTS_UGeometryCacheCodecV1;
 
 // Class GeometryCache.GeometryCacheComponent
 // 0x0080 (0x0600 - 0x0580)
@@ -325,6 +299,32 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UGeometryCacheTrackStreamable;
+
+// Class GeometryCache.GeometryCacheTrack_TransformAnimation
+// 0x00D8 (0x0130 - 0x0058)
+class UGeometryCacheTrack_TransformAnimation final : public UGeometryCacheTrack
+{
+public:
+	uint8                                         Pad_58[0xD8];                                      // 0x0058(0x00D8)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetMesh(const struct FGeometryCacheMeshData& NewMeshData);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("GeometryCacheTrack_TransformAnimation")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"GeometryCacheTrack_TransformAnimation")
+	}
+	static class UGeometryCacheTrack_TransformAnimation* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UGeometryCacheTrack_TransformAnimation>();
+	}
+};
+DUMPER7_ASSERTS_UGeometryCacheTrack_TransformAnimation;
 
 // Class GeometryCache.GeometryCacheTrack_TransformGroupAnimation
 // 0x00D8 (0x0130 - 0x0058)

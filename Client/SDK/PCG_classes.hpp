@@ -2924,14 +2924,16 @@ public:
 DUMPER7_ASSERTS_UPCGProceduralISMComponent;
 
 // Class PCG.PCGEngineSettings
-// 0x0020 (0x0058 - 0x0038)
+// 0x0098 (0x00D0 - 0x0038)
 class UPCGEngineSettings final : public UDeveloperSettingsBackedByCVars
 {
 public:
-	struct FVector                                VolumeScale;                                       // 0x0038(0x0018)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bGenerateOnDrop;                                   // 0x0050(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	bool                                          bDisplayCullingStateWhenDebugging;                 // 0x0051(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_52[0x6];                                       // 0x0052(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TSet<TSoftObjectPtr<class UPCGGraph>>         PlayerCellPriorityGraphs;                          // 0x0038(0x0050)(Edit, Config, UObjectWrapper, NativeAccessSpecifierPublic)
+	TSoftClassPtr<class UClass>                   PlayerCellPrioritySpawner;                         // 0x0088(0x0028)(Edit, Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FVector                                VolumeScale;                                       // 0x00B0(0x0018)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bGenerateOnDrop;                                   // 0x00C8(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	bool                                          bDisplayCullingStateWhenDebugging;                 // 0x00C9(0x0001)(Edit, ZeroConstructor, Config, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_CA[0x6];                                       // 0x00CA(0x0006)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
@@ -9147,7 +9149,7 @@ public:
 DUMPER7_ASSERTS_UPCGMetadataAccessorHelpers;
 
 // Class PCG.PCGComponent
-// 0x02E8 (0x03A0 - 0x00B8)
+// 0x02F0 (0x03A8 - 0x00B8)
 class UPCGComponent final : public UActorComponent, public IPCGGraphExecutionSource
 {
 public:
@@ -9192,7 +9194,7 @@ public:
 	uint8                                         Pad_348[0x18];                                     // 0x0348(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
 	bool                                          bIsComponentLocal;                                 // 0x0360(0x0001)(Edit, ZeroConstructor, Transient, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
 	bool                                          bProceduralInstancesInUse;                         // 0x0361(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_362[0x3E];                                     // 0x0362(0x003E)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_362[0x46];                                     // 0x0362(0x0046)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void AddActorsToManagedResources(const TArray<class AActor*>& InActors);

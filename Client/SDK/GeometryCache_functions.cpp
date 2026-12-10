@@ -16,33 +16,6 @@
 
 SDK_NAMESPACE_START
 
-// Function GeometryCache.GeometryCacheTrack_FlipbookAnimation.AddMeshSample
-// (Final, RequiredAPI, Native, Public, HasOutParams)
-// Parameters:
-// const struct FGeometryCacheMeshData&    MeshData                                               (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// const float                             SampleTime                                             (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UGeometryCacheTrack_FlipbookAnimation::AddMeshSample(const struct FGeometryCacheMeshData& MeshData, const float SampleTime)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GeometryCacheTrack_FlipbookAnimation", "AddMeshSample");
-
-	Params::GeometryCacheTrack_FlipbookAnimation_AddMeshSample Parms{};
-
-	Parms.MeshData = std::move(MeshData);
-	Parms.SampleTime = SampleTime;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
 // Function Engine.Interface_AssetUserData.AddAssetUserDataOfClass
 // (Native, Public, BlueprintCallable)
 // Parameters:
@@ -121,6 +94,33 @@ bool UGeometryCache::HasAssetUserDataOfClass(TSubclassOf<class UAssetUserData> I
 }
 
 
+// Function GeometryCache.GeometryCacheTrack_FlipbookAnimation.AddMeshSample
+// (Final, RequiredAPI, Native, Public, HasOutParams)
+// Parameters:
+// const struct FGeometryCacheMeshData&    MeshData                                               (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// const float                             SampleTime                                             (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UGeometryCacheTrack_FlipbookAnimation::AddMeshSample(const struct FGeometryCacheMeshData& MeshData, const float SampleTime)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GeometryCacheTrack_FlipbookAnimation", "AddMeshSample");
+
+	Params::GeometryCacheTrack_FlipbookAnimation_AddMeshSample Parms{};
+
+	Parms.MeshData = std::move(MeshData);
+	Parms.SampleTime = SampleTime;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function GeometryCache.GeometryCacheActor.GetGeometryCacheComponent
 // (Final, RequiredAPI, Native, Public, BlueprintCallable, BlueprintPure, Const)
 // Parameters:
@@ -143,31 +143,6 @@ class UGeometryCacheComponent* AGeometryCacheActor::GetGeometryCacheComponent() 
 	Func->FunctionFlags = Flgs;
 
 	return Parms.ReturnValue;
-}
-
-
-// Function GeometryCache.GeometryCacheTrack_TransformAnimation.SetMesh
-// (Final, RequiredAPI, Native, Public, HasOutParams)
-// Parameters:
-// const struct FGeometryCacheMeshData&    NewMeshData                                            (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UGeometryCacheTrack_TransformAnimation::SetMesh(const struct FGeometryCacheMeshData& NewMeshData)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GeometryCacheTrack_TransformAnimation", "SetMesh");
-
-	Params::GeometryCacheTrack_TransformAnimation_SetMesh Parms{};
-
-	Parms.NewMeshData = std::move(NewMeshData);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
 }
 
 
@@ -891,6 +866,31 @@ bool UGeometryCacheComponent::IsPlayingReversed() const
 	Func->FunctionFlags = Flgs;
 
 	return Parms.ReturnValue;
+}
+
+
+// Function GeometryCache.GeometryCacheTrack_TransformAnimation.SetMesh
+// (Final, RequiredAPI, Native, Public, HasOutParams)
+// Parameters:
+// const struct FGeometryCacheMeshData&    NewMeshData                                            (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UGeometryCacheTrack_TransformAnimation::SetMesh(const struct FGeometryCacheMeshData& NewMeshData)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GeometryCacheTrack_TransformAnimation", "SetMesh");
+
+	Params::GeometryCacheTrack_TransformAnimation_SetMesh Parms{};
+
+	Parms.NewMeshData = std::move(NewMeshData);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 

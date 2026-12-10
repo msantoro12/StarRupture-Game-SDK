@@ -11,9 +11,9 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
+#include "E_FE2_Pillar_states_structs.hpp"
 #include "Chimera_structs.hpp"
 #include "Chimera_classes.hpp"
-#include "E_FE2_Pillar_states_structs.hpp"
 
 
 SDK_NAMESPACE_START

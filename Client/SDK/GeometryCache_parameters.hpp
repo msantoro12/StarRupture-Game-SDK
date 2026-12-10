@@ -38,15 +38,6 @@ public:
 };
 DUMPER7_ASSERTS_GeometryCacheActor_GetGeometryCacheComponent;
 
-// Function GeometryCache.GeometryCacheTrack_TransformAnimation.SetMesh
-// 0x00D8 (0x00D8 - 0x0000)
-struct GeometryCacheTrack_TransformAnimation_SetMesh final
-{
-public:
-	struct FGeometryCacheMeshData                 NewMeshData;                                       // 0x0000(0x00D8)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_GeometryCacheTrack_TransformAnimation_SetMesh;
-
 // Function GeometryCache.GeometryCacheComponent.SetExtrapolateFrames
 // 0x0001 (0x0001 - 0x0000)
 struct GeometryCacheComponent_SetExtrapolateFrames final
@@ -268,6 +259,15 @@ public:
 	bool                                          ReturnValue;                                       // 0x0000(0x0001)(Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_GeometryCacheComponent_IsPlayingReversed;
+
+// Function GeometryCache.GeometryCacheTrack_TransformAnimation.SetMesh
+// 0x00D8 (0x00D8 - 0x0000)
+struct GeometryCacheTrack_TransformAnimation_SetMesh final
+{
+public:
+	struct FGeometryCacheMeshData                 NewMeshData;                                       // 0x0000(0x00D8)(ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_GeometryCacheTrack_TransformAnimation_SetMesh;
 
 // Function GeometryCache.GeometryCacheTrack_TransformGroupAnimation.SetMesh
 // 0x00D8 (0x00D8 - 0x0000)

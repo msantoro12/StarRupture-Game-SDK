@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "BP_PlacementHelperReplicated_VerticalConnector_classes.hpp"
 #include "CoreUObject_structs.hpp"
+#include "BP_PlacementHelperReplicated_VerticalConnector_classes.hpp"
 
 
 SDK_NAMESPACE_START

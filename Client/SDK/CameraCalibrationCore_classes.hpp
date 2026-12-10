@@ -10,11 +10,11 @@
 
 #include "Basic.hpp"
 
-#include "CameraCalibrationCore_structs.hpp"
-#include "CinematicCamera_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
+#include "CameraCalibrationCore_structs.hpp"
 #include "ProceduralMeshComponent_classes.hpp"
+#include "CinematicCamera_structs.hpp"
 #include "Engine_classes.hpp"
 #include "DeveloperSettings_classes.hpp"
 
@@ -127,6 +127,81 @@ public:
 };
 DUMPER7_ASSERTS_UAnamorphicLensModel;
 
+// Class CameraCalibrationCore.LensFile
+// 0x02E8 (0x0310 - 0x0028)
+class ULensFile final : public UObject
+{
+public:
+	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FLensInfo                              LensInfo;                                          // 0x0030(0x0048)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
+	ELensDataMode                                 DataMode;                                          // 0x0078(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_79[0x7];                                       // 0x0079(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<class FString, class FString>            UserMetadata;                                      // 0x0080(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
+	struct FEncodersTable                         EncodersTable;                                     // 0x00D0(0x0100)(NativeAccessSpecifierPublic)
+	struct FDistortionTable                       DistortionTable;                                   // 0x01D0(0x0030)(NativeAccessSpecifierPublic)
+	struct FFocalLengthTable                      FocalLengthTable;                                  // 0x0200(0x0030)(NativeAccessSpecifierPublic)
+	struct FImageCenterTable                      ImageCenterTable;                                  // 0x0230(0x0030)(NativeAccessSpecifierPublic)
+	struct FNodalOffsetTable                      NodalOffsetTable;                                  // 0x0260(0x0030)(NativeAccessSpecifierPublic)
+	struct FSTMapTable                            STMapTable;                                        // 0x0290(0x0030)(NativeAccessSpecifierPublic)
+	uint8                                         Pad_2C0[0x10];                                     // 0x02C0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class UTextureRenderTarget2D*>         UndistortionDisplacementMapHolders;                // 0x02D0(0x0010)(ZeroConstructor, Transient, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
+	TArray<class UTextureRenderTarget2D*>         DistortionDisplacementMapHolders;                  // 0x02E0(0x0010)(ZeroConstructor, Transient, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_2F0[0x20];                                     // 0x02F0(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void AddDistortionPoint(float NewFocus, float NewZoom, const struct FDistortionInfo& NewPoint, const struct FFocalLengthInfo& NewFocalLength);
+	void AddFocalLengthPoint(float NewFocus, float NewZoom, const struct FFocalLengthInfo& NewFocalLength);
+	void AddImageCenterPoint(float NewFocus, float NewZoom, const struct FImageCenterInfo& NewPoint);
+	void AddNodalOffsetPoint(float NewFocus, float NewZoom, const struct FNodalPointOffset& NewPoint);
+	void AddSTMapPoint(float NewFocus, float NewZoom, const struct FSTMapInfo& NewPoint);
+	void ChangeFocusPoint(ELensDataCategory InDataCategory, float InExistingFocus, float InNewFocus);
+	void ChangeZoomPoint(ELensDataCategory InDataCategory, float InFocus, float InExistingZoom, float InNewZoom);
+	void ClearAll();
+	void ClearData(ELensDataCategory InDataCategory);
+	bool HasZoomPoint(ELensDataCategory InDataCategory, float InFocus, float InZoom);
+	void MergeFocusPoint(ELensDataCategory InDataCategory, float InSrcFocus, float InDestFocus, bool bReplaceExistingZoomPoints);
+	void RemoveFocusPoint(ELensDataCategory InDataCategory, float InFocus);
+	void RemoveZoomPoint(ELensDataCategory InDataCategory, float InFocus, float InZoom);
+
+	bool EvaluateDistortionData(float InFocus, float InZoom, const struct FVector2D& InFilmback, class ULensDistortionModelHandlerBase* InLensHandler) const;
+	bool EvaluateDistortionParameters(float InFocus, float InZoom, struct FDistortionInfo* OutEvaluatedValue) const;
+	bool EvaluateFocalLength(float InFocus, float InZoom, struct FFocalLengthInfo* OutEvaluatedValue) const;
+	bool EvaluateImageCenterParameters(float InFocus, float InZoom, struct FImageCenterInfo* OutEvaluatedValue) const;
+	bool EvaluateNodalPointOffset(float InFocus, float InZoom, struct FNodalPointOffset* OutEvaluatedValue) const;
+	float EvaluateNormalizedFocus(float InNormalizedValue) const;
+	float EvaluateNormalizedIris(float InNormalizedValue) const;
+	bool GetDistortionPoint(float InFocus, float InZoom, struct FDistortionInfo* OutDistortionInfo) const;
+	TArray<struct FDistortionPointInfo> GetDistortionPoints() const;
+	bool GetFocalLengthPoint(float InFocus, float InZoom, struct FFocalLengthInfo* OutFocalLengthInfo) const;
+	TArray<struct FFocalLengthPointInfo> GetFocalLengthPoints() const;
+	bool GetImageCenterPoint(float InFocus, float InZoom, struct FImageCenterInfo* OutImageCenterInfo) const;
+	TArray<struct FImageCenterPointInfo> GetImageCenterPoints() const;
+	bool GetNodalOffsetPoint(float InFocus, float InZoom, struct FNodalPointOffset* OutNodalPointOffset) const;
+	TArray<struct FNodalOffsetPointInfo> GetNodalOffsetPoints() const;
+	bool GetSTMapPoint(float InFocus, float InZoom, struct FSTMapInfo* OutSTMapInfo) const;
+	TArray<struct FSTMapPointInfo> GetSTMapPoints() const;
+	int32 GetTotalPointNum(ELensDataCategory InDataCategory) const;
+	bool HasFocusEncoderMapping() const;
+	bool HasFocusPoint(ELensDataCategory InDataCategory, float InFocus) const;
+	bool HasIrisEncoderMapping() const;
+	bool HasSamples(ELensDataCategory InDataCategory) const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("LensFile")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"LensFile")
+	}
+	static class ULensFile* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ULensFile>();
+	}
+};
+DUMPER7_ASSERTS_ULensFile;
+
 // Class CameraCalibrationCore.CalibrationPointComponent
 // 0x0060 (0x0660 - 0x0600)
 class UCalibrationPointComponent final : public UProceduralMeshComponent
@@ -161,6 +236,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCalibrationPointComponent;
+
+// Class CameraCalibrationCore.CameraNodalOffsetAlgo
+// 0x0000 (0x0028 - 0x0028)
+class UCameraNodalOffsetAlgo final : public UObject
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CameraNodalOffsetAlgo")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CameraNodalOffsetAlgo")
+	}
+	static class UCameraNodalOffsetAlgo* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCameraNodalOffsetAlgo>();
+	}
+};
+DUMPER7_ASSERTS_UCameraNodalOffsetAlgo;
 
 // Class CameraCalibrationCore.CameraCalibrationCheckerboard
 // 0x0058 (0x0300 - 0x02A8)
@@ -250,26 +345,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCameraCalibrationEditorSettings;
-
-// Class CameraCalibrationCore.SphericalLensModel
-// 0x0000 (0x0028 - 0x0028)
-class USphericalLensModel final : public ULensModel
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("SphericalLensModel")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"SphericalLensModel")
-	}
-	static class USphericalLensModel* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<USphericalLensModel>();
-	}
-};
-DUMPER7_ASSERTS_USphericalLensModel;
 
 // Class CameraCalibrationCore.CameraCalibrationStep
 // 0x0000 (0x0028 - 0x0028)
@@ -381,101 +456,6 @@ public:
 };
 DUMPER7_ASSERTS_UCameraLensDistortionAlgo;
 
-// Class CameraCalibrationCore.CameraNodalOffsetAlgo
-// 0x0000 (0x0028 - 0x0028)
-class UCameraNodalOffsetAlgo final : public UObject
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CameraNodalOffsetAlgo")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CameraNodalOffsetAlgo")
-	}
-	static class UCameraNodalOffsetAlgo* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCameraNodalOffsetAlgo>();
-	}
-};
-DUMPER7_ASSERTS_UCameraNodalOffsetAlgo;
-
-// Class CameraCalibrationCore.LensFile
-// 0x02E8 (0x0310 - 0x0028)
-class ULensFile final : public UObject
-{
-public:
-	uint8                                         Pad_28[0x8];                                       // 0x0028(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FLensInfo                              LensInfo;                                          // 0x0030(0x0048)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
-	ELensDataMode                                 DataMode;                                          // 0x0078(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_79[0x7];                                       // 0x0079(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<class FString, class FString>            UserMetadata;                                      // 0x0080(0x0050)(Edit, BlueprintVisible, NativeAccessSpecifierPublic)
-	struct FEncodersTable                         EncodersTable;                                     // 0x00D0(0x0100)(NativeAccessSpecifierPublic)
-	struct FDistortionTable                       DistortionTable;                                   // 0x01D0(0x0030)(NativeAccessSpecifierPublic)
-	struct FFocalLengthTable                      FocalLengthTable;                                  // 0x0200(0x0030)(NativeAccessSpecifierPublic)
-	struct FImageCenterTable                      ImageCenterTable;                                  // 0x0230(0x0030)(NativeAccessSpecifierPublic)
-	struct FNodalOffsetTable                      NodalOffsetTable;                                  // 0x0260(0x0030)(NativeAccessSpecifierPublic)
-	struct FSTMapTable                            STMapTable;                                        // 0x0290(0x0030)(NativeAccessSpecifierPublic)
-	uint8                                         Pad_2C0[0x10];                                     // 0x02C0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class UTextureRenderTarget2D*>         UndistortionDisplacementMapHolders;                // 0x02D0(0x0010)(ZeroConstructor, Transient, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
-	TArray<class UTextureRenderTarget2D*>         DistortionDisplacementMapHolders;                  // 0x02E0(0x0010)(ZeroConstructor, Transient, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_2F0[0x20];                                     // 0x02F0(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void AddDistortionPoint(float NewFocus, float NewZoom, const struct FDistortionInfo& NewPoint, const struct FFocalLengthInfo& NewFocalLength);
-	void AddFocalLengthPoint(float NewFocus, float NewZoom, const struct FFocalLengthInfo& NewFocalLength);
-	void AddImageCenterPoint(float NewFocus, float NewZoom, const struct FImageCenterInfo& NewPoint);
-	void AddNodalOffsetPoint(float NewFocus, float NewZoom, const struct FNodalPointOffset& NewPoint);
-	void AddSTMapPoint(float NewFocus, float NewZoom, const struct FSTMapInfo& NewPoint);
-	void ChangeFocusPoint(ELensDataCategory InDataCategory, float InExistingFocus, float InNewFocus);
-	void ChangeZoomPoint(ELensDataCategory InDataCategory, float InFocus, float InExistingZoom, float InNewZoom);
-	void ClearAll();
-	void ClearData(ELensDataCategory InDataCategory);
-	bool HasZoomPoint(ELensDataCategory InDataCategory, float InFocus, float InZoom);
-	void MergeFocusPoint(ELensDataCategory InDataCategory, float InSrcFocus, float InDestFocus, bool bReplaceExistingZoomPoints);
-	void RemoveFocusPoint(ELensDataCategory InDataCategory, float InFocus);
-	void RemoveZoomPoint(ELensDataCategory InDataCategory, float InFocus, float InZoom);
-
-	bool EvaluateDistortionData(float InFocus, float InZoom, const struct FVector2D& InFilmback, class ULensDistortionModelHandlerBase* InLensHandler) const;
-	bool EvaluateDistortionParameters(float InFocus, float InZoom, struct FDistortionInfo* OutEvaluatedValue) const;
-	bool EvaluateFocalLength(float InFocus, float InZoom, struct FFocalLengthInfo* OutEvaluatedValue) const;
-	bool EvaluateImageCenterParameters(float InFocus, float InZoom, struct FImageCenterInfo* OutEvaluatedValue) const;
-	bool EvaluateNodalPointOffset(float InFocus, float InZoom, struct FNodalPointOffset* OutEvaluatedValue) const;
-	float EvaluateNormalizedFocus(float InNormalizedValue) const;
-	float EvaluateNormalizedIris(float InNormalizedValue) const;
-	bool GetDistortionPoint(float InFocus, float InZoom, struct FDistortionInfo* OutDistortionInfo) const;
-	TArray<struct FDistortionPointInfo> GetDistortionPoints() const;
-	bool GetFocalLengthPoint(float InFocus, float InZoom, struct FFocalLengthInfo* OutFocalLengthInfo) const;
-	TArray<struct FFocalLengthPointInfo> GetFocalLengthPoints() const;
-	bool GetImageCenterPoint(float InFocus, float InZoom, struct FImageCenterInfo* OutImageCenterInfo) const;
-	TArray<struct FImageCenterPointInfo> GetImageCenterPoints() const;
-	bool GetNodalOffsetPoint(float InFocus, float InZoom, struct FNodalPointOffset* OutNodalPointOffset) const;
-	TArray<struct FNodalOffsetPointInfo> GetNodalOffsetPoints() const;
-	bool GetSTMapPoint(float InFocus, float InZoom, struct FSTMapInfo* OutSTMapInfo) const;
-	TArray<struct FSTMapPointInfo> GetSTMapPoints() const;
-	int32 GetTotalPointNum(ELensDataCategory InDataCategory) const;
-	bool HasFocusEncoderMapping() const;
-	bool HasFocusPoint(ELensDataCategory InDataCategory, float InFocus) const;
-	bool HasIrisEncoderMapping() const;
-	bool HasSamples(ELensDataCategory InDataCategory) const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("LensFile")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"LensFile")
-	}
-	static class ULensFile* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ULensFile>();
-	}
-};
-DUMPER7_ASSERTS_ULensFile;
-
 // Class CameraCalibrationCore.SphericalLensDistortionModelHandler
 // 0x0018 (0x00E8 - 0x00D0)
 class USphericalLensDistortionModelHandler final : public ULensDistortionModelHandlerBase
@@ -498,5 +478,25 @@ public:
 	}
 };
 DUMPER7_ASSERTS_USphericalLensDistortionModelHandler;
+
+// Class CameraCalibrationCore.SphericalLensModel
+// 0x0000 (0x0028 - 0x0028)
+class USphericalLensModel final : public ULensModel
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("SphericalLensModel")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"SphericalLensModel")
+	}
+	static class USphericalLensModel* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<USphericalLensModel>();
+	}
+};
+DUMPER7_ASSERTS_USphericalLensModel;
 
 SDK_NAMESPACE_END

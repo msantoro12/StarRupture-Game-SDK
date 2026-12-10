@@ -10,12 +10,12 @@
 
 #include "Basic.hpp"
 
-#include "AuItems_structs.hpp"
+#include "DeveloperSettings_classes.hpp"
 #include "ChimeraUI_structs.hpp"
+#include "ChimeraRichText_classes.hpp"
 #include "MassEntity_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "ChimeraRichText_classes.hpp"
 #include "CommonUI_structs.hpp"
 #include "CommonUI_classes.hpp"
 #include "CoreUObject_structs.hpp"
@@ -23,7 +23,6 @@
 #include "SlateCore_structs.hpp"
 #include "UMG_structs.hpp"
 #include "UMG_classes.hpp"
-#include "DeveloperSettings_classes.hpp"
 #include "CommonGame_structs.hpp"
 #include "CommonGame_classes.hpp"
 #include "GameplayTags_structs.hpp"
@@ -31,6 +30,7 @@
 #include "Chimera_classes.hpp"
 #include "InputCore_structs.hpp"
 #include "CommonInput_structs.hpp"
+#include "AuItems_structs.hpp"
 #include "GameplayAbilities_structs.hpp"
 #include "AuActorPlacement_structs.hpp"
 #include "AuNotification_structs.hpp"
@@ -43,73 +43,30 @@
 
 SDK_NAMESPACE_START
 
-// Class ChimeraUI.CrIndentRichTextBlockDecorator
-// 0x0000 (0x0028 - 0x0028)
-class UCrIndentRichTextBlockDecorator final : public URichTextBlockDecorator
+// Class ChimeraUI.CrUW_CheatItemsQuickAdd
+// 0x0040 (0x0630 - 0x05F0)
+class UCrUW_CheatItemsQuickAdd final : public UButton
 {
 public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrIndentRichTextBlockDecorator")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrIndentRichTextBlockDecorator")
-	}
-	static class UCrIndentRichTextBlockDecorator* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrIndentRichTextBlockDecorator>();
-	}
-};
-DUMPER7_ASSERTS_UCrIndentRichTextBlockDecorator;
-
-// Class ChimeraUI.CrUW_BuildingInfoBuildingMenu
-// 0x00B8 (0x0480 - 0x03C8)
-class UCrUW_BuildingInfoBuildingMenu : public UCommonUserWidget
-{
-public:
-	TSubclassOf<class UCrUW_BuildingMenuInfoOutputElem> OutputElementClass;                          // 0x03C8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCrUW_BuildingMenuInfoOutputElem> OutputElementClassEmpty;                     // 0x03D0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCommonTextBlock*                       BuildingDescription;                               // 0x03D8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 BuildingIcon;                                      // 0x03E0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UUniformGridPanel*                      OutputsGrid;                                       // 0x03E8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 CustomIcon;                                        // 0x03F0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             CustomText;                                        // 0x03F8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             EnergyText;                                        // 0x0400(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 EnergyIcon;                                        // 0x0408(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 BasicResourcesIcon;                                // 0x0410(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             BasicResourcesText;                                // 0x0418(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 StandardResourcesIcon;                             // 0x0420(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             StandardResourcesText;                             // 0x0428(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 AdvancedResourcesIcon;                             // 0x0430(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             AdvancedResourcesText;                             // 0x0438(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 MeteoreCoreResourcesIcon;                          // 0x0440(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             MeteoreCoreResourcesText;                          // 0x0448(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             OutputHeader;                                      // 0x0450(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 CorporationIcon;                                   // 0x0458(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_460[0x8];                                      // 0x0460(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class ACrCharacterPlayerBase*                 Player;                                            // 0x0468(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrInventoryComponent*                  Inventory;                                         // 0x0470(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_478[0x8];                                      // 0x0478(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetBuildingName(const class FText& InName);
+	TSoftObjectPtr<class UCrItemListDataAsset>    QuickAddItemsList;                                 // 0x05F0(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FString                                 QuickAddItemFilter;                                // 0x0618(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_628[0x8];                                      // 0x0628(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_BuildingInfoBuildingMenu")
+		STATIC_CLASS_IMPL("CrUW_CheatItemsQuickAdd")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_BuildingInfoBuildingMenu")
+		STATIC_NAME_IMPL(L"CrUW_CheatItemsQuickAdd")
 	}
-	static class UCrUW_BuildingInfoBuildingMenu* GetDefaultObj()
+	static class UCrUW_CheatItemsQuickAdd* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_BuildingInfoBuildingMenu>();
+		return GetDefaultObjImpl<UCrUW_CheatItemsQuickAdd>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_BuildingInfoBuildingMenu;
+DUMPER7_ASSERTS_UCrUW_CheatItemsQuickAdd;
 
 // Class ChimeraUI.CrBuildingsStatusData
 // 0x0010 (0x0040 - 0x0030)
@@ -134,89 +91,52 @@ public:
 };
 DUMPER7_ASSERTS_UCrBuildingsStatusData;
 
-// Class ChimeraUI.CrUW_GenericArmorySlot
-// 0x0058 (0x03F8 - 0x03A0)
-class UCrUW_GenericArmorySlot : public UUserWidget
+// Class ChimeraUI.CrUW_ControllerDisconnectedScreen
+// 0x0008 (0x0540 - 0x0538)
+class UCrUW_ControllerDisconnectedScreen final : public UCommonActivatableWidget
 {
 public:
-	TSubclassOf<class UObject>                    ArmoryApplyItemClass;                              // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UObject>                    ArmoryTokenItemClass;                              // 0x03A8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	float                                         ProgressDurationSeconds;                           // 0x03B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIsUnlocked;                                       // 0x03B4(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIsSelected;                                       // 0x03B5(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bHasEnoughResources;                               // 0x03B6(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bIgnoreResources;                                  // 0x03B7(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	bool                                          bChanged;                                          // 0x03B8(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3B9[0x7];                                      // 0x03B9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03C0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UAudioComponent*                        LoopUnlockSound;                                   // 0x03C8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_3D0[0xC];                                      // 0x03D0(0x000C)(Fixing Size After Last Property [ Dumper-7 ])
-	EArmorySlotState                              CurrentState;                                      // 0x03DC(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3DD[0x1B];                                     // 0x03DD(0x001B)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetChangedStyle();
-	void SetColors(const struct FLinearColor& Orange, const struct FLinearColor& Blue);
-	void SetDetailsBorder();
-	void SetHasEnoughResources(bool bHas);
-	void SetHoldTextVisibility(bool InVisible);
-	void SetHovered();
-	void SetInUseStyle(bool Used);
-	void SetLocked(bool InLocked);
-	void SetNormalStyle();
-	void SetPercent(float InPercent);
-	void SetSelectedStyle();
-	void ShowCostBox(bool InShow);
+	class UHorizontalBox*                         HBox_SwitchUser;                                   // 0x0538(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_GenericArmorySlot")
+		STATIC_CLASS_IMPL("CrUW_ControllerDisconnectedScreen")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_GenericArmorySlot")
+		STATIC_NAME_IMPL(L"CrUW_ControllerDisconnectedScreen")
 	}
-	static class UCrUW_GenericArmorySlot* GetDefaultObj()
+	static class UCrUW_ControllerDisconnectedScreen* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_GenericArmorySlot>();
+		return GetDefaultObjImpl<UCrUW_ControllerDisconnectedScreen>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_GenericArmorySlot;
+DUMPER7_ASSERTS_UCrUW_ControllerDisconnectedScreen;
 
-// Class ChimeraUI.CrUW_ArmoryWeaponSlot
-// 0x0088 (0x0480 - 0x03F8)
-class UCrUW_ArmoryWeaponSlot final : public UCrUW_GenericArmorySlot
+// Class ChimeraUI.MyVisualDragDropWidget
+// 0x0010 (0x03D8 - 0x03C8)
+class UMyVisualDragDropWidget : public UCommonUserWidget
 {
 public:
-	class UImage*                                 ItemIcon;                                          // 0x03F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_400[0x38];                                     // 0x0400(0x0038)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrWeaponItemDataBase*                  CurrentWeapon;                                     // 0x0438(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	struct FAuItemSlot                            CurrentSlot;                                       // 0x0440(0x0030)(HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UAuItemDataBase*                        TokenItem;                                         // 0x0470(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UAuItemDataBase*                        CostItem;                                          // 0x0478(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-
-public:
-	struct FSlateBrush GetCostIcon();
-	class FText GetCostText();
-	void SetWeaponIcon(const struct FSlateBrush& InBrush);
-	void UnlockWeapon(const class UCrWeaponItemDataBase* Weapon);
+	class UImage*                                 ItemIcon;                                          // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UBorder*                                ItemBackground;                                    // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ArmoryWeaponSlot")
+		STATIC_CLASS_IMPL("MyVisualDragDropWidget")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ArmoryWeaponSlot")
+		STATIC_NAME_IMPL(L"MyVisualDragDropWidget")
 	}
-	static class UCrUW_ArmoryWeaponSlot* GetDefaultObj()
+	static class UMyVisualDragDropWidget* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ArmoryWeaponSlot>();
+		return GetDefaultObjImpl<UMyVisualDragDropWidget>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ArmoryWeaponSlot;
+DUMPER7_ASSERTS_UMyVisualDragDropWidget;
 
 // Class ChimeraUI.BuildingWidgetSettingsData
 // 0x0058 (0x0088 - 0x0030)
@@ -248,6 +168,26 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UBuildingWidgetSettingsData;
+
+// Class ChimeraUI.CrMainMenuRichTextBlockHyperlinkDecorator
+// 0x0000 (0x06D0 - 0x06D0)
+class UCrMainMenuRichTextBlockHyperlinkDecorator final : public UCrRichTextBlockHyperlinkDecorator
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrMainMenuRichTextBlockHyperlinkDecorator")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrMainMenuRichTextBlockHyperlinkDecorator")
+	}
+	static class UCrMainMenuRichTextBlockHyperlinkDecorator* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrMainMenuRichTextBlockHyperlinkDecorator>();
+	}
+};
+DUMPER7_ASSERTS_UCrMainMenuRichTextBlockHyperlinkDecorator;
 
 // Class ChimeraUI.CrUW_ActivatableWidget
 // 0x00B8 (0x05F0 - 0x0538)
@@ -297,40 +237,49 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ActivatableWidget;
 
-// Class ChimeraUI.CrUW_CheatMenu
-// 0x0090 (0x0680 - 0x05F0)
-class UCrUW_CheatMenu final : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_BuildingInfoStatus
+// 0x00D8 (0x06C8 - 0x05F0)
+class UCrUW_BuildingInfoStatus final : public UCrUW_ActivatableWidget
 {
 public:
-	class UButton*                                SaveGameButton;                                    // 0x05F0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                LoadGameButton;                                    // 0x05F8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UWidgetSwitcher*                        CategoryTabSwitcher;                               // 0x0600(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UVerticalBox*                           CategoryButtonsBox;                                // 0x0608(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	TArray<struct FCrCheatTabWidgetDef>           CategoryClasses;                                   // 0x0610(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	TSubclassOf<class UCrUW_CheatMenuCategoryButton> CategoryButtonClass;                            // 0x0620(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TMap<TSoftClassPtr<class UClass>, class UCrUW_CheatCategoryTab*> Widgets;                        // 0x0628(0x0050)(Edit, ExportObject, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_678[0x8];                                      // 0x0678(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TMap<ECrBuildingState, class FText>           BuildingStatusTexts;                               // 0x05F0(0x0050)(Edit, BlueprintVisible, Protected, NativeAccessSpecifierProtected)
+	TMap<ECrBuildingMalfunctionFlags, class FText> BuildingFlagTexts;                                // 0x0640(0x0050)(Edit, BlueprintVisible, Protected, NativeAccessSpecifierProtected)
+	class FText                                   BuildingOverloadedText;                            // 0x0690(0x0010)(Edit, BlueprintVisible, Protected, NativeAccessSpecifierProtected)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x06A0(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_6A8[0x20];                                     // 0x06A8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void HandleOnLoadGameClicked();
-	void HandleOnSaveGameClicked();
-	void OnCategoryLoaded(TSoftClassPtr<class UClass> SoftClass);
+	void CallDisable();
+	void SetBuildingDisabled(bool bDisabled);
+	void SetBuildingIcon(const struct FSlateBrush& InIcon);
+	void SetBuildingName(const class FText& InText);
+	void SetCanRename(bool CanRename);
+	void SetColors();
+	void SetConnected(bool IsConnected);
+	void SetDisableBuildingVisibility(bool bDisabled);
+	void SetPower(bool IsOn);
+	void SetPowerIconVisibility(bool IsVisible_0);
+	void SetResourceIconVisibility(bool IsVisible_0);
+	void SetResources(bool Ok);
+	void SetStatus(const struct FColor& BorderColor, const class FText& Status);
+	void SetTemperature(bool Ok);
+	void SetTemperatureIconVisibility(bool IsVisible_0);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_CheatMenu")
+		STATIC_CLASS_IMPL("CrUW_BuildingInfoStatus")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_CheatMenu")
+		STATIC_NAME_IMPL(L"CrUW_BuildingInfoStatus")
 	}
-	static class UCrUW_CheatMenu* GetDefaultObj()
+	static class UCrUW_BuildingInfoStatus* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_CheatMenu>();
+		return GetDefaultObjImpl<UCrUW_BuildingInfoStatus>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_CheatMenu;
+DUMPER7_ASSERTS_UCrUW_BuildingInfoStatus;
 
 // Class ChimeraUI.CrUW_ManageServerChildTemplate
 // 0x0038 (0x0400 - 0x03C8)
@@ -356,63 +305,30 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ManageServerChildTemplate;
 
-// Class ChimeraUI.CrUW_SettingsListEntrySetting_KeyboardInput
-// 0x0098 (0x04A8 - 0x0410)
-class UCrUW_SettingsListEntrySetting_KeyboardInput final : public UGameSettingListEntry_Setting
+// Class ChimeraUI.CrUW_AttributeProgressText
+// 0x0018 (0x03B8 - 0x03A0)
+class UCrUW_AttributeProgressText final : public UUserWidget
 {
 public:
-	class UCrUW_ButtonBase*                       Button_PrimaryKey;                                 // 0x0410(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrSettingMultiInputBindSetting*        KeyboardInputSetting;                              // 0x0418(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UGameSettingPressAnyKey>    PressAnyKeyPanelClass;                             // 0x0420(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UKeyAlreadyBoundWarning>    KeyAlreadyBoundWarningPanelClass;                  // 0x0428(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UGameSettingPressAnyKey*                CachedPressAnyKeyPanel;                            // 0x0430(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0438(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class FText                                   HotbarForbiddenKeyWarning;                         // 0x0440(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	class FText                                   BuildingForbiddenKeyWarning;                       // 0x0450(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	struct FKey                                   OriginalKeyToBind;                                 // 0x0460(0x0018)(Transient, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_478[0x30];                                     // 0x0478(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	struct FSlateBrush GetIconForKey(const struct FKey& InKey);
+	class UTextBlock*                             VisibleName;                                       // 0x03A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UTextBlock*                             CurrentValue;                                      // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UTextBlock*                             MaxValue;                                          // 0x03B0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_SettingsListEntrySetting_KeyboardInput")
+		STATIC_CLASS_IMPL("CrUW_AttributeProgressText")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_SettingsListEntrySetting_KeyboardInput")
+		STATIC_NAME_IMPL(L"CrUW_AttributeProgressText")
 	}
-	static class UCrUW_SettingsListEntrySetting_KeyboardInput* GetDefaultObj()
+	static class UCrUW_AttributeProgressText* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_SettingsListEntrySetting_KeyboardInput>();
+		return GetDefaultObjImpl<UCrUW_AttributeProgressText>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_SettingsListEntrySetting_KeyboardInput;
-
-// Class ChimeraUI.CrCorporationDataForUI
-// 0x0068 (0x0090 - 0x0028)
-class UCrCorporationDataForUI final : public UObject
-{
-public:
-	uint8                                         Pad_28[0x68];                                      // 0x0028(0x0068)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrCorporationDataForUI")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrCorporationDataForUI")
-	}
-	static class UCrCorporationDataForUI* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrCorporationDataForUI>();
-	}
-};
-DUMPER7_ASSERTS_UCrCorporationDataForUI;
+DUMPER7_ASSERTS_UCrUW_AttributeProgressText;
 
 // Class ChimeraUI.CrActionBoundRichTextBlockDecorator
 // 0x0020 (0x0048 - 0x0028)
@@ -439,73 +355,61 @@ public:
 };
 DUMPER7_ASSERTS_UCrActionBoundRichTextBlockDecorator;
 
-// Class ChimeraUI.CrMapManuSubsystem
-// 0x0090 (0x00D0 - 0x0040)
-class UCrMapManuSubsystem final : public UTickableWorldSubsystem
+// Class ChimeraUI.CrUW_BaseCoreBaseInfoDetails
+// 0x0008 (0x05F8 - 0x05F0)
+class UCrUW_BaseCoreBaseInfoDetails final : public UCrUW_ActivatableWidget
 {
 public:
-	uint8                                         Pad_40[0x68];                                      // 0x0040(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<class UTexture2D*>                     FOWTextures;                                       // 0x00A8(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
-	TArray<class UMaterialInstanceDynamic*>       FOWMaterials;                                      // 0x00B8(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_C8[0x8];                                       // 0x00C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void AntennaUncoverPlayerFogOfWar(const struct FCrMassPersistentEntityID& Antenna, const class ACrPlayerControllerBase* PlayerController, const struct FVector2f& Location, float UncoverSizeMultiplier, bool* Success);
-	void OnAntennasOwnerReplicated();
-	void OnBuildingRename(const struct FCrMassEntityReplicationHelper& Entity);
-	void OnCheatFogOfWarClear(int32 FogValue);
-	void OnCheatShowDebugMapBorderTexture(bool Show);
-	void OnGameStateSetEvent(class AGameStateBase* GameState);
-	void OnWorldBeginPlayFinished();
+	class UCommonTextBlock*                       DangerDescription;                                 // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrMapManuSubsystem")
+		STATIC_CLASS_IMPL("CrUW_BaseCoreBaseInfoDetails")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrMapManuSubsystem")
+		STATIC_NAME_IMPL(L"CrUW_BaseCoreBaseInfoDetails")
 	}
-	static class UCrMapManuSubsystem* GetDefaultObj()
+	static class UCrUW_BaseCoreBaseInfoDetails* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrMapManuSubsystem>();
+		return GetDefaultObjImpl<UCrUW_BaseCoreBaseInfoDetails>();
 	}
 };
-DUMPER7_ASSERTS_UCrMapManuSubsystem;
+DUMPER7_ASSERTS_UCrUW_BaseCoreBaseInfoDetails;
 
-// Class ChimeraUI.CrUW_BuildingInventory
-// 0x0038 (0x0628 - 0x05F0)
-class UCrUW_BuildingInventory final : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_CheatCorporationsRow
+// 0x0040 (0x03E0 - 0x03A0)
+class UCrUW_CheatCorporationsRow final : public UUserWidget
 {
 public:
-	class AActor*                                 BuildingActor;                                     // 0x05F0(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UCrUW_InventoryContainer*               ItemsContainer;                                    // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UOverlay*                               InItemsGroup;                                      // 0x0600(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_InventoryContainer*               InItemsContainer;                                  // 0x0608(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                PickAll;                                           // 0x0610(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_BuildingInGameInfo*               BuildingInfo;                                      // 0x0618(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_CraftingStatus*                   CraftingStatus;                                    // 0x0620(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_3A0[0x10];                                     // 0x03A0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class UTextBlock*                             Name_0;                                            // 0x03B0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UImage*                                 Icon;                                              // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UTextBlock*                             Reputation;                                        // 0x03C0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                IncreaseButton;                                    // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                DecreaseButton;                                    // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_3D8[0x8];                                      // 0x03D8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void BPOnShowForActor();
-	void HandlePickAllClicked();
+	void HandleDecreaseButtonClicked();
+	void HandleIncreaseButtonClicked();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_BuildingInventory")
+		STATIC_CLASS_IMPL("CrUW_CheatCorporationsRow")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_BuildingInventory")
+		STATIC_NAME_IMPL(L"CrUW_CheatCorporationsRow")
 	}
-	static class UCrUW_BuildingInventory* GetDefaultObj()
+	static class UCrUW_CheatCorporationsRow* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_BuildingInventory>();
+		return GetDefaultObjImpl<UCrUW_CheatCorporationsRow>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_BuildingInventory;
+DUMPER7_ASSERTS_UCrUW_CheatCorporationsRow;
 
 // Class ChimeraUI.CrActionsIcons
 // 0x0050 (0x0080 - 0x0030)
@@ -530,40 +434,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrActionsIcons;
 
-// Class ChimeraUI.CrUW_AttributeWarningIcon
-// 0x0108 (0x04D0 - 0x03C8)
-class UCrUW_AttributeWarningIcon final : public UCommonUserWidget
-{
-public:
-	uint8                                         Pad_3C8[0x8];                                      // 0x03C8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FCrAttrWarningIconPreset               DefaultPreset;                                     // 0x03D0(0x00C0)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
-	TArray<struct FCrAttrWarningIconTagPresetPair> TagPresets;                                       // 0x0490(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NativeAccessSpecifierPublic)
-	class UImage*                                 AttributeIcon;                                     // 0x04A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UAbilitySystemComponent*                ASC;                                               // 0x04A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_4B0[0x10];                                     // 0x04B0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class APlayerState*                           PlayerState;                                       // 0x04C0(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_4C8[0x8];                                      // 0x04C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void OnPossessedPawnChanged(class APlayerState* Player, class APawn* NewPawn, class APawn* OldPawn);
-	void SetPlayerState(class APlayerState* PlayerState_0);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_AttributeWarningIcon")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_AttributeWarningIcon")
-	}
-	static class UCrUW_AttributeWarningIcon* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_AttributeWarningIcon>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_AttributeWarningIcon;
-
 // Class ChimeraUI.CrArmoryFunctionLibrary
 // 0x0000 (0x0028 - 0x0028)
 class UCrArmoryFunctionLibrary final : public UBlueprintFunctionLibrary
@@ -584,74 +454,83 @@ public:
 };
 DUMPER7_ASSERTS_UCrArmoryFunctionLibrary;
 
-// Class ChimeraUI.CrUW_RecipeTableRecipeRequirement
-// 0x0090 (0x0458 - 0x03C8)
-class UCrUW_RecipeTableRecipeRequirement : public UCommonUserWidget
+// Class ChimeraUI.CrUW_SettingsProxy
+// 0x00B0 (0x06A0 - 0x05F0)
+class UCrUW_SettingsProxy : public UCrUW_ActivatableWidget
 {
 public:
-	class UCrUW_RecipeTableRecipeItem*            RecipeItem;                                        // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       AmountInventory;                                   // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     InputButton;                                       // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrItemRecipeData*                      OwningRecipe;                                      // 0x03E0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrItemDataBase>            ItemClass;                                         // 0x03E8(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCrItemDataBase>            DataPointItemClass;                                // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03F8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0400(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class FText                                   RequirementTextWithBreakPlace;                     // 0x0408(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_418[0x40];                                     // 0x0418(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UGameSettingHeader*                     SettingHeader;                                     // 0x05F0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UGameSettingPanel*                      Settings_Panel;                                    // 0x05F8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     RestoreDefaultsButton;                             // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     ApplyButton;                                       // 0x0608(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_610[0x68];                                     // 0x0610(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
+	class UGameSettingRegistry*                   Registry;                                          // 0x0678(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_680[0x20];                                     // 0x0680(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void DebugAddItemsToInventory();
-	void HandleInputButtonClicked();
+	void ApplyChanges();
+	bool AttemptToPopNavigation();
+	void CancelChanges();
+	class UGameSettingCollection* GetSettingCollection(class FName SettingDevName, bool* HasAnySettings);
+	void NavigateToSetting(class FName SettingDevName);
+	void NavigateToSettings(const TArray<class FName>& SettingDevNames);
+	void OnSelectedTabEvent(class FName TabId);
+	void OnSettingsDirtyStateChanged(bool bSettingsDirty);
+
+	bool HaveSettingsBeenChanged() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_SettingsProxy")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_SettingsProxy")
+	}
+	static class UCrUW_SettingsProxy* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_SettingsProxy>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_SettingsProxy;
+
+// Class ChimeraUI.CrUW_SettingScreen
+// 0x0040 (0x06E0 - 0x06A0)
+class UCrUW_SettingScreen final : public UCrUW_SettingsProxy
+{
+public:
+	uint8                                         Pad_6A0[0x8];                                      // 0x06A0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x06A8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UUserWidget>                ControllerLayoutRef;                               // 0x06B0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UUserWidget*                            ControllerLayoutPanel;                             // 0x06B8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_6C0[0x8];                                      // 0x06C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FDataTableRowHandle                    RestoreDefaultsActionData;                         // 0x06C8(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FUIActionBindingHandle                 RestoreDefaultsActionHandle;                       // 0x06D8(0x0004)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_6DC[0x4];                                      // 0x06DC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void HandleApplyAction();
+	void PlayClickSound(ESoundToPlay Sound);
+	void RestoreDefaultClicked();
 	void SetColors();
+	void ShowControllLayout(bool bShow);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_RecipeTableRecipeRequirement")
+		STATIC_CLASS_IMPL("CrUW_SettingScreen")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_RecipeTableRecipeRequirement")
+		STATIC_NAME_IMPL(L"CrUW_SettingScreen")
 	}
-	static class UCrUW_RecipeTableRecipeRequirement* GetDefaultObj()
+	static class UCrUW_SettingScreen* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_RecipeTableRecipeRequirement>();
+		return GetDefaultObjImpl<UCrUW_SettingScreen>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_RecipeTableRecipeRequirement;
-
-// Class ChimeraUI.CrUW_CheatAttributeValueSlider
-// 0x0038 (0x03D8 - 0x03A0)
-class UCrUW_CheatAttributeValueSlider final : public UUserWidget
-{
-public:
-	class USlider*                                AttributeValueSlider;                              // 0x03A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	TSubclassOf<class UGameplayEffect>            GameplayEffectToApplyTag;                          // 0x03A8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UTextBlock*                             SliderTitle;                                       // 0x03B0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_3B8[0x20];                                     // 0x03B8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void ApplyGameplayEffectSetByCaller(float Magnitude);
-	void HandleSliderValueChanged();
-
-	float GetSliderValue() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_CheatAttributeValueSlider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_CheatAttributeValueSlider")
-	}
-	static class UCrUW_CheatAttributeValueSlider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_CheatAttributeValueSlider>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_CheatAttributeValueSlider;
+DUMPER7_ASSERTS_UCrUW_SettingScreen;
 
 // Class ChimeraUI.CrBottomBarGridPanel
 // 0x0008 (0x01E0 - 0x01D8)
@@ -707,41 +586,28 @@ public:
 };
 DUMPER7_ASSERTS_UCrCommonUIColorsDevSettings;
 
-// Class ChimeraUI.CrUW_SafeZoneEditor
-// 0x0058 (0x0590 - 0x0538)
-class UCrUW_SafeZoneEditor final : public UCommonActivatableWidget, public IGameSettingActionInterface
+// Class ChimeraUI.CrWidgetFactory
+// 0x0000 (0x0028 - 0x0028)
+class UCrWidgetFactory : public UObject
 {
 public:
-	uint8                                         Pad_540[0x20];                                     // 0x0540(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bCanCancel;                                        // 0x0560(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_561[0xF];                                      // 0x0561(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
-	class UWidgetSwitcher*                        Switcher_SafeZoneMessage;                          // 0x0570(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCommonRichTextBlock*                   RichText_Default;                                  // 0x0578(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCommonButtonBase*                      Button_Back;                                       // 0x0580(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCommonButtonBase*                      Button_Done;                                       // 0x0588(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-
-public:
-	void HandleBackClicked();
-	void HandleDoneClicked();
+	TSubclassOf<class UUserWidget> FindWidgetClassForData(const class UObject* Data) const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_SafeZoneEditor")
+		STATIC_CLASS_IMPL("CrWidgetFactory")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_SafeZoneEditor")
+		STATIC_NAME_IMPL(L"CrWidgetFactory")
 	}
-	static class UCrUW_SafeZoneEditor* GetDefaultObj()
+	static class UCrWidgetFactory* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_SafeZoneEditor>();
+		return GetDefaultObjImpl<UCrWidgetFactory>();
 	}
-
-public:
-	bool ExecuteActionForSetting(const struct FGameplayTag& ActionTag, class UGameSetting* InSetting);
 };
-DUMPER7_ASSERTS_UCrUW_SafeZoneEditor;
+DUMPER7_ASSERTS_UCrWidgetFactory;
 
 // Class ChimeraUI.CrCratingQueueElementDataForUI
 // 0x0050 (0x0078 - 0x0028)
@@ -789,61 +655,30 @@ public:
 };
 DUMPER7_ASSERTS_UCrCraftingRecipeDataForUI;
 
-// Class ChimeraUI.CrSaveConfirmDialog
-// 0x0000 (0x0538 - 0x0538)
-class UCrSaveConfirmDialog : public UCommonGameDialog
+// Class ChimeraUI.GameFeatureAction_AddWidgets
+// 0x0070 (0x00F0 - 0x0080)
+class UGameFeatureAction_AddWidgets final : public UGameFeatureAction_WorldActionBase
 {
 public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrSaveConfirmDialog")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrSaveConfirmDialog")
-	}
-	static class UCrSaveConfirmDialog* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrSaveConfirmDialog>();
-	}
-};
-DUMPER7_ASSERTS_UCrSaveConfirmDialog;
-
-// Class ChimeraUI.CrUW_ConfirmationScreen
-// 0x0060 (0x0598 - 0x0538)
-class UCrUW_ConfirmationScreen : public UCrSaveConfirmDialog
-{
-public:
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0538(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_540[0x18];                                     // 0x0540(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCommonRichTextBlock*                   Text_Title;                                        // 0x0558(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCommonRichTextBlock*                   RichText_Description;                              // 0x0560(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UDynamicEntryBox*                       EntryBox_Buttons;                                  // 0x0568(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCommonBorder*                          Border_TapToCloseZone;                             // 0x0570(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCommonTextBlock*                       Timestamp;                                         // 0x0578(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	struct FDataTableRowHandle                    CancelAction;                                      // 0x0580(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	class UCommonTextBlock*                       GameTime;                                          // 0x0590(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-
-public:
-	struct FEventReply HandleTapToCloseZoneMouseButtonDown(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent);
-	void SetColors(const struct FLinearColor& Orange);
-	void SetSaveImage(ECrSlotIconType IconType);
+	TArray<struct FCrHUDLayoutRequest>            Layout;                                            // 0x0080(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	TArray<struct FCrHUDElementEntry>             Widgets;                                           // 0x0090(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_A0[0x50];                                      // 0x00A0(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ConfirmationScreen")
+		STATIC_CLASS_IMPL("GameFeatureAction_AddWidgets")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ConfirmationScreen")
+		STATIC_NAME_IMPL(L"GameFeatureAction_AddWidgets")
 	}
-	static class UCrUW_ConfirmationScreen* GetDefaultObj()
+	static class UGameFeatureAction_AddWidgets* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ConfirmationScreen>();
+		return GetDefaultObjImpl<UGameFeatureAction_AddWidgets>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ConfirmationScreen;
+DUMPER7_ASSERTS_UGameFeatureAction_AddWidgets;
 
 // Class ChimeraUI.CrCustomGameOptionsDefinition
 // 0x0020 (0x0050 - 0x0030)
@@ -892,143 +727,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrDragDropOperation;
 
-// Class ChimeraUI.CrUW_ButtonBase
-// 0x0070 (0x16C0 - 0x1650)
-#pragma pack(push, 0x1)
-class SDK_ALIGN(0x10) UCrUW_ButtonBase : public UCommonButtonBase
-{
-public:
-	class UTexture2D*                             ButtonSellectedTexture;                            // 0x1648(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTexture2D*                             ButtonNormalTexture;                               // 0x1650(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UWidgetSwitcher*                        TextIconSwitch;                                    // 0x1658(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 KeyIcon;                                           // 0x1660(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       KeyText;                                           // 0x1668(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       ButtonTextBlock;                                   // 0x1670(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 ButtonImage;                                       // 0x1678(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         bOverride_ButtonText : 1;                          // 0x1680(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected))
-	uint8                                         Pad_1681[0x7];                                     // 0x1681(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   ButtonText;                                        // 0x1688(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
-	bool                                          bFillButtonWithHoveredColor;                       // 0x1698(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_1699[0x7];                                     // 0x1699(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x16A0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class USoundBase*                             OptionalOnClickedSound;                            // 0x16A8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_16B0[0x8];                                     // 0x16B0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void ButtonPressed();
-	const class UCrCommonUIColorsDevSettings* GetColors();
-	void HandleButtonFocus(bool bFocused);
-	void SetButtonText(const class FText& InText);
-	void UpdateButton(ECommonMessagingResult Action);
-	void UpdateButtonStyle(bool bIsFocused);
-	void UpdateButtonText(const class FText& InText);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_ButtonBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_ButtonBase")
-	}
-	static class UCrUW_ButtonBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_ButtonBase>();
-	}
-};
-#pragma pack(pop)
-DUMPER7_ASSERTS_UCrUW_ButtonBase;
-
-// Class ChimeraUI.CrTabButtonInterface
-// 0x0008 (0x0008 - 0x0000)
-class ICrTabButtonInterface
-{
-public:
-	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
-
-public:
-	void SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrTabButtonInterface")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrTabButtonInterface")
-	}
-	static class ICrTabButtonInterface* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<ICrTabButtonInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
-	}
-};
-DUMPER7_ASSERTS_ICrTabButtonInterface;
-
-// Class ChimeraUI.CrUW_TabButtonBase
-// 0x0010 (0x16D0 - 0x16C0)
-class UCrUW_TabButtonBase final : public UCrUW_ButtonBase, public ICrTabButtonInterface
-{
-public:
-	class UCommonLazyImage*                       LazyImage_Icon;                                    // 0x16C0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_16C8[0x8];                                     // 0x16C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetTabLabelInfo_Implementation(const struct FCrTabDescriptor& TabLabelInfo);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_TabButtonBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_TabButtonBase")
-	}
-	static class UCrUW_TabButtonBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_TabButtonBase>();
-	}
-
-public:
-	void SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor);
-};
-DUMPER7_ASSERTS_UCrUW_TabButtonBase;
-
-// Class ChimeraUI.MyVisualDragDropWidget
-// 0x0010 (0x03D8 - 0x03C8)
-class UMyVisualDragDropWidget : public UCommonUserWidget
-{
-public:
-	class UImage*                                 ItemIcon;                                          // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UBorder*                                ItemBackground;                                    // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("MyVisualDragDropWidget")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"MyVisualDragDropWidget")
-	}
-	static class UMyVisualDragDropWidget* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UMyVisualDragDropWidget>();
-	}
-};
-DUMPER7_ASSERTS_UMyVisualDragDropWidget;
-
 // Class ChimeraUI.CrEncyclopediaRichTextBlockHyperlinkDecorator
 // 0x00B0 (0x0780 - 0x06D0)
 class UCrEncyclopediaRichTextBlockHyperlinkDecorator : public UCrRichTextBlockHyperlinkDecorator
@@ -1051,6 +749,29 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrEncyclopediaRichTextBlockHyperlinkDecorator;
+
+// Class ChimeraUI.CrCorporationDataForUI
+// 0x0068 (0x0090 - 0x0028)
+class UCrCorporationDataForUI final : public UObject
+{
+public:
+	uint8                                         Pad_28[0x68];                                      // 0x0028(0x0068)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrCorporationDataForUI")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrCorporationDataForUI")
+	}
+	static class UCrCorporationDataForUI* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrCorporationDataForUI>();
+	}
+};
+DUMPER7_ASSERTS_UCrCorporationDataForUI;
 
 // Class ChimeraUI.CrHUD
 // 0x00B8 (0x0450 - 0x0398)
@@ -1091,6 +812,42 @@ public:
 };
 DUMPER7_ASSERTS_ACrHUD;
 
+// Class ChimeraUI.CrUW_BrightnessEditor
+// 0x0058 (0x0590 - 0x0538)
+class UCrUW_BrightnessEditor final : public UCommonActivatableWidget, public IGameSettingActionInterface
+{
+public:
+	uint8                                         Pad_540[0x20];                                     // 0x0540(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bCanCancel;                                        // 0x0560(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_561[0xF];                                      // 0x0561(0x000F)(Fixing Size After Last Property [ Dumper-7 ])
+	class UWidgetSwitcher*                        Switcher_SafeZoneMessage;                          // 0x0570(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCommonRichTextBlock*                   RichText_Default;                                  // 0x0578(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCommonButtonBase*                      Button_Back;                                       // 0x0580(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCommonButtonBase*                      Button_Done;                                       // 0x0588(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+
+public:
+	void HandleBackClicked();
+	void HandleDoneClicked();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_BrightnessEditor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_BrightnessEditor")
+	}
+	static class UCrUW_BrightnessEditor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_BrightnessEditor>();
+	}
+
+public:
+	bool ExecuteActionForSetting(const struct FGameplayTag& ActionTag, class UGameSetting* InSetting);
+};
+DUMPER7_ASSERTS_UCrUW_BrightnessEditor;
+
 // Class ChimeraUI.CrHUDSettings
 // 0x0070 (0x00A8 - 0x0038)
 class UCrHUDSettings final : public UDeveloperSettings
@@ -1122,6 +879,46 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrHUDSettings;
+
+// Class ChimeraUI.CrIndentRichTextBlockDecorator
+// 0x0000 (0x0028 - 0x0028)
+class UCrIndentRichTextBlockDecorator final : public URichTextBlockDecorator
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrIndentRichTextBlockDecorator")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrIndentRichTextBlockDecorator")
+	}
+	static class UCrIndentRichTextBlockDecorator* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrIndentRichTextBlockDecorator>();
+	}
+};
+DUMPER7_ASSERTS_UCrIndentRichTextBlockDecorator;
+
+// Class ChimeraUI.CrSaveConfirmDialog
+// 0x0000 (0x0538 - 0x0538)
+class UCrSaveConfirmDialog : public UCommonGameDialog
+{
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrSaveConfirmDialog")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrSaveConfirmDialog")
+	}
+	static class UCrSaveConfirmDialog* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrSaveConfirmDialog>();
+	}
+};
+DUMPER7_ASSERTS_UCrSaveConfirmDialog;
 
 // Class ChimeraUI.CrItemListWidgetOwnerInterface
 // 0x0008 (0x0008 - 0x0000)
@@ -1155,52 +952,6 @@ public:
 };
 DUMPER7_ASSERTS_ICrItemListWidgetOwnerInterface;
 
-// Class ChimeraUI.CrMainMenuRichTextBlockHyperlinkDecorator
-// 0x0000 (0x06D0 - 0x06D0)
-class UCrMainMenuRichTextBlockHyperlinkDecorator final : public UCrRichTextBlockHyperlinkDecorator
-{
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrMainMenuRichTextBlockHyperlinkDecorator")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrMainMenuRichTextBlockHyperlinkDecorator")
-	}
-	static class UCrMainMenuRichTextBlockHyperlinkDecorator* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrMainMenuRichTextBlockHyperlinkDecorator>();
-	}
-};
-DUMPER7_ASSERTS_UCrMainMenuRichTextBlockHyperlinkDecorator;
-
-// Class ChimeraUI.CrUW_SaveCompatibilityConfirmDialog
-// 0x0008 (0x05A0 - 0x0598)
-class UCrUW_SaveCompatibilityConfirmDialog : public UCrUW_ConfirmationScreen
-{
-public:
-	class UCheckBox*                              DontShowAgainCheckBox;                             // 0x0598(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-
-public:
-	void SetSaveIcon(ECrSlotIconType IconType);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_SaveCompatibilityConfirmDialog")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_SaveCompatibilityConfirmDialog")
-	}
-	static class UCrUW_SaveCompatibilityConfirmDialog* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_SaveCompatibilityConfirmDialog>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_SaveCompatibilityConfirmDialog;
-
 // Class ChimeraUI.CrMainMenuScalabilityOverrides
 // 0x0000 (0x0028 - 0x0028)
 class UCrMainMenuScalabilityOverrides final : public UObject
@@ -1224,6 +975,41 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrMainMenuScalabilityOverrides;
+
+// Class ChimeraUI.CrMapManuSubsystem
+// 0x0090 (0x00D0 - 0x0040)
+class UCrMapManuSubsystem final : public UTickableWorldSubsystem
+{
+public:
+	uint8                                         Pad_40[0x68];                                      // 0x0040(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<class UTexture2D*>                     FOWTextures;                                       // 0x00A8(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
+	TArray<class UMaterialInstanceDynamic*>       FOWMaterials;                                      // 0x00B8(0x0010)(ZeroConstructor, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_C8[0x8];                                       // 0x00C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void AntennaUncoverPlayerFogOfWar(const struct FCrMassPersistentEntityID& Antenna, const class ACrPlayerControllerBase* PlayerController, const struct FVector2f& Location, float UncoverSizeMultiplier, bool* Success);
+	void OnAntennasOwnerReplicated();
+	void OnBuildingRename(const struct FCrMassEntityReplicationHelper& Entity);
+	void OnCheatFogOfWarClear(int32 FogValue);
+	void OnCheatShowDebugMapBorderTexture(bool Show);
+	void OnGameStateSetEvent(class AGameStateBase* GameState);
+	void OnWorldBeginPlayFinished();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrMapManuSubsystem")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrMapManuSubsystem")
+	}
+	static class UCrMapManuSubsystem* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrMapManuSubsystem>();
+	}
+};
+DUMPER7_ASSERTS_UCrMapManuSubsystem;
 
 // Class ChimeraUI.CrMapMenuCategoryData
 // 0x00E0 (0x0110 - 0x0030)
@@ -1374,6 +1160,38 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrMapMenuFootstepsData;
+
+// Class ChimeraUI.CrUIMessaging
+// 0x00F0 (0x0120 - 0x0030)
+class UCrUIMessaging final : public UCommonMessagingSubsystem
+{
+public:
+	TSubclassOf<class UCrSaveConfirmDialog>       ConfirmationDialogClassPtr;                        // 0x0030(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSubclassOf<class UCommonGameDialog>          ErrorDialogClassPtr;                               // 0x0038(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSubclassOf<class UCrSaveConfirmDialog>       ConfirmationSaveDialogClassPtr;                    // 0x0040(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSubclassOf<class UCrSaveConfirmDialog>       ConfirmationDialogWarningClassPtr;                 // 0x0048(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSubclassOf<class UCrUW_SaveCompatibilityConfirmDialog> SaveCompatibilityDialogClassPtr;         // 0x0050(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftClassPtr<class UClass>                   ConfirmationDialogClass;                           // 0x0058(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftClassPtr<class UClass>                   ErrorDialogClass;                                  // 0x0080(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftClassPtr<class UClass>                   ConfirmationSaveDialogClass;                       // 0x00A8(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftClassPtr<class UClass>                   ConfirmationDialogWarningClass;                    // 0x00D0(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TSoftClassPtr<class UClass>                   SaveCompatibilityDialogClass;                      // 0x00F8(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUIMessaging")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUIMessaging")
+	}
+	static class UCrUIMessaging* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUIMessaging>();
+	}
+};
+DUMPER7_ASSERTS_UCrUIMessaging;
 
 // Class ChimeraUI.CrMapMenuMarkerDefaultColorData
 // 0x0080 (0x00B0 - 0x0030)
@@ -1995,6 +1813,56 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ArmoryPanel;
 
+// Class ChimeraUI.CrUW_GenericArmorySlot
+// 0x0058 (0x03F8 - 0x03A0)
+class UCrUW_GenericArmorySlot : public UUserWidget
+{
+public:
+	TSubclassOf<class UObject>                    ArmoryApplyItemClass;                              // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UObject>                    ArmoryTokenItemClass;                              // 0x03A8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	float                                         ProgressDurationSeconds;                           // 0x03B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIsUnlocked;                                       // 0x03B4(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIsSelected;                                       // 0x03B5(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bHasEnoughResources;                               // 0x03B6(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bIgnoreResources;                                  // 0x03B7(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	bool                                          bChanged;                                          // 0x03B8(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3B9[0x7];                                      // 0x03B9(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03C0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UAudioComponent*                        LoopUnlockSound;                                   // 0x03C8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_3D0[0xC];                                      // 0x03D0(0x000C)(Fixing Size After Last Property [ Dumper-7 ])
+	EArmorySlotState                              CurrentState;                                      // 0x03DC(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3DD[0x1B];                                     // 0x03DD(0x001B)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetChangedStyle();
+	void SetColors(const struct FLinearColor& Orange, const struct FLinearColor& Blue);
+	void SetDetailsBorder();
+	void SetHasEnoughResources(bool bHas);
+	void SetHoldTextVisibility(bool InVisible);
+	void SetHovered();
+	void SetInUseStyle(bool Used);
+	void SetLocked(bool InLocked);
+	void SetNormalStyle();
+	void SetPercent(float InPercent);
+	void SetSelectedStyle();
+	void ShowCostBox(bool InShow);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_GenericArmorySlot")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_GenericArmorySlot")
+	}
+	static class UCrUW_GenericArmorySlot* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_GenericArmorySlot>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_GenericArmorySlot;
+
 // Class ChimeraUI.CrUW_ArmorySlot
 // 0x0060 (0x0458 - 0x03F8)
 class UCrUW_ArmorySlot final : public UCrUW_GenericArmorySlot
@@ -2067,6 +1935,40 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ArmoryWeaponDetails;
 
+// Class ChimeraUI.CrUW_ArmoryWeaponSlot
+// 0x0088 (0x0480 - 0x03F8)
+class UCrUW_ArmoryWeaponSlot final : public UCrUW_GenericArmorySlot
+{
+public:
+	class UImage*                                 ItemIcon;                                          // 0x03F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_400[0x38];                                     // 0x0400(0x0038)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrWeaponItemDataBase*                  CurrentWeapon;                                     // 0x0438(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	struct FAuItemSlot                            CurrentSlot;                                       // 0x0440(0x0030)(HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UAuItemDataBase*                        TokenItem;                                         // 0x0470(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UAuItemDataBase*                        CostItem;                                          // 0x0478(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+
+public:
+	struct FSlateBrush GetCostIcon();
+	class FText GetCostText();
+	void SetWeaponIcon(const struct FSlateBrush& InBrush);
+	void UnlockWeapon(const class UCrWeaponItemDataBase* Weapon);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ArmoryWeaponSlot")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ArmoryWeaponSlot")
+	}
+	static class UCrUW_ArmoryWeaponSlot* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ArmoryWeaponSlot>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_ArmoryWeaponSlot;
+
 // Class ChimeraUI.CrUW_AttributeBar
 // 0x00E8 (0x04B0 - 0x03C8)
 class UCrUW_AttributeBar : public UCommonUserWidget
@@ -2108,31 +2010,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_AttributeBar;
 
-// Class ChimeraUI.CrUW_AttributeProgressText
-// 0x0018 (0x03B8 - 0x03A0)
-class UCrUW_AttributeProgressText final : public UUserWidget
-{
-public:
-	class UTextBlock*                             VisibleName;                                       // 0x03A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UTextBlock*                             CurrentValue;                                      // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UTextBlock*                             MaxValue;                                          // 0x03B0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_AttributeProgressText")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_AttributeProgressText")
-	}
-	static class UCrUW_AttributeProgressText* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_AttributeProgressText>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_AttributeProgressText;
-
 // Class ChimeraUI.CrUW_AttributeStatsWidget
 // 0x0080 (0x0448 - 0x03C8)
 class UCrUW_AttributeStatsWidget : public UCommonUserWidget
@@ -2165,6 +2042,40 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_AttributeStatsWidget;
+
+// Class ChimeraUI.CrUW_AttributeWarningIcon
+// 0x0108 (0x04D0 - 0x03C8)
+class UCrUW_AttributeWarningIcon final : public UCommonUserWidget
+{
+public:
+	uint8                                         Pad_3C8[0x8];                                      // 0x03C8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FCrAttrWarningIconPreset               DefaultPreset;                                     // 0x03D0(0x00C0)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
+	TArray<struct FCrAttrWarningIconTagPresetPair> TagPresets;                                       // 0x0490(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NativeAccessSpecifierPublic)
+	class UImage*                                 AttributeIcon;                                     // 0x04A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UAbilitySystemComponent*                ASC;                                               // 0x04A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_4B0[0x10];                                     // 0x04B0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class APlayerState*                           PlayerState;                                       // 0x04C0(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_4C8[0x8];                                      // 0x04C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void OnPossessedPawnChanged(class APlayerState* Player, class APawn* NewPawn, class APawn* OldPawn);
+	void SetPlayerState(class APlayerState* PlayerState_0);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_AttributeWarningIcon")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_AttributeWarningIcon")
+	}
+	static class UCrUW_AttributeWarningIcon* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_AttributeWarningIcon>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_AttributeWarningIcon;
 
 // Class ChimeraUI.CrUW_AudiologHUD
 // 0x0078 (0x0418 - 0x03A0)
@@ -2293,29 +2204,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_BaseCoreBaseInfo;
 
-// Class ChimeraUI.CrUW_BaseCoreBaseInfoDetails
-// 0x0008 (0x05F8 - 0x05F0)
-class UCrUW_BaseCoreBaseInfoDetails final : public UCrUW_ActivatableWidget
-{
-public:
-	class UCommonTextBlock*                       DangerDescription;                                 // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_BaseCoreBaseInfoDetails")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_BaseCoreBaseInfoDetails")
-	}
-	static class UCrUW_BaseCoreBaseInfoDetails* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_BaseCoreBaseInfoDetails>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_BaseCoreBaseInfoDetails;
-
 // Class ChimeraUI.CrUW_BaseCoreCooling
 // 0x0058 (0x03F8 - 0x03A0)
 class UCrUW_BaseCoreCooling final : public UUserWidget
@@ -2350,6 +2238,43 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_BaseCoreCooling;
+
+// Class ChimeraUI.CrUW_RecipeTableRecipeRequirement
+// 0x0090 (0x0458 - 0x03C8)
+class UCrUW_RecipeTableRecipeRequirement : public UCommonUserWidget
+{
+public:
+	class UCrUW_RecipeTableRecipeItem*            RecipeItem;                                        // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       AmountInventory;                                   // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     InputButton;                                       // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrItemRecipeData*                      OwningRecipe;                                      // 0x03E0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrItemDataBase>            ItemClass;                                         // 0x03E8(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCrItemDataBase>            DataPointItemClass;                                // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03F8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0400(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class FText                                   RequirementTextWithBreakPlace;                     // 0x0408(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_418[0x40];                                     // 0x0418(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void DebugAddItemsToInventory();
+	void HandleInputButtonClicked();
+	void SetColors();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_RecipeTableRecipeRequirement")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_RecipeTableRecipeRequirement")
+	}
+	static class UCrUW_RecipeTableRecipeRequirement* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_RecipeTableRecipeRequirement>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_RecipeTableRecipeRequirement;
 
 // Class ChimeraUI.CrUW_BaseCoreCostRequirement
 // 0x0028 (0x0480 - 0x0458)
@@ -2419,6 +2344,41 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_BaseCoreDeconstruction;
 
+// Class ChimeraUI.CrTabButtonInterface
+// 0x0008 (0x0008 - 0x0000)
+class ICrTabButtonInterface
+{
+public:
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+
+public:
+	void SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrTabButtonInterface")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrTabButtonInterface")
+	}
+	static class ICrTabButtonInterface* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<ICrTabButtonInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
+	}
+};
+DUMPER7_ASSERTS_ICrTabButtonInterface;
+
 // Class ChimeraUI.CrUW_BaseCoreDeconstructionBottomPanel
 // 0x0008 (0x05F8 - 0x05F0)
 class UCrUW_BaseCoreDeconstructionBottomPanel final : public UCrUW_ActivatableWidget
@@ -2482,51 +2442,31 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_BaseCoreDeconstructionDetails;
 
-// Class ChimeraUI.CrWidgetFactory
-// 0x0000 (0x0028 - 0x0028)
-class UCrWidgetFactory : public UObject
+// Class ChimeraUI.UIItemTypesColors
+// 0x0050 (0x0080 - 0x0030)
+class UUIItemTypesColors final : public UDataAsset
 {
 public:
-	TSubclassOf<class UUserWidget> FindWidgetClassForData(const class UObject* Data) const;
+	TMap<EUIItemType, struct FColor>              IconColors;                                        // 0x0030(0x0050)(Edit, NativeAccessSpecifierPublic)
+
+public:
+	struct FColor GetTypeColor(EUIItemType Type);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrWidgetFactory")
+		STATIC_CLASS_IMPL("UIItemTypesColors")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrWidgetFactory")
+		STATIC_NAME_IMPL(L"UIItemTypesColors")
 	}
-	static class UCrWidgetFactory* GetDefaultObj()
+	static class UUIItemTypesColors* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrWidgetFactory>();
+		return GetDefaultObjImpl<UUIItemTypesColors>();
 	}
 };
-DUMPER7_ASSERTS_UCrWidgetFactory;
-
-// Class ChimeraUI.CrWidgetFactory_Class
-// 0x0050 (0x0078 - 0x0028)
-class UCrWidgetFactory_Class final : public UCrWidgetFactory
-{
-public:
-	TMap<TSoftClassPtr<class UClass>, TSubclassOf<class UUserWidget>> EntryWidgetForClass;           // 0x0028(0x0050)(Edit, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrWidgetFactory_Class")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrWidgetFactory_Class")
-	}
-	static class UCrWidgetFactory_Class* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrWidgetFactory_Class>();
-	}
-};
-DUMPER7_ASSERTS_UCrWidgetFactory_Class;
+DUMPER7_ASSERTS_UUIItemTypesColors;
 
 // Class ChimeraUI.CrUW_BaseCoreDeconstructionProgress
 // 0x0050 (0x0640 - 0x05F0)
@@ -2599,44 +2539,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_BaseCoreLevelWidget;
-
-// Class ChimeraUI.CrUW_BoundActionButton
-// 0x0060 (0x16C0 - 0x1660)
-class UCrUW_BoundActionButton : public UCommonBoundActionButton
-{
-public:
-	class UImage*                                 ButtonImage;                                       // 0x1660(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 ActionIcon;                                        // 0x1668(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCommonButtonStyle>         KeyboardStyle;                                     // 0x1670(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCommonButtonStyle>         GamepadStyle;                                      // 0x1678(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCommonButtonStyle>         TouchStyle;                                        // 0x1680(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UInputAction*                           EnhancedInputAction;                               // 0x1688(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_1690[0x30];                                    // 0x1690(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void SetActionImageVisibility(ESlateVisibility InVisibility);
-	void SetButtonImageVisibility(ESlateVisibility InVisibility);
-	void SetLongIconText(bool bLong);
-	void SetModIconData(bool bLong, const class FText& InName);
-	void SetSmallerSize();
-	void SetTemporaryIconKey(const class FText& InText);
-	void SetTemporaryIconVisibility(bool bVisible);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_BoundActionButton")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_BoundActionButton")
-	}
-	static class UCrUW_BoundActionButton* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_BoundActionButton>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_BoundActionButton;
 
 // Class ChimeraUI.CrUW_BaseCoreUpgrade
 // 0x00E0 (0x06D0 - 0x05F0)
@@ -2718,6 +2620,30 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_BaseCoreUpgradeLevels;
+
+// Class ChimeraUI.CrUW_ListView
+// 0x0010 (0x0C70 - 0x0C60)
+class UCrUW_ListView final : public UCommonListView
+{
+public:
+	TArray<class UCrWidgetFactory*>               FactoryRules;                                      // 0x0C58(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_C68[0x8];                                      // 0x0C68(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ListView")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ListView")
+	}
+	static class UCrUW_ListView* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ListView>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_ListView;
 
 // Class ChimeraUI.CrUW_BaseOption
 // 0x0000 (0x03C8 - 0x03C8)
@@ -2810,42 +2736,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_BTConstrucionHud;
-
-// Class ChimeraUI.CrUW_TabListWidgetBase
-// 0x0098 (0x0600 - 0x0568)
-class UCrUW_TabListWidgetBase final : public UCommonTabListWidgetBase
-{
-public:
-	TMulticastInlineDelegate<void(class FName TabId, class UCommonUserWidget* TabWidget)> OnTabContentCreated; // 0x0568(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
-	uint8                                         Pad_580[0x20];                                     // 0x0580(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FCrTabDescriptor>               PreregisteredTabInfoArray;                         // 0x05A0(0x0010)(Edit, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	TMap<class FName, struct FCrTabDescriptor>    PendingTabLabelInfoMap;                            // 0x05B0(0x0050)(ContainsInstancedReference, NativeAccessSpecifierPrivate)
-
-public:
-	bool GetPreregisteredTabInfo(const class FName TabNameID, struct FCrTabDescriptor* OutTabInfo);
-	int32 GetVisibleTabCount();
-	bool IsTabVisible(class FName TabId);
-	bool RegisterDynamicTab(const struct FCrTabDescriptor& TabDescriptor);
-	void SetTabHiddenState(class FName TabNameID, bool bHidden);
-
-	bool IsFirstTabActive() const;
-	bool IsLastTabActive() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_TabListWidgetBase")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_TabListWidgetBase")
-	}
-	static class UCrUW_TabListWidgetBase* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_TabListWidgetBase>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_TabListWidgetBase;
 
 // Class ChimeraUI.CrUW_BTDeconstrucionHud
 // 0x0240 (0x05E0 - 0x03A0)
@@ -3219,6 +3109,54 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_BuildingInfo;
 
+// Class ChimeraUI.CrUW_BuildingInfoBuildingMenu
+// 0x00B8 (0x0480 - 0x03C8)
+class UCrUW_BuildingInfoBuildingMenu : public UCommonUserWidget
+{
+public:
+	TSubclassOf<class UCrUW_BuildingMenuInfoOutputElem> OutputElementClass;                          // 0x03C8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCrUW_BuildingMenuInfoOutputElem> OutputElementClassEmpty;                     // 0x03D0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCommonTextBlock*                       BuildingDescription;                               // 0x03D8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 BuildingIcon;                                      // 0x03E0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UUniformGridPanel*                      OutputsGrid;                                       // 0x03E8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 CustomIcon;                                        // 0x03F0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             CustomText;                                        // 0x03F8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             EnergyText;                                        // 0x0400(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 EnergyIcon;                                        // 0x0408(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 BasicResourcesIcon;                                // 0x0410(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             BasicResourcesText;                                // 0x0418(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 StandardResourcesIcon;                             // 0x0420(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             StandardResourcesText;                             // 0x0428(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 AdvancedResourcesIcon;                             // 0x0430(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             AdvancedResourcesText;                             // 0x0438(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 MeteoreCoreResourcesIcon;                          // 0x0440(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             MeteoreCoreResourcesText;                          // 0x0448(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             OutputHeader;                                      // 0x0450(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 CorporationIcon;                                   // 0x0458(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_460[0x8];                                      // 0x0460(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class ACrCharacterPlayerBase*                 Player;                                            // 0x0468(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrInventoryComponent*                  Inventory;                                         // 0x0470(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_478[0x8];                                      // 0x0478(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetBuildingName(const class FText& InName);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_BuildingInfoBuildingMenu")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_BuildingInfoBuildingMenu")
+	}
+	static class UCrUW_BuildingInfoBuildingMenu* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_BuildingInfoBuildingMenu>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_BuildingInfoBuildingMenu;
+
 // Class ChimeraUI.CrUW_BuildingInfoRow
 // 0x0028 (0x03F0 - 0x03C8)
 class UCrUW_BuildingInfoRow : public UCommonUserWidget
@@ -3248,50 +3186,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_BuildingInfoRow;
-
-// Class ChimeraUI.CrUW_BuildingInfoStatus
-// 0x00D8 (0x06C8 - 0x05F0)
-class UCrUW_BuildingInfoStatus final : public UCrUW_ActivatableWidget
-{
-public:
-	TMap<ECrBuildingState, class FText>           BuildingStatusTexts;                               // 0x05F0(0x0050)(Edit, BlueprintVisible, Protected, NativeAccessSpecifierProtected)
-	TMap<ECrBuildingMalfunctionFlags, class FText> BuildingFlagTexts;                                // 0x0640(0x0050)(Edit, BlueprintVisible, Protected, NativeAccessSpecifierProtected)
-	class FText                                   BuildingOverloadedText;                            // 0x0690(0x0010)(Edit, BlueprintVisible, Protected, NativeAccessSpecifierProtected)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x06A0(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_6A8[0x20];                                     // 0x06A8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void CallDisable();
-	void SetBuildingDisabled(bool bDisabled);
-	void SetBuildingIcon(const struct FSlateBrush& InIcon);
-	void SetBuildingName(const class FText& InText);
-	void SetCanRename(bool CanRename);
-	void SetColors();
-	void SetConnected(bool IsConnected);
-	void SetDisableBuildingVisibility(bool bDisabled);
-	void SetPower(bool IsOn);
-	void SetPowerIconVisibility(bool IsVisible_0);
-	void SetResourceIconVisibility(bool IsVisible_0);
-	void SetResources(bool Ok);
-	void SetStatus(const struct FColor& BorderColor, const class FText& Status);
-	void SetTemperature(bool Ok);
-	void SetTemperatureIconVisibility(bool IsVisible_0);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_BuildingInfoStatus")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_BuildingInfoStatus")
-	}
-	static class UCrUW_BuildingInfoStatus* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_BuildingInfoStatus>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_BuildingInfoStatus;
 
 // Class ChimeraUI.CrUW_BuildingInGameInfo
 // 0x0020 (0x03E8 - 0x03C8)
@@ -3329,6 +3223,39 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_BuildingInGameInfo;
+
+// Class ChimeraUI.CrUW_BuildingInventory
+// 0x0038 (0x0628 - 0x05F0)
+class UCrUW_BuildingInventory final : public UCrUW_ActivatableWidget
+{
+public:
+	class AActor*                                 BuildingActor;                                     // 0x05F0(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UCrUW_InventoryContainer*               ItemsContainer;                                    // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UOverlay*                               InItemsGroup;                                      // 0x0600(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_InventoryContainer*               InItemsContainer;                                  // 0x0608(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                PickAll;                                           // 0x0610(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_BuildingInGameInfo*               BuildingInfo;                                      // 0x0618(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_CraftingStatus*                   CraftingStatus;                                    // 0x0620(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+
+public:
+	void BPOnShowForActor();
+	void HandlePickAllClicked();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_BuildingInventory")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_BuildingInventory")
+	}
+	static class UCrUW_BuildingInventory* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_BuildingInventory>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_BuildingInventory;
 
 // Class ChimeraUI.CrUW_BuildingLogisticsInfo
 // 0x0020 (0x03C0 - 0x03A0)
@@ -3658,6 +3585,54 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_BuildingPlacementIndicator;
+
+// Class ChimeraUI.CrUW_ButtonBase
+// 0x0070 (0x16C0 - 0x1650)
+#pragma pack(push, 0x1)
+class SDK_ALIGN(0x10) UCrUW_ButtonBase : public UCommonButtonBase
+{
+public:
+	class UTexture2D*                             ButtonSellectedTexture;                            // 0x1648(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTexture2D*                             ButtonNormalTexture;                               // 0x1650(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UWidgetSwitcher*                        TextIconSwitch;                                    // 0x1658(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 KeyIcon;                                           // 0x1660(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       KeyText;                                           // 0x1668(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       ButtonTextBlock;                                   // 0x1670(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 ButtonImage;                                       // 0x1678(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         bOverride_ButtonText : 1;                          // 0x1680(0x0001)(BitIndex: 0x00, PropSize: 0x0001 (Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected))
+	uint8                                         Pad_1681[0x7];                                     // 0x1681(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   ButtonText;                                        // 0x1688(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
+	bool                                          bFillButtonWithHoveredColor;                       // 0x1698(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_1699[0x7];                                     // 0x1699(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x16A0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class USoundBase*                             OptionalOnClickedSound;                            // 0x16A8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_16B0[0x8];                                     // 0x16B0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void ButtonPressed();
+	const class UCrCommonUIColorsDevSettings* GetColors();
+	void HandleButtonFocus(bool bFocused);
+	void SetButtonText(const class FText& InText);
+	void UpdateButton(ECommonMessagingResult Action);
+	void UpdateButtonStyle(bool bIsFocused);
+	void UpdateButtonText(const class FText& InText);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ButtonBase")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ButtonBase")
+	}
+	static class UCrUW_ButtonBase* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ButtonBase>();
+	}
+};
+#pragma pack(pop)
+DUMPER7_ASSERTS_UCrUW_ButtonBase;
 
 // Class ChimeraUI.CrUW_BuildingPriorityButton
 // 0x0010 (0x16D0 - 0x16C0)
@@ -4508,39 +4483,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CheatBuildTab;
 
-// Class ChimeraUI.CrUW_CheatCorporationsRow
-// 0x0040 (0x03E0 - 0x03A0)
-class UCrUW_CheatCorporationsRow final : public UUserWidget
-{
-public:
-	uint8                                         Pad_3A0[0x10];                                     // 0x03A0(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UTextBlock*                             Name_0;                                            // 0x03B0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UImage*                                 Icon;                                              // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UTextBlock*                             Reputation;                                        // 0x03C0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                IncreaseButton;                                    // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                DecreaseButton;                                    // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_3D8[0x8];                                      // 0x03D8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void HandleDecreaseButtonClicked();
-	void HandleIncreaseButtonClicked();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_CheatCorporationsRow")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_CheatCorporationsRow")
-	}
-	static class UCrUW_CheatCorporationsRow* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_CheatCorporationsRow>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_CheatCorporationsRow;
-
 // Class ChimeraUI.CrUW_CheatCorporationsTab
 // 0x0010 (0x03E0 - 0x03D0)
 class UCrUW_CheatCorporationsTab final : public UCrUW_CheatCategoryTab
@@ -4564,6 +4506,38 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_CheatCorporationsTab;
+
+// Class ChimeraUI.CrUW_CheatAttributeValueSlider
+// 0x0038 (0x03D8 - 0x03A0)
+class UCrUW_CheatAttributeValueSlider final : public UUserWidget
+{
+public:
+	class USlider*                                AttributeValueSlider;                              // 0x03A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	TSubclassOf<class UGameplayEffect>            GameplayEffectToApplyTag;                          // 0x03A8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UTextBlock*                             SliderTitle;                                       // 0x03B0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_3B8[0x20];                                     // 0x03B8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void ApplyGameplayEffectSetByCaller(float Magnitude);
+	void HandleSliderValueChanged();
+
+	float GetSliderValue() const;
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_CheatAttributeValueSlider")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_CheatAttributeValueSlider")
+	}
+	static class UCrUW_CheatAttributeValueSlider* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_CheatAttributeValueSlider>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_CheatAttributeValueSlider;
 
 // Class ChimeraUI.CrUW_CheatAttributeEffectButton
 // 0x0038 (0x03D8 - 0x03A0)
@@ -4818,31 +4792,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CheatItemsListViewElement;
 
-// Class ChimeraUI.CrUW_CheatItemsQuickAdd
-// 0x0040 (0x0630 - 0x05F0)
-class UCrUW_CheatItemsQuickAdd final : public UButton
-{
-public:
-	TSoftObjectPtr<class UCrItemListDataAsset>    QuickAddItemsList;                                 // 0x05F0(0x0028)(Edit, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FString                                 QuickAddItemFilter;                                // 0x0618(0x0010)(Edit, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_628[0x8];                                      // 0x0628(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_CheatItemsQuickAdd")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_CheatItemsQuickAdd")
-	}
-	static class UCrUW_CheatItemsQuickAdd* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_CheatItemsQuickAdd>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_CheatItemsQuickAdd;
-
 // Class ChimeraUI.CrUW_CheatItemsTab
 // 0x0030 (0x0400 - 0x03D0)
 class UCrUW_CheatItemsTab final : public UCrUW_CheatCategoryTab
@@ -4880,6 +4829,89 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CheatItemsTab;
 
+// Class ChimeraUI.CrUW_RecipeTableCrafter
+// 0x00F0 (0x04B8 - 0x03C8)
+class UCrUW_RecipeTableCrafter final : public UCommonUserWidget
+{
+public:
+	class UImage*                                 BuildingIcon;                                      // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       BuildingName;                                      // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             PercentText;                                       // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UProgressBar*                           UnlockProgress;                                    // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UVerticalBox*                           RecipesBox;                                        // 0x03E8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                DropDownButton;                                    // 0x03F0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                DropDownOverlayButton;                             // 0x03F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_RecipeTableRecipe>    RecipeClass;                                       // 0x0400(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCrItemRecipeCollection*                RecipeCollection;                                  // 0x0408(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrBuildingData*                        CrafterData;                                       // 0x0410(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrFoodProcessorRecipeCategories*       FoodProcessorRecipeCategories;                     // 0x0418(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrItemDataBase>            MainItemClass;                                     // 0x0420(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0428(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0430(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	bool                                          bIsExpanded;                                       // 0x0438(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_439[0x7F];                                     // 0x0439(0x007F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void CheckPossibleActions();
+	void Expand();
+	void OnDropDownClicked();
+	void SetColors();
+	void SetDropDownFocus(bool bHasFocus);
+	void SetHovered(bool bHovered);
+	void SetResourceAvailable(bool bAvailable);
+	void ShowActionPossibleIcon(bool bShow);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_RecipeTableCrafter")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_RecipeTableCrafter")
+	}
+	static class UCrUW_RecipeTableCrafter* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_RecipeTableCrafter>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_RecipeTableCrafter;
+
+// Class ChimeraUI.CrUW_CheatMenu
+// 0x0090 (0x0680 - 0x05F0)
+class UCrUW_CheatMenu final : public UCrUW_ActivatableWidget
+{
+public:
+	class UButton*                                SaveGameButton;                                    // 0x05F0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                LoadGameButton;                                    // 0x05F8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UWidgetSwitcher*                        CategoryTabSwitcher;                               // 0x0600(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UVerticalBox*                           CategoryButtonsBox;                                // 0x0608(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	TArray<struct FCrCheatTabWidgetDef>           CategoryClasses;                                   // 0x0610(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	TSubclassOf<class UCrUW_CheatMenuCategoryButton> CategoryButtonClass;                            // 0x0620(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TMap<TSoftClassPtr<class UClass>, class UCrUW_CheatCategoryTab*> Widgets;                        // 0x0628(0x0050)(Edit, ExportObject, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_678[0x8];                                      // 0x0678(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void HandleOnLoadGameClicked();
+	void HandleOnSaveGameClicked();
+	void OnCategoryLoaded(TSoftClassPtr<class UClass> SoftClass);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_CheatMenu")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_CheatMenu")
+	}
+	static class UCrUW_CheatMenu* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_CheatMenu>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_CheatMenu;
+
 // Class ChimeraUI.CrUW_CheatMenuCategoryButton
 // 0x0080 (0x0420 - 0x03A0)
 class UCrUW_CheatMenuCategoryButton final : public UUserWidget
@@ -4916,32 +4948,73 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CheatMenuCategoryButton;
 
-// Class ChimeraUI.CrUW_RecyclerInventory
-// 0x0040 (0x0630 - 0x05F0)
-class UCrUW_RecyclerInventory final : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_MapMenu
+// 0x01A8 (0x0798 - 0x05F0)
+class UCrUW_MapMenu : public UCrUW_ActivatableWidget
 {
 public:
-	class UOverlay*                               InItemsGroup;                                      // 0x05F0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_InventoryContainer*               ItemsContainer;                                    // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_CraftingStatus*                   RecyclingStatus;                                   // 0x0600(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_BuildingInGameInfo*               BuildingInfo;                                      // 0x0608(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_610[0x20];                                     // 0x0610(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_5F0[0x28];                                     // 0x05F0(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0618(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_620[0x10];                                     // 0x0620(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrUW_MapMenuMapArea*                   MapMenuMapArea;                                    // 0x0630(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_MapMenuLegend*                    MapMenuLegend;                                     // 0x0638(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_MapMenuZoomSlider*                MapMenuZoomSlider;                                 // 0x0640(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                CloseButton;                                       // 0x0648(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UTextBlock*                             CloseButtonName;                                   // 0x0650(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                ResetFiltersButton;                                // 0x0658(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UTextBlock*                             ResetFiltersButtonName;                            // 0x0660(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                CenterOnPlayerButton;                              // 0x0668(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UTextBlock*                             CenterOnPlayerButtonName;                          // 0x0670(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_678[0x18];                                     // 0x0678(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FDataTableRowHandle                    ScrollWheelUpInputActionData;                      // 0x0690(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    ScrollWheelDownInputActionData;                    // 0x06A0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    CenterOnPlayerMenuInputActionData;                 // 0x06B0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    HoldLMBInputActionData;                            // 0x06C0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    HoldRMBInputActionData;                            // 0x06D0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    NextMarkerBasicInputActionData;                    // 0x06E0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    PrevMarkerBasicInputActionData;                    // 0x06F0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    ShifedPressedInputActionData;                      // 0x0700(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    CtrlPressedInputActionData;                        // 0x0710(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    FocusMarkerInputActionData;                        // 0x0720(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    PersonalMarkerInputActionData;                     // 0x0730(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    SharedMarkerInputActionData;                       // 0x0740(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	struct FDataTableRowHandle                    ToggleAllFiltersInputActionData;                   // 0x0750(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	class UButton*                                MoveButton;                                        // 0x0760(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                ZoomInButton;                                      // 0x0768(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                ZoomOutButton;                                     // 0x0770(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                PlaceMarkerButton;                                 // 0x0778(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                NavigateFiltersButton;                             // 0x0780(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UButton*                                ChangeFilterButton;                                // 0x0788(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_790[0x8];                                      // 0x0790(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void HandleCenterOnPlayerInput();
+	void HandleOnExitClicked();
+	void HandlePersonalMarkerInput();
+	void HandleToggleAllFiltersInput();
+	void OnHoveredCenterOnPlayerButton();
+	void OnHoveredCloseButton();
+	void OnHoveredResetFiltersButton();
+	void OnUnhoveredCenterOnPlayerButton();
+	void OnUnhoveredCloseButton();
+	void OnUnhoveredResetFiltersButton();
+	void ZoomValueFromSlider(float ZoomValue);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_RecyclerInventory")
+		STATIC_CLASS_IMPL("CrUW_MapMenu")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_RecyclerInventory")
+		STATIC_NAME_IMPL(L"CrUW_MapMenu")
 	}
-	static class UCrUW_RecyclerInventory* GetDefaultObj()
+	static class UCrUW_MapMenu* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_RecyclerInventory>();
+		return GetDefaultObjImpl<UCrUW_MapMenu>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_RecyclerInventory;
+DUMPER7_ASSERTS_UCrUW_MapMenu;
 
 // Class ChimeraUI.CrUW_CloningBed
 // 0x0018 (0x0608 - 0x05F0)
@@ -5002,40 +5075,32 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CloningBedPanel;
 
-// Class ChimeraUI.CrUW_MapMenuLegendButton
-// 0x0028 (0x03C8 - 0x03A0)
-class UCrUW_MapMenuLegendButton : public UUserWidget
+// Class ChimeraUI.CrUW_RecyclerInventory
+// 0x0040 (0x0630 - 0x05F0)
+class UCrUW_RecyclerInventory final : public UCrUW_ActivatableWidget
 {
 public:
-	class UImage*                                 ImageIcon;                                         // 0x03A0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UCommonTextBlock*                       TextLegendFilterName;                              // 0x03A8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UButton*                                Button;                                            // 0x03B0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03B8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_3C0[0x8];                                      // 0x03C0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void OnButtonHovered();
-	void OnButtonUnhovered();
-	void OnFilterButtonChanged(ECrMapMenuMarkerFilter Filter, bool Status);
-	void OnPressed();
-	void SetRightShift(bool RightShift);
-	void SetTopSpace(bool TopSpace);
+	class UOverlay*                               InItemsGroup;                                      // 0x05F0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_InventoryContainer*               ItemsContainer;                                    // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_CraftingStatus*                   RecyclingStatus;                                   // 0x0600(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_BuildingInGameInfo*               BuildingInfo;                                      // 0x0608(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_610[0x20];                                     // 0x0610(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MapMenuLegendButton")
+		STATIC_CLASS_IMPL("CrUW_RecyclerInventory")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MapMenuLegendButton")
+		STATIC_NAME_IMPL(L"CrUW_RecyclerInventory")
 	}
-	static class UCrUW_MapMenuLegendButton* GetDefaultObj()
+	static class UCrUW_RecyclerInventory* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MapMenuLegendButton>();
+		return GetDefaultObjImpl<UCrUW_RecyclerInventory>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MapMenuLegendButton;
+DUMPER7_ASSERTS_UCrUW_RecyclerInventory;
 
 // Class ChimeraUI.CrUW_CloningBedPlayerInfo
 // 0x0000 (0x03C8 - 0x03C8)
@@ -5087,50 +5152,39 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CodeText;
 
-// Class ChimeraUI.CrUW_ResearchLevelWidget
-// 0x00A0 (0x0468 - 0x03C8)
-class UCrUW_ResearchLevelWidget final : public UCommonUserWidget
+// Class ChimeraUI.CrUW_RecipeImage
+// 0x0048 (0x03E8 - 0x03A0)
+class UCrUW_RecipeImage final : public UUserWidget
 {
 public:
-	class UHorizontalBox*                         RewardsBox;                                        // 0x03C8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                ClaimButton;                                       // 0x03D0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UVerticalBox*                           RecipesBox;                                        // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	bool                                          bIsExpanded;                                       // 0x03E0(0x0001)(BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3E1[0x7];                                      // 0x03E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	TSubclassOf<class UObject>                    RewardItemClass;                                   // 0x03E8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_RewardCollectionRow>  RecipeRowWidgetClass;                              // 0x03F8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCrItemDataBase>            EmptyItemClass;                                    // 0x0400(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCrCorporationData*                     CorpoData;                                         // 0x0408(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_410[0x58];                                     // 0x0410(0x0058)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UImage*                                 RecipeImage;                                       // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UMenuAnchor*                            TooltipAnchor;                                     // 0x03A8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCr_UW_InventoryToolTip>    ToolTipClass;                                      // 0x03B0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UUIItemTypesColors*                     DA_IconColors;                                     // 0x03B8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03C0(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrItemRecipeData*                      Recipe;                                            // 0x03C8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_3D0[0x18];                                     // 0x03D0(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void ClaimButtonClicked();
-	void ClaimButtonHovered();
-	void PlayClickSound();
-	void RewardCanBeClaimed();
-	void SetButttonClaimed();
-	void SetColors(const class UCrCommonUIColorsDevSettings* Settings);
-	void SetExpanded(bool bExpand);
-	void SetLevel(int32 InLevel);
-	void SetLevelButtonFocus(bool bFocused);
-	void SetLinesEnabled(bool InEnable);
+	class UUserWidget* GetTooltipWidget();
+	void SetColors();
+	void SetRecipeClaimed();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ResearchLevelWidget")
+		STATIC_CLASS_IMPL("CrUW_RecipeImage")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ResearchLevelWidget")
+		STATIC_NAME_IMPL(L"CrUW_RecipeImage")
 	}
-	static class UCrUW_ResearchLevelWidget* GetDefaultObj()
+	static class UCrUW_RecipeImage* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ResearchLevelWidget>();
+		return GetDefaultObjImpl<UCrUW_RecipeImage>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ResearchLevelWidget;
+DUMPER7_ASSERTS_UCrUW_RecipeImage;
 
 // Class ChimeraUI.CrUW_ConeSpreadPatternCheckbox
 // 0x0008 (0x03A8 - 0x03A0)
@@ -5181,42 +5235,42 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ConeSpreadPatternCheckboxRow;
 
-// Class ChimeraUI.CrUW_RecipeTableRecipeItem
-// 0x0058 (0x0420 - 0x03C8)
-class UCrUW_RecipeTableRecipeItem final : public UCommonUserWidget
+// Class ChimeraUI.CrUW_MainMenuWidget
+// 0x0138 (0x0728 - 0x05F0)
+class UCrUW_MainMenuWidget final : public UCrUW_ActivatableWidget
 {
 public:
-	class UBorder*                                Background;                                        // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UImage*                                 ItemIcon;                                          // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UTextBlock*                             HasAndNeededAmount;                                // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UMenuAnchor*                            TooltipAnchor;                                     // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	TSubclassOf<class UCrItemDataBase>            ItemClass;                                         // 0x03E8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSubclassOf<class UCr_UW_InventoryToolTip>    ToolTipClass;                                      // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03F8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_400[0x20];                                     // 0x0400(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UVerticalBox*                           ButtonsBox;                                        // 0x05F0(0x0008)(Edit, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTabButton*                             ExitButton;                                        // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTabButton*                             ContinueButton;                                    // 0x0600(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TArray<ECrMenuType>                           LeftButtons;                                       // 0x0608(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	TSubclassOf<class UTabButton>                 LeftButtonClass;                                   // 0x0618(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TMap<ECrMenuType, class FText>                ButtonsTexts;                                      // 0x0620(0x0050)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	TSoftClassPtr<class UClass>                   ErrorDialogClass;                                  // 0x0670(0x0028)(Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TMap<int32, ECrMenuType>                      ButtonsIndexes;                                    // 0x0698(0x0050)(NativeAccessSpecifierPrivate)
+	uint8                                         Pad_6E8[0x40];                                     // 0x06E8(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	class UUserWidget* GetTooltipWidget();
-	void SetClaimed();
-	void SetColors();
-	void SetHasEnoughResources(bool bEnough);
-	void SetHovered(bool bHovered);
+	void ButtonClicked(int32 Index_0);
+	void OnContinueButtonClicked(int32 Index_0);
+	void SetColors(const struct FLinearColor& OrangeColor);
+	void SetContinueTimestamp(const class FText& InText, const class FText& InSessionName);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_RecipeTableRecipeItem")
+		STATIC_CLASS_IMPL("CrUW_MainMenuWidget")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_RecipeTableRecipeItem")
+		STATIC_NAME_IMPL(L"CrUW_MainMenuWidget")
 	}
-	static class UCrUW_RecipeTableRecipeItem* GetDefaultObj()
+	static class UCrUW_MainMenuWidget* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_RecipeTableRecipeItem>();
+		return GetDefaultObjImpl<UCrUW_MainMenuWidget>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_RecipeTableRecipeItem;
+DUMPER7_ASSERTS_UCrUW_MainMenuWidget;
 
 // Class ChimeraUI.CrUW_ConeSpreadPatternEditor
 // 0x0020 (0x03C0 - 0x03A0)
@@ -5278,34 +5332,29 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ConnectToServer;
 
-// Class ChimeraUI.CrUW_MapMenuCrosshair
-// 0x0170 (0x0510 - 0x03A0)
-class UCrUW_MapMenuCrosshair : public UUserWidget
+// Class ChimeraUI.CrUW_MapMenuMarkerDetails
+// 0x0010 (0x03B0 - 0x03A0)
+class UCrUW_MapMenuMarkerDetails : public UUserWidget
 {
 public:
-	struct FSlateBrush                            IconDragDefault;                                   // 0x03A0(0x00B0)(Edit, BlueprintVisible, BlueprintReadOnly, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	struct FSlateBrush                            IconDragMode;                                      // 0x0450(0x00B0)(Edit, BlueprintVisible, BlueprintReadOnly, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	class UImage*                                 CrosshairIcon;                                     // 0x0500(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_508[0x8];                                      // 0x0508(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void HandleInputMethodChanged(ECommonInputType NewInputMethod);
+	uint8                                         Pad_3A0[0x8];                                      // 0x03A0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class UTextBlock*                             TempTextDetails;                                   // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MapMenuCrosshair")
+		STATIC_CLASS_IMPL("CrUW_MapMenuMarkerDetails")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MapMenuCrosshair")
+		STATIC_NAME_IMPL(L"CrUW_MapMenuMarkerDetails")
 	}
-	static class UCrUW_MapMenuCrosshair* GetDefaultObj()
+	static class UCrUW_MapMenuMarkerDetails* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MapMenuCrosshair>();
+		return GetDefaultObjImpl<UCrUW_MapMenuMarkerDetails>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MapMenuCrosshair;
+DUMPER7_ASSERTS_UCrUW_MapMenuMarkerDetails;
 
 // Class ChimeraUI.CrUW_ControllerLayout
 // 0x0220 (0x0810 - 0x05F0)
@@ -5410,30 +5459,34 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_Controls;
 
-// Class ChimeraUI.CrUW_MapMenuTerrainSegment
-// 0x0028 (0x03C8 - 0x03A0)
-class UCrUW_MapMenuTerrainSegment : public UUserWidget
+// Class ChimeraUI.CrUW_MapMenuCrosshair
+// 0x0170 (0x0510 - 0x03A0)
+class UCrUW_MapMenuCrosshair : public UUserWidget
 {
 public:
-	uint8                                         Pad_3A0[0x18];                                     // 0x03A0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	class UImage*                                 ImageFow;                                          // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 ImageTerrain;                                      // 0x03C0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	struct FSlateBrush                            IconDragDefault;                                   // 0x03A0(0x00B0)(Edit, BlueprintVisible, BlueprintReadOnly, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	struct FSlateBrush                            IconDragMode;                                      // 0x0450(0x00B0)(Edit, BlueprintVisible, BlueprintReadOnly, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	class UImage*                                 CrosshairIcon;                                     // 0x0500(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_508[0x8];                                      // 0x0508(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void HandleInputMethodChanged(ECommonInputType NewInputMethod);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MapMenuTerrainSegment")
+		STATIC_CLASS_IMPL("CrUW_MapMenuCrosshair")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MapMenuTerrainSegment")
+		STATIC_NAME_IMPL(L"CrUW_MapMenuCrosshair")
 	}
-	static class UCrUW_MapMenuTerrainSegment* GetDefaultObj()
+	static class UCrUW_MapMenuCrosshair* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MapMenuTerrainSegment>();
+		return GetDefaultObjImpl<UCrUW_MapMenuCrosshair>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MapMenuTerrainSegment;
+DUMPER7_ASSERTS_UCrUW_MapMenuCrosshair;
 
 // Class ChimeraUI.CrUW_Cooler
 // 0x0008 (0x05F8 - 0x05F0)
@@ -5492,37 +5545,31 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CoopHud;
 
-// Class ChimeraUI.CrMapMenuMarkerIconInterface
-// 0x0008 (0x0008 - 0x0000)
-class ICrMapMenuMarkerIconInterface
+// Class ChimeraUI.CrUW_LootboxMenu
+// 0x0008 (0x05F8 - 0x05F0)
+class UCrUW_LootboxMenu final : public UCrUW_ActivatableWidget
 {
 public:
-	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
+	class UCrUW_Storage*                          StorageWidget;                                     // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+
+public:
+	void SetTitleText(const class FText& InText);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrMapMenuMarkerIconInterface")
+		STATIC_CLASS_IMPL("CrUW_LootboxMenu")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrMapMenuMarkerIconInterface")
+		STATIC_NAME_IMPL(L"CrUW_LootboxMenu")
 	}
-	static class ICrMapMenuMarkerIconInterface* GetDefaultObj()
+	static class UCrUW_LootboxMenu* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<ICrMapMenuMarkerIconInterface>();
-	}
-
-	class UObject* AsUObject()
-	{
-		return reinterpret_cast<UObject*>(this);
-	}
-	const class UObject* AsUObject() const
-	{
-		return reinterpret_cast<const UObject*>(this);
+		return GetDefaultObjImpl<UCrUW_LootboxMenu>();
 	}
 };
-DUMPER7_ASSERTS_ICrMapMenuMarkerIconInterface;
+DUMPER7_ASSERTS_UCrUW_LootboxMenu;
 
 // Class ChimeraUI.CrUW_CoopHudItem
 // 0x0058 (0x03F8 - 0x03A0)
@@ -5586,73 +5633,37 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CorpLevelUpHud;
 
-// Class ChimeraUI.CrUW_MapMenu
-// 0x01A8 (0x0798 - 0x05F0)
-class UCrUW_MapMenu : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrMapMenuMarkerIconInterface
+// 0x0008 (0x0008 - 0x0000)
+class ICrMapMenuMarkerIconInterface
 {
 public:
-	uint8                                         Pad_5F0[0x28];                                     // 0x05F0(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0618(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_620[0x10];                                     // 0x0620(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrUW_MapMenuMapArea*                   MapMenuMapArea;                                    // 0x0630(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_MapMenuLegend*                    MapMenuLegend;                                     // 0x0638(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_MapMenuZoomSlider*                MapMenuZoomSlider;                                 // 0x0640(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                CloseButton;                                       // 0x0648(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UTextBlock*                             CloseButtonName;                                   // 0x0650(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                ResetFiltersButton;                                // 0x0658(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UTextBlock*                             ResetFiltersButtonName;                            // 0x0660(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                CenterOnPlayerButton;                              // 0x0668(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UTextBlock*                             CenterOnPlayerButtonName;                          // 0x0670(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_678[0x18];                                     // 0x0678(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FDataTableRowHandle                    ScrollWheelUpInputActionData;                      // 0x0690(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    ScrollWheelDownInputActionData;                    // 0x06A0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    CenterOnPlayerMenuInputActionData;                 // 0x06B0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    HoldLMBInputActionData;                            // 0x06C0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    HoldRMBInputActionData;                            // 0x06D0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    NextMarkerBasicInputActionData;                    // 0x06E0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    PrevMarkerBasicInputActionData;                    // 0x06F0(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    ShifedPressedInputActionData;                      // 0x0700(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    CtrlPressedInputActionData;                        // 0x0710(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    FocusMarkerInputActionData;                        // 0x0720(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    PersonalMarkerInputActionData;                     // 0x0730(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    SharedMarkerInputActionData;                       // 0x0740(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FDataTableRowHandle                    ToggleAllFiltersInputActionData;                   // 0x0750(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	class UButton*                                MoveButton;                                        // 0x0760(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                ZoomInButton;                                      // 0x0768(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                ZoomOutButton;                                     // 0x0770(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                PlaceMarkerButton;                                 // 0x0778(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                NavigateFiltersButton;                             // 0x0780(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UButton*                                ChangeFilterButton;                                // 0x0788(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_790[0x8];                                      // 0x0790(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void HandleCenterOnPlayerInput();
-	void HandleOnExitClicked();
-	void HandlePersonalMarkerInput();
-	void HandleToggleAllFiltersInput();
-	void OnHoveredCenterOnPlayerButton();
-	void OnHoveredCloseButton();
-	void OnHoveredResetFiltersButton();
-	void OnUnhoveredCenterOnPlayerButton();
-	void OnUnhoveredCloseButton();
-	void OnUnhoveredResetFiltersButton();
-	void ZoomValueFromSlider(float ZoomValue);
+	void*                                         VTable;                                            // 0x0000(0x0008)(NOT AUTO-GENERATED PROPERTY)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MapMenu")
+		STATIC_CLASS_IMPL("CrMapMenuMarkerIconInterface")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MapMenu")
+		STATIC_NAME_IMPL(L"CrMapMenuMarkerIconInterface")
 	}
-	static class UCrUW_MapMenu* GetDefaultObj()
+	static class ICrMapMenuMarkerIconInterface* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MapMenu>();
+		return GetDefaultObjImpl<ICrMapMenuMarkerIconInterface>();
+	}
+
+	class UObject* AsUObject()
+	{
+		return reinterpret_cast<UObject*>(this);
+	}
+	const class UObject* AsUObject() const
+	{
+		return reinterpret_cast<const UObject*>(this);
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MapMenu;
+DUMPER7_ASSERTS_ICrMapMenuMarkerIconInterface;
 
 // Class ChimeraUI.CrUW_CorporationRecipes
 // 0x0050 (0x0418 - 0x03C8)
@@ -5729,31 +5740,46 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CorporationScreenWidget;
 
-// Class ChimeraUI.CrUW_MapMenuMarkersListRow
-// 0x0048 (0x03E8 - 0x03A0)
-class UCrUW_MapMenuMarkersListRow : public UUserWidget, public ICrMapMenuMarkerIconInterface
+// Class ChimeraUI.CrUW_MarketingWidget
+// 0x0080 (0x0448 - 0x03C8)
+class UCrUW_MarketingWidget final : public UCommonUserWidget
 {
 public:
-	uint8                                         Pad_3A8[0x28];                                     // 0x03A8(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
-	class UTextBlock*                             MarkerName;                                        // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 MarkerIcon;                                        // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 MarkerStatusIcon;                                  // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonAnimatedSwitcher*                ContentSwitcher;                                   // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                ButtonReadMore;                                    // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TArray<class UTexture2D*>                     Images;                                            // 0x03D8(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_MarketingElement>     ElementClass;                                      // 0x03E8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class FText>                           Texts;                                             // 0x03F0(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	TArray<class FText>                           Urls;                                              // 0x0400(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	TArray<class FText>                           UrlButtons;                                        // 0x0410(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	int32                                         ElementsNumber;                                    // 0x0420(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         NewsChangeSeconds;                                 // 0x0424(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         CurrentIndex;                                      // 0x0428(0x0004)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_42C[0x1C];                                     // 0x042C(0x001C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void CheckButtons();
+	void GetNextElement();
+	void GetNextWidget();
+	void GetPrevElement();
+	void HighlightDot(int32 InIndex, bool bIsHighlighted);
+	void ReadMoreClicked();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MapMenuMarkersListRow")
+		STATIC_CLASS_IMPL("CrUW_MarketingWidget")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MapMenuMarkersListRow")
+		STATIC_NAME_IMPL(L"CrUW_MarketingWidget")
 	}
-	static class UCrUW_MapMenuMarkersListRow* GetDefaultObj()
+	static class UCrUW_MarketingWidget* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MapMenuMarkersListRow>();
+		return GetDefaultObjImpl<UCrUW_MarketingWidget>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MapMenuMarkersListRow;
+DUMPER7_ASSERTS_UCrUW_MarketingWidget;
 
 // Class ChimeraUI.CrUW_CorporationsList
 // 0x0098 (0x0688 - 0x05F0)
@@ -5837,65 +5863,31 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CorporationSlot;
 
-// Class ChimeraUI.CrUW_MessagesHud
-// 0x05D0 (0x0970 - 0x03A0)
-class UCrUW_MessagesHud final : public UUserWidget
+// Class ChimeraUI.CrUW_MapMenuMarkersListRow
+// 0x0048 (0x03E8 - 0x03A0)
+class UCrUW_MapMenuMarkersListRow : public UUserWidget, public ICrMapMenuMarkerIconInterface
 {
 public:
-	class UCrUW_BuildingDroneHud*                 BuildingDroneHud;                                  // 0x03A0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UVerticalBox*                           Container;                                         // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	TSubclassOf<class UCrUW_MessageHud>           MessageClass;                                      // 0x03B0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         MaxLifetime;                                       // 0x03B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3BC[0x4];                                      // 0x03BC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FMessageData>                   ActiveMessages;                                    // 0x03C0(0x0010)(ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	int32                                         MaxMessagesCount;                                  // 0x03D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3D4[0x4];                                      // 0x03D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrPlayerParamHudData*                  ToxicityParamData;                                 // 0x03D8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrPlayerParamHudData*                  CaloriesParamData;                                 // 0x03E0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrPlayerParamHudData*                  HydrationParamData;                                // 0x03E8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrPlayerParamHudData*                  TemperatureParamData;                              // 0x03F0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	float                                         SecondMsgScale;                                    // 0x03F8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3FC[0x4];                                      // 0x03FC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSlateBrush                            NextWaveIcon;                                      // 0x0400(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	class FText                                   NextWaveText;                                      // 0x04B0(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	class FText                                   WaveWarningText;                                   // 0x04C0(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	int32                                         TimeToShowWaveWarningNormal;                       // 0x04D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	int32                                         TimeToShowWaveWarningHigh;                         // 0x04D4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	int32                                         TimeToShowWaveCounter;                             // 0x04D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_4DC[0x4];                                      // 0x04DC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FSlateBrush                            BaseAttackIcon;                                    // 0x04E0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            BaseAttackBaseCoreLostIcon;                        // 0x0590(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            BaseAttackBaseCoreSecuredIcon;                     // 0x0640(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	class FText                                   BaseAttackText;                                    // 0x06F0(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	class FText                                   BaseAttackBaseCoreLostText;                        // 0x0700(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	class FText                                   BaseAttackBaseCoreSecuredText;                     // 0x0710(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            RadiationLevelChangedIcon;                         // 0x0720(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	class FText                                   RadiationLevelChangedText;                         // 0x07D0(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            BuildingDroneWarningIcon;                          // 0x07E0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	class FText                                   BuildingDroneWarningText;                          // 0x0890(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_8A0[0xD0];                                     // 0x08A0(0x00D0)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void InitDelegates();
-	void OnAttackedBaseResult(bool Secured);
-	void OnPossess(class APawn* InPawn);
-	void SetupAttackedBaseInfo(const struct FMassEntityHandle& AttackedBase);
+	uint8                                         Pad_3A8[0x28];                                     // 0x03A8(0x0028)(Fixing Size After Last Property [ Dumper-7 ])
+	class UTextBlock*                             MarkerName;                                        // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 MarkerIcon;                                        // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 MarkerStatusIcon;                                  // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MessagesHud")
+		STATIC_CLASS_IMPL("CrUW_MapMenuMarkersListRow")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MessagesHud")
+		STATIC_NAME_IMPL(L"CrUW_MapMenuMarkersListRow")
 	}
-	static class UCrUW_MessagesHud* GetDefaultObj()
+	static class UCrUW_MapMenuMarkersListRow* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MessagesHud>();
+		return GetDefaultObjImpl<UCrUW_MapMenuMarkersListRow>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MessagesHud;
+DUMPER7_ASSERTS_UCrUW_MapMenuMarkersListRow;
 
 // Class ChimeraUI.CrUW_ParamBarHud
 // 0x0050 (0x03F0 - 0x03A0)
@@ -5953,25 +5945,40 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CorrosionHud;
 
-// Class ChimeraUI.CrUW_MapsList
-// 0x0000 (0x03A0 - 0x03A0)
-class UCrUW_MapsList final : public UUserWidget
+// Class ChimeraUI.CrUW_MapMenuLegendButton
+// 0x0028 (0x03C8 - 0x03A0)
+class UCrUW_MapMenuLegendButton : public UUserWidget
 {
+public:
+	class UImage*                                 ImageIcon;                                         // 0x03A0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UCommonTextBlock*                       TextLegendFilterName;                              // 0x03A8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UButton*                                Button;                                            // 0x03B0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03B8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_3C0[0x8];                                      // 0x03C0(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void OnButtonHovered();
+	void OnButtonUnhovered();
+	void OnFilterButtonChanged(ECrMapMenuMarkerFilter Filter, bool Status);
+	void OnPressed();
+	void SetRightShift(bool RightShift);
+	void SetTopSpace(bool TopSpace);
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MapsList")
+		STATIC_CLASS_IMPL("CrUW_MapMenuLegendButton")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MapsList")
+		STATIC_NAME_IMPL(L"CrUW_MapMenuLegendButton")
 	}
-	static class UCrUW_MapsList* GetDefaultObj()
+	static class UCrUW_MapMenuLegendButton* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MapsList>();
+		return GetDefaultObjImpl<UCrUW_MapMenuLegendButton>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MapsList;
+DUMPER7_ASSERTS_UCrUW_MapMenuLegendButton;
 
 // Class ChimeraUI.CrUW_CrafterInterior
 // 0x00B0 (0x06A0 - 0x05F0)
@@ -6056,29 +6063,25 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CraftingBottomPanel;
 
-// Class ChimeraUI.CrUW_MapMenuMarkerDetails
-// 0x0010 (0x03B0 - 0x03A0)
-class UCrUW_MapMenuMarkerDetails : public UUserWidget
+// Class ChimeraUI.CrUW_MapsList
+// 0x0000 (0x03A0 - 0x03A0)
+class UCrUW_MapsList final : public UUserWidget
 {
-public:
-	uint8                                         Pad_3A0[0x8];                                      // 0x03A0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class UTextBlock*                             TempTextDetails;                                   // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MapMenuMarkerDetails")
+		STATIC_CLASS_IMPL("CrUW_MapsList")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MapMenuMarkerDetails")
+		STATIC_NAME_IMPL(L"CrUW_MapsList")
 	}
-	static class UCrUW_MapMenuMarkerDetails* GetDefaultObj()
+	static class UCrUW_MapsList* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MapMenuMarkerDetails>();
+		return GetDefaultObjImpl<UCrUW_MapsList>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MapMenuMarkerDetails;
+DUMPER7_ASSERTS_UCrUW_MapsList;
 
 // Class ChimeraUI.CrUW_CraftingProgress
 // 0x0010 (0x0600 - 0x05F0)
@@ -6154,40 +6157,44 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CraftingProgressInterior;
 
-// Class ChimeraUI.CrUW_MessageHud
-// 0x0058 (0x03F8 - 0x03A0)
-class UCrUW_MessageHud final : public UUserWidget
+// Class ChimeraUI.CrUW_MissingPartDevice
+// 0x00B8 (0x06A8 - 0x05F0)
+class UCrUW_MissingPartDevice final : public UCrUW_ActivatableWidget
 {
 public:
-	class UImage*                                 Icon;                                              // 0x03A0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 BG;                                                // 0x03A8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             Message;                                           // 0x03B0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             WaveMessage;                                       // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             WaveNegativeModifier;                              // 0x03C0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             WaveTimeMin;                                       // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             WaveTimeSec;                                       // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             WaveTimeCentiSec;                                  // 0x03D8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UHorizontalBox*                         WaveMsgAll;                                        // 0x03E0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_3E8[0x10];                                     // 0x03E8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCrUW_InventoryContainer*               InputItemContainer;                                // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     InsertButton;                                      // 0x05F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                DebugOpen;                                         // 0x0600(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UProgressBar*                           FillItemsProgress;                                 // 0x0608(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       PercentText;                                       // 0x0610(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	float                                         SecondsUIStandsOpen;                               // 0x0618(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_61C[0x44];                                     // 0x061C(0x0044)(Fixing Size After Last Property [ Dumper-7 ])
+	class AActor*                                 InteractingActor;                                  // 0x0660(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_668[0x10];                                     // 0x0668(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrItemRecipeData*                      Recipe;                                            // 0x0678(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_680[0x28];                                     // 0x0680(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void TriggerFadeOutAnimation();
+	void DebugOpenExecute();
+	void HandleInsertClicked();
+	void SetColors(const struct FLinearColor& NormalOrangeColor, const struct FLinearColor& OrangeHighlightColor, const struct FLinearColor& NormalColor);
+	void SetProgressPercent(float InPercent);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MessageHud")
+		STATIC_CLASS_IMPL("CrUW_MissingPartDevice")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MessageHud")
+		STATIC_NAME_IMPL(L"CrUW_MissingPartDevice")
 	}
-	static class UCrUW_MessageHud* GetDefaultObj()
+	static class UCrUW_MissingPartDevice* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MessageHud>();
+		return GetDefaultObjImpl<UCrUW_MissingPartDevice>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MessageHud;
+DUMPER7_ASSERTS_UCrUW_MissingPartDevice;
 
 // Class ChimeraUI.CrUW_CraftingQueueListViewElement
 // 0x0038 (0x03D8 - 0x03A0)
@@ -6254,25 +6261,40 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CraftingQueue;
 
-// Class ChimeraUI.CrUW_NotificationContainer
-// 0x0000 (0x0438 - 0x0438)
-class UCrUW_NotificationContainer final : public UAuUW_NotificationContainer
+// Class ChimeraUI.CrUW_MessageHud
+// 0x0058 (0x03F8 - 0x03A0)
+class UCrUW_MessageHud final : public UUserWidget
 {
+public:
+	class UImage*                                 Icon;                                              // 0x03A0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 BG;                                                // 0x03A8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             Message;                                           // 0x03B0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             WaveMessage;                                       // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             WaveNegativeModifier;                              // 0x03C0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             WaveTimeMin;                                       // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             WaveTimeSec;                                       // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             WaveTimeCentiSec;                                  // 0x03D8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UHorizontalBox*                         WaveMsgAll;                                        // 0x03E0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_3E8[0x10];                                     // 0x03E8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void TriggerFadeOutAnimation();
+
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_NotificationContainer")
+		STATIC_CLASS_IMPL("CrUW_MessageHud")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_NotificationContainer")
+		STATIC_NAME_IMPL(L"CrUW_MessageHud")
 	}
-	static class UCrUW_NotificationContainer* GetDefaultObj()
+	static class UCrUW_MessageHud* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_NotificationContainer>();
+		return GetDefaultObjImpl<UCrUW_MessageHud>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_NotificationContainer;
+DUMPER7_ASSERTS_UCrUW_MessageHud;
 
 // Class ChimeraUI.CrUW_CraftingRecipe
 // 0x0010 (0x03B0 - 0x03A0)
@@ -6325,30 +6347,30 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CraftingRecipeItem;
 
-// Class ChimeraUI.CrUW_MiningHud
-// 0x0018 (0x03B8 - 0x03A0)
-class UCrUW_MiningHud final : public UUserWidget
+// Class ChimeraUI.CrUW_MapMenuTerrainSegment
+// 0x0028 (0x03C8 - 0x03A0)
+class UCrUW_MapMenuTerrainSegment : public UUserWidget
 {
 public:
-	class UCrUW_MiningProgressBar*                MiningProgressBar;                                 // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	float                                         MiningBarHidingDelay;                              // 0x03A8(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3AC[0xC];                                      // 0x03AC(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_3A0[0x18];                                     // 0x03A0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	class UImage*                                 ImageFow;                                          // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 ImageTerrain;                                      // 0x03C0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MiningHud")
+		STATIC_CLASS_IMPL("CrUW_MapMenuTerrainSegment")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MiningHud")
+		STATIC_NAME_IMPL(L"CrUW_MapMenuTerrainSegment")
 	}
-	static class UCrUW_MiningHud* GetDefaultObj()
+	static class UCrUW_MapMenuTerrainSegment* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MiningHud>();
+		return GetDefaultObjImpl<UCrUW_MapMenuTerrainSegment>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MiningHud;
+DUMPER7_ASSERTS_UCrUW_MapMenuTerrainSegment;
 
 // Class ChimeraUI.CrUW_CraftingRecipeName
 // 0x0018 (0x0608 - 0x05F0)
@@ -6412,47 +6434,6 @@ public:
 	void BP_OnItemSelectionChanged(bool bIsSelected);
 };
 DUMPER7_ASSERTS_UCrUW_CraftingRecipeSelectionListViewElement;
-
-// Class ChimeraUI.CrUW_MarketingWidget
-// 0x0080 (0x0448 - 0x03C8)
-class UCrUW_MarketingWidget final : public UCommonUserWidget
-{
-public:
-	class UCommonAnimatedSwitcher*                ContentSwitcher;                                   // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                ButtonReadMore;                                    // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TArray<class UTexture2D*>                     Images;                                            // 0x03D8(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_MarketingElement>     ElementClass;                                      // 0x03E8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<class FText>                           Texts;                                             // 0x03F0(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	TArray<class FText>                           Urls;                                              // 0x0400(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	TArray<class FText>                           UrlButtons;                                        // 0x0410(0x0010)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	int32                                         ElementsNumber;                                    // 0x0420(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         NewsChangeSeconds;                                 // 0x0424(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         CurrentIndex;                                      // 0x0428(0x0004)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_42C[0x1C];                                     // 0x042C(0x001C)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void CheckButtons();
-	void GetNextElement();
-	void GetNextWidget();
-	void GetPrevElement();
-	void HighlightDot(int32 InIndex, bool bIsHighlighted);
-	void ReadMoreClicked();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_MarketingWidget")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_MarketingWidget")
-	}
-	static class UCrUW_MarketingWidget* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_MarketingWidget>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_MarketingWidget;
 
 // Class ChimeraUI.CrUW_CraftingRecipeSelection
 // 0x0030 (0x0620 - 0x05F0)
@@ -6542,6 +6523,29 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CraftingRecipeSlot;
 
+// Class ChimeraUI.CrUW_ObjectiveTipEntry
+// 0x0008 (0x03A8 - 0x03A0)
+class UCrUW_ObjectiveTipEntry final : public UUserWidget
+{
+public:
+	class URichTextBlock*                         EntryText;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ObjectiveTipEntry")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ObjectiveTipEntry")
+	}
+	static class UCrUW_ObjectiveTipEntry* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ObjectiveTipEntry>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_ObjectiveTipEntry;
+
 // Class ChimeraUI.CrUW_CraftingRecipeTime
 // 0x0020 (0x0610 - 0x05F0)
 class UCrUW_CraftingRecipeTime : public UCrUW_ActivatableWidget
@@ -6608,47 +6612,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_CraftingSelectionWidget;
-
-// Class ChimeraUI.CrUW_PackageSender
-// 0x0070 (0x0660 - 0x05F0)
-class UCrUW_PackageSender final : public UCrUW_ActivatableWidget
-{
-public:
-	class UCrUW_InventoryContainer*               InputItemContainer;                                // 0x05F0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       ReceiverName;                                      // 0x05F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       Distance;                                          // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_BuildingLogisticsInfo*            LogisticsInfo;                                     // 0x0608(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_SenderReceiverButton*             SetItemButton;                                     // 0x0610(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_SenderReceiverButton*             SetReceiverButton;                                 // 0x0618(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0620(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_628[0x38];                                     // 0x0628(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void HandleConnectionChanged(const struct FCrMassEntityReplicationHelper& InConnection);
-	void HandleReceiverStateChanged(const struct FCrMassEntityReplicationHelper& InReceiver);
-	void OnConnectionChanged(const class UAuItemDataBase* InItem, bool bReceiverValid);
-	void SelectItem();
-	void SelectReceiver();
-	void SetBuildingStatus(bool bPowerOk, bool bTemperatureOk, bool bInventoryOk);
-	void SetColors();
-	void SetProgress(float Progress);
-	void SetReceiverData(bool bInReceiverValid, const class FString& InName, int32 InDistance);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_PackageSender")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_PackageSender")
-	}
-	static class UCrUW_PackageSender* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_PackageSender>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_PackageSender;
 
 // Class ChimeraUI.CrUW_CraftingStatus
 // 0x0060 (0x0650 - 0x05F0)
@@ -6773,6 +6736,65 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CrosshairDot;
 
+// Class ChimeraUI.CrUW_NotificationsHud
+// 0x06C0 (0x0A60 - 0x03A0)
+class UCrUW_NotificationsHud final : public UUserWidget
+{
+public:
+	TSubclassOf<class UCrUW_NotificationHud>      NotificationClass;                                 // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class UCanvasPanel*                           Container;                                         // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	int32                                         MaxNotificationsCount;                             // 0x03B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         NotificationLifeTime;                              // 0x03B4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         FadeOutDuration;                                   // 0x03B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3BC[0x4];                                      // 0x03BC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   UnlockedLocalizedText;                             // 0x03C0(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	TMap<EFAuNotificationType, class FText>       Texts;                                             // 0x03D0(0x0050)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            BaseUnderAttackIcon;                               // 0x0420(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            EncyclopediaEntryUnlockedIcon;                     // 0x04D0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            GemSlotUnlockedIcon;                               // 0x0580(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            MovementSkillLevelUpIcon;                          // 0x0630(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            SurvivalSkillLevelUpIcon;                          // 0x06E0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            CombatSkillLevelUpIcon;                            // 0x0790(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            InventoryFullIcon;                                 // 0x0840(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FVector2D                              NotificationSize;                                  // 0x08F0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	TArray<float>                                 NotificationScale;                                 // 0x0900(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	TArray<float>                                 NotificationOpacity;                               // 0x0910(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
+	struct FSlateColor                            NormalColor;                                       // 0x0920(0x0014)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateColor                            HighlightColor;                                    // 0x0934(0x0014)(Edit, NativeAccessSpecifierPrivate)
+	TMap<EUIItemType, struct FLinearColor>        ItemBGColors;                                      // 0x0948(0x0050)(Edit, NativeAccessSpecifierPrivate)
+	struct FLinearColor                           LevelColor;                                        // 0x0998(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	struct FLinearColor                           EncyclopediaColor;                                 // 0x09A8(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         MoveSpeed;                                         // 0x09B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_9BC[0x4];                                      // 0x09BC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TMap<EFAuNotificationType, class USoundBase*> Sounds;                                            // 0x09C0(0x0050)(Edit, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_A10[0x8];                                      // 0x0A10(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   TaskCompletedText;                                 // 0x0A18(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_A28[0x8];                                      // 0x0A28(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FNotificationData>              ActiveNotifications;                               // 0x0A30(0x0010)(Edit, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_A40[0x20];                                     // 0x0A40(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void OnCheatHUDShowNotification(EFAuNotificationType NotificationType, bool Show);
+	void OnCorporationQuestItemAdded(const class UCrItemDataBase* Data);
+	void OnPossesed(class APawn* InPawn);
+	void OnUnlockedFeaturesChanged(const TArray<ECrCorporationUnlockedFeatures>& UnlockedFeatures);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_NotificationsHud")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_NotificationsHud")
+	}
+	static class UCrUW_NotificationsHud* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_NotificationsHud>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_NotificationsHud;
+
 // Class ChimeraUI.CrUW_CrosshairDynamic
 // 0x0058 (0x0438 - 0x03E0)
 class UCrUW_CrosshairDynamic final : public UCrUW_CrosshairBase
@@ -6850,51 +6872,42 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_CustomGame;
 
-// Class ChimeraUI.CrUW_OnScreenNotification
-// 0x0000 (0x03A0 - 0x03A0)
-class UCrUW_OnScreenNotification : public UUserWidget
+// Class ChimeraUI.CrUW_PlayerParamsHud
+// 0x01C0 (0x0560 - 0x03A0)
+class UCrUW_PlayerParamsHud final : public UUserWidget
 {
 public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_OnScreenNotification")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_OnScreenNotification")
-	}
-	static class UCrUW_OnScreenNotification* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_OnScreenNotification>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_OnScreenNotification;
-
-// Class ChimeraUI.CrUW_OnScreenBuildingResultNotification
-// 0x0010 (0x03B0 - 0x03A0)
-class UCrUW_OnScreenBuildingResultNotification final : public UCrUW_OnScreenNotification
-{
-public:
-	uint8                                         Pad_3A0[0x10];                                     // 0x03A0(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_3A0[0x18];                                     // 0x03A0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	class UImage*                                 ToxicityIcon;                                      // 0x03B8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UImage*                                 HydrationIcon;                                     // 0x03C0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UImage*                                 CaloriesIcon;                                      // 0x03C8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	float                                         CriticalBlinkValue;                                // 0x03D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3D4[0x4];                                      // 0x03D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrPlayerParamHudData*                  ToxicityMessageData;                               // 0x03D8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrPlayerParamHudData*                  CaloriesMessageData;                               // 0x03E0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrPlayerParamHudData*                  HydrationMessageData;                              // 0x03E8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	struct FLinearColor                           NormalColor;                                       // 0x03F0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_400[0x160];                                    // 0x0400(0x0160)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void OnPlacementResultNotif(EAuAPPlacementResult PlacementResult);
+	void InitDelegates();
+	void OnPossess(class APawn* InPawn);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_OnScreenBuildingResultNotification")
+		STATIC_CLASS_IMPL("CrUW_PlayerParamsHud")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_OnScreenBuildingResultNotification")
+		STATIC_NAME_IMPL(L"CrUW_PlayerParamsHud")
 	}
-	static class UCrUW_OnScreenBuildingResultNotification* GetDefaultObj()
+	static class UCrUW_PlayerParamsHud* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_OnScreenBuildingResultNotification>();
+		return GetDefaultObjImpl<UCrUW_PlayerParamsHud>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_OnScreenBuildingResultNotification;
+DUMPER7_ASSERTS_UCrUW_PlayerParamsHud;
 
 // Class ChimeraUI.CrUW_CutsceneLetterBox
 // 0x0028 (0x03C8 - 0x03A0)
@@ -6960,46 +6973,51 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_DatapadBaseWidget;
 
-// Class ChimeraUI.CrUW_PlayerProgressionSkill
-// 0x00B8 (0x0458 - 0x03A0)
-class UCrUW_PlayerProgressionSkill : public UUserWidget
+// Class ChimeraUI.CrUW_OnScreenNotification
+// 0x0000 (0x03A0 - 0x03A0)
+class UCrUW_OnScreenNotification : public UUserWidget
 {
 public:
-	class UTextBlock*                             SkillName;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             Level;                                             // 0x03A8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UProgressBar*                           SkillProgress;                                     // 0x03B0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 Background;                                        // 0x03B8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             CurrentPoints;                                     // 0x03C0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             MaxPoints;                                         // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_InventoryContainer*               SkillSlots;                                        // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03D8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TMap<ECrPlayerProgressionSkill, struct FLinearColor> SkillToColor;                               // 0x03E0(0x0050)(Edit, BlueprintVisible, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	ECrPlayerProgressionSkill                     OwningSkill;                                       // 0x0430(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_431[0x1F];                                     // 0x0431(0x001F)(Fixing Size After Last Property [ Dumper-7 ])
-	class ACrPlayerControllerBase*                CrPC;                                              // 0x0450(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_OnScreenNotification")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_OnScreenNotification")
+	}
+	static class UCrUW_OnScreenNotification* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_OnScreenNotification>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_OnScreenNotification;
+
+// Class ChimeraUI.CrUW_OnScreenBuildingResultNotification
+// 0x0010 (0x03B0 - 0x03A0)
+class UCrUW_OnScreenBuildingResultNotification final : public UCrUW_OnScreenNotification
+{
+public:
+	uint8                                         Pad_3A0[0x10];                                     // 0x03A0(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void SetColors();
-	void SetMaxLevel();
-	void SetSkillIcon(ECrPlayerProgressionSkill InSkill);
-	void UpdateExperience(ECrPlayerProgressionSkill InSkill, float InExperience);
-	void UpdateLevel(ECrPlayerProgressionSkill InSkill, int32 InLevel);
+	void OnPlacementResultNotif(EAuAPPlacementResult PlacementResult);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_PlayerProgressionSkill")
+		STATIC_CLASS_IMPL("CrUW_OnScreenBuildingResultNotification")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_PlayerProgressionSkill")
+		STATIC_NAME_IMPL(L"CrUW_OnScreenBuildingResultNotification")
 	}
-	static class UCrUW_PlayerProgressionSkill* GetDefaultObj()
+	static class UCrUW_OnScreenBuildingResultNotification* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_PlayerProgressionSkill>();
+		return GetDefaultObjImpl<UCrUW_OnScreenBuildingResultNotification>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_PlayerProgressionSkill;
+DUMPER7_ASSERTS_UCrUW_OnScreenBuildingResultNotification;
 
 // Class ChimeraUI.CrUW_DatapadComputer
 // 0x0048 (0x0660 - 0x0618)
@@ -7062,59 +7080,25 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_DatapadMessage;
 
-// Class ChimeraUI.CrUW_PauseMenuMainScreen
-// 0x0430 (0x0A20 - 0x05F0)
-class UCrUW_PauseMenuMainScreen final : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_NotificationContainer
+// 0x0000 (0x0438 - 0x0438)
+class UCrUW_NotificationContainer final : public UAuUW_NotificationContainer
 {
-public:
-	class UCrUW_ButtonsTab*                       TabWidget;                                         // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_BoundActionButton*                BackButton;                                        // 0x05F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     StartButton;                                       // 0x0600(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     LoadButton;                                        // 0x0608(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UWidgetSwitcher*                        ContentSwitch;                                     // 0x0610(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UOverlay*                               ContentOverlay;                                    // 0x0618(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrMenuWidgetsData*                     WidgetsData;                                       // 0x0620(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0628(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_ActivatableWidget>    PlaytestEndVideoWidgetClass;                       // 0x0630(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<ECrMenuType>                           TabsTypes;                                         // 0x0638(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_648[0x8];                                      // 0x0648(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FButtonStyle                           Style;                                             // 0x0650(0x0390)(Edit, Protected, NativeAccessSpecifierProtected)
-	bool                                          bHideBackground;                                   // 0x09E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_9E1[0x7];                                      // 0x09E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   CancelText;                                        // 0x09E8(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	class FText                                   QuitText;                                          // 0x09F8(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	struct FDataTableRowHandle                    RestoreDefaultsActionData;                         // 0x0A08(0x0010)(Edit, DisableEditOnInstance, NoDestructor, Protected, NativeAccessSpecifierProtected)
-	struct FUIActionBindingHandle                 RestoreDefaultsActionHandle;                       // 0x0A18(0x0004)(NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_A1C[0x4];                                      // 0x0A1C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void ApplyClicked();
-	void BackButtonClicked();
-	void EnableBlur(bool bEnable);
-	void EnableUpAndDownFrame(bool bEnable);
-	struct FCrMenuConfig GetWidgetsData(const ECrMenuType Type);
-	void InitilizeCustomGameButtons();
-	void LoadClicked();
-	void OnActionTriggered(ECrMenuType MenuType);
-	void RestoreToDefaulsActionTriggered();
-	void StartClicked();
-	void TabChanged(int32 Old, int32 Active);
-
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_PauseMenuMainScreen")
+		STATIC_CLASS_IMPL("CrUW_NotificationContainer")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_PauseMenuMainScreen")
+		STATIC_NAME_IMPL(L"CrUW_NotificationContainer")
 	}
-	static class UCrUW_PauseMenuMainScreen* GetDefaultObj()
+	static class UCrUW_NotificationContainer* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_PauseMenuMainScreen>();
+		return GetDefaultObjImpl<UCrUW_NotificationContainer>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_PauseMenuMainScreen;
+DUMPER7_ASSERTS_UCrUW_NotificationContainer;
 
 // Class ChimeraUI.CrUW_DeathScreen
 // 0x0030 (0x0620 - 0x05F0)
@@ -7174,28 +7158,59 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_DrainHud;
 
-// Class ChimeraUI.CrUW_ObjectiveTipEntry
-// 0x0008 (0x03A8 - 0x03A0)
-class UCrUW_ObjectiveTipEntry final : public UUserWidget
+// Class ChimeraUI.CrUW_PauseMenuMainScreen
+// 0x0430 (0x0A20 - 0x05F0)
+class UCrUW_PauseMenuMainScreen final : public UCrUW_ActivatableWidget
 {
 public:
-	class URichTextBlock*                         EntryText;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UCrUW_ButtonsTab*                       TabWidget;                                         // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_BoundActionButton*                BackButton;                                        // 0x05F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     StartButton;                                       // 0x0600(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     LoadButton;                                        // 0x0608(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UWidgetSwitcher*                        ContentSwitch;                                     // 0x0610(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UOverlay*                               ContentOverlay;                                    // 0x0618(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrMenuWidgetsData*                     WidgetsData;                                       // 0x0620(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0628(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_ActivatableWidget>    PlaytestEndVideoWidgetClass;                       // 0x0630(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<ECrMenuType>                           TabsTypes;                                         // 0x0638(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	uint8                                         Pad_648[0x8];                                      // 0x0648(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FButtonStyle                           Style;                                             // 0x0650(0x0390)(Edit, Protected, NativeAccessSpecifierProtected)
+	bool                                          bHideBackground;                                   // 0x09E0(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_9E1[0x7];                                      // 0x09E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	class FText                                   CancelText;                                        // 0x09E8(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	class FText                                   QuitText;                                          // 0x09F8(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	struct FDataTableRowHandle                    RestoreDefaultsActionData;                         // 0x0A08(0x0010)(Edit, DisableEditOnInstance, NoDestructor, Protected, NativeAccessSpecifierProtected)
+	struct FUIActionBindingHandle                 RestoreDefaultsActionHandle;                       // 0x0A18(0x0004)(NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_A1C[0x4];                                      // 0x0A1C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void ApplyClicked();
+	void BackButtonClicked();
+	void EnableBlur(bool bEnable);
+	void EnableUpAndDownFrame(bool bEnable);
+	struct FCrMenuConfig GetWidgetsData(const ECrMenuType Type);
+	void InitilizeCustomGameButtons();
+	void LoadClicked();
+	void OnActionTriggered(ECrMenuType MenuType);
+	void RestoreToDefaulsActionTriggered();
+	void StartClicked();
+	void TabChanged(int32 Old, int32 Active);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ObjectiveTipEntry")
+		STATIC_CLASS_IMPL("CrUW_PauseMenuMainScreen")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ObjectiveTipEntry")
+		STATIC_NAME_IMPL(L"CrUW_PauseMenuMainScreen")
 	}
-	static class UCrUW_ObjectiveTipEntry* GetDefaultObj()
+	static class UCrUW_PauseMenuMainScreen* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ObjectiveTipEntry>();
+		return GetDefaultObjImpl<UCrUW_PauseMenuMainScreen>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ObjectiveTipEntry;
+DUMPER7_ASSERTS_UCrUW_PauseMenuMainScreen;
 
 // Class ChimeraUI.CrUW_DroneJunctionFilterSelection
 // 0x0048 (0x0638 - 0x05F0)
@@ -7262,35 +7277,34 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_DroneJunctionInfo;
 
-// Class ChimeraUI.CrUW_PlayerPingHud
-// 0x0030 (0x03D0 - 0x03A0)
-class UCrUW_PlayerPingHud final : public UUserWidget
+// Class ChimeraUI.CrUW_QuickUseEntry
+// 0x0020 (0x03C0 - 0x03A0)
+class UCrUW_QuickUseEntry final : public UUserWidget
 {
 public:
-	TArray<class UCrUW_PlayerPingItem*>           PingItems;                                         // 0x03A0(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_PlayerPingItem>       ItemClass;                                         // 0x03B0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCanvasPanel*                           ItemCanvas;                                        // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class USoundBase*                             AppearSound;                                       // 0x03C0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_3C8[0x8];                                      // 0x03C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UImage*                                 Icon;                                              // 0x03A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	float                                         ActiveOpacity;                                     // 0x03A8(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	float                                         InactiveOpacity;                                   // 0x03AC(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3B0[0x10];                                     // 0x03B0(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void OnPlayerPingChanged(const TArray<struct FCrPlayerPingData>& PlayerPingData);
+	void OnDataRefresh(int32 Index_0);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_PlayerPingHud")
+		STATIC_CLASS_IMPL("CrUW_QuickUseEntry")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_PlayerPingHud")
+		STATIC_NAME_IMPL(L"CrUW_QuickUseEntry")
 	}
-	static class UCrUW_PlayerPingHud* GetDefaultObj()
+	static class UCrUW_QuickUseEntry* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_PlayerPingHud>();
+		return GetDefaultObjImpl<UCrUW_QuickUseEntry>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_PlayerPingHud;
+DUMPER7_ASSERTS_UCrUW_QuickUseEntry;
 
 // Class ChimeraUI.CrUW_DroneRailFilterSelection
 // 0x0020 (0x0610 - 0x05F0)
@@ -7347,39 +7361,147 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_DroneRailInfo;
 
-// Class ChimeraUI.CrUW_RecipeImage
-// 0x0048 (0x03E8 - 0x03A0)
-class UCrUW_RecipeImage final : public UUserWidget
+// Class ChimeraUI.CrUW_PlayerPingHud
+// 0x0030 (0x03D0 - 0x03A0)
+class UCrUW_PlayerPingHud final : public UUserWidget
 {
 public:
-	class UImage*                                 RecipeImage;                                       // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UMenuAnchor*                            TooltipAnchor;                                     // 0x03A8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCr_UW_InventoryToolTip>    ToolTipClass;                                      // 0x03B0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UUIItemTypesColors*                     DA_IconColors;                                     // 0x03B8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03C0(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrItemRecipeData*                      Recipe;                                            // 0x03C8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_3D0[0x18];                                     // 0x03D0(0x0018)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TArray<class UCrUW_PlayerPingItem*>           PingItems;                                         // 0x03A0(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_PlayerPingItem>       ItemClass;                                         // 0x03B0(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCanvasPanel*                           ItemCanvas;                                        // 0x03B8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class USoundBase*                             AppearSound;                                       // 0x03C0(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_3C8[0x8];                                      // 0x03C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	class UUserWidget* GetTooltipWidget();
-	void SetColors();
-	void SetRecipeClaimed();
+	void OnPlayerPingChanged(const TArray<struct FCrPlayerPingData>& PlayerPingData);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_RecipeImage")
+		STATIC_CLASS_IMPL("CrUW_PlayerPingHud")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_RecipeImage")
+		STATIC_NAME_IMPL(L"CrUW_PlayerPingHud")
 	}
-	static class UCrUW_RecipeImage* GetDefaultObj()
+	static class UCrUW_PlayerPingHud* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_RecipeImage>();
+		return GetDefaultObjImpl<UCrUW_PlayerPingHud>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_RecipeImage;
+DUMPER7_ASSERTS_UCrUW_PlayerPingHud;
+
+// Class ChimeraUI.TabButton
+// 0x03E0 (0x0780 - 0x03A0)
+#pragma pack(push, 0x1)
+class SDK_ALIGN(0x10) UTabButton : public UUserWidget
+{
+public:
+	class UButton*                                TabButton;                                         // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UCommonTextBlock*                       ButtonText;                                        // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	struct FButtonStyle                           ButtonStyle;                                       // 0x03B0(0x0390)(BlueprintVisible, Protected, NativeAccessSpecifierProtected)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0740(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0748(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_750[0x28];                                     // 0x0750(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	const class UCrCommonUIColorsDevSettings* GetSettings();
+	void OnButtonHovered();
+	void OnClickedEvent();
+	void SetButtonStyle(const struct FButtonStyle& InStyle);
+	void SetButtonText(const class FText& Text);
+	void SetHighlight(bool Highlight);
+	void SetIndex(int32 InIndex);
+	void SetSelected(bool Selected);
+	void ShowWarningIcon(bool Show);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("TabButton")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"TabButton")
+	}
+	static class UTabButton* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UTabButton>();
+	}
+};
+#pragma pack(pop)
+DUMPER7_ASSERTS_UTabButton;
+
+// Class ChimeraUI.CrUW_DSSaveButton
+// 0x0020 (0x07A0 - 0x0780)
+class UCrUW_DSSaveButton final : public UTabButton
+{
+public:
+	class UImage*                                 SaveIconIncompatible;                              // 0x0778(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 SaveIconCustomGame;                                // 0x0780(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UMenuAnchor*                            TooltipAnchor;                                     // 0x0788(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCr_UW_InventoryToolTip>    TooltipWidgetClass;                                // 0x0790(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_798[0x8];                                      // 0x0798(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	class UUserWidget* CreateIncompatibleSaveTooltip();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_DSSaveButton")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_DSSaveButton")
+	}
+	static class UCrUW_DSSaveButton* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_DSSaveButton>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_DSSaveButton;
+
+// Class ChimeraUI.CrUW_PackageSender
+// 0x0070 (0x0660 - 0x05F0)
+class UCrUW_PackageSender final : public UCrUW_ActivatableWidget
+{
+public:
+	class UCrUW_InventoryContainer*               InputItemContainer;                                // 0x05F0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       ReceiverName;                                      // 0x05F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       Distance;                                          // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_BuildingLogisticsInfo*            LogisticsInfo;                                     // 0x0608(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_SenderReceiverButton*             SetItemButton;                                     // 0x0610(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_SenderReceiverButton*             SetReceiverButton;                                 // 0x0618(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0620(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_628[0x38];                                     // 0x0628(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void HandleConnectionChanged(const struct FCrMassEntityReplicationHelper& InConnection);
+	void HandleReceiverStateChanged(const struct FCrMassEntityReplicationHelper& InReceiver);
+	void OnConnectionChanged(const class UAuItemDataBase* InItem, bool bReceiverValid);
+	void SelectItem();
+	void SelectReceiver();
+	void SetBuildingStatus(bool bPowerOk, bool bTemperatureOk, bool bInventoryOk);
+	void SetColors();
+	void SetProgress(float Progress);
+	void SetReceiverData(bool bInReceiverValid, const class FString& InName, int32 InDistance);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_PackageSender")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_PackageSender")
+	}
+	static class UCrUW_PackageSender* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_PackageSender>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_PackageSender;
 
 // Class ChimeraUI.CrUW_DynamicCoopHud
 // 0x00C8 (0x0468 - 0x03A0)
@@ -7529,42 +7651,42 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_EffectIcon;
 
-// Class ChimeraUI.CrUW_PlayerParamsHud
-// 0x01C0 (0x0560 - 0x03A0)
-class UCrUW_PlayerParamsHud final : public UUserWidget
+// Class ChimeraUI.CrUW_RecipeTableRecipeItem
+// 0x0058 (0x0420 - 0x03C8)
+class UCrUW_RecipeTableRecipeItem final : public UCommonUserWidget
 {
 public:
-	uint8                                         Pad_3A0[0x18];                                     // 0x03A0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	class UImage*                                 ToxicityIcon;                                      // 0x03B8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UImage*                                 HydrationIcon;                                     // 0x03C0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UImage*                                 CaloriesIcon;                                      // 0x03C8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	float                                         CriticalBlinkValue;                                // 0x03D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3D4[0x4];                                      // 0x03D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrPlayerParamHudData*                  ToxicityMessageData;                               // 0x03D8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrPlayerParamHudData*                  CaloriesMessageData;                               // 0x03E0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrPlayerParamHudData*                  HydrationMessageData;                              // 0x03E8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	struct FLinearColor                           NormalColor;                                       // 0x03F0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_400[0x160];                                    // 0x0400(0x0160)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UBorder*                                Background;                                        // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UImage*                                 ItemIcon;                                          // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UTextBlock*                             HasAndNeededAmount;                                // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UMenuAnchor*                            TooltipAnchor;                                     // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	TSubclassOf<class UCrItemDataBase>            ItemClass;                                         // 0x03E8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSubclassOf<class UCr_UW_InventoryToolTip>    ToolTipClass;                                      // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03F8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_400[0x20];                                     // 0x0400(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void InitDelegates();
-	void OnPossess(class APawn* InPawn);
+	class UUserWidget* GetTooltipWidget();
+	void SetClaimed();
+	void SetColors();
+	void SetHasEnoughResources(bool bEnough);
+	void SetHovered(bool bHovered);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_PlayerParamsHud")
+		STATIC_CLASS_IMPL("CrUW_RecipeTableRecipeItem")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_PlayerParamsHud")
+		STATIC_NAME_IMPL(L"CrUW_RecipeTableRecipeItem")
 	}
-	static class UCrUW_PlayerParamsHud* GetDefaultObj()
+	static class UCrUW_RecipeTableRecipeItem* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_PlayerParamsHud>();
+		return GetDefaultObjImpl<UCrUW_RecipeTableRecipeItem>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_PlayerParamsHud;
+DUMPER7_ASSERTS_UCrUW_RecipeTableRecipeItem;
 
 // Class ChimeraUI.CrUW_EffectsHud
 // 0x04B0 (0x0850 - 0x03A0)
@@ -7726,91 +7848,46 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_EncyclopediaDatapadInfoMenu;
 
-// Class ChimeraUI.CrUW_ItemSelectionList
-// 0x0050 (0x0640 - 0x05F0)
-class UCrUW_ItemSelectionList : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_PlayerProgressionSkill
+// 0x00B8 (0x0458 - 0x03A0)
+class UCrUW_PlayerProgressionSkill : public UUserWidget
 {
 public:
-	class UScrollBox*                             ItemGroupBox;                                      // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UEditableTextBox*                       SearchBox;                                         // 0x05F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                ClearButton;                                       // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UObject>                    ItemGroupWidgetClass;                              // 0x0608(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ItemSelectionGroup*               SearchGroupWidget;                                 // 0x0610(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	struct FCrItemDataForUI                       CurrentItem;                                       // 0x0618(0x0008)(NoDestructor, Protected, NativeAccessSpecifierProtected)
-	ECrListState                                  CurrentListState;                                  // 0x0620(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_621[0x1F];                                     // 0x0621(0x001F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UTextBlock*                             SkillName;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             Level;                                             // 0x03A8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UProgressBar*                           SkillProgress;                                     // 0x03B0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 Background;                                        // 0x03B8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             CurrentPoints;                                     // 0x03C0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             MaxPoints;                                         // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_InventoryContainer*               SkillSlots;                                        // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03D8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TMap<ECrPlayerProgressionSkill, struct FLinearColor> SkillToColor;                               // 0x03E0(0x0050)(Edit, BlueprintVisible, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	ECrPlayerProgressionSkill                     OwningSkill;                                       // 0x0430(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_431[0x1F];                                     // 0x0431(0x001F)(Fixing Size After Last Property [ Dumper-7 ])
+	class ACrPlayerControllerBase*                CrPC;                                              // 0x0450(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 
 public:
-	void OnSearchBoxClearPressed();
-	void SearchBoxTextChanged(const class FText& InText);
-	void SetListStateVisual();
-	void SetTitle(bool bVisible, const class FText& InTitle);
+	void SetColors();
+	void SetMaxLevel();
+	void SetSkillIcon(ECrPlayerProgressionSkill InSkill);
+	void UpdateExperience(ECrPlayerProgressionSkill InSkill, float InExperience);
+	void UpdateLevel(ECrPlayerProgressionSkill InSkill, int32 InLevel);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ItemSelectionList")
+		STATIC_CLASS_IMPL("CrUW_PlayerProgressionSkill")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ItemSelectionList")
+		STATIC_NAME_IMPL(L"CrUW_PlayerProgressionSkill")
 	}
-	static class UCrUW_ItemSelectionList* GetDefaultObj()
+	static class UCrUW_PlayerProgressionSkill* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ItemSelectionList>();
+		return GetDefaultObjImpl<UCrUW_PlayerProgressionSkill>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ItemSelectionList;
-
-// Class ChimeraUI.CrUW_ItemSelectionListWithViewModel
-// 0x0038 (0x0678 - 0x0640)
-class UCrUW_ItemSelectionListWithViewModel : public UCrUW_ItemSelectionList
-{
-public:
-	EUIWidgetType                                 TabToShowOnConfirm;                                // 0x0640(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_641[0x37];                                     // 0x0641(0x0037)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_ItemSelectionListWithViewModel")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_ItemSelectionListWithViewModel")
-	}
-	static class UCrUW_ItemSelectionListWithViewModel* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_ItemSelectionListWithViewModel>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_ItemSelectionListWithViewModel;
-
-// Class ChimeraUI.CrUW_RedistributorItemSelection
-// 0x0040 (0x06B8 - 0x0678)
-class UCrUW_RedistributorItemSelection final : public UCrUW_ItemSelectionListWithViewModel
-{
-public:
-	class FText                                   LogisticsAvailableCategoryText;                    // 0x0678(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
-	class FText                                   RecentItemsCategoryText;                           // 0x0688(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
-	class FText                                   AllItemsCategoryText;                              // 0x0698(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
-	class FText                                   SearchItemsCategoryText;                           // 0x06A8(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_RedistributorItemSelection")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_RedistributorItemSelection")
-	}
-	static class UCrUW_RedistributorItemSelection* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_RedistributorItemSelection>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_RedistributorItemSelection;
+DUMPER7_ASSERTS_UCrUW_PlayerProgressionSkill;
 
 // Class ChimeraUI.CrUW_EncyclopediaEntryButton
 // 0x00A8 (0x0448 - 0x03A0)
@@ -7873,53 +7950,39 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_EncyclopediaEntryChapter;
 
-// Class ChimeraUI.CrUW_RecipeTableCrafter
-// 0x00F0 (0x04B8 - 0x03C8)
-class UCrUW_RecipeTableCrafter final : public UCommonUserWidget
+// Class ChimeraUI.CrUW_WidgetOptionSlider
+// 0x00D0 (0x0498 - 0x03C8)
+class UCrUW_WidgetOptionSlider final : public UCrUW_BaseOption
 {
 public:
-	class UImage*                                 BuildingIcon;                                      // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       BuildingName;                                      // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             PercentText;                                       // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UProgressBar*                           UnlockProgress;                                    // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UVerticalBox*                           RecipesBox;                                        // 0x03E8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                DropDownButton;                                    // 0x03F0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                DropDownOverlayButton;                             // 0x03F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_RecipeTableRecipe>    RecipeClass;                                       // 0x0400(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCrItemRecipeCollection*                RecipeCollection;                                  // 0x0408(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrBuildingData*                        CrafterData;                                       // 0x0410(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrFoodProcessorRecipeCategories*       FoodProcessorRecipeCategories;                     // 0x0418(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrItemDataBase>            MainItemClass;                                     // 0x0420(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0428(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0430(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	bool                                          bIsExpanded;                                       // 0x0438(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_439[0x7F];                                     // 0x0439(0x007F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCommonTextBlock*                       OptionTitle;                                       // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UProgressBar*                           ProgressBar;                                       // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class USlider*                                Slider;                                            // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       PercentValue;                                      // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03E8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	struct FCrCustomGameOptionData                OptionData;                                        // 0x03F8(0x0060)(NativeAccessSpecifierPrivate)
+	uint8                                         Pad_458[0x40];                                     // 0x0458(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void CheckPossibleActions();
-	void Expand();
-	void OnDropDownClicked();
-	void SetColors();
-	void SetDropDownFocus(bool bHasFocus);
-	void SetHovered(bool bHovered);
-	void SetResourceAvailable(bool bAvailable);
-	void ShowActionPossibleIcon(bool bShow);
+	void OnSliderValueChanged(float InValue);
+	void SetInternalEnabled(bool bEnabled);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_RecipeTableCrafter")
+		STATIC_CLASS_IMPL("CrUW_WidgetOptionSlider")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_RecipeTableCrafter")
+		STATIC_NAME_IMPL(L"CrUW_WidgetOptionSlider")
 	}
-	static class UCrUW_RecipeTableCrafter* GetDefaultObj()
+	static class UCrUW_WidgetOptionSlider* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_RecipeTableCrafter>();
+		return GetDefaultObjImpl<UCrUW_WidgetOptionSlider>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_RecipeTableCrafter;
+DUMPER7_ASSERTS_UCrUW_WidgetOptionSlider;
 
 // Class ChimeraUI.CrUW_EncyclopediaInfoMenu
 // 0x0048 (0x03E8 - 0x03A0)
@@ -8007,34 +8070,44 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_EncyclopediaMenu;
 
-// Class ChimeraUI.CrUW_QuickUseEntry
-// 0x0020 (0x03C0 - 0x03A0)
-class UCrUW_QuickUseEntry final : public UUserWidget
+// Class ChimeraUI.CrUW_ResearchTerminalInfo
+// 0x0040 (0x04C0 - 0x0480)
+class UCrUW_ResearchTerminalInfo final : public UCrUW_BuildingInfoBuildingMenu
 {
 public:
-	class UImage*                                 Icon;                                              // 0x03A0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	float                                         ActiveOpacity;                                     // 0x03A8(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	float                                         InactiveOpacity;                                   // 0x03AC(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3B0[0x10];                                     // 0x03B0(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UWidgetSwitcher*                        ContentSwitcher;                                   // 0x0480(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 ItemIcon;                                          // 0x0488(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 ItemFrame;                                         // 0x0490(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       ItemDescription;                                   // 0x0498(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             HeaderRecipes;                                     // 0x04A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	int32                                         Columns;                                           // 0x04A8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_4AC[0x4];                                      // 0x04AC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TSubclassOf<class UCrItemDataBase>            EmptyItemClass;                                    // 0x04B0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_4B8[0x8];                                      // 0x04B8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void OnDataRefresh(int32 Index_0);
+	void HideNameWidget();
+	void HideOutputWidget();
+	void SetCorpoColor(const struct FColor& InColor);
+	void SetItemName(const class FText& InText);
+	class UCrUW_RewardCollectionRow* SetupBuildingInCollection(const struct FSlateBrush& Icon, const class FText& BuildingName, bool Unlocked, int32 Reputation);
+	void ShowOutputWidget();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_QuickUseEntry")
+		STATIC_CLASS_IMPL("CrUW_ResearchTerminalInfo")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_QuickUseEntry")
+		STATIC_NAME_IMPL(L"CrUW_ResearchTerminalInfo")
 	}
-	static class UCrUW_QuickUseEntry* GetDefaultObj()
+	static class UCrUW_ResearchTerminalInfo* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_QuickUseEntry>();
+		return GetDefaultObjImpl<UCrUW_ResearchTerminalInfo>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_QuickUseEntry;
+DUMPER7_ASSERTS_UCrUW_ResearchTerminalInfo;
 
 // Class ChimeraUI.CrUW_EncyclopediaSubcategoryGrid
 // 0x0040 (0x03E0 - 0x03A0)
@@ -8223,65 +8296,32 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ExportingSelectionWidget;
 
-// Class ChimeraUI.CrUW_Storage
-// 0x0030 (0x0620 - 0x05F0)
-class UCrUW_Storage : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_WeaponTooltip
+// 0x0008 (0x03A8 - 0x03A0)
+class UCrUW_WeaponTooltip : public UUserWidget
 {
 public:
-	class UCrUW_InventoryContainer*               ItemContainer;                                     // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                TakeAllButton;                                     // 0x05F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	bool                                          bBlockChangeThreshold;                             // 0x0600(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_601[0x1F];                                     // 0x0601(0x001F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class URichTextBlock*                         ItemDescription;                                   // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 
 public:
-	void HandleSortClicked();
-	void HandleTakeAllClicked();
-	bool IsUniversalStorage();
-	void SetColors(const class UCrCommonUIColorsDevSettings* Settings);
+	void SetItemInfo(const class FText& InName, const class FText& InDescription);
+	void SetItemName(const class FText& InText);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_Storage")
+		STATIC_CLASS_IMPL("CrUW_WeaponTooltip")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_Storage")
+		STATIC_NAME_IMPL(L"CrUW_WeaponTooltip")
 	}
-	static class UCrUW_Storage* GetDefaultObj()
+	static class UCrUW_WeaponTooltip* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_Storage>();
+		return GetDefaultObjImpl<UCrUW_WeaponTooltip>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_Storage;
-
-// Class ChimeraUI.CrUW_ResourceRedistributor
-// 0x0018 (0x0638 - 0x0620)
-class UCrUW_ResourceRedistributor final : public UCrUW_Storage, public ICrItemListWidgetOwnerInterface
-{
-public:
-	class UCrUW_BuildingLogisticsInfo*            LogisticsInfo;                                     // 0x0628(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_StorageSizeAdjustment*            SizeAdjustment;                                    // 0x0630(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-
-public:
-	void OnInventoryChanged();
-	void UpdateStoragLevelVisuals(ECrStorageLevel StorageLevel);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_ResourceRedistributor")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_ResourceRedistributor")
-	}
-	static class UCrUW_ResourceRedistributor* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_ResourceRedistributor>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_ResourceRedistributor;
+DUMPER7_ASSERTS_UCrUW_WeaponTooltip;
 
 // Class ChimeraUI.CrUW_ExportingWidget
 // 0x00A8 (0x0698 - 0x05F0)
@@ -8364,31 +8404,50 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ExtractionEncounterFinished;
 
-// Class ChimeraUI.UIItemTypesColors
-// 0x0050 (0x0080 - 0x0030)
-class UUIItemTypesColors final : public UDataAsset
+// Class ChimeraUI.CrUW_ResearchLevelWidget
+// 0x00A0 (0x0468 - 0x03C8)
+class UCrUW_ResearchLevelWidget final : public UCommonUserWidget
 {
 public:
-	TMap<EUIItemType, struct FColor>              IconColors;                                        // 0x0030(0x0050)(Edit, NativeAccessSpecifierPublic)
+	class UHorizontalBox*                         RewardsBox;                                        // 0x03C8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                ClaimButton;                                       // 0x03D0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UVerticalBox*                           RecipesBox;                                        // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	bool                                          bIsExpanded;                                       // 0x03E0(0x0001)(BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3E1[0x7];                                      // 0x03E1(0x0007)(Fixing Size After Last Property [ Dumper-7 ])
+	TSubclassOf<class UObject>                    RewardItemClass;                                   // 0x03E8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_RewardCollectionRow>  RecipeRowWidgetClass;                              // 0x03F8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCrItemDataBase>            EmptyItemClass;                                    // 0x0400(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCrCorporationData*                     CorpoData;                                         // 0x0408(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_410[0x58];                                     // 0x0410(0x0058)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	struct FColor GetTypeColor(EUIItemType Type);
+	void ClaimButtonClicked();
+	void ClaimButtonHovered();
+	void PlayClickSound();
+	void RewardCanBeClaimed();
+	void SetButttonClaimed();
+	void SetColors(const class UCrCommonUIColorsDevSettings* Settings);
+	void SetExpanded(bool bExpand);
+	void SetLevel(int32 InLevel);
+	void SetLevelButtonFocus(bool bFocused);
+	void SetLinesEnabled(bool InEnable);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("UIItemTypesColors")
+		STATIC_CLASS_IMPL("CrUW_ResearchLevelWidget")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"UIItemTypesColors")
+		STATIC_NAME_IMPL(L"CrUW_ResearchLevelWidget")
 	}
-	static class UUIItemTypesColors* GetDefaultObj()
+	static class UCrUW_ResearchLevelWidget* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UUIItemTypesColors>();
+		return GetDefaultObjImpl<UCrUW_ResearchLevelWidget>();
 	}
 };
-DUMPER7_ASSERTS_UUIItemTypesColors;
+DUMPER7_ASSERTS_UCrUW_ResearchLevelWidget;
 
 // Class ChimeraUI.CrUW_ExtractionEncounterInfo
 // 0x0090 (0x0430 - 0x03A0)
@@ -8452,50 +8511,28 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_Extractor;
 
-// Class ChimeraUI.CrWeaponWheel
-// 0x00E0 (0x0618 - 0x0538)
-class UCrWeaponWheel : public UCommonActivatableWidget
+// Class ChimeraUI.CrUW_SaveSelectionGridPanel
+// 0x0020 (0x01F8 - 0x01D8)
+class UCrUW_SaveSelectionGridPanel final : public UGridPanel
 {
 public:
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0538(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UInputAction*                           RotateInputAction;                                 // 0x0540(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	struct FKey                                   CancelKey;                                         // 0x0548(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UMaterialInterface*                     WeaponWheelBaseMaterial;                           // 0x0560(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	float                                         WheelDeadZone;                                     // 0x0568(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	int32                                         WheelSectionCount;                                 // 0x056C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<struct FGameplayTag>                   SlotsOrder;                                        // 0x0570(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
-	class FText                                   UnarmedText;                                       // 0x0580(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	class FText                                   UnarmedDesc;                                       // 0x0590(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	struct FGameplayTag                           WpnSlot1Tag;                                       // 0x05A0(0x0008)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FGameplayTag                           WpnSlot2Tag;                                       // 0x05A8(0x0008)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UImage*                                 WheelBrush;                                        // 0x05B0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             TxtItemName;                                       // 0x05B8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             TxtItemDesc;                                       // 0x05C0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrWeaponWheelSlot*                     SlotWpn1;                                          // 0x05C8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrWeaponWheelSlot*                     SlotWpn2;                                          // 0x05D0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrWeaponWheelSlot*                     SlotGranade;                                       // 0x05D8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrWeaponWheelSlot*                     SlotMedTool;                                       // 0x05E0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UEnhancedInputComponent*                EnhancedInputComponent;                            // 0x05E8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UMaterialInstanceDynamic*               WeaponWheelMaterial;                               // 0x05F0(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_5F8[0x8];                                      // 0x05F8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class ACrPlayerControllerBase*                PlayerContoller;                                   // 0x0600(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	TArray<class UCrWeaponWheelSlot*>             Slots;                                             // 0x0608(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_1D8[0x20];                                     // 0x01D8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrWeaponWheel")
+		STATIC_CLASS_IMPL("CrUW_SaveSelectionGridPanel")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrWeaponWheel")
+		STATIC_NAME_IMPL(L"CrUW_SaveSelectionGridPanel")
 	}
-	static class UCrWeaponWheel* GetDefaultObj()
+	static class UCrUW_SaveSelectionGridPanel* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrWeaponWheel>();
+		return GetDefaultObjImpl<UCrUW_SaveSelectionGridPanel>();
 	}
 };
-DUMPER7_ASSERTS_UCrWeaponWheel;
+DUMPER7_ASSERTS_UCrUW_SaveSelectionGridPanel;
 
 // Class ChimeraUI.CrUW_Fade
 // 0x0060 (0x0400 - 0x03A0)
@@ -8640,31 +8677,91 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_FoodEffectHud;
 
-// Class ChimeraUI.CrUW_SenderReceiverButton
-// 0x0060 (0x0400 - 0x03A0)
-class UCrUW_SenderReceiverButton final : public UUserWidget
+// Class ChimeraUI.CrUW_ItemSelectionList
+// 0x0050 (0x0640 - 0x05F0)
+class UCrUW_ItemSelectionList : public UCrUW_ActivatableWidget
 {
 public:
-	uint8                                         Pad_3A0[0x60];                                     // 0x03A0(0x0060)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UScrollBox*                             ItemGroupBox;                                      // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UEditableTextBox*                       SearchBox;                                         // 0x05F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                ClearButton;                                       // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UObject>                    ItemGroupWidgetClass;                              // 0x0608(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ItemSelectionGroup*               SearchGroupWidget;                                 // 0x0610(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	struct FCrItemDataForUI                       CurrentItem;                                       // 0x0618(0x0008)(NoDestructor, Protected, NativeAccessSpecifierProtected)
+	ECrListState                                  CurrentListState;                                  // 0x0620(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_621[0x1F];                                     // 0x0621(0x001F)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void UpdateVisuals(bool bVisible);
+	void OnSearchBoxClearPressed();
+	void SearchBoxTextChanged(const class FText& InText);
+	void SetListStateVisual();
+	void SetTitle(bool bVisible, const class FText& InTitle);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_SenderReceiverButton")
+		STATIC_CLASS_IMPL("CrUW_ItemSelectionList")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_SenderReceiverButton")
+		STATIC_NAME_IMPL(L"CrUW_ItemSelectionList")
 	}
-	static class UCrUW_SenderReceiverButton* GetDefaultObj()
+	static class UCrUW_ItemSelectionList* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_SenderReceiverButton>();
+		return GetDefaultObjImpl<UCrUW_ItemSelectionList>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_SenderReceiverButton;
+DUMPER7_ASSERTS_UCrUW_ItemSelectionList;
+
+// Class ChimeraUI.CrUW_ItemSelectionListWithViewModel
+// 0x0038 (0x0678 - 0x0640)
+class UCrUW_ItemSelectionListWithViewModel : public UCrUW_ItemSelectionList
+{
+public:
+	EUIWidgetType                                 TabToShowOnConfirm;                                // 0x0640(0x0001)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_641[0x37];                                     // 0x0641(0x0037)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ItemSelectionListWithViewModel")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ItemSelectionListWithViewModel")
+	}
+	static class UCrUW_ItemSelectionListWithViewModel* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ItemSelectionListWithViewModel>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_ItemSelectionListWithViewModel;
+
+// Class ChimeraUI.CrUW_RedistributorItemSelection
+// 0x0040 (0x06B8 - 0x0678)
+class UCrUW_RedistributorItemSelection final : public UCrUW_ItemSelectionListWithViewModel
+{
+public:
+	class FText                                   LogisticsAvailableCategoryText;                    // 0x0678(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
+	class FText                                   RecentItemsCategoryText;                           // 0x0688(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
+	class FText                                   AllItemsCategoryText;                              // 0x0698(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
+	class FText                                   SearchItemsCategoryText;                           // 0x06A8(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_RedistributorItemSelection")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_RedistributorItemSelection")
+	}
+	static class UCrUW_RedistributorItemSelection* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_RedistributorItemSelection>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_RedistributorItemSelection;
 
 // Class ChimeraUI.FoodEffectsTable
 // 0x0010 (0x0040 - 0x0030)
@@ -8809,44 +8906,38 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_GemInventorySlot;
 
-// Class ChimeraUI.CrUW_ResearchTerminalInfo
-// 0x0040 (0x04C0 - 0x0480)
-class UCrUW_ResearchTerminalInfo final : public UCrUW_BuildingInfoBuildingMenu
+// Class ChimeraUI.CrUW_SessionWidget
+// 0x0060 (0x0428 - 0x03C8)
+class UCrUW_SessionWidget final : public UCommonUserWidget
 {
 public:
-	class UWidgetSwitcher*                        ContentSwitcher;                                   // 0x0480(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 ItemIcon;                                          // 0x0488(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 ItemFrame;                                         // 0x0490(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       ItemDescription;                                   // 0x0498(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             HeaderRecipes;                                     // 0x04A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	int32                                         Columns;                                           // 0x04A8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_4AC[0x4];                                      // 0x04AC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TSubclassOf<class UCrItemDataBase>            EmptyItemClass;                                    // 0x04B0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_4B8[0x8];                                      // 0x04B8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCommonTextBlock*                       PlayersCount;                                      // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       PlayerName;                                        // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03D8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonSession_SearchResult*            Result;                                            // 0x03E0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	bool                                          bSelected;                                         // 0x03E8(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3E9[0x3F];                                     // 0x03E9(0x003F)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void HideNameWidget();
-	void HideOutputWidget();
-	void SetCorpoColor(const struct FColor& InColor);
-	void SetItemName(const class FText& InText);
-	class UCrUW_RewardCollectionRow* SetupBuildingInCollection(const struct FSlateBrush& Icon, const class FText& BuildingName, bool Unlocked, int32 Reputation);
-	void ShowOutputWidget();
+	void SetColors();
+	void ShowHighlight(bool bShow);
+	void ShowSelection(bool bShow);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ResearchTerminalInfo")
+		STATIC_CLASS_IMPL("CrUW_SessionWidget")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ResearchTerminalInfo")
+		STATIC_NAME_IMPL(L"CrUW_SessionWidget")
 	}
-	static class UCrUW_ResearchTerminalInfo* GetDefaultObj()
+	static class UCrUW_SessionWidget* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ResearchTerminalInfo>();
+		return GetDefaultObjImpl<UCrUW_SessionWidget>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ResearchTerminalInfo;
+DUMPER7_ASSERTS_UCrUW_SessionWidget;
 
 // Class ChimeraUI.CrUW_GemSlotUnlockedNotification
 // 0x0010 (0x03B8 - 0x03A8)
@@ -9041,36 +9132,65 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_HealingHud;
 
-// Class ChimeraUI.CrUW_ShowPlaytestEndVideoWidget
-// 0x0080 (0x0670 - 0x05F0)
-class UCrUW_ShowPlaytestEndVideoWidget final : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_Storage
+// 0x0030 (0x0620 - 0x05F0)
+class UCrUW_Storage : public UCrUW_ActivatableWidget
 {
 public:
-	TSoftObjectPtr<class USoundWave>              AudioAsset;                                        // 0x05F0(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftObjectPtr<class UMediaSource>            VideoAsset;                                        // 0x0618(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TSoftObjectPtr<class UMediaPlayer>            MediaPlayerAsset;                                  // 0x0640(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class UMediaPlayer*                           MediaPlayerInstance;                               // 0x0668(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UCrUW_InventoryContainer*               ItemContainer;                                     // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                TakeAllButton;                                     // 0x05F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	bool                                          bBlockChangeThreshold;                             // 0x0600(0x0001)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_601[0x1F];                                     // 0x0601(0x001F)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void OnEndReached();
-	void OnMediaOpened(const class FString& OpenedUrl);
-	void ReturnToMainMenu();
+	void HandleSortClicked();
+	void HandleTakeAllClicked();
+	bool IsUniversalStorage();
+	void SetColors(const class UCrCommonUIColorsDevSettings* Settings);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ShowPlaytestEndVideoWidget")
+		STATIC_CLASS_IMPL("CrUW_Storage")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ShowPlaytestEndVideoWidget")
+		STATIC_NAME_IMPL(L"CrUW_Storage")
 	}
-	static class UCrUW_ShowPlaytestEndVideoWidget* GetDefaultObj()
+	static class UCrUW_Storage* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ShowPlaytestEndVideoWidget>();
+		return GetDefaultObjImpl<UCrUW_Storage>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ShowPlaytestEndVideoWidget;
+DUMPER7_ASSERTS_UCrUW_Storage;
+
+// Class ChimeraUI.CrUW_ResourceRedistributor
+// 0x0018 (0x0638 - 0x0620)
+class UCrUW_ResourceRedistributor final : public UCrUW_Storage, public ICrItemListWidgetOwnerInterface
+{
+public:
+	class UCrUW_BuildingLogisticsInfo*            LogisticsInfo;                                     // 0x0628(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_StorageSizeAdjustment*            SizeAdjustment;                                    // 0x0630(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+
+public:
+	void OnInventoryChanged();
+	void UpdateStoragLevelVisuals(ECrStorageLevel StorageLevel);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ResourceRedistributor")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ResourceRedistributor")
+	}
+	static class UCrUW_ResourceRedistributor* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ResourceRedistributor>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_ResourceRedistributor;
 
 // Class ChimeraUI.CrUW_HealthHud
 // 0x00D0 (0x0470 - 0x03A0)
@@ -9229,28 +9349,34 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_HeatHud;
 
-// Class ChimeraUI.CrUW_SaveSelectionGridPanel
-// 0x0020 (0x01F8 - 0x01D8)
-class UCrUW_SaveSelectionGridPanel final : public UGridPanel
+// Class ChimeraUI.CrUW_StorageBoxContextMenu
+// 0x0018 (0x0608 - 0x05F0)
+class UCrUW_StorageBoxContextMenu final : public UCrUW_ActivatableWidget
 {
 public:
-	uint8                                         Pad_1D8[0x20];                                     // 0x01D8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_5F0[0x8];                                      // 0x05F0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class UButton*                                OpenButton;                                        // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                PickAllButton;                                     // 0x0600(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+
+public:
+	void HandleOpenClicked();
+	void HandlePickAllClicked();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_SaveSelectionGridPanel")
+		STATIC_CLASS_IMPL("CrUW_StorageBoxContextMenu")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_SaveSelectionGridPanel")
+		STATIC_NAME_IMPL(L"CrUW_StorageBoxContextMenu")
 	}
-	static class UCrUW_SaveSelectionGridPanel* GetDefaultObj()
+	static class UCrUW_StorageBoxContextMenu* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_SaveSelectionGridPanel>();
+		return GetDefaultObjImpl<UCrUW_StorageBoxContextMenu>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_SaveSelectionGridPanel;
+DUMPER7_ASSERTS_UCrUW_StorageBoxContextMenu;
 
 // Class ChimeraUI.CrUW_HintHUD
 // 0x0008 (0x03A8 - 0x03A0)
@@ -9396,7 +9522,7 @@ public:
 DUMPER7_ASSERTS_UCrUW_Hotbar;
 
 // Class ChimeraUI.CrUW_HotbarSlot
-// 0x01E8 (0x05B0 - 0x03C8)
+// 0x01F0 (0x05B8 - 0x03C8)
 class UCrUW_HotbarSlot final : public UCommonUserWidget
 {
 public:
@@ -9415,7 +9541,7 @@ public:
 	class UAuItemDataBase*                        ItemAssigned;                                      // 0x04A0(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 	class UCrBuildingData*                        BuildingAssigned;                                  // 0x04A8(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 	struct FAuItemSlot                            WeaponSlotAssigned;                                // 0x04B0(0x0030)(HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_4E0[0xD0];                                     // 0x04E0(0x00D0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_4E0[0xD8];                                     // 0x04E0(0x00D8)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void OnWeaponOnSlotChanged(const class UAuItemData* NewItem, const struct FAuItemSlot& WeaponSlot);
@@ -9440,41 +9566,31 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_HotbarSlot;
 
-// Class ChimeraUI.CrUW_StoryItemSlot
-// 0x0060 (0x0428 - 0x03C8)
-class UCrUW_StoryItemSlot : public UCommonUserWidget
+// Class ChimeraUI.CrUW_SenderReceiverButton
+// 0x0060 (0x0400 - 0x03A0)
+class UCrUW_SenderReceiverButton final : public UUserWidget
 {
 public:
-	class UBorder*                                IconBackground;                                    // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 ItemIcon;                                          // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 ForegroundIcon;                                    // 0x03D8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 HighlightIcon;                                     // 0x03E0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UMenuAnchor*                            TooltipAnchor;                                     // 0x03E8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	float                                         TooltipDelayTime;                                  // 0x03F0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3F4[0x4];                                      // 0x03F4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TSubclassOf<class UObject>                    ToolTipClass;                                      // 0x03F8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UAuItemDataBase*                        ItemData;                                          // 0x0400(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_408[0x20];                                     // 0x0408(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_3A0[0x60];                                     // 0x03A0(0x0060)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	class UUserWidget* OpenTooltip();
-	void SetAmount(int32 InAmount);
+	void UpdateVisuals(bool bVisible);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_StoryItemSlot")
+		STATIC_CLASS_IMPL("CrUW_SenderReceiverButton")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_StoryItemSlot")
+		STATIC_NAME_IMPL(L"CrUW_SenderReceiverButton")
 	}
-	static class UCrUW_StoryItemSlot* GetDefaultObj()
+	static class UCrUW_SenderReceiverButton* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_StoryItemSlot>();
+		return GetDefaultObjImpl<UCrUW_SenderReceiverButton>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_StoryItemSlot;
+DUMPER7_ASSERTS_UCrUW_SenderReceiverButton;
 
 // Class ChimeraUI.CrUW_HotbarSquare
 // 0x0028 (0x03C8 - 0x03A0)
@@ -9544,31 +9660,30 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_HUDCentralNotification;
 
-// Class ChimeraUI.CrUW_Stat
+// Class ChimeraUI.CrUW_MiningHud
 // 0x0018 (0x03B8 - 0x03A0)
-class UCrUW_Stat : public UUserWidget
+class UCrUW_MiningHud final : public UUserWidget
 {
 public:
-	class UCommonTextBlock*                       ItemModification;                                  // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 Icon;                                              // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	EAttributeType                                AttrType;                                          // 0x03B0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3B1[0x7];                                      // 0x03B1(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCrUW_MiningProgressBar*                MiningProgressBar;                                 // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	float                                         MiningBarHidingDelay;                              // 0x03A8(0x0004)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3AC[0xC];                                      // 0x03AC(0x000C)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_Stat")
+		STATIC_CLASS_IMPL("CrUW_MiningHud")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_Stat")
+		STATIC_NAME_IMPL(L"CrUW_MiningHud")
 	}
-	static class UCrUW_Stat* GetDefaultObj()
+	static class UCrUW_MiningHud* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_Stat>();
+		return GetDefaultObjImpl<UCrUW_MiningHud>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_Stat;
+DUMPER7_ASSERTS_UCrUW_MiningHud;
 
 // Class ChimeraUI.CrUW_HUDLayout
 // 0x0168 (0x0758 - 0x05F0)
@@ -9659,38 +9774,39 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_HudRoundTimer;
 
-// Class ChimeraUI.CrUW_SessionWidget
-// 0x0060 (0x0428 - 0x03C8)
-class UCrUW_SessionWidget final : public UCommonUserWidget
+// Class ChimeraUI.CrUW_TakeRemainingItems
+// 0x0040 (0x03E0 - 0x03A0)
+class UCrUW_TakeRemainingItems final : public UUserWidget
 {
 public:
-	class UCommonTextBlock*                       PlayersCount;                                      // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       PlayerName;                                        // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03D8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonSession_SearchResult*            Result;                                            // 0x03E0(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	bool                                          bSelected;                                         // 0x03E8(0x0001)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_3E9[0x3F];                                     // 0x03E9(0x003F)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UImage*                                 ItemIcon;                                          // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             ItemAmount;                                        // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             ItemName;                                          // 0x03B0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     TakeAllButton;                                     // 0x03B8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UUIItemTypesColors*                     DA_IconColors;                                     // 0x03C0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class USoundBase*                             InitSound;                                         // 0x03C8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_CorporationsList*                 OwningCorporationsWidget;                          // 0x03D0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrUW_SenderReceiversList*              OwningReceiverWidget;                              // 0x03D8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
 
 public:
-	void SetColors();
-	void ShowHighlight(bool bShow);
-	void ShowSelection(bool bShow);
+	void HandleOnTakeAllButtonClicked();
+	void SetBackgroundColor(const struct FColor& Color);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_SessionWidget")
+		STATIC_CLASS_IMPL("CrUW_TakeRemainingItems")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_SessionWidget")
+		STATIC_NAME_IMPL(L"CrUW_TakeRemainingItems")
 	}
-	static class UCrUW_SessionWidget* GetDefaultObj()
+	static class UCrUW_TakeRemainingItems* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_SessionWidget>();
+		return GetDefaultObjImpl<UCrUW_TakeRemainingItems>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_SessionWidget;
+DUMPER7_ASSERTS_UCrUW_TakeRemainingItems;
 
 // Class ChimeraUI.CrUW_Incapacitated
 // 0x0028 (0x03C8 - 0x03A0)
@@ -9841,35 +9957,65 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_InGameMenu;
 
-// Class ChimeraUI.CrUW_TeleporterButton
-// 0x0038 (0x03D8 - 0x03A0)
-class UCrUW_TeleporterButton final : public UUserWidget
+// Class ChimeraUI.CrUW_MessagesHud
+// 0x05D0 (0x0970 - 0x03A0)
+class UCrUW_MessagesHud final : public UUserWidget
 {
 public:
-	class UTextBlock*                             Name_0;                                            // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                TeleporterButton;                                  // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_3B0[0x18];                                     // 0x03B0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
-	class APlayerController*                      PlayerController;                                  // 0x03C8(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_TeleporterMenu*                   OwningMenu;                                        // 0x03D0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_BuildingDroneHud*                 BuildingDroneHud;                                  // 0x03A0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	class UVerticalBox*                           Container;                                         // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	TSubclassOf<class UCrUW_MessageHud>           MessageClass;                                      // 0x03B0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	float                                         MaxLifetime;                                       // 0x03B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3BC[0x4];                                      // 0x03BC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FMessageData>                   ActiveMessages;                                    // 0x03C0(0x0010)(ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	int32                                         MaxMessagesCount;                                  // 0x03D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3D4[0x4];                                      // 0x03D4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrPlayerParamHudData*                  ToxicityParamData;                                 // 0x03D8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrPlayerParamHudData*                  CaloriesParamData;                                 // 0x03E0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrPlayerParamHudData*                  HydrationParamData;                                // 0x03E8(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCrPlayerParamHudData*                  TemperatureParamData;                              // 0x03F0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	float                                         SecondMsgScale;                                    // 0x03F8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_3FC[0x4];                                      // 0x03FC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSlateBrush                            NextWaveIcon;                                      // 0x0400(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	class FText                                   NextWaveText;                                      // 0x04B0(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	class FText                                   WaveWarningText;                                   // 0x04C0(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	int32                                         TimeToShowWaveWarningNormal;                       // 0x04D0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         TimeToShowWaveWarningHigh;                         // 0x04D4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	int32                                         TimeToShowWaveCounter;                             // 0x04D8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_4DC[0x4];                                      // 0x04DC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	struct FSlateBrush                            BaseAttackIcon;                                    // 0x04E0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            BaseAttackBaseCoreLostIcon;                        // 0x0590(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            BaseAttackBaseCoreSecuredIcon;                     // 0x0640(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	class FText                                   BaseAttackText;                                    // 0x06F0(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	class FText                                   BaseAttackBaseCoreLostText;                        // 0x0700(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	class FText                                   BaseAttackBaseCoreSecuredText;                     // 0x0710(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            RadiationLevelChangedIcon;                         // 0x0720(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	class FText                                   RadiationLevelChangedText;                         // 0x07D0(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	struct FSlateBrush                            BuildingDroneWarningIcon;                          // 0x07E0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
+	class FText                                   BuildingDroneWarningText;                          // 0x0890(0x0010)(Edit, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_8A0[0xD0];                                     // 0x08A0(0x00D0)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void HandleOnButtonClicked();
+	void InitDelegates();
+	void OnAttackedBaseResult(bool Secured);
+	void OnPossess(class APawn* InPawn);
+	void SetupAttackedBaseInfo(const struct FMassEntityHandle& AttackedBase);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_TeleporterButton")
+		STATIC_CLASS_IMPL("CrUW_MessagesHud")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_TeleporterButton")
+		STATIC_NAME_IMPL(L"CrUW_MessagesHud")
 	}
-	static class UCrUW_TeleporterButton* GetDefaultObj()
+	static class UCrUW_MessagesHud* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_TeleporterButton>();
+		return GetDefaultObjImpl<UCrUW_MessagesHud>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_TeleporterButton;
+DUMPER7_ASSERTS_UCrUW_MessagesHud;
 
 // Class ChimeraUI.CrUW_InputActionWidget
 // 0x0028 (0x03C8 - 0x03A0)
@@ -9935,64 +10081,35 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_InputTextPopup;
 
-// Class ChimeraUI.CrUW_NotificationsHud
-// 0x06C0 (0x0A60 - 0x03A0)
-class UCrUW_NotificationsHud final : public UUserWidget
+// Class ChimeraUI.CrUW_SubObjectiveEntry
+// 0x0008 (0x03A8 - 0x03A0)
+class UCrUW_SubObjectiveEntry final : public UUserWidget
 {
 public:
-	TSubclassOf<class UCrUW_NotificationHud>      NotificationClass;                                 // 0x03A0(0x0008)(Edit, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class UCanvasPanel*                           Container;                                         // 0x03A8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	int32                                         MaxNotificationsCount;                             // 0x03B0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         NotificationLifeTime;                              // 0x03B4(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         FadeOutDuration;                                   // 0x03B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_3BC[0x4];                                      // 0x03BC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   UnlockedLocalizedText;                             // 0x03C0(0x0010)(Edit, NativeAccessSpecifierPrivate)
-	TMap<EFAuNotificationType, class FText>       Texts;                                             // 0x03D0(0x0050)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            BaseUnderAttackIcon;                               // 0x0420(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            EncyclopediaEntryUnlockedIcon;                     // 0x04D0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            GemSlotUnlockedIcon;                               // 0x0580(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            MovementSkillLevelUpIcon;                          // 0x0630(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            SurvivalSkillLevelUpIcon;                          // 0x06E0(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            CombatSkillLevelUpIcon;                            // 0x0790(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateBrush                            InventoryFullIcon;                                 // 0x0840(0x00B0)(Edit, NativeAccessSpecifierPrivate)
-	struct FVector2D                              NotificationSize;                                  // 0x08F0(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TArray<float>                                 NotificationScale;                                 // 0x0900(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	TArray<float>                                 NotificationOpacity;                               // 0x0910(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	struct FSlateColor                            NormalColor;                                       // 0x0920(0x0014)(Edit, NativeAccessSpecifierPrivate)
-	struct FSlateColor                            HighlightColor;                                    // 0x0934(0x0014)(Edit, NativeAccessSpecifierPrivate)
-	TMap<EUIItemType, struct FLinearColor>        ItemBGColors;                                      // 0x0948(0x0050)(Edit, NativeAccessSpecifierPrivate)
-	struct FLinearColor                           LevelColor;                                        // 0x0998(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	struct FLinearColor                           EncyclopediaColor;                                 // 0x09A8(0x0010)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	float                                         MoveSpeed;                                         // 0x09B8(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_9BC[0x4];                                      // 0x09BC(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
-	TMap<EFAuNotificationType, class USoundBase*> Sounds;                                            // 0x09C0(0x0050)(Edit, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_A10[0x8];                                      // 0x0A10(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class FText                                   TaskCompletedText;                                 // 0x0A18(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	uint8                                         Pad_A28[0x8];                                      // 0x0A28(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	TArray<struct FNotificationData>              ActiveNotifications;                               // 0x0A30(0x0010)(Edit, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_A40[0x20];                                     // 0x0A40(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class URichTextBlock*                         EntryText;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
 
 public:
-	void OnCheatHUDShowNotification(EFAuNotificationType NotificationType, bool Show);
-	void OnCorporationQuestItemAdded(const class UCrItemDataBase* Data);
-	void OnPossesed(class APawn* InPawn);
-	void OnUnlockedFeaturesChanged(const TArray<ECrCorporationUnlockedFeatures>& UnlockedFeatures);
+	void OnCompleted();
+	void OnKeyProfileChanged(const class UEnhancedPlayerMappableKeyProfile* InNewProfile);
+	void OnUpdated();
+	void OnUserSettingsApplied();
+	void OnUserSettingsChanged(class UEnhancedInputUserSettings* InSettings);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_NotificationsHud")
+		STATIC_CLASS_IMPL("CrUW_SubObjectiveEntry")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_NotificationsHud")
+		STATIC_NAME_IMPL(L"CrUW_SubObjectiveEntry")
 	}
-	static class UCrUW_NotificationsHud* GetDefaultObj()
+	static class UCrUW_SubObjectiveEntry* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_NotificationsHud>();
+		return GetDefaultObjImpl<UCrUW_SubObjectiveEntry>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_NotificationsHud;
+DUMPER7_ASSERTS_UCrUW_SubObjectiveEntry;
 
 // Class ChimeraUI.CrUW_InputIPPasswordPopup
 // 0x0008 (0x03F8 - 0x03F0)
@@ -10043,44 +10160,30 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_InputMappingInfoEntry;
 
-// Class ChimeraUI.CrUW_MissingPartDevice
-// 0x00B8 (0x06A8 - 0x05F0)
-class UCrUW_MissingPartDevice final : public UCrUW_ActivatableWidget
+// Class ChimeraUI.CrUW_TooltipPrompt
+// 0x0000 (0x03A0 - 0x03A0)
+class UCrUW_TooltipPrompt : public UUserWidget
 {
 public:
-	class UCrUW_InventoryContainer*               InputItemContainer;                                // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     InsertButton;                                      // 0x05F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                DebugOpen;                                         // 0x0600(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UProgressBar*                           FillItemsProgress;                                 // 0x0608(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       PercentText;                                       // 0x0610(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	float                                         SecondsUIStandsOpen;                               // 0x0618(0x0004)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_61C[0x44];                                     // 0x061C(0x0044)(Fixing Size After Last Property [ Dumper-7 ])
-	class AActor*                                 InteractingActor;                                  // 0x0660(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_668[0x10];                                     // 0x0668(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrItemRecipeData*                      Recipe;                                            // 0x0678(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_680[0x28];                                     // 0x0680(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void DebugOpenExecute();
-	void HandleInsertClicked();
-	void SetColors(const struct FLinearColor& NormalOrangeColor, const struct FLinearColor& OrangeHighlightColor, const struct FLinearColor& NormalColor);
-	void SetProgressPercent(float InPercent);
+	void SetShowTooltip(bool bShow);
+	void SetSupportTransfer(bool bSupport);
+	void SetupExpand(bool bSupport);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_MissingPartDevice")
+		STATIC_CLASS_IMPL("CrUW_TooltipPrompt")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_MissingPartDevice")
+		STATIC_NAME_IMPL(L"CrUW_TooltipPrompt")
 	}
-	static class UCrUW_MissingPartDevice* GetDefaultObj()
+	static class UCrUW_TooltipPrompt* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_MissingPartDevice>();
+		return GetDefaultObjImpl<UCrUW_TooltipPrompt>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_MissingPartDevice;
+DUMPER7_ASSERTS_UCrUW_TooltipPrompt;
 
 // Class ChimeraUI.CrUW_InputMappingInfoGroup
 // 0x0020 (0x03C0 - 0x03A0)
@@ -10215,50 +10318,41 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_InteractionInfo;
 
-// Class ChimeraUI.CrUW_UpgradeBuildingWidget
-// 0x00F8 (0x04C0 - 0x03C8)
-class UCrUW_UpgradeBuildingWidget final : public UCommonUserWidget
+// Class ChimeraUI.CrUW_StoryItemSlot
+// 0x0060 (0x0428 - 0x03C8)
+class UCrUW_StoryItemSlot : public UCommonUserWidget
 {
 public:
-	class UHorizontalBox*                         RewardsBox;                                        // 0x03C8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     ResearchButton;                                    // 0x03D0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 BuildingIcon;                                      // 0x03D8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       BuildingName;                                      // 0x03E0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       ReachLevelText;                                    // 0x03E8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 CorpoImage;                                        // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UImage*                                 UnclaimedIcon;                                     // 0x03F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_UpgradeStationRecipe> RecipeClass;                                       // 0x0400(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0408(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCorporationData*                     CorpoData;                                         // 0x0410(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrBuildingUpgradeRecipeData*           UpgradeData;                                       // 0x0418(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_420[0xA0];                                     // 0x0420(0x00A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UBorder*                                IconBackground;                                    // 0x03C8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 ItemIcon;                                          // 0x03D0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 ForegroundIcon;                                    // 0x03D8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 HighlightIcon;                                     // 0x03E0(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UMenuAnchor*                            TooltipAnchor;                                     // 0x03E8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	float                                         TooltipDelayTime;                                  // 0x03F0(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3F4[0x4];                                      // 0x03F4(0x0004)(Fixing Size After Last Property [ Dumper-7 ])
+	TSubclassOf<class UObject>                    ToolTipClass;                                      // 0x03F8(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UAuItemDataBase*                        ItemData;                                          // 0x0400(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_408[0x20];                                     // 0x0408(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void ClaimButtonClicked();
-	void ClaimButtonHovered();
-	void HandleOnTaskUpgradeTaskCompleted(const struct FCrBuildingUpgradeTask& InTask);
-	void PlayClickSound();
-	void RequiredLevelReached(bool bReached);
-	void SetColors(const class UCrCommonUIColorsDevSettings* Settings);
-	void SetLevel(int32 InLevel);
-	void SetLevelButtonFocus(bool bFocused);
-	void SetRewardClaimed();
+	class UUserWidget* OpenTooltip();
+	void SetAmount(int32 InAmount);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_UpgradeBuildingWidget")
+		STATIC_CLASS_IMPL("CrUW_StoryItemSlot")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_UpgradeBuildingWidget")
+		STATIC_NAME_IMPL(L"CrUW_StoryItemSlot")
 	}
-	static class UCrUW_UpgradeBuildingWidget* GetDefaultObj()
+	static class UCrUW_StoryItemSlot* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_UpgradeBuildingWidget>();
+		return GetDefaultObjImpl<UCrUW_StoryItemSlot>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_UpgradeBuildingWidget;
+DUMPER7_ASSERTS_UCrUW_StoryItemSlot;
 
 // Class ChimeraUI.CrUW_Inventory
 // 0x0058 (0x0648 - 0x05F0)
@@ -10402,39 +10496,35 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_InventoryOutSlot;
 
-// Class ChimeraUI.CrUW_TakeRemainingItems
-// 0x0040 (0x03E0 - 0x03A0)
-class UCrUW_TakeRemainingItems final : public UUserWidget
+// Class ChimeraUI.CrUW_UpgradeStationTask
+// 0x0018 (0x03B8 - 0x03A0)
+class UCrUW_UpgradeStationTask final : public UUserWidget
 {
 public:
-	class UImage*                                 ItemIcon;                                          // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             ItemAmount;                                        // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTextBlock*                             ItemName;                                          // 0x03B0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     TakeAllButton;                                     // 0x03B8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UUIItemTypesColors*                     DA_IconColors;                                     // 0x03C0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class USoundBase*                             InitSound;                                         // 0x03C8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_CorporationsList*                 OwningCorporationsWidget;                          // 0x03D0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UCrUW_SenderReceiversList*              OwningReceiverWidget;                              // 0x03D8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class URichTextBlock*                         EntryText;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_3A8[0x10];                                     // 0x03A8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	void HandleOnTakeAllButtonClicked();
-	void SetBackgroundColor(const struct FColor& Color);
+	void OnCompleted();
+	void OnTaskCompleted(const struct FCrBuildingUpgradeTask& InTask);
+	void OnTaskUpdated(const struct FCrBuildingUpgradeTask& InTask);
+	void OnUpdated();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_TakeRemainingItems")
+		STATIC_CLASS_IMPL("CrUW_UpgradeStationTask")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_TakeRemainingItems")
+		STATIC_NAME_IMPL(L"CrUW_UpgradeStationTask")
 	}
-	static class UCrUW_TakeRemainingItems* GetDefaultObj()
+	static class UCrUW_UpgradeStationTask* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_TakeRemainingItems>();
+		return GetDefaultObjImpl<UCrUW_UpgradeStationTask>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_TakeRemainingItems;
+DUMPER7_ASSERTS_UCrUW_UpgradeStationTask;
 
 // Class ChimeraUI.CrUW_InventoryScreen
 // 0x0320 (0x0910 - 0x05F0)
@@ -10635,32 +10725,35 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ItemNotification;
 
-// Class ChimeraUI.CrUW_WeaponTooltip
-// 0x0008 (0x03A8 - 0x03A0)
-class UCrUW_WeaponTooltip : public UUserWidget
+// Class ChimeraUI.CrUW_TeleporterButton
+// 0x0038 (0x03D8 - 0x03A0)
+class UCrUW_TeleporterButton final : public UUserWidget
 {
 public:
-	class URichTextBlock*                         ItemDescription;                                   // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             Name_0;                                            // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UButton*                                TeleporterButton;                                  // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_3B0[0x18];                                     // 0x03B0(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	class APlayerController*                      PlayerController;                                  // 0x03C8(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_TeleporterMenu*                   OwningMenu;                                        // 0x03D0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 
 public:
-	void SetItemInfo(const class FText& InName, const class FText& InDescription);
-	void SetItemName(const class FText& InText);
+	void HandleOnButtonClicked();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_WeaponTooltip")
+		STATIC_CLASS_IMPL("CrUW_TeleporterButton")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_WeaponTooltip")
+		STATIC_NAME_IMPL(L"CrUW_TeleporterButton")
 	}
-	static class UCrUW_WeaponTooltip* GetDefaultObj()
+	static class UCrUW_TeleporterButton* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_WeaponTooltip>();
+		return GetDefaultObjImpl<UCrUW_TeleporterButton>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_WeaponTooltip;
+DUMPER7_ASSERTS_UCrUW_TeleporterButton;
 
 // Class ChimeraUI.CrUW_ItemSelectionGridPanel
 // 0x0038 (0x0210 - 0x01D8)
@@ -10749,30 +10842,50 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_UpgradeStationPanel;
 
-// Class ChimeraUI.CrUW_TooltipPrompt
-// 0x0000 (0x03A0 - 0x03A0)
-class UCrUW_TooltipPrompt : public UUserWidget
+// Class ChimeraUI.CrWeaponWheel
+// 0x00E0 (0x0618 - 0x0538)
+class UCrWeaponWheel : public UCommonActivatableWidget
 {
 public:
-	void SetShowTooltip(bool bShow);
-	void SetSupportTransfer(bool bSupport);
-	void SetupExpand(bool bSupport);
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0538(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UInputAction*                           RotateInputAction;                                 // 0x0540(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	struct FKey                                   CancelKey;                                         // 0x0548(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UMaterialInterface*                     WeaponWheelBaseMaterial;                           // 0x0560(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	float                                         WheelDeadZone;                                     // 0x0568(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	int32                                         WheelSectionCount;                                 // 0x056C(0x0004)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<struct FGameplayTag>                   SlotsOrder;                                        // 0x0570(0x0010)(Edit, ZeroConstructor, Protected, NativeAccessSpecifierProtected)
+	class FText                                   UnarmedText;                                       // 0x0580(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	class FText                                   UnarmedDesc;                                       // 0x0590(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	struct FGameplayTag                           WpnSlot1Tag;                                       // 0x05A0(0x0008)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FGameplayTag                           WpnSlot2Tag;                                       // 0x05A8(0x0008)(Edit, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UImage*                                 WheelBrush;                                        // 0x05B0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             TxtItemName;                                       // 0x05B8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UTextBlock*                             TxtItemDesc;                                       // 0x05C0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrWeaponWheelSlot*                     SlotWpn1;                                          // 0x05C8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrWeaponWheelSlot*                     SlotWpn2;                                          // 0x05D0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrWeaponWheelSlot*                     SlotGranade;                                       // 0x05D8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrWeaponWheelSlot*                     SlotMedTool;                                       // 0x05E0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UEnhancedInputComponent*                EnhancedInputComponent;                            // 0x05E8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UMaterialInstanceDynamic*               WeaponWheelMaterial;                               // 0x05F0(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_5F8[0x8];                                      // 0x05F8(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	class ACrPlayerControllerBase*                PlayerContoller;                                   // 0x0600(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	TArray<class UCrWeaponWheelSlot*>             Slots;                                             // 0x0608(0x0010)(ExportObject, ZeroConstructor, ContainsInstancedReference, UObjectWrapper, NativeAccessSpecifierPrivate, TObjectPtr)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_TooltipPrompt")
+		STATIC_CLASS_IMPL("CrWeaponWheel")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_TooltipPrompt")
+		STATIC_NAME_IMPL(L"CrWeaponWheel")
 	}
-	static class UCrUW_TooltipPrompt* GetDefaultObj()
+	static class UCrWeaponWheel* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_TooltipPrompt>();
+		return GetDefaultObjImpl<UCrWeaponWheel>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_TooltipPrompt;
+DUMPER7_ASSERTS_UCrWeaponWheel;
 
 // Class ChimeraUI.CrUW_ItemSelectionSlot
 // 0x04E8 (0x08B0 - 0x03C8)
@@ -10892,25 +11005,26 @@ public:
 DUMPER7_ASSERTS_UCrUW_WeaponSlot;
 
 // Class ChimeraUI.CrUW_JoinSessionMenu
-// 0x0108 (0x06F8 - 0x05F0)
+// 0x0110 (0x0700 - 0x05F0)
 class UCrUW_JoinSessionMenu final : public UCrUW_ActivatableWidget
 {
 public:
 	class UScrollBox*                             FriendsBox;                                        // 0x05F0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     JoinGameButton;                                    // 0x05F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     RefreshButton;                                     // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UBorder*                                PopupBorder;                                       // 0x0608(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_SessionWidget>        SessionWidgetClass;                                // 0x0610(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCrUW_InputTextPopup>       InputPopupWidgetClass;                             // 0x0618(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TArray<class FString>                         LongTextLanguages;                                 // 0x0620(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	class FText                                   ErrorText;                                         // 0x0630(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
-	struct FKey                                   KeyDedicatedServer;                                // 0x0640(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FKey                                   KeyJoinGame;                                       // 0x0658(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	struct FKey                                   KeyRefresh;                                        // 0x0670(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCommonSession_SearchSessionRequest*    SearchRequest;                                     // 0x0688(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_690[0x40];                                     // 0x0690(0x0040)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrUW_InputTextPopup*                   InputWidget;                                       // 0x06D0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_6D8[0x20];                                     // 0x06D8(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCrUW_ActionButton*                     DedicatedServerButton;                             // 0x05F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     JoinGameButton;                                    // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     RefreshButton;                                     // 0x0608(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UBorder*                                PopupBorder;                                       // 0x0610(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_SessionWidget>        SessionWidgetClass;                                // 0x0618(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCrUW_InputTextPopup>       InputPopupWidgetClass;                             // 0x0620(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TArray<class FString>                         LongTextLanguages;                                 // 0x0628(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	class FText                                   ErrorText;                                         // 0x0638(0x0010)(Edit, Protected, NativeAccessSpecifierProtected)
+	struct FKey                                   KeyDedicatedServer;                                // 0x0648(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FKey                                   KeyJoinGame;                                       // 0x0660(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	struct FKey                                   KeyRefresh;                                        // 0x0678(0x0018)(Edit, DisableEditOnInstance, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCommonSession_SearchSessionRequest*    SearchRequest;                                     // 0x0690(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_698[0x40];                                     // 0x0698(0x0040)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCrUW_InputTextPopup*                   InputWidget;                                       // 0x06D8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_6E0[0x20];                                     // 0x06E0(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void CancelInputClicked();
@@ -11010,54 +11124,75 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_LoadSessionMenu;
 
-// Class ChimeraUI.SurvivalStatsData
-// 0x0010 (0x0040 - 0x0030)
-class USurvivalStatsData final : public UDataAsset
+// Class ChimeraUI.CrUW_UpgradeBuildingWidget
+// 0x00F8 (0x04C0 - 0x03C8)
+class UCrUW_UpgradeBuildingWidget final : public UCommonUserWidget
 {
 public:
-	TArray<struct FCrSurvivalStat>                Stats;                                             // 0x0030(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
+	class UHorizontalBox*                         RewardsBox;                                        // 0x03C8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     ResearchButton;                                    // 0x03D0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 BuildingIcon;                                      // 0x03D8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       BuildingName;                                      // 0x03E0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       ReachLevelText;                                    // 0x03E8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 CorpoImage;                                        // 0x03F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 UnclaimedIcon;                                     // 0x03F8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_UpgradeStationRecipe> RecipeClass;                                       // 0x0400(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0408(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCorporationData*                     CorpoData;                                         // 0x0410(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrBuildingUpgradeRecipeData*           UpgradeData;                                       // 0x0418(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_420[0xA0];                                     // 0x0420(0x00A0)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
-	struct FCrSurvivalStat GetStatData(EAttributeType InType);
+	void ClaimButtonClicked();
+	void ClaimButtonHovered();
+	void HandleOnTaskUpgradeTaskCompleted(const struct FCrBuildingUpgradeTask& InTask);
+	void PlayClickSound();
+	void RequiredLevelReached(bool bReached);
+	void SetColors(const class UCrCommonUIColorsDevSettings* Settings);
+	void SetLevel(int32 InLevel);
+	void SetLevelButtonFocus(bool bFocused);
+	void SetRewardClaimed();
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("SurvivalStatsData")
+		STATIC_CLASS_IMPL("CrUW_UpgradeBuildingWidget")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"SurvivalStatsData")
+		STATIC_NAME_IMPL(L"CrUW_UpgradeBuildingWidget")
 	}
-	static class USurvivalStatsData* GetDefaultObj()
+	static class UCrUW_UpgradeBuildingWidget* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<USurvivalStatsData>();
+		return GetDefaultObjImpl<UCrUW_UpgradeBuildingWidget>();
 	}
 };
-DUMPER7_ASSERTS_USurvivalStatsData;
+DUMPER7_ASSERTS_UCrUW_UpgradeBuildingWidget;
 
 // Class ChimeraUI.CrUW_Lobby
-// 0x00B8 (0x04B8 - 0x0400)
+// 0x00D0 (0x04D0 - 0x0400)
 class UCrUW_Lobby final : public UCrUW_ManageServerChildTemplate
 {
 public:
 	class UTabButton*                             NewGameButton;                                     // 0x0400(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 	class UTabButton*                             LoadGameButton;                                    // 0x0408(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
 	class UCrUW_ActionButton*                     StartSessionButton;                                // 0x0410(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     SetPasswordButton;                                 // 0x0418(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       IPField;                                           // 0x0420(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UOverlay*                               ContentOverlay;                                    // 0x0428(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UEditableText*                          NewGameSessionName;                                // 0x0430(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       HintText;                                          // 0x0438(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UScrollBox*                             SessionBox;                                        // 0x0440(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0448(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UCrUW_InputPasswordPopup>   InputPopupWidgetClass;                             // 0x0450(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UTabButton>                 SessionButtonClass;                                // 0x0458(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UCommonSession_SearchSessionRequest*    SearchRequest;                                     // 0x0460(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_468[0x50];                                     // 0x0468(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCrUW_ActionButton*                     CustomGameButton;                                  // 0x0418(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     SetPasswordButton;                                 // 0x0420(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       IPField;                                           // 0x0428(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UOverlay*                               ContentOverlay;                                    // 0x0430(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UEditableText*                          NewGameSessionName;                                // 0x0438(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCommonTextBlock*                       HintText;                                          // 0x0440(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UScrollBox*                             SessionBox;                                        // 0x0448(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0450(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCrUW_InputPasswordPopup>   InputPopupWidgetClass;                             // 0x0458(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UTabButton>                 SessionButtonClass;                                // 0x0460(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCommonSession_SearchSessionRequest*    SearchRequest;                                     // 0x0468(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_470[0x60];                                     // 0x0470(0x0060)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void ButtonClicked(int32 Index_0);
+	void CustomGameClicked();
 	void OnTextChanged(const class FText& Text);
 	void PasswordSetVisuals(bool bPasswordSet);
 	void SetButtonVisuals(EUIAction Mode);
@@ -11081,66 +11216,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_Lobby;
-
-// Class ChimeraUI.CrUW_LootboxMenu
-// 0x0008 (0x05F8 - 0x05F0)
-class UCrUW_LootboxMenu final : public UCrUW_ActivatableWidget
-{
-public:
-	class UCrUW_Storage*                          StorageWidget;                                     // 0x05F0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-
-public:
-	void SetTitleText(const class FText& InText);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_LootboxMenu")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_LootboxMenu")
-	}
-	static class UCrUW_LootboxMenu* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_LootboxMenu>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_LootboxMenu;
-
-// Class ChimeraUI.CrUW_WidgetOptionSlider
-// 0x00D0 (0x0498 - 0x03C8)
-class UCrUW_WidgetOptionSlider final : public UCrUW_BaseOption
-{
-public:
-	class UCommonTextBlock*                       OptionTitle;                                       // 0x03C8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UProgressBar*                           ProgressBar;                                       // 0x03D0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class USlider*                                Slider;                                            // 0x03D8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCommonTextBlock*                       PercentValue;                                      // 0x03E0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x03E8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x03F0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	struct FCrCustomGameOptionData                OptionData;                                        // 0x03F8(0x0060)(NativeAccessSpecifierPrivate)
-	uint8                                         Pad_458[0x40];                                     // 0x0458(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void OnSliderValueChanged(float InValue);
-	void SetInternalEnabled(bool bEnabled);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_WidgetOptionSlider")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_WidgetOptionSlider")
-	}
-	static class UCrUW_WidgetOptionSlider* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_WidgetOptionSlider>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_WidgetOptionSlider;
 
 // Class ChimeraUI.CrUW_MachineAmmoCounter
 // 0x0028 (0x0450 - 0x0428)
@@ -11171,91 +11246,30 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_MachineAmmoCounter;
 
-// Class ChimeraUI.CrUW_MainMenuWidget
-// 0x0138 (0x0728 - 0x05F0)
-class UCrUW_MainMenuWidget final : public UCrUW_ActivatableWidget
-{
-public:
-	class UVerticalBox*                           ButtonsBox;                                        // 0x05F0(0x0008)(Edit, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTabButton*                             ExitButton;                                        // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UTabButton*                             ContinueButton;                                    // 0x0600(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, DisableEditOnInstance, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TArray<ECrMenuType>                           LeftButtons;                                       // 0x0608(0x0010)(Edit, ZeroConstructor, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	TSubclassOf<class UTabButton>                 LeftButtonClass;                                   // 0x0618(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TMap<ECrMenuType, class FText>                ButtonsTexts;                                      // 0x0620(0x0050)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
-	TSoftClassPtr<class UClass>                   ErrorDialogClass;                                  // 0x0670(0x0028)(Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TMap<int32, ECrMenuType>                      ButtonsIndexes;                                    // 0x0698(0x0050)(NativeAccessSpecifierPrivate)
-	uint8                                         Pad_6E8[0x40];                                     // 0x06E8(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void ButtonClicked(int32 Index_0);
-	void OnContinueButtonClicked(int32 Index_0);
-	void SetColors(const struct FLinearColor& OrangeColor);
-	void SetContinueTimestamp(const class FText& InText, const class FText& InSessionName);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_MainMenuWidget")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_MainMenuWidget")
-	}
-	static class UCrUW_MainMenuWidget* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_MainMenuWidget>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_MainMenuWidget;
-
-// Class ChimeraUI.CrUW_UpgradeStationTask
-// 0x0018 (0x03B8 - 0x03A0)
-class UCrUW_UpgradeStationTask final : public UUserWidget
-{
-public:
-	class URichTextBlock*                         EntryText;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_3A8[0x10];                                     // 0x03A8(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void OnCompleted();
-	void OnTaskCompleted(const struct FCrBuildingUpgradeTask& InTask);
-	void OnTaskUpdated(const struct FCrBuildingUpgradeTask& InTask);
-	void OnUpdated();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_UpgradeStationTask")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_UpgradeStationTask")
-	}
-	static class UCrUW_UpgradeStationTask* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_UpgradeStationTask>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_UpgradeStationTask;
-
 // Class ChimeraUI.CrUW_ManagerServerScreen
-// 0x00D8 (0x06C8 - 0x05F0)
+// 0x0148 (0x0738 - 0x05F0)
 class UCrUW_ManagerServerScreen final : public UCrUW_ActivatableWidget
 {
 public:
 	class UOverlay*                               ContentOverlay;                                    // 0x05F0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TMap<EServerManagementState, TSubclassOf<class UCrUW_ManageServerChildTemplate>> WidgetsClassesWithStates; // 0x05F8(0x0050)(Edit, DisableEditOnInstance, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCrUW_InputPasswordPopup>   InputPopupWidgetClass;                             // 0x0648(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UCrUW_ConfirmationScreen>   ErrorPopupWidgetClass;                             // 0x0650(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	TSubclassOf<class UUserWidget>                WaitingWidgetClass;                                // 0x0658(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	uint8                                         Pad_660[0x20];                                     // 0x0660(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCommonSession_SearchSessionRequest*    SearchRequest;                                     // 0x0680(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_688[0x40];                                     // 0x0688(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UWidgetSwitcher*                        ContentSwitcher;                                   // 0x05F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     StartButton;                                       // 0x0600(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUW_ActionButton*                     LoadButton;                                        // 0x0608(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TMap<EServerManagementState, TSubclassOf<class UCrUW_ManageServerChildTemplate>> WidgetsClassesWithStates; // 0x0610(0x0050)(Edit, DisableEditOnInstance, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCrUW_InputPasswordPopup>   InputPopupWidgetClass;                             // 0x0660(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCrUW_ConfirmationScreen>   ErrorPopupWidgetClass;                             // 0x0668(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UUserWidget>                WaitingWidgetClass;                                // 0x0670(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCrUW_CustomGame>           CustomGamePreviewClass;                            // 0x0678(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UCrUW_CustomGame*                       CustomGamePreview;                                 // 0x0680(0x0008)(ExportObject, ZeroConstructor, Transient, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_688[0x68];                                     // 0x0688(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCommonSession_SearchSessionRequest*    SearchRequest;                                     // 0x06F0(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_6F8[0x40];                                     // 0x06F8(0x0040)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void ChangeStateToInitial(ECommonMessagingResult ConfirmationResult);
 	void CheckServerStarted();
 	void HandleConfirmationResult(ECommonMessagingResult ConfirmationResult);
+	void LoadClicked();
 	void OnConfirmPasswordButtonClicked(const class FString& InPassword);
 	void OnConfirmSetPasswordButtonClicked(const class FString& InPassword);
 	void OnConnectionStatusChanged(EServerManagementState NewStatus);
@@ -11263,6 +11277,7 @@ public:
 	void OnServerErrorMessage(const class FText& InText);
 	void OnSetPlayerPasswordButtonClicked(const class FString& InPassword);
 	void OnUIActionChanged(EUIAction NewStatus);
+	void StartClicked();
 
 public:
 	static class UClass* StaticClass()
@@ -12569,47 +12584,6 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_SessionTimeCounter;
 
-// Class ChimeraUI.CrUW_SettingsProxy
-// 0x00B0 (0x06A0 - 0x05F0)
-class UCrUW_SettingsProxy : public UCrUW_ActivatableWidget
-{
-public:
-	class UGameSettingHeader*                     SettingHeader;                                     // 0x05F0(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UGameSettingPanel*                      Settings_Panel;                                    // 0x05F8(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     RestoreDefaultsButton;                             // 0x0600(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrUW_ActionButton*                     ApplyButton;                                       // 0x0608(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_610[0x68];                                     // 0x0610(0x0068)(Fixing Size After Last Property [ Dumper-7 ])
-	class UGameSettingRegistry*                   Registry;                                          // 0x0678(0x0008)(ZeroConstructor, Transient, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_680[0x20];                                     // 0x0680(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void ApplyChanges();
-	bool AttemptToPopNavigation();
-	void CancelChanges();
-	class UGameSettingCollection* GetSettingCollection(class FName SettingDevName, bool* HasAnySettings);
-	void NavigateToSetting(class FName SettingDevName);
-	void NavigateToSettings(const TArray<class FName>& SettingDevNames);
-	void OnSelectedTabEvent(class FName TabId);
-	void OnSettingsDirtyStateChanged(bool bSettingsDirty);
-
-	bool HaveSettingsBeenChanged() const;
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_SettingsProxy")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_SettingsProxy")
-	}
-	static class UCrUW_SettingsProxy* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_SettingsProxy>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_SettingsProxy;
-
 // Class ChimeraUI.CrUW_ShotgunAmmoCounter
 // 0x0018 (0x0440 - 0x0428)
 class UCrUW_ShotgunAmmoCounter final : public UCrUW_GenericAmmoCounter
@@ -12640,6 +12614,37 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_ShotgunAmmoCounter;
 
+// Class ChimeraUI.CrUW_ShowPlaytestEndVideoWidget
+// 0x0080 (0x0670 - 0x05F0)
+class UCrUW_ShowPlaytestEndVideoWidget final : public UCrUW_ActivatableWidget
+{
+public:
+	TSoftObjectPtr<class USoundWave>              AudioAsset;                                        // 0x05F0(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UMediaSource>            VideoAsset;                                        // 0x0618(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TSoftObjectPtr<class UMediaPlayer>            MediaPlayerAsset;                                  // 0x0640(0x0028)(Edit, BlueprintVisible, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class UMediaPlayer*                           MediaPlayerInstance;                               // 0x0668(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+
+public:
+	void OnEndReached();
+	void OnMediaOpened(const class FString& OpenedUrl);
+	void ReturnToMainMenu();
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ShowPlaytestEndVideoWidget")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ShowPlaytestEndVideoWidget")
+	}
+	static class UCrUW_ShowPlaytestEndVideoWidget* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ShowPlaytestEndVideoWidget>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_ShowPlaytestEndVideoWidget;
+
 // Class ChimeraUI.CrUW_SkillsTab
 // 0x0010 (0x0600 - 0x05F0)
 class UCrUW_SkillsTab : public UCrUW_ActivatableWidget
@@ -12667,6 +12672,32 @@ public:
 };
 DUMPER7_ASSERTS_UCrUW_SkillsTab;
 
+// Class ChimeraUI.CrUW_Stat
+// 0x0018 (0x03B8 - 0x03A0)
+class UCrUW_Stat : public UUserWidget
+{
+public:
+	class UCommonTextBlock*                       ItemModification;                                  // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 Icon;                                              // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	EAttributeType                                AttrType;                                          // 0x03B0(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	uint8                                         Pad_3B1[0x7];                                      // 0x03B1(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_Stat")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_Stat")
+	}
+	static class UCrUW_Stat* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_Stat>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_Stat;
+
 // Class ChimeraUI.CrUW_PickAll
 // 0x0010 (0x03B0 - 0x03A0)
 class UCrUW_PickAll final : public UUserWidget
@@ -12693,35 +12724,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_PickAll;
-
-// Class ChimeraUI.CrUW_StorageBoxContextMenu
-// 0x0018 (0x0608 - 0x05F0)
-class UCrUW_StorageBoxContextMenu final : public UCrUW_ActivatableWidget
-{
-public:
-	uint8                                         Pad_5F0[0x8];                                      // 0x05F0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class UButton*                                OpenButton;                                        // 0x05F8(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UButton*                                PickAllButton;                                     // 0x0600(0x0008)(Edit, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-
-public:
-	void HandleOpenClicked();
-	void HandlePickAllClicked();
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_StorageBoxContextMenu")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_StorageBoxContextMenu")
-	}
-	static class UCrUW_StorageBoxContextMenu* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_StorageBoxContextMenu>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_StorageBoxContextMenu;
 
 // Class ChimeraUI.CrUW_StorageInventory
 // 0x00C8 (0x06B8 - 0x05F0)
@@ -12865,36 +12867,6 @@ public:
 	}
 };
 DUMPER7_ASSERTS_UCrUW_StoryTab;
-
-// Class ChimeraUI.CrUW_SubObjectiveEntry
-// 0x0008 (0x03A8 - 0x03A0)
-class UCrUW_SubObjectiveEntry final : public UUserWidget
-{
-public:
-	class URichTextBlock*                         EntryText;                                         // 0x03A0(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-
-public:
-	void OnCompleted();
-	void OnKeyProfileChanged(const class UEnhancedPlayerMappableKeyProfile* InNewProfile);
-	void OnUpdated();
-	void OnUserSettingsApplied();
-	void OnUserSettingsChanged(class UEnhancedInputUserSettings* InSettings);
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUW_SubObjectiveEntry")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUW_SubObjectiveEntry")
-	}
-	static class UCrUW_SubObjectiveEntry* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUW_SubObjectiveEntry>();
-	}
-};
-DUMPER7_ASSERTS_UCrUW_SubObjectiveEntry;
 
 // Class ChimeraUI.CrUW_SurvivalAttributesHud
 // 0x0040 (0x03E0 - 0x03A0)
@@ -13442,44 +13414,31 @@ public:
 };
 DUMPER7_ASSERTS_URecipeGridPanel;
 
-// Class ChimeraUI.TabButton
-// 0x03E0 (0x0780 - 0x03A0)
-class UTabButton : public UUserWidget
+// Class ChimeraUI.SurvivalStatsData
+// 0x0010 (0x0040 - 0x0030)
+class USurvivalStatsData final : public UDataAsset
 {
 public:
-	class UButton*                                TabButton;                                         // 0x03A0(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	class UCommonTextBlock*                       ButtonText;                                        // 0x03A8(0x0008)(Edit, BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	struct FButtonStyle                           ButtonStyle;                                       // 0x03B0(0x0390)(BlueprintVisible, Protected, NativeAccessSpecifierProtected)
-	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0740(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x0748(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_750[0x30];                                     // 0x0750(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	TArray<struct FCrSurvivalStat>                Stats;                                             // 0x0030(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPublic)
 
 public:
-	const class UCrCommonUIColorsDevSettings* GetSettings();
-	void OnButtonHovered();
-	void OnClickedEvent();
-	void SetButtonStyle(const struct FButtonStyle& InStyle);
-	void SetButtonText(const class FText& Text);
-	void SetHighlight(bool Highlight);
-	void SetIndex(int32 InIndex);
-	void SetSelected(bool Selected);
-	void ShowWarningIcon(bool Show);
+	struct FCrSurvivalStat GetStatData(EAttributeType InType);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("TabButton")
+		STATIC_CLASS_IMPL("SurvivalStatsData")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"TabButton")
+		STATIC_NAME_IMPL(L"SurvivalStatsData")
 	}
-	static class UTabButton* GetDefaultObj()
+	static class USurvivalStatsData* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UTabButton>();
+		return GetDefaultObjImpl<USurvivalStatsData>();
 	}
 };
-DUMPER7_ASSERTS_UTabButton;
+DUMPER7_ASSERTS_USurvivalStatsData;
 
 // Class ChimeraUI.CrMenuWidgetsData
 // 0x0010 (0x0040 - 0x0030)
@@ -13504,118 +13463,233 @@ public:
 };
 DUMPER7_ASSERTS_UCrMenuWidgetsData;
 
-// Class ChimeraUI.GameFeatureAction_AddWidgets
-// 0x0070 (0x00F0 - 0x0080)
-class UGameFeatureAction_AddWidgets final : public UGameFeatureAction_WorldActionBase
+// Class ChimeraUI.CrUW_BoundActionButton
+// 0x0060 (0x16C0 - 0x1660)
+class UCrUW_BoundActionButton : public UCommonBoundActionButton
 {
 public:
-	TArray<struct FCrHUDLayoutRequest>            Layout;                                            // 0x0080(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	TArray<struct FCrHUDElementEntry>             Widgets;                                           // 0x0090(0x0010)(Edit, ZeroConstructor, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_A0[0x50];                                      // 0x00A0(0x0050)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UImage*                                 ButtonImage;                                       // 0x1660(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UImage*                                 ActionIcon;                                        // 0x1668(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UCommonButtonStyle>         KeyboardStyle;                                     // 0x1670(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCommonButtonStyle>         GamepadStyle;                                      // 0x1678(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UCommonButtonStyle>         TouchStyle;                                        // 0x1680(0x0008)(Edit, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UInputAction*                           EnhancedInputAction;                               // 0x1688(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_1690[0x30];                                    // 0x1690(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetActionImageVisibility(ESlateVisibility InVisibility);
+	void SetButtonImageVisibility(ESlateVisibility InVisibility);
+	void SetLongIconText(bool bLong);
+	void SetModIconData(bool bLong, const class FText& InName);
+	void SetSmallerSize();
+	void SetTemporaryIconKey(const class FText& InText);
+	void SetTemporaryIconVisibility(bool bVisible);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("GameFeatureAction_AddWidgets")
+		STATIC_CLASS_IMPL("CrUW_BoundActionButton")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"GameFeatureAction_AddWidgets")
+		STATIC_NAME_IMPL(L"CrUW_BoundActionButton")
 	}
-	static class UGameFeatureAction_AddWidgets* GetDefaultObj()
+	static class UCrUW_BoundActionButton* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UGameFeatureAction_AddWidgets>();
+		return GetDefaultObjImpl<UCrUW_BoundActionButton>();
 	}
 };
-DUMPER7_ASSERTS_UGameFeatureAction_AddWidgets;
+DUMPER7_ASSERTS_UCrUW_BoundActionButton;
 
-// Class ChimeraUI.CrUW_ListView
-// 0x0010 (0x0C70 - 0x0C60)
-class UCrUW_ListView final : public UCommonListView
+// Class ChimeraUI.CrUW_TabButtonBase
+// 0x0010 (0x16D0 - 0x16C0)
+class UCrUW_TabButtonBase final : public UCrUW_ButtonBase, public ICrTabButtonInterface
 {
 public:
-	TArray<class UCrWidgetFactory*>               FactoryRules;                                      // 0x0C58(0x0010)(Edit, ExportObject, ZeroConstructor, ContainsInstancedReference, Protected, UObjectWrapper, NativeAccessSpecifierProtected, TObjectPtr)
-	uint8                                         Pad_C68[0x8];                                      // 0x0C68(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	class UCommonLazyImage*                       LazyImage_Icon;                                    // 0x16C0(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	uint8                                         Pad_16C8[0x8];                                     // 0x16C8(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	void SetTabLabelInfo_Implementation(const struct FCrTabDescriptor& TabLabelInfo);
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ListView")
+		STATIC_CLASS_IMPL("CrUW_TabButtonBase")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ListView")
+		STATIC_NAME_IMPL(L"CrUW_TabButtonBase")
 	}
-	static class UCrUW_ListView* GetDefaultObj()
+	static class UCrUW_TabButtonBase* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ListView>();
+		return GetDefaultObjImpl<UCrUW_TabButtonBase>();
 	}
-};
-DUMPER7_ASSERTS_UCrUW_ListView;
 
-// Class ChimeraUI.CrUW_ControllerDisconnectedScreen
-// 0x0008 (0x0540 - 0x0538)
-class UCrUW_ControllerDisconnectedScreen final : public UCommonActivatableWidget
+public:
+	void SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor);
+};
+DUMPER7_ASSERTS_UCrUW_TabButtonBase;
+
+// Class ChimeraUI.CrUW_TabListWidgetBase
+// 0x0098 (0x0600 - 0x0568)
+class UCrUW_TabListWidgetBase final : public UCommonTabListWidgetBase
 {
 public:
-	class UHorizontalBox*                         HBox_SwitchUser;                                   // 0x0538(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	TMulticastInlineDelegate<void(class FName TabId, class UCommonUserWidget* TabWidget)> OnTabContentCreated; // 0x0568(0x0018)(ZeroConstructor, InstancedReference, BlueprintAssignable, NativeAccessSpecifierPublic)
+	uint8                                         Pad_580[0x20];                                     // 0x0580(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
+	TArray<struct FCrTabDescriptor>               PreregisteredTabInfoArray;                         // 0x05A0(0x0010)(Edit, ZeroConstructor, ContainsInstancedReference, NativeAccessSpecifierPrivate)
+	TMap<class FName, struct FCrTabDescriptor>    PendingTabLabelInfoMap;                            // 0x05B0(0x0050)(ContainsInstancedReference, NativeAccessSpecifierPrivate)
+
+public:
+	bool GetPreregisteredTabInfo(const class FName TabNameID, struct FCrTabDescriptor* OutTabInfo);
+	int32 GetVisibleTabCount();
+	bool IsTabVisible(class FName TabId);
+	bool RegisterDynamicTab(const struct FCrTabDescriptor& TabDescriptor);
+	void SetTabHiddenState(class FName TabNameID, bool bHidden);
+
+	bool IsFirstTabActive() const;
+	bool IsLastTabActive() const;
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_ControllerDisconnectedScreen")
+		STATIC_CLASS_IMPL("CrUW_TabListWidgetBase")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_ControllerDisconnectedScreen")
+		STATIC_NAME_IMPL(L"CrUW_TabListWidgetBase")
 	}
-	static class UCrUW_ControllerDisconnectedScreen* GetDefaultObj()
+	static class UCrUW_TabListWidgetBase* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_ControllerDisconnectedScreen>();
+		return GetDefaultObjImpl<UCrUW_TabListWidgetBase>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_ControllerDisconnectedScreen;
+DUMPER7_ASSERTS_UCrUW_TabListWidgetBase;
 
-// Class ChimeraUI.CrUW_SettingScreen
-// 0x0040 (0x06E0 - 0x06A0)
-class UCrUW_SettingScreen final : public UCrUW_SettingsProxy
+// Class ChimeraUI.CrWidgetFactory_Class
+// 0x0050 (0x0078 - 0x0028)
+class UCrWidgetFactory_Class final : public UCrWidgetFactory
 {
 public:
-	uint8                                         Pad_6A0[0x8];                                      // 0x06A0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	class UCrCommonUIColorsDevSettings*           ColorsSettings;                                    // 0x06A8(0x0008)(BlueprintVisible, BlueprintReadOnly, ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
-	TSubclassOf<class UUserWidget>                ControllerLayoutRef;                               // 0x06B0(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
-	class UUserWidget*                            ControllerLayoutPanel;                             // 0x06B8(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	uint8                                         Pad_6C0[0x8];                                      // 0x06C0(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	struct FDataTableRowHandle                    RestoreDefaultsActionData;                         // 0x06C8(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
-	struct FUIActionBindingHandle                 RestoreDefaultsActionHandle;                       // 0x06D8(0x0004)(NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_6DC[0x4];                                      // 0x06DC(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-
-public:
-	void HandleApplyAction();
-	void PlayClickSound(ESoundToPlay Sound);
-	void RestoreDefaultClicked();
-	void SetColors();
-	void ShowControllLayout(bool bShow);
+	TMap<TSoftClassPtr<class UClass>, TSubclassOf<class UUserWidget>> EntryWidgetForClass;           // 0x0028(0x0050)(Edit, Protected, UObjectWrapper, NativeAccessSpecifierProtected)
 
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_SettingScreen")
+		STATIC_CLASS_IMPL("CrWidgetFactory_Class")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_SettingScreen")
+		STATIC_NAME_IMPL(L"CrWidgetFactory_Class")
 	}
-	static class UCrUW_SettingScreen* GetDefaultObj()
+	static class UCrWidgetFactory_Class* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_SettingScreen>();
+		return GetDefaultObjImpl<UCrWidgetFactory_Class>();
 	}
 };
-DUMPER7_ASSERTS_UCrUW_SettingScreen;
+DUMPER7_ASSERTS_UCrWidgetFactory_Class;
 
-// Class ChimeraUI.CrUW_BrightnessEditor
+// Class ChimeraUI.CrUW_ConfirmationScreen
+// 0x0060 (0x0598 - 0x0538)
+class UCrUW_ConfirmationScreen : public UCrSaveConfirmDialog
+{
+public:
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0538(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	uint8                                         Pad_540[0x18];                                     // 0x0540(0x0018)(Fixing Size After Last Property [ Dumper-7 ])
+	class UCommonRichTextBlock*                   Text_Title;                                        // 0x0558(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCommonRichTextBlock*                   RichText_Description;                              // 0x0560(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UDynamicEntryBox*                       EntryBox_Buttons;                                  // 0x0568(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCommonBorder*                          Border_TapToCloseZone;                             // 0x0570(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UCommonTextBlock*                       Timestamp;                                         // 0x0578(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	struct FDataTableRowHandle                    CancelAction;                                      // 0x0580(0x0010)(Edit, DisableEditOnInstance, NoDestructor, NativeAccessSpecifierPrivate)
+	class UCommonTextBlock*                       GameTime;                                          // 0x0590(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+
+public:
+	struct FEventReply HandleTapToCloseZoneMouseButtonDown(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent);
+	void SetColors(const struct FLinearColor& Orange);
+	void SetSaveImage(ECrSlotIconType IconType);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_ConfirmationScreen")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_ConfirmationScreen")
+	}
+	static class UCrUW_ConfirmationScreen* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_ConfirmationScreen>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_ConfirmationScreen;
+
+// Class ChimeraUI.CrUW_SaveCompatibilityConfirmDialog
+// 0x0008 (0x05A0 - 0x0598)
+class UCrUW_SaveCompatibilityConfirmDialog : public UCrUW_ConfirmationScreen
+{
+public:
+	class UCheckBox*                              DontShowAgainCheckBox;                             // 0x0598(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+
+public:
+	void SetSaveIcon(ECrSlotIconType IconType);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_SaveCompatibilityConfirmDialog")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_SaveCompatibilityConfirmDialog")
+	}
+	static class UCrUW_SaveCompatibilityConfirmDialog* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_SaveCompatibilityConfirmDialog>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_SaveCompatibilityConfirmDialog;
+
+// Class ChimeraUI.CrUW_SettingsListEntrySetting_KeyboardInput
+// 0x0098 (0x04A8 - 0x0410)
+class UCrUW_SettingsListEntrySetting_KeyboardInput final : public UGameSettingListEntry_Setting
+{
+public:
+	class UCrUW_ButtonBase*                       Button_PrimaryKey;                                 // 0x0410(0x0008)(BlueprintVisible, ExportObject, BlueprintReadOnly, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrSettingMultiInputBindSetting*        KeyboardInputSetting;                              // 0x0418(0x0008)(ZeroConstructor, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	TSubclassOf<class UGameSettingPressAnyKey>    PressAnyKeyPanelClass;                             // 0x0420(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	TSubclassOf<class UKeyAlreadyBoundWarning>    KeyAlreadyBoundWarningPanelClass;                  // 0x0428(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected)
+	class UGameSettingPressAnyKey*                CachedPressAnyKeyPanel;                            // 0x0430(0x0008)(ExportObject, ZeroConstructor, InstancedReference, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class UCrUIAudioData*                         DA_SoundsTable;                                    // 0x0438(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, NoDestructor, Protected, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierProtected, TObjectPtr)
+	class FText                                   HotbarForbiddenKeyWarning;                         // 0x0440(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	class FText                                   BuildingForbiddenKeyWarning;                       // 0x0450(0x0010)(Edit, DisableEditOnInstance, Protected, NativeAccessSpecifierProtected)
+	struct FKey                                   OriginalKeyToBind;                                 // 0x0460(0x0018)(Transient, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_478[0x30];                                     // 0x0478(0x0030)(Fixing Struct Size After Last Property [ Dumper-7 ])
+
+public:
+	struct FSlateBrush GetIconForKey(const struct FKey& InKey);
+
+public:
+	static class UClass* StaticClass()
+	{
+		STATIC_CLASS_IMPL("CrUW_SettingsListEntrySetting_KeyboardInput")
+	}
+	static const class FName& StaticName()
+	{
+		STATIC_NAME_IMPL(L"CrUW_SettingsListEntrySetting_KeyboardInput")
+	}
+	static class UCrUW_SettingsListEntrySetting_KeyboardInput* GetDefaultObj()
+	{
+		return GetDefaultObjImpl<UCrUW_SettingsListEntrySetting_KeyboardInput>();
+	}
+};
+DUMPER7_ASSERTS_UCrUW_SettingsListEntrySetting_KeyboardInput;
+
+// Class ChimeraUI.CrUW_SafeZoneEditor
 // 0x0058 (0x0590 - 0x0538)
-class UCrUW_BrightnessEditor final : public UCommonActivatableWidget, public IGameSettingActionInterface
+class UCrUW_SafeZoneEditor final : public UCommonActivatableWidget, public IGameSettingActionInterface
 {
 public:
 	uint8                                         Pad_540[0x20];                                     // 0x0540(0x0020)(Fixing Size After Last Property [ Dumper-7 ])
@@ -13633,52 +13707,20 @@ public:
 public:
 	static class UClass* StaticClass()
 	{
-		STATIC_CLASS_IMPL("CrUW_BrightnessEditor")
+		STATIC_CLASS_IMPL("CrUW_SafeZoneEditor")
 	}
 	static const class FName& StaticName()
 	{
-		STATIC_NAME_IMPL(L"CrUW_BrightnessEditor")
+		STATIC_NAME_IMPL(L"CrUW_SafeZoneEditor")
 	}
-	static class UCrUW_BrightnessEditor* GetDefaultObj()
+	static class UCrUW_SafeZoneEditor* GetDefaultObj()
 	{
-		return GetDefaultObjImpl<UCrUW_BrightnessEditor>();
+		return GetDefaultObjImpl<UCrUW_SafeZoneEditor>();
 	}
 
 public:
 	bool ExecuteActionForSetting(const struct FGameplayTag& ActionTag, class UGameSetting* InSetting);
 };
-DUMPER7_ASSERTS_UCrUW_BrightnessEditor;
-
-// Class ChimeraUI.CrUIMessaging
-// 0x00F0 (0x0120 - 0x0030)
-class UCrUIMessaging final : public UCommonMessagingSubsystem
-{
-public:
-	TSubclassOf<class UCrSaveConfirmDialog>       ConfirmationDialogClassPtr;                        // 0x0030(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSubclassOf<class UCommonGameDialog>          ErrorDialogClassPtr;                               // 0x0038(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSubclassOf<class UCrSaveConfirmDialog>       ConfirmationSaveDialogClassPtr;                    // 0x0040(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSubclassOf<class UCrSaveConfirmDialog>       ConfirmationDialogWarningClassPtr;                 // 0x0048(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSubclassOf<class UCrUW_SaveCompatibilityConfirmDialog> SaveCompatibilityDialogClassPtr;         // 0x0050(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSoftClassPtr<class UClass>                   ConfirmationDialogClass;                           // 0x0058(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSoftClassPtr<class UClass>                   ErrorDialogClass;                                  // 0x0080(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSoftClassPtr<class UClass>                   ConfirmationSaveDialogClass;                       // 0x00A8(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSoftClassPtr<class UClass>                   ConfirmationDialogWarningClass;                    // 0x00D0(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	TSoftClassPtr<class UClass>                   SaveCompatibilityDialogClass;                      // 0x00F8(0x0028)(Config, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-
-public:
-	static class UClass* StaticClass()
-	{
-		STATIC_CLASS_IMPL("CrUIMessaging")
-	}
-	static const class FName& StaticName()
-	{
-		STATIC_NAME_IMPL(L"CrUIMessaging")
-	}
-	static class UCrUIMessaging* GetDefaultObj()
-	{
-		return GetDefaultObjImpl<UCrUIMessaging>();
-	}
-};
-DUMPER7_ASSERTS_UCrUIMessaging;
+DUMPER7_ASSERTS_UCrUW_SafeZoneEditor;
 
 SDK_NAMESPACE_END

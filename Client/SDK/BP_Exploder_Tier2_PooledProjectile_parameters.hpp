@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "Chimera_structs.hpp"
-#include "MassAIPrototypeEnemyRuntime_structs.hpp"
 #include "Engine_structs.hpp"
+#include "MassAIPrototypeEnemyRuntime_structs.hpp"
 #include "CoreUObject_structs.hpp"
 
 

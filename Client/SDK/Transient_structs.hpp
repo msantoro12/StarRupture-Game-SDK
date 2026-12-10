@@ -10,31 +10,35 @@
 
 #include "Basic.hpp"
 
+#include "CoreUObject_structs.hpp"
+#include "AnimationCore_structs.hpp"
 #include "ControlRig_structs.hpp"
 #include "Engine_structs.hpp"
 #include "RigVM_structs.hpp"
-#include "AnimationCore_structs.hpp"
-#include "CoreUObject_structs.hpp"
 #include "PBIK_structs.hpp"
 
 
 SDK_NAMESPACE_START
 
-// PropertyBag Transient.PropertyBag_57cd9acf94c7ef44
-// 0x0040 (0x0040 - 0x0000)
-struct FPropertyBag_57cd9acf94c7ef44 final
+// PropertyBag Transient.PropertyBag_0
+// 0x0000 (0x0000 - 0x0000)
+struct FPropertyBag_0 final
+{
+};
+DUMPER7_ASSERTS_FPropertyBag_0;
+
+// PropertyBag Transient.PropertyBag_fd440ec4a5021f0f
+// 0x0010 (0x0010 - 0x0000)
+struct FPropertyBag_fd440ec4a5021f0f final
 {
 public:
-	double                                        InRangeMinDensityValue;                            // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	double                                        InRangeMaxDensityValue;                            // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector                                InRangeMinScaleValue;                              // 0x0010(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-	struct FVector                                InRangeMaxScaleValue;                              // 0x0028(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	TArray<class UClass*>                         Actors;                                            // 0x0000(0x0010)(Edit)
 };
-DUMPER7_ASSERTS_FPropertyBag_57cd9acf94c7ef44;
+DUMPER7_ASSERTS_FPropertyBag_fd440ec4a5021f0f;
 
-// PropertyBag Transient.PropertyBag_aeaa124bdbb3958b
+// PropertyBag Transient.PropertyBag_bb15c8b414cda649
 // 0x0610 (0x0610 - 0x0000)
-struct FPropertyBag_aeaa124bdbb3958b final
+struct FPropertyBag_bb15c8b414cda649 final
 {
 public:
 	struct FRigElementKey                         RigVMModel___Set_Transform_Item__Const;            // 0x0000(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
@@ -149,18 +153,11 @@ public:
 	class FName                                   RigVMModel___SetControlOffset_2_Control__Const;    // 0x05F0(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FRigElementKey                         RigVMModel___GetTransform_10_Item__Const;          // 0x05F8(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
 };
-DUMPER7_ASSERTS_FPropertyBag_aeaa124bdbb3958b;
+DUMPER7_ASSERTS_FPropertyBag_bb15c8b414cda649;
 
-// PropertyBag Transient.PropertyBag_0
-// 0x0000 (0x0000 - 0x0000)
-struct FPropertyBag_0 final
-{
-};
-DUMPER7_ASSERTS_FPropertyBag_0;
-
-// PropertyBag Transient.PropertyBag_32403d4cc7cd09ce
+// PropertyBag Transient.PropertyBag_7514856e0d27ff43
 // 0x2F80 (0x2F80 - 0x0000)
-struct FPropertyBag_32403d4cc7cd09ce final
+struct FPropertyBag_7514856e0d27ff43 final
 {
 public:
 	struct FTransform                             RigVMModel___GetTransform_2_Transform;             // 0x0000(0x0060)(Edit, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
@@ -593,7 +590,19 @@ public:
 	TArray<struct FCachedRigElement>              RigVMModel___GetTransform_10_CachedIndex;          // 0x2F60(0x0010)(Edit)
 	TArray<struct FCachedRigElement>              RigVMModel___SetControlOffset_2_CachedControlIndex; // 0x2F70(0x0010)(Edit)
 };
-DUMPER7_ASSERTS_FPropertyBag_32403d4cc7cd09ce;
+DUMPER7_ASSERTS_FPropertyBag_7514856e0d27ff43;
+
+// PropertyBag Transient.PropertyBag_f359cb7c52a0aeb3
+// 0x0040 (0x0040 - 0x0000)
+struct FPropertyBag_f359cb7c52a0aeb3 final
+{
+public:
+	double                                        InRangeMinDensityValue;                            // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	double                                        InRangeMaxDensityValue;                            // 0x0008(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector                                InRangeMinScaleValue;                              // 0x0010(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	struct FVector                                InRangeMaxScaleValue;                              // 0x0028(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+};
+DUMPER7_ASSERTS_FPropertyBag_f359cb7c52a0aeb3;
 
 // ScriptStruct Transient.ChaosDestructionEvent_SWC
 // 0x0044 (0x0044 - 0x0000)
@@ -612,36 +621,27 @@ public:
 };
 DUMPER7_ASSERTS_FChaosDestructionEvent_SWC;
 
-// PropertyBag Transient.PropertyBag_c503fffbe766066e
+// PropertyBag Transient.PropertyBag_199a05b27d409fac
 // 0x0008 (0x0008 - 0x0000)
-struct FPropertyBag_c503fffbe766066e final
+struct FPropertyBag_199a05b27d409fac final
 {
 public:
 	double                                        EntityRadius;                                      // 0x0000(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
-DUMPER7_ASSERTS_FPropertyBag_c503fffbe766066e;
+DUMPER7_ASSERTS_FPropertyBag_199a05b27d409fac;
 
-// PropertyBag Transient.PropertyBag_a34b0cafa75499b7
+// PropertyBag Transient.PropertyBag_f3121a7a7e9e9b98
 // 0x0018 (0x0018 - 0x0000)
-struct FPropertyBag_a34b0cafa75499b7 final
+struct FPropertyBag_f3121a7a7e9e9b98 final
 {
 public:
 	struct FVector                                TraceHeightOffset;                                 // 0x0000(0x0018)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
-DUMPER7_ASSERTS_FPropertyBag_a34b0cafa75499b7;
+DUMPER7_ASSERTS_FPropertyBag_f3121a7a7e9e9b98;
 
-// PropertyBag Transient.PropertyBag_ddda1f88169b7451
-// 0x0010 (0x0010 - 0x0000)
-struct FPropertyBag_ddda1f88169b7451 final
-{
-public:
-	TArray<class UClass*>                         Actors;                                            // 0x0000(0x0010)(Edit)
-};
-DUMPER7_ASSERTS_FPropertyBag_ddda1f88169b7451;
-
-// PropertyBag Transient.PropertyBag_e222f94a331e561
+// PropertyBag Transient.PropertyBag_eabcc601c32346da
 // 0x02E0 (0x02E0 - 0x0000)
-struct FPropertyBag_e222f94a331e561 final
+struct FPropertyBag_eabcc601c32346da final
 {
 public:
 	struct FRigElementKey                         RigVMModel___ParentConstraint_3_Child__Const;      // 0x0000(0x000C)(Edit, NoDestructor, HasGetValueTypeHash)
@@ -695,11 +695,11 @@ public:
 	struct FPBIKSolverSettings                    RigVMModel___PBIK_Settings__Const;                 // 0x0298(0x0040)(Edit, NoDestructor)
 	struct FPBIKDebug                             RigVMModel___PBIK_Debug__Const;                    // 0x02D8(0x0008)(Edit, NoDestructor)
 };
-DUMPER7_ASSERTS_FPropertyBag_e222f94a331e561;
+DUMPER7_ASSERTS_FPropertyBag_eabcc601c32346da;
 
-// PropertyBag Transient.PropertyBag_9eeec0414d643373
+// PropertyBag Transient.PropertyBag_c3cb962621b42ed9
 // 0x0880 (0x0880 - 0x0000)
-struct FPropertyBag_9eeec0414d643373 final
+struct FPropertyBag_c3cb962621b42ed9 final
 {
 public:
 	TArray<struct FCachedRigElement>              RigVMModel___ParentConstraint_3_ChildCache;        // 0x0000(0x0010)(Edit)
@@ -798,6 +798,6 @@ public:
 	TArray<struct FPBIKWorkData>                  RigVMModel___PBIK_WorkData;                        // 0x0868(0x0010)(Edit)
 	class FName                                   RigVMModel___RigVMFunction_ControlFlowBranch_1_BlockToRun; // 0x0878(0x0008)(Edit, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 };
-DUMPER7_ASSERTS_FPropertyBag_9eeec0414d643373;
+DUMPER7_ASSERTS_FPropertyBag_c3cb962621b42ed9;
 
 SDK_NAMESPACE_END

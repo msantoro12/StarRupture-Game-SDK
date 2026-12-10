@@ -16,298 +16,6 @@
 
 SDK_NAMESPACE_START
 
-// Function ChimeraUI.CrUW_BuildingInfoBuildingMenu.SetBuildingName
-// (Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const class FText&                      InName                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoBuildingMenu::SetBuildingName(const class FText& InName)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingName", FnName));
-
-	Params::CrUW_BuildingInfoBuildingMenu_SetBuildingName Parms{};
-
-	Parms.InName = std::move(InName);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetChangedStyle
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_GenericArmorySlot::SetChangedStyle()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetChangedStyle", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetColors
-// (Event, Protected, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FLinearColor&              Orange                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FLinearColor&              Blue                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_GenericArmorySlot::SetColors(const struct FLinearColor& Orange, const struct FLinearColor& Blue)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_GenericArmorySlot_SetColors Parms{};
-
-	Parms.Orange = std::move(Orange);
-	Parms.Blue = std::move(Blue);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetDetailsBorder
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_GenericArmorySlot::SetDetailsBorder()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDetailsBorder", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetHasEnoughResources
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bHas                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_GenericArmorySlot::SetHasEnoughResources(bool bHas)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHasEnoughResources", FnName));
-
-	Params::CrUW_GenericArmorySlot_SetHasEnoughResources Parms{};
-
-	Parms.bHas = bHas;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetHoldTextVisibility
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    InVisible                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_GenericArmorySlot::SetHoldTextVisibility(bool InVisible)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHoldTextVisibility", FnName));
-
-	Params::CrUW_GenericArmorySlot_SetHoldTextVisibility Parms{};
-
-	Parms.InVisible = InVisible;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetHovered
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_GenericArmorySlot::SetHovered()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHovered", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetInUseStyle
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    Used                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_GenericArmorySlot::SetInUseStyle(bool Used)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetInUseStyle", FnName));
-
-	Params::CrUW_GenericArmorySlot_SetInUseStyle Parms{};
-
-	Parms.Used = Used;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetLocked
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    InLocked                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_GenericArmorySlot::SetLocked(bool InLocked)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLocked", FnName));
-
-	Params::CrUW_GenericArmorySlot_SetLocked Parms{};
-
-	Parms.InLocked = InLocked;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetNormalStyle
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_GenericArmorySlot::SetNormalStyle()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetNormalStyle", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetPercent
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// float                                   InPercent                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_GenericArmorySlot::SetPercent(float InPercent)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetPercent", FnName));
-
-	Params::CrUW_GenericArmorySlot_SetPercent Parms{};
-
-	Parms.InPercent = InPercent;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.SetSelectedStyle
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_GenericArmorySlot::SetSelectedStyle()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSelectedStyle", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_GenericArmorySlot.ShowCostBox
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    InShow                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_GenericArmorySlot::ShowCostBox(bool InShow)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowCostBox", FnName));
-
-	Params::CrUW_GenericArmorySlot_ShowCostBox Parms{};
-
-	Parms.InShow = InShow;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostIcon
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// struct FSlateBrush                      ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FSlateBrush UCrUW_ArmoryWeaponSlot::GetCostIcon()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ArmoryWeaponSlot", "GetCostIcon");
-
-	Params::CrUW_ArmoryWeaponSlot_GetCostIcon Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostText
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// class FText                             ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-class FText UCrUW_ArmoryWeaponSlot::GetCostText()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ArmoryWeaponSlot", "GetCostText");
-
-	Params::CrUW_ArmoryWeaponSlot_GetCostText Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.SetWeaponIcon
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// const struct FSlateBrush&               InBrush                                                (Parm, NativeAccessSpecifierPublic)
-
-void UCrUW_ArmoryWeaponSlot::SetWeaponIcon(const struct FSlateBrush& InBrush)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetWeaponIcon", FnName));
-
-	Params::CrUW_ArmoryWeaponSlot_SetWeaponIcon Parms{};
-
-	Parms.InBrush = std::move(InBrush);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ArmoryWeaponSlot.UnlockWeapon
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// const class UCrWeaponItemDataBase*      Weapon                                                 (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ArmoryWeaponSlot::UnlockWeapon(const class UCrWeaponItemDataBase* Weapon)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UnlockWeapon", FnName));
-
-	Params::CrUW_ArmoryWeaponSlot_UnlockWeapon Parms{};
-
-	Parms.Weapon = Weapon;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function ChimeraUI.CrUW_ActivatableWidget.BindCloseActions
 // (Final, Native, Public, BlueprintCallable)
 
@@ -385,15 +93,15 @@ void UCrUW_ActivatableWidget::TurnOnCloseAction()
 }
 
 
-// Function ChimeraUI.CrUW_CheatMenu.HandleOnLoadGameClicked
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_BuildingInfoStatus.CallDisable
+// (Final, Native, Public, BlueprintCallable)
 
-void UCrUW_CheatMenu::HandleOnLoadGameClicked()
+void UCrUW_BuildingInfoStatus::CallDisable()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatMenu", "HandleOnLoadGameClicked");
+		Func = Class->GetFunction("CrUW_BuildingInfoStatus", "CallDisable");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -404,68 +112,786 @@ void UCrUW_CheatMenu::HandleOnLoadGameClicked()
 }
 
 
-// Function ChimeraUI.CrUW_CheatMenu.HandleOnSaveGameClicked
-// (Final, Native, Private)
-
-void UCrUW_CheatMenu::HandleOnSaveGameClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatMenu", "HandleOnSaveGameClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_CheatMenu.OnCategoryLoaded
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingDisabled
+// (Event, Public, BlueprintEvent)
 // Parameters:
-// TSoftClassPtr<class UClass>             SoftClass                                              (Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bDisabled                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_CheatMenu::OnCategoryLoaded(TSoftClassPtr<class UClass> SoftClass)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatMenu", "OnCategoryLoaded");
-
-	Params::CrUW_CheatMenu_OnCategoryLoaded Parms{};
-
-	Parms.SoftClass = SoftClass;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsListEntrySetting_KeyboardInput.GetIconForKey
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// const struct FKey&                      InKey                                                  (Parm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FSlateBrush                      ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FSlateBrush UCrUW_SettingsListEntrySetting_KeyboardInput::GetIconForKey(const struct FKey& InKey)
+void UCrUW_BuildingInfoStatus::SetBuildingDisabled(bool bDisabled)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetIconForKey", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingDisabled", FnName));
 
-	Params::CrUW_SettingsListEntrySetting_KeyboardInput_GetIconForKey Parms{};
+	Params::CrUW_BuildingInfoStatus_SetBuildingDisabled Parms{};
 
-	Parms.InKey = std::move(InKey);
+	Parms.bDisabled = bDisabled;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingIcon
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// const struct FSlateBrush&               InIcon                                                 (Parm, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetBuildingIcon(const struct FSlateBrush& InIcon)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingIcon", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetBuildingIcon Parms{};
+
+	Parms.InIcon = std::move(InIcon);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingName
+// (Event, Public, HasOutParams, BlueprintEvent)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetBuildingName(const class FText& InText)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingName", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetBuildingName Parms{};
+
+	Parms.InText = std::move(InText);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetCanRename
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    CanRename                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetCanRename(bool CanRename)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetCanRename", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetCanRename Parms{};
+
+	Parms.CanRename = CanRename;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetColors
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_BuildingInfoStatus::SetColors()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetConnected
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    IsConnected                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetConnected(bool IsConnected)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetConnected", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetConnected Parms{};
+
+	Parms.IsConnected = IsConnected;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetDisableBuildingVisibility
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    bDisabled                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetDisableBuildingVisibility(bool bDisabled)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDisableBuildingVisibility", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetDisableBuildingVisibility Parms{};
+
+	Parms.bDisabled = bDisabled;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPower
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    IsOn                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetPower(bool IsOn)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetPower", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetPower Parms{};
+
+	Parms.IsOn = IsOn;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPowerIconVisibility
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    IsVisible_0                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetPowerIconVisibility(bool IsVisible_0)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetPowerIconVisibility", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetPowerIconVisibility Parms{};
+
+	Parms.IsVisible_0 = IsVisible_0;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResourceIconVisibility
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    IsVisible_0                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetResourceIconVisibility(bool IsVisible_0)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetResourceIconVisibility", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetResourceIconVisibility Parms{};
+
+	Parms.IsVisible_0 = IsVisible_0;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResources
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    Ok                                                     (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetResources(bool Ok)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetResources", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetResources Parms{};
+
+	Parms.Ok = Ok;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetStatus
+// (Event, Public, HasOutParams, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FColor&                    BorderColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FText&                      Status                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetStatus(const struct FColor& BorderColor, const class FText& Status)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetStatus", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetStatus Parms{};
+
+	Parms.BorderColor = std::move(BorderColor);
+	Parms.Status = std::move(Status);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperature
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    Ok                                                     (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetTemperature(bool Ok)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemperature", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetTemperature Parms{};
+
+	Parms.Ok = Ok;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperatureIconVisibility
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    IsVisible_0                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoStatus::SetTemperatureIconVisibility(bool IsVisible_0)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemperatureIconVisibility", FnName));
+
+	Params::CrUW_BuildingInfoStatus_SetTemperatureIconVisibility Parms{};
+
+	Parms.IsVisible_0 = IsVisible_0;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_CheatCorporationsRow.HandleDecreaseButtonClicked
+// (Final, Native, Private)
+
+void UCrUW_CheatCorporationsRow::HandleDecreaseButtonClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CheatCorporationsRow", "HandleDecreaseButtonClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CheatCorporationsRow.HandleIncreaseButtonClicked
+// (Final, Native, Private)
+
+void UCrUW_CheatCorporationsRow::HandleIncreaseButtonClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CheatCorporationsRow", "HandleIncreaseButtonClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.ApplyChanges
+// (Native, Protected, BlueprintCallable)
+
+void UCrUW_SettingsProxy::ApplyChanges()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "ApplyChanges");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.AttemptToPopNavigation
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCrUW_SettingsProxy::AttemptToPopNavigation()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "AttemptToPopNavigation");
+
+	Params::CrUW_SettingsProxy_AttemptToPopNavigation Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
 
+	Func->FunctionFlags = Flgs;
+
 	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.CancelChanges
+// (Native, Protected, BlueprintCallable)
+
+void UCrUW_SettingsProxy::CancelChanges()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "CancelChanges");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.GetSettingCollection
+// (Final, Native, Protected, HasOutParams, BlueprintCallable)
+// Parameters:
+// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool*                                   HasAnySettings                                         (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UGameSettingCollection*           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UGameSettingCollection* UCrUW_SettingsProxy::GetSettingCollection(class FName SettingDevName, bool* HasAnySettings)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "GetSettingCollection");
+
+	Params::CrUW_SettingsProxy_GetSettingCollection Parms{};
+
+	Parms.SettingDevName = SettingDevName;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (HasAnySettings != nullptr)
+		*HasAnySettings = Parms.HasAnySettings;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSetting
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_SettingsProxy::NavigateToSetting(class FName SettingDevName)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "NavigateToSetting");
+
+	Params::CrUW_SettingsProxy_NavigateToSetting Parms{};
+
+	Parms.SettingDevName = SettingDevName;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSettings
+// (Final, Native, Protected, HasOutParams, BlueprintCallable)
+// Parameters:
+// const TArray<class FName>&              SettingDevNames                                        (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_SettingsProxy::NavigateToSettings(const TArray<class FName>& SettingDevNames)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "NavigateToSettings");
+
+	Params::CrUW_SettingsProxy_NavigateToSettings Parms{};
+
+	Parms.SettingDevNames = std::move(SettingDevNames);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.OnSelectedTabEvent
+// (Final, Native, Protected)
+// Parameters:
+// class FName                             TabId                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_SettingsProxy::OnSelectedTabEvent(class FName TabId)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "OnSelectedTabEvent");
+
+	Params::CrUW_SettingsProxy_OnSelectedTabEvent Parms{};
+
+	Parms.TabId = TabId;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.OnSettingsDirtyStateChanged
+// (Native, Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bSettingsDirty                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_SettingsProxy::OnSettingsDirtyStateChanged(bool bSettingsDirty)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSettingsDirtyStateChanged", FnName));
+
+	Params::CrUW_SettingsProxy_OnSettingsDirtyStateChanged Parms{};
+
+	Parms.bSettingsDirty = bSettingsDirty;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingsProxy.HaveSettingsBeenChanged
+// (Final, Native, Protected, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCrUW_SettingsProxy::HaveSettingsBeenChanged() const
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingsProxy", "HaveSettingsBeenChanged");
+
+	Params::CrUW_SettingsProxy_HaveSettingsBeenChanged Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_SettingScreen.HandleApplyAction
+// (Final, Native, Protected)
+
+void UCrUW_SettingScreen::HandleApplyAction()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingScreen", "HandleApplyAction");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingScreen.PlayClickSound
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// ESoundToPlay                            Sound                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_SettingScreen::PlayClickSound(ESoundToPlay Sound)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PlayClickSound", FnName));
+
+	Params::CrUW_SettingScreen_PlayClickSound Parms{};
+
+	Parms.Sound = Sound;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_SettingScreen.RestoreDefaultClicked
+// (Final, Native, Protected)
+
+void UCrUW_SettingScreen::RestoreDefaultClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingScreen", "RestoreDefaultClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SettingScreen.SetColors
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_SettingScreen::SetColors()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_SettingScreen.ShowControllLayout
+// (Final, Native, Public)
+// Parameters:
+// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_SettingScreen::ShowControllLayout(bool bShow)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SettingScreen", "ShowControllLayout");
+
+	Params::CrUW_SettingScreen_ShowControllLayout Parms{};
+
+	Parms.bShow = bShow;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrWidgetFactory.FindWidgetClassForData
+// (Native, Event, Public, BlueprintEvent, Const)
+// Parameters:
+// const class UObject*                    Data                                                   (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// TSubclassOf<class UUserWidget>          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+TSubclassOf<class UUserWidget> UCrWidgetFactory::FindWidgetClassForData(const class UObject* Data) const
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"FindWidgetClassForData", FnName));
+
+	Params::CrWidgetFactory_FindWidgetClassForData Parms{};
+
+	Parms.Data = Data;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrHUD.GetProfessionSelectionWidget
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// class UCrUW_CharacterSelectionMenu*     ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UCrUW_CharacterSelectionMenu* ACrHUD::GetProfessionSelectionWidget()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrHUD", "GetProfessionSelectionWidget");
+
+	Params::CrHUD_GetProfessionSelectionWidget Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrHUD.OnShowObjectivesHUD
+// (Final, Native, Protected)
+
+void ACrHUD::OnShowObjectivesHUD()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrHUD", "OnShowObjectivesHUD");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_BrightnessEditor.HandleBackClicked
+// (Final, Native, Private)
+
+void UCrUW_BrightnessEditor::HandleBackClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_BrightnessEditor", "HandleBackClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_BrightnessEditor.HandleDoneClicked
+// (Final, Native, Private)
+
+void UCrUW_BrightnessEditor::HandleDoneClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_BrightnessEditor", "HandleDoneClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function GameSettings.GameSettingActionInterface.ExecuteActionForSetting
+// (Native, Event, Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// const struct FGameplayTag&              ActionTag                                              (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UGameSetting*                     InSetting                                              (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCrUW_BrightnessEditor::ExecuteActionForSetting(const struct FGameplayTag& ActionTag, class UGameSetting* InSetting)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ExecuteActionForSetting", FnName));
+
+	Params::GameSettingActionInterface_ExecuteActionForSetting Parms{};
+
+	Parms.ActionTag = std::move(ActionTag);
+	Parms.InSetting = InSetting;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrMainMenuScalabilityOverrides.ApplyScalabilityOverrides
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const TArray<class FString>&            Commands                                               (ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+
+void UCrMainMenuScalabilityOverrides::ApplyScalabilityOverrides(const TArray<class FString>& Commands)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("CrMainMenuScalabilityOverrides", "ApplyScalabilityOverrides");
+
+	Params::CrMainMenuScalabilityOverrides_ApplyScalabilityOverrides Parms{};
+
+	Parms.Commands = std::move(Commands);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrMainMenuScalabilityOverrides.ResetScalabilityOverrides
+// (Final, Native, Static, Public, BlueprintCallable)
+// Parameters:
+// const TArray<class FString>&            Commands                                               (ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+
+void UCrMainMenuScalabilityOverrides::ResetScalabilityOverrides(const TArray<class FString>& Commands)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = StaticClass()->GetFunction("CrMainMenuScalabilityOverrides", "ResetScalabilityOverrides");
+
+	Params::CrMainMenuScalabilityOverrides_ResetScalabilityOverrides Parms{};
+
+	Parms.Commands = std::move(Commands);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	GetDefaultObj()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -637,687 +1063,6 @@ void UCrMapManuSubsystem::OnWorldBeginPlayFinished()
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInventory.BPOnShowForActor
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_BuildingInventory::BPOnShowForActor()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"BPOnShowForActor", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInventory.HandlePickAllClicked
-// (Final, Native, Private)
-
-void UCrUW_BuildingInventory::HandlePickAllClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_BuildingInventory", "HandlePickAllClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_AttributeWarningIcon.OnPossessedPawnChanged
-// (Final, Native, Private)
-// Parameters:
-// class APlayerState*                     Player                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class APawn*                            NewPawn                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class APawn*                            OldPawn                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_AttributeWarningIcon::OnPossessedPawnChanged(class APlayerState* Player, class APawn* NewPawn, class APawn* OldPawn)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_AttributeWarningIcon", "OnPossessedPawnChanged");
-
-	Params::CrUW_AttributeWarningIcon_OnPossessedPawnChanged Parms{};
-
-	Parms.Player = Player;
-	Parms.NewPawn = NewPawn;
-	Parms.OldPawn = OldPawn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_AttributeWarningIcon.SetPlayerState
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// class APlayerState*                     PlayerState_0                                          (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_AttributeWarningIcon::SetPlayerState(class APlayerState* PlayerState_0)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_AttributeWarningIcon", "SetPlayerState");
-
-	Params::CrUW_AttributeWarningIcon_SetPlayerState Parms{};
-
-	Parms.PlayerState_0 = PlayerState_0;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeRequirement.DebugAddItemsToInventory
-// (Final, Native, Protected, BlueprintCallable)
-
-void UCrUW_RecipeTableRecipeRequirement::DebugAddItemsToInventory()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableRecipeRequirement", "DebugAddItemsToInventory");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeRequirement.HandleInputButtonClicked
-// (Final, Native, Private)
-
-void UCrUW_RecipeTableRecipeRequirement::HandleInputButtonClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableRecipeRequirement", "HandleInputButtonClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeRequirement.SetColors
-// (Final, Native, Private, BlueprintCallable)
-
-void UCrUW_RecipeTableRecipeRequirement::SetColors()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableRecipeRequirement", "SetColors");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_CheatAttributeValueSlider.ApplyGameplayEffectSetByCaller
-// (Final, Native, Private)
-// Parameters:
-// float                                   Magnitude                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_CheatAttributeValueSlider::ApplyGameplayEffectSetByCaller(float Magnitude)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatAttributeValueSlider", "ApplyGameplayEffectSetByCaller");
-
-	Params::CrUW_CheatAttributeValueSlider_ApplyGameplayEffectSetByCaller Parms{};
-
-	Parms.Magnitude = Magnitude;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_CheatAttributeValueSlider.HandleSliderValueChanged
-// (Final, Native, Private)
-
-void UCrUW_CheatAttributeValueSlider::HandleSliderValueChanged()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatAttributeValueSlider", "HandleSliderValueChanged");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_CheatAttributeValueSlider.GetSliderValue
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-float UCrUW_CheatAttributeValueSlider::GetSliderValue() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatAttributeValueSlider", "GetSliderValue");
-
-	Params::CrUW_CheatAttributeValueSlider_GetSliderValue Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_SafeZoneEditor.HandleBackClicked
-// (Final, Native, Private)
-
-void UCrUW_SafeZoneEditor::HandleBackClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SafeZoneEditor", "HandleBackClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SafeZoneEditor.HandleDoneClicked
-// (Final, Native, Private)
-
-void UCrUW_SafeZoneEditor::HandleDoneClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SafeZoneEditor", "HandleDoneClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function GameSettings.GameSettingActionInterface.ExecuteActionForSetting
-// (Native, Event, Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// const struct FGameplayTag&              ActionTag                                              (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UGameSetting*                     InSetting                                              (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_SafeZoneEditor::ExecuteActionForSetting(const struct FGameplayTag& ActionTag, class UGameSetting* InSetting)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ExecuteActionForSetting", FnName));
-
-	Params::GameSettingActionInterface_ExecuteActionForSetting Parms{};
-
-	Parms.ActionTag = std::move(ActionTag);
-	Parms.InSetting = InSetting;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_ConfirmationScreen.HandleTapToCloseZoneMouseButtonDown
-// (Final, Native, Private, HasOutParams)
-// Parameters:
-// const struct FGeometry&                 MyGeometry                                             (Parm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
-// const struct FPointerEvent&             MouseEvent                                             (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// struct FEventReply                      ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
-
-struct FEventReply UCrUW_ConfirmationScreen::HandleTapToCloseZoneMouseButtonDown(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ConfirmationScreen", "HandleTapToCloseZoneMouseButtonDown");
-
-	Params::CrUW_ConfirmationScreen_HandleTapToCloseZoneMouseButtonDown Parms{};
-
-	Parms.MyGeometry = std::move(MyGeometry);
-	Parms.MouseEvent = std::move(MouseEvent);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_ConfirmationScreen.SetColors
-// (Event, Protected, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FLinearColor&              Orange                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ConfirmationScreen::SetColors(const struct FLinearColor& Orange)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_ConfirmationScreen_SetColors Parms{};
-
-	Parms.Orange = std::move(Orange);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ConfirmationScreen.SetSaveImage
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// ECrSlotIconType                         IconType                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ConfirmationScreen::SetSaveImage(ECrSlotIconType IconType)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSaveImage", FnName));
-
-	Params::CrUW_ConfirmationScreen_SetSaveImage Parms{};
-
-	Parms.IconType = IconType;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ButtonBase.ButtonPressed
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_ButtonBase::ButtonPressed()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ButtonPressed", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_ButtonBase.GetColors
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// const class UCrCommonUIColorsDevSettings*ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-const class UCrCommonUIColorsDevSettings* UCrUW_ButtonBase::GetColors()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ButtonBase", "GetColors");
-
-	Params::CrUW_ButtonBase_GetColors Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_ButtonBase.HandleButtonFocus
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// bool                                    bFocused                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ButtonBase::HandleButtonFocus(bool bFocused)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ButtonBase", "HandleButtonFocus");
-
-	Params::CrUW_ButtonBase_HandleButtonFocus Parms{};
-
-	Parms.bFocused = bFocused;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ButtonBase.SetButtonText
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_ButtonBase::SetButtonText(const class FText& InText)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ButtonBase", "SetButtonText");
-
-	Params::CrUW_ButtonBase_SetButtonText Parms{};
-
-	Parms.InText = std::move(InText);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ButtonBase.UpdateButton
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// ECommonMessagingResult                  Action                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ButtonBase::UpdateButton(ECommonMessagingResult Action)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateButton", FnName));
-
-	Params::CrUW_ButtonBase_UpdateButton Parms{};
-
-	Parms.Action = Action;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonStyle
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// bool                                    bIsFocused                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ButtonBase::UpdateButtonStyle(bool bIsFocused)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ButtonBase", "UpdateButtonStyle");
-
-	Params::CrUW_ButtonBase_UpdateButtonStyle Parms{};
-
-	Parms.bIsFocused = bIsFocused;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonText
-// (Final, Native, Protected, HasOutParams)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_ButtonBase::UpdateButtonText(const class FText& InText)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ButtonBase", "UpdateButtonText");
-
-	Params::CrUW_ButtonBase_UpdateButtonText Parms{};
-
-	Parms.InText = std::move(InText);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrTabButtonInterface.SetTabLabelInfo
-// (Native, Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const struct FCrTabDescriptor&          TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-
-void ICrTabButtonInterface::SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(AsUObject(), GetStaticName(L"SetTabLabelInfo", FnName));
-
-	Params::CrTabButtonInterface_SetTabLabelInfo Parms{};
-
-	Parms.TabDescriptor = std::move(TabDescriptor);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	AsUObject()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_TabButtonBase.SetTabLabelInfo_Implementation
-// (Native, Protected, HasOutParams)
-// Parameters:
-// const struct FCrTabDescriptor&          TabLabelInfo                                           (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-
-void UCrUW_TabButtonBase::SetTabLabelInfo_Implementation(const struct FCrTabDescriptor& TabLabelInfo)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabButtonBase", "SetTabLabelInfo_Implementation");
-
-	Params::CrUW_TabButtonBase_SetTabLabelInfo_Implementation Parms{};
-
-	Parms.TabLabelInfo = std::move(TabLabelInfo);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrTabButtonInterface.SetTabLabelInfo
-// (Native, Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const struct FCrTabDescriptor&          TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-
-void UCrUW_TabButtonBase::SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTabLabelInfo", FnName));
-
-	Params::CrTabButtonInterface_SetTabLabelInfo Parms{};
-
-	Parms.TabDescriptor = std::move(TabDescriptor);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrHUD.GetProfessionSelectionWidget
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// class UCrUW_CharacterSelectionMenu*     ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UCrUW_CharacterSelectionMenu* ACrHUD::GetProfessionSelectionWidget()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrHUD", "GetProfessionSelectionWidget");
-
-	Params::CrHUD_GetProfessionSelectionWidget Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrHUD.OnShowObjectivesHUD
-// (Final, Native, Protected)
-
-void ACrHUD::OnShowObjectivesHUD()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrHUD", "OnShowObjectivesHUD");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SaveCompatibilityConfirmDialog.SetSaveIcon
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// ECrSlotIconType                         IconType                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SaveCompatibilityConfirmDialog::SetSaveIcon(ECrSlotIconType IconType)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSaveIcon", FnName));
-
-	Params::CrUW_SaveCompatibilityConfirmDialog_SetSaveIcon Parms{};
-
-	Parms.IconType = IconType;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrMainMenuScalabilityOverrides.ApplyScalabilityOverrides
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const TArray<class FString>&            Commands                                               (ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
-
-void UCrMainMenuScalabilityOverrides::ApplyScalabilityOverrides(const TArray<class FString>& Commands)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("CrMainMenuScalabilityOverrides", "ApplyScalabilityOverrides");
-
-	Params::CrMainMenuScalabilityOverrides_ApplyScalabilityOverrides Parms{};
-
-	Parms.Commands = std::move(Commands);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrMainMenuScalabilityOverrides.ResetScalabilityOverrides
-// (Final, Native, Static, Public, BlueprintCallable)
-// Parameters:
-// const TArray<class FString>&            Commands                                               (ConstParm, Parm, ZeroConstructor, NativeAccessSpecifierPublic)
-
-void UCrMainMenuScalabilityOverrides::ResetScalabilityOverrides(const TArray<class FString>& Commands)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = StaticClass()->GetFunction("CrMainMenuScalabilityOverrides", "ResetScalabilityOverrides");
-
-	Params::CrMainMenuScalabilityOverrides_ResetScalabilityOverrides Parms{};
-
-	Parms.Commands = std::move(Commands);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	GetDefaultObj()->ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -2316,6 +2061,194 @@ void UCrUW_Armory::UpdateAllCost(const struct FSlateBrush& InBrush, const class 
 }
 
 
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetChangedStyle
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_GenericArmorySlot::SetChangedStyle()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetChangedStyle", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetColors
+// (Event, Protected, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FLinearColor&              Orange                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FLinearColor&              Blue                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_GenericArmorySlot::SetColors(const struct FLinearColor& Orange, const struct FLinearColor& Blue)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_GenericArmorySlot_SetColors Parms{};
+
+	Parms.Orange = std::move(Orange);
+	Parms.Blue = std::move(Blue);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetDetailsBorder
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_GenericArmorySlot::SetDetailsBorder()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDetailsBorder", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetHasEnoughResources
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bHas                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_GenericArmorySlot::SetHasEnoughResources(bool bHas)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHasEnoughResources", FnName));
+
+	Params::CrUW_GenericArmorySlot_SetHasEnoughResources Parms{};
+
+	Parms.bHas = bHas;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetHoldTextVisibility
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    InVisible                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_GenericArmorySlot::SetHoldTextVisibility(bool InVisible)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHoldTextVisibility", FnName));
+
+	Params::CrUW_GenericArmorySlot_SetHoldTextVisibility Parms{};
+
+	Parms.InVisible = InVisible;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetHovered
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_GenericArmorySlot::SetHovered()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHovered", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetInUseStyle
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    Used                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_GenericArmorySlot::SetInUseStyle(bool Used)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetInUseStyle", FnName));
+
+	Params::CrUW_GenericArmorySlot_SetInUseStyle Parms{};
+
+	Parms.Used = Used;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetLocked
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    InLocked                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_GenericArmorySlot::SetLocked(bool InLocked)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLocked", FnName));
+
+	Params::CrUW_GenericArmorySlot_SetLocked Parms{};
+
+	Parms.InLocked = InLocked;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetNormalStyle
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_GenericArmorySlot::SetNormalStyle()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetNormalStyle", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetPercent
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// float                                   InPercent                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_GenericArmorySlot::SetPercent(float InPercent)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetPercent", FnName));
+
+	Params::CrUW_GenericArmorySlot_SetPercent Parms{};
+
+	Parms.InPercent = InPercent;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.SetSelectedStyle
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_GenericArmorySlot::SetSelectedStyle()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSelectedStyle", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_GenericArmorySlot.ShowCostBox
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    InShow                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_GenericArmorySlot::ShowCostBox(bool InShow)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowCostBox", FnName));
+
+	Params::CrUW_GenericArmorySlot_ShowCostBox Parms{};
+
+	Parms.InShow = InShow;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function ChimeraUI.CrUW_ArmorySlot.GetCostIcon
 // (Final, Native, Protected, BlueprintCallable)
 // Parameters:
@@ -2423,6 +2356,92 @@ bool UCrUW_ArmoryWeaponDetails::IsWeaponUnlocked(class UCrWeaponItemDataBase* We
 	UObject::ProcessEvent(Func, &Parms);
 
 	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostIcon
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// struct FSlateBrush                      ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FSlateBrush UCrUW_ArmoryWeaponSlot::GetCostIcon()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ArmoryWeaponSlot", "GetCostIcon");
+
+	Params::CrUW_ArmoryWeaponSlot_GetCostIcon Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.GetCostText
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// class FText                             ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+class FText UCrUW_ArmoryWeaponSlot::GetCostText()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ArmoryWeaponSlot", "GetCostText");
+
+	Params::CrUW_ArmoryWeaponSlot_GetCostText Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.SetWeaponIcon
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const struct FSlateBrush&               InBrush                                                (Parm, NativeAccessSpecifierPublic)
+
+void UCrUW_ArmoryWeaponSlot::SetWeaponIcon(const struct FSlateBrush& InBrush)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetWeaponIcon", FnName));
+
+	Params::CrUW_ArmoryWeaponSlot_SetWeaponIcon Parms{};
+
+	Parms.InBrush = std::move(InBrush);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ArmoryWeaponSlot.UnlockWeapon
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// const class UCrWeaponItemDataBase*      Weapon                                                 (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ArmoryWeaponSlot::UnlockWeapon(const class UCrWeaponItemDataBase* Weapon)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UnlockWeapon", FnName));
+
+	Params::CrUW_ArmoryWeaponSlot_UnlockWeapon Parms{};
+
+	Parms.Weapon = Weapon;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -2681,6 +2700,60 @@ class UCrUW_AttributeBar* UCrUW_AttributeStatsWidget::SetupPlayerBar(EAttributeT
 }
 
 
+// Function ChimeraUI.CrUW_AttributeWarningIcon.OnPossessedPawnChanged
+// (Final, Native, Private)
+// Parameters:
+// class APlayerState*                     Player                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class APawn*                            NewPawn                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class APawn*                            OldPawn                                                (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_AttributeWarningIcon::OnPossessedPawnChanged(class APlayerState* Player, class APawn* NewPawn, class APawn* OldPawn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_AttributeWarningIcon", "OnPossessedPawnChanged");
+
+	Params::CrUW_AttributeWarningIcon_OnPossessedPawnChanged Parms{};
+
+	Parms.Player = Player;
+	Parms.NewPawn = NewPawn;
+	Parms.OldPawn = OldPawn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_AttributeWarningIcon.SetPlayerState
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// class APlayerState*                     PlayerState_0                                          (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_AttributeWarningIcon::SetPlayerState(class APlayerState* PlayerState_0)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_AttributeWarningIcon", "SetPlayerState");
+
+	Params::CrUW_AttributeWarningIcon_SetPlayerState Parms{};
+
+	Parms.PlayerState_0 = PlayerState_0;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ChimeraUI.CrUW_AutosaveNotice.NativeOnAutosaveStart
 // (Final, Native, Protected)
 
@@ -2921,6 +2994,63 @@ void UCrUW_BaseCoreCooling::StopLowerBarBlinking()
 }
 
 
+// Function ChimeraUI.CrUW_RecipeTableRecipeRequirement.DebugAddItemsToInventory
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_RecipeTableRecipeRequirement::DebugAddItemsToInventory()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeTableRecipeRequirement", "DebugAddItemsToInventory");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableRecipeRequirement.HandleInputButtonClicked
+// (Final, Native, Private)
+
+void UCrUW_RecipeTableRecipeRequirement::HandleInputButtonClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeTableRecipeRequirement", "HandleInputButtonClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableRecipeRequirement.SetColors
+// (Final, Native, Private, BlueprintCallable)
+
+void UCrUW_RecipeTableRecipeRequirement::SetColors()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeTableRecipeRequirement", "SetColors");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ChimeraUI.CrUW_BaseCoreCostRequirement.BP_SetButtonInsertState
 // (Event, Public, BlueprintEvent)
 // Parameters:
@@ -3070,6 +3200,29 @@ void UCrUW_BaseCoreDeconstruction::SetDeconstructionBlockerInfo(bool Avaiable)
 }
 
 
+// Function ChimeraUI.CrTabButtonInterface.SetTabLabelInfo
+// (Native, Event, Public, HasOutParams, BlueprintEvent)
+// Parameters:
+// const struct FCrTabDescriptor&          TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+void ICrTabButtonInterface::SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(AsUObject(), GetStaticName(L"SetTabLabelInfo", FnName));
+
+	Params::CrTabButtonInterface_SetTabLabelInfo Parms{};
+
+	Parms.TabDescriptor = std::move(TabDescriptor);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	AsUObject()->ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ChimeraUI.CrUW_BaseCoreDeconstructionBottomPanel.SetDeconstractionTime
 // (Event, Protected, BlueprintEvent)
 // Parameters:
@@ -3088,20 +3241,22 @@ void UCrUW_BaseCoreDeconstructionBottomPanel::SetDeconstractionTime(int32 TimeIn
 }
 
 
-// Function ChimeraUI.CrWidgetFactory.FindWidgetClassForData
-// (Native, Event, Public, BlueprintEvent, Const)
+// Function ChimeraUI.UIItemTypesColors.GetTypeColor
+// (Final, Native, Public, HasDefaults, BlueprintCallable)
 // Parameters:
-// const class UObject*                    Data                                                   (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// TSubclassOf<class UUserWidget>          ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EUIItemType                             Type                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FColor                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-TSubclassOf<class UUserWidget> UCrWidgetFactory::FindWidgetClassForData(const class UObject* Data) const
+struct FColor UUIItemTypesColors::GetTypeColor(EUIItemType Type)
 {
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"FindWidgetClassForData", FnName));
+	static class UFunction* Func = nullptr;
 
-	Params::CrWidgetFactory_FindWidgetClassForData Parms{};
+	if (Func == nullptr)
+		Func = Class->GetFunction("UIItemTypesColors", "GetTypeColor");
 
-	Parms.Data = Data;
+	Params::UIItemTypesColors_GetTypeColor Parms{};
+
+	Parms.Type = Type;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -3382,128 +3537,6 @@ void UCrUW_BaseCoreLevelWidget::UpgradeLevelChosenPressed()
 	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetActionImageVisibility
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// ESlateVisibility                        InVisibility                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BoundActionButton::SetActionImageVisibility(ESlateVisibility InVisibility)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetActionImageVisibility", FnName));
-
-	Params::CrUW_BoundActionButton_SetActionImageVisibility Parms{};
-
-	Parms.InVisibility = InVisibility;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetButtonImageVisibility
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// ESlateVisibility                        InVisibility                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BoundActionButton::SetButtonImageVisibility(ESlateVisibility InVisibility)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetButtonImageVisibility", FnName));
-
-	Params::CrUW_BoundActionButton_SetButtonImageVisibility Parms{};
-
-	Parms.InVisibility = InVisibility;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetLongIconText
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bLong                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BoundActionButton::SetLongIconText(bool bLong)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLongIconText", FnName));
-
-	Params::CrUW_BoundActionButton_SetLongIconText Parms{};
-
-	Parms.bLong = bLong;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetModIconData
-// (Event, Protected, HasOutParams, BlueprintEvent)
-// Parameters:
-// bool                                    bLong                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class FText&                      InName                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_BoundActionButton::SetModIconData(bool bLong, const class FText& InName)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetModIconData", FnName));
-
-	Params::CrUW_BoundActionButton_SetModIconData Parms{};
-
-	Parms.bLong = bLong;
-	Parms.InName = std::move(InName);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetSmallerSize
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_BoundActionButton::SetSmallerSize()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSmallerSize", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconKey
-// (Event, Protected, HasOutParams, BlueprintEvent)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_BoundActionButton::SetTemporaryIconKey(const class FText& InText)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemporaryIconKey", FnName));
-
-	Params::CrUW_BoundActionButton_SetTemporaryIconKey Parms{};
-
-	Parms.InText = std::move(InText);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconVisibility
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bVisible                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BoundActionButton::SetTemporaryIconVisibility(bool bVisible)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemporaryIconVisibility", FnName));
-
-	Params::CrUW_BoundActionButton_SetTemporaryIconVisibility Parms{};
-
-	Parms.bVisible = bVisible;
-
-	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -3957,196 +3990,6 @@ void UCrUW_BTConstrucionHud::SetStabilityText(const class FText& Text)
 }
 
 
-// Function ChimeraUI.CrUW_TabListWidgetBase.GetPreregisteredTabInfo
-// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure)
-// Parameters:
-// const class FName                       TabNameID                                              (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FCrTabDescriptor*                OutTabInfo                                             (Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_TabListWidgetBase::GetPreregisteredTabInfo(const class FName TabNameID, struct FCrTabDescriptor* OutTabInfo)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabListWidgetBase", "GetPreregisteredTabInfo");
-
-	Params::CrUW_TabListWidgetBase_GetPreregisteredTabInfo Parms{};
-
-	Parms.TabNameID = TabNameID;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (OutTabInfo != nullptr)
-		*OutTabInfo = std::move(Parms.OutTabInfo);
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.GetVisibleTabCount
-// (Final, Native, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-int32 UCrUW_TabListWidgetBase::GetVisibleTabCount()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabListWidgetBase", "GetVisibleTabCount");
-
-	Params::CrUW_TabListWidgetBase_GetVisibleTabCount Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.IsTabVisible
-// (Final, Native, Public, BlueprintCallable, BlueprintPure)
-// Parameters:
-// class FName                             TabId                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_TabListWidgetBase::IsTabVisible(class FName TabId)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabListWidgetBase", "IsTabVisible");
-
-	Params::CrUW_TabListWidgetBase_IsTabVisible Parms{};
-
-	Parms.TabId = TabId;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.RegisterDynamicTab
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FCrTabDescriptor&          TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_TabListWidgetBase::RegisterDynamicTab(const struct FCrTabDescriptor& TabDescriptor)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabListWidgetBase", "RegisterDynamicTab");
-
-	Params::CrUW_TabListWidgetBase_RegisterDynamicTab Parms{};
-
-	Parms.TabDescriptor = std::move(TabDescriptor);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.SetTabHiddenState
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// class FName                             TabNameID                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bHidden                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_TabListWidgetBase::SetTabHiddenState(class FName TabNameID, bool bHidden)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabListWidgetBase", "SetTabHiddenState");
-
-	Params::CrUW_TabListWidgetBase_SetTabHiddenState Parms{};
-
-	Parms.TabNameID = TabNameID;
-	Parms.bHidden = bHidden;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.IsFirstTabActive
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_TabListWidgetBase::IsFirstTabActive() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabListWidgetBase", "IsFirstTabActive");
-
-	Params::CrUW_TabListWidgetBase_IsFirstTabActive Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_TabListWidgetBase.IsLastTabActive
-// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_TabListWidgetBase::IsLastTabActive() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TabListWidgetBase", "IsLastTabActive");
-
-	Params::CrUW_TabListWidgetBase_IsLastTabActive Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
 // Function ChimeraUI.CrUW_BTDeconstrucionHud.OnPawnPossessedChanged
 // (Event, Public, BlueprintEvent)
 // Parameters:
@@ -4424,6 +4267,24 @@ void UCrUW_BuildingInfo::SetColors()
 }
 
 
+// Function ChimeraUI.CrUW_BuildingInfoBuildingMenu.SetBuildingName
+// (Event, Public, HasOutParams, BlueprintEvent)
+// Parameters:
+// const class FText&                      InName                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_BuildingInfoBuildingMenu::SetBuildingName(const class FText& InName)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingName", FnName));
+
+	Params::CrUW_BuildingInfoBuildingMenu_SetBuildingName Parms{};
+
+	Parms.InName = std::move(InName);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function ChimeraUI.CrUW_BuildingInfoRow.InitRowName
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
@@ -4446,273 +4307,6 @@ void UCrUW_BuildingInfoRow::InitRowName(const class FText& InValue)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.CallDisable
-// (Final, Native, Public, BlueprintCallable)
-
-void UCrUW_BuildingInfoStatus::CallDisable()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_BuildingInfoStatus", "CallDisable");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingDisabled
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bDisabled                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetBuildingDisabled(bool bDisabled)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingDisabled", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetBuildingDisabled Parms{};
-
-	Parms.bDisabled = bDisabled;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingIcon
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// const struct FSlateBrush&               InIcon                                                 (Parm, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetBuildingIcon(const struct FSlateBrush& InIcon)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingIcon", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetBuildingIcon Parms{};
-
-	Parms.InIcon = std::move(InIcon);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetBuildingName
-// (Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetBuildingName(const class FText& InText)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingName", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetBuildingName Parms{};
-
-	Parms.InText = std::move(InText);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetCanRename
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    CanRename                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetCanRename(bool CanRename)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetCanRename", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetCanRename Parms{};
-
-	Parms.CanRename = CanRename;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetColors
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_BuildingInfoStatus::SetColors()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetConnected
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    IsConnected                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetConnected(bool IsConnected)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetConnected", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetConnected Parms{};
-
-	Parms.IsConnected = IsConnected;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetDisableBuildingVisibility
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bDisabled                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetDisableBuildingVisibility(bool bDisabled)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDisableBuildingVisibility", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetDisableBuildingVisibility Parms{};
-
-	Parms.bDisabled = bDisabled;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPower
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    IsOn                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetPower(bool IsOn)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetPower", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetPower Parms{};
-
-	Parms.IsOn = IsOn;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetPowerIconVisibility
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    IsVisible_0                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetPowerIconVisibility(bool IsVisible_0)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetPowerIconVisibility", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetPowerIconVisibility Parms{};
-
-	Parms.IsVisible_0 = IsVisible_0;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResourceIconVisibility
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    IsVisible_0                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetResourceIconVisibility(bool IsVisible_0)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetResourceIconVisibility", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetResourceIconVisibility Parms{};
-
-	Parms.IsVisible_0 = IsVisible_0;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetResources
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    Ok                                                     (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetResources(bool Ok)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetResources", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetResources Parms{};
-
-	Parms.Ok = Ok;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetStatus
-// (Event, Public, HasOutParams, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FColor&                    BorderColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class FText&                      Status                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetStatus(const struct FColor& BorderColor, const class FText& Status)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetStatus", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetStatus Parms{};
-
-	Parms.BorderColor = std::move(BorderColor);
-	Parms.Status = std::move(Status);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperature
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    Ok                                                     (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetTemperature(bool Ok)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemperature", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetTemperature Parms{};
-
-	Parms.Ok = Ok;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_BuildingInfoStatus.SetTemperatureIconVisibility
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    IsVisible_0                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_BuildingInfoStatus::SetTemperatureIconVisibility(bool IsVisible_0)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemperatureIconVisibility", FnName));
-
-	Params::CrUW_BuildingInfoStatus_SetTemperatureIconVisibility Parms{};
-
-	Parms.IsVisible_0 = IsVisible_0;
-
-	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -4965,6 +4559,37 @@ float UCrUW_BuildingInGameInfo::GetHeatCapacity() const
 	Func->FunctionFlags = Flgs;
 
 	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInventory.BPOnShowForActor
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_BuildingInventory::BPOnShowForActor()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"BPOnShowForActor", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_BuildingInventory.HandlePickAllClicked
+// (Final, Native, Private)
+
+void UCrUW_BuildingInventory::HandlePickAllClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_BuildingInventory", "HandlePickAllClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -5387,6 +5012,161 @@ void UCrUW_BuildingPlacementIndicator::OnPlaceStateChange(EAuAPlacementCondition
 	Parms.NewState = NewState;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ButtonBase.ButtonPressed
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_ButtonBase::ButtonPressed()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ButtonPressed", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_ButtonBase.GetColors
+// (Final, Native, Protected, BlueprintCallable)
+// Parameters:
+// const class UCrCommonUIColorsDevSettings*ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+const class UCrCommonUIColorsDevSettings* UCrUW_ButtonBase::GetColors()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ButtonBase", "GetColors");
+
+	Params::CrUW_ButtonBase_GetColors Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_ButtonBase.HandleButtonFocus
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    bFocused                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ButtonBase::HandleButtonFocus(bool bFocused)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ButtonBase", "HandleButtonFocus");
+
+	Params::CrUW_ButtonBase_HandleButtonFocus Parms{};
+
+	Parms.bFocused = bFocused;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ButtonBase.SetButtonText
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_ButtonBase::SetButtonText(const class FText& InText)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ButtonBase", "SetButtonText");
+
+	Params::CrUW_ButtonBase_SetButtonText Parms{};
+
+	Parms.InText = std::move(InText);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ButtonBase.UpdateButton
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// ECommonMessagingResult                  Action                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ButtonBase::UpdateButton(ECommonMessagingResult Action)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateButton", FnName));
+
+	Params::CrUW_ButtonBase_UpdateButton Parms{};
+
+	Parms.Action = Action;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonStyle
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// bool                                    bIsFocused                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ButtonBase::UpdateButtonStyle(bool bIsFocused)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ButtonBase", "UpdateButtonStyle");
+
+	Params::CrUW_ButtonBase_UpdateButtonStyle Parms{};
+
+	Parms.bIsFocused = bIsFocused;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ButtonBase.UpdateButtonText
+// (Final, Native, Protected, HasOutParams)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_ButtonBase::UpdateButtonText(const class FText& InText)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ButtonBase", "UpdateButtonText");
+
+	Params::CrUW_ButtonBase_UpdateButtonText Parms{};
+
+	Parms.InText = std::move(InText);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -6969,15 +6749,40 @@ void UCrUW_CheatBuildTab::OnImmunityStateChanged(bool bChecked)
 }
 
 
-// Function ChimeraUI.CrUW_CheatCorporationsRow.HandleDecreaseButtonClicked
+// Function ChimeraUI.CrUW_CheatAttributeValueSlider.ApplyGameplayEffectSetByCaller
 // (Final, Native, Private)
+// Parameters:
+// float                                   Magnitude                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_CheatCorporationsRow::HandleDecreaseButtonClicked()
+void UCrUW_CheatAttributeValueSlider::ApplyGameplayEffectSetByCaller(float Magnitude)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatCorporationsRow", "HandleDecreaseButtonClicked");
+		Func = Class->GetFunction("CrUW_CheatAttributeValueSlider", "ApplyGameplayEffectSetByCaller");
+
+	Params::CrUW_CheatAttributeValueSlider_ApplyGameplayEffectSetByCaller Parms{};
+
+	Parms.Magnitude = Magnitude;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CheatAttributeValueSlider.HandleSliderValueChanged
+// (Final, Native, Private)
+
+void UCrUW_CheatAttributeValueSlider::HandleSliderValueChanged()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CheatAttributeValueSlider", "HandleSliderValueChanged");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -6988,22 +6793,28 @@ void UCrUW_CheatCorporationsRow::HandleDecreaseButtonClicked()
 }
 
 
-// Function ChimeraUI.CrUW_CheatCorporationsRow.HandleIncreaseButtonClicked
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_CheatAttributeValueSlider.GetSliderValue
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
+// Parameters:
+// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_CheatCorporationsRow::HandleIncreaseButtonClicked()
+float UCrUW_CheatAttributeValueSlider::GetSliderValue() const
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CheatCorporationsRow", "HandleIncreaseButtonClicked");
+		Func = Class->GetFunction("CrUW_CheatAttributeValueSlider", "GetSliderValue");
+
+	Params::CrUW_CheatAttributeValueSlider_GetSliderValue Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, nullptr);
+	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
@@ -7380,6 +7191,210 @@ float UCrUW_CheatItemsTab::GetWantedItemAmount() const
 }
 
 
+// Function ChimeraUI.CrUW_RecipeTableCrafter.CheckPossibleActions
+// (Final, Native, Private)
+
+void UCrUW_RecipeTableCrafter::CheckPossibleActions()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeTableCrafter", "CheckPossibleActions");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.Expand
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_RecipeTableCrafter::Expand()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Expand", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.OnDropDownClicked
+// (Final, Native, Private)
+
+void UCrUW_RecipeTableCrafter::OnDropDownClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeTableCrafter", "OnDropDownClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.SetColors
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_RecipeTableCrafter::SetColors()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeTableCrafter", "SetColors");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.SetDropDownFocus
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bHasFocus                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_RecipeTableCrafter::SetDropDownFocus(bool bHasFocus)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDropDownFocus", FnName));
+
+	Params::CrUW_RecipeTableCrafter_SetDropDownFocus Parms{};
+
+	Parms.bHasFocus = bHasFocus;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.SetHovered
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bHovered                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_RecipeTableCrafter::SetHovered(bool bHovered)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHovered", FnName));
+
+	Params::CrUW_RecipeTableCrafter_SetHovered Parms{};
+
+	Parms.bHovered = bHovered;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.SetResourceAvailable
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bAvailable                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_RecipeTableCrafter::SetResourceAvailable(bool bAvailable)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetResourceAvailable", FnName));
+
+	Params::CrUW_RecipeTableCrafter_SetResourceAvailable Parms{};
+
+	Parms.bAvailable = bAvailable;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableCrafter.ShowActionPossibleIcon
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_RecipeTableCrafter::ShowActionPossibleIcon(bool bShow)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowActionPossibleIcon", FnName));
+
+	Params::CrUW_RecipeTableCrafter_ShowActionPossibleIcon Parms{};
+
+	Parms.bShow = bShow;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_CheatMenu.HandleOnLoadGameClicked
+// (Final, Native, Private)
+
+void UCrUW_CheatMenu::HandleOnLoadGameClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CheatMenu", "HandleOnLoadGameClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CheatMenu.HandleOnSaveGameClicked
+// (Final, Native, Private)
+
+void UCrUW_CheatMenu::HandleOnSaveGameClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CheatMenu", "HandleOnSaveGameClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CheatMenu.OnCategoryLoaded
+// (Final, Native, Private)
+// Parameters:
+// TSoftClassPtr<class UClass>             SoftClass                                              (Parm, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_CheatMenu::OnCategoryLoaded(TSoftClassPtr<class UClass> SoftClass)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CheatMenu", "OnCategoryLoaded");
+
+	Params::CrUW_CheatMenu_OnCategoryLoaded Parms{};
+
+	Parms.SoftClass = SoftClass;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ChimeraUI.CrUW_CheatMenuCategoryButton.HandleOnButtonClick
 // (Final, Native, Private)
 
@@ -7490,744 +7505,6 @@ int32 UCrUW_CheatMenuCategoryButton::GetButtonIndex() const
 	Func->FunctionFlags = Flgs;
 
 	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_CloningBed.OnActorEndPlay
-// (Final, Native, Protected)
-// Parameters:
-// class AActor*                           Actor                                                  (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// EEndPlayReason                          Reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_CloningBed::OnActorEndPlay(class AActor* Actor, EEndPlayReason Reason)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CloningBed", "OnActorEndPlay");
-
-	Params::CrUW_CloningBed_OnActorEndPlay Parms{};
-
-	Parms.Actor = Actor;
-	Parms.Reason = Reason;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_CloningBedPanel.AddWidgetToGrid
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// class UCrUW_CloningBedPlayer*           InWidget                                               (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   WidgetNumber                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_CloningBedPanel::AddWidgetToGrid(class UCrUW_CloningBedPlayer* InWidget, int32 WidgetNumber)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"AddWidgetToGrid", FnName));
-
-	Params::CrUW_CloningBedPanel_AddWidgetToGrid Parms{};
-
-	Parms.InWidget = InWidget;
-	Parms.WidgetNumber = WidgetNumber;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_CloningBedPanel.GetGridSize
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-int32 UCrUW_CloningBedPanel::GetGridSize()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetGridSize", FnName));
-
-	Params::CrUW_CloningBedPanel_GetGridSize Parms{};
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_CloningBedPanel.SetColors
-// (Event, Protected, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FLinearColor&              OrangeColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_CloningBedPanel::SetColors(const struct FLinearColor& OrangeColor)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_CloningBedPanel_SetColors Parms{};
-
-	Parms.OrangeColor = std::move(OrangeColor);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.OnButtonHovered
-// (Final, Native, Protected)
-
-void UCrUW_MapMenuLegendButton::OnButtonHovered()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnButtonHovered");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.OnButtonUnhovered
-// (Final, Native, Protected)
-
-void UCrUW_MapMenuLegendButton::OnButtonUnhovered()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnButtonUnhovered");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.OnFilterButtonChanged
-// (Final, Native, Private)
-// Parameters:
-// ECrMapMenuMarkerFilter                  Filter                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    Status                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MapMenuLegendButton::OnFilterButtonChanged(ECrMapMenuMarkerFilter Filter, bool Status)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnFilterButtonChanged");
-
-	Params::CrUW_MapMenuLegendButton_OnFilterButtonChanged Parms{};
-
-	Parms.Filter = Filter;
-	Parms.Status = Status;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.OnPressed
-// (Final, Native, Private)
-
-void UCrUW_MapMenuLegendButton::OnPressed()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnPressed");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.SetRightShift
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    RightShift                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MapMenuLegendButton::SetRightShift(bool RightShift)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetRightShift", FnName));
-
-	Params::CrUW_MapMenuLegendButton_SetRightShift Parms{};
-
-	Parms.RightShift = RightShift;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_MapMenuLegendButton.SetTopSpace
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    TopSpace                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MapMenuLegendButton::SetTopSpace(bool TopSpace)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTopSpace", FnName));
-
-	Params::CrUW_MapMenuLegendButton_SetTopSpace Parms{};
-
-	Parms.TopSpace = TopSpace;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_CloningBedPlayerInfo.SetPlayerInfo
-// (Final, Native, Public)
-// Parameters:
-// EProfessionType                         Profession                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_CloningBedPlayerInfo::SetPlayerInfo(EProfessionType Profession)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CloningBedPlayerInfo", "SetPlayerInfo");
-
-	Params::CrUW_CloningBedPlayerInfo_SetPlayerInfo Parms{};
-
-	Parms.Profession = Profession;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_CloningBedPlayerInfo.SetupDetails
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// EProfessionType                         Profession                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_CloningBedPlayerInfo::SetupDetails(EProfessionType Profession)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupDetails", FnName));
-
-	Params::CrUW_CloningBedPlayerInfo_SetupDetails Parms{};
-
-	Parms.Profession = Profession;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_CodeText.SetColor
-// (Event, Public, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FLinearColor&              Color                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_CodeText::SetColor(const struct FLinearColor& Color)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColor", FnName));
-
-	Params::CrUW_CodeText_SetColor Parms{};
-
-	Parms.Color = std::move(Color);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.ClaimButtonClicked
-// (Final, Native, Protected)
-
-void UCrUW_ResearchLevelWidget::ClaimButtonClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ResearchLevelWidget", "ClaimButtonClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.ClaimButtonHovered
-// (Final, Native, Protected)
-
-void UCrUW_ResearchLevelWidget::ClaimButtonHovered()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ResearchLevelWidget", "ClaimButtonHovered");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.PlayClickSound
-// (Final, Native, Protected, BlueprintCallable)
-
-void UCrUW_ResearchLevelWidget::PlayClickSound()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ResearchLevelWidget", "PlayClickSound");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.RewardCanBeClaimed
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_ResearchLevelWidget::RewardCanBeClaimed()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RewardCanBeClaimed", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetButttonClaimed
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_ResearchLevelWidget::SetButttonClaimed()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetButttonClaimed", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetColors
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// const class UCrCommonUIColorsDevSettings*Settings                                               (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ResearchLevelWidget::SetColors(const class UCrCommonUIColorsDevSettings* Settings)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_ResearchLevelWidget_SetColors Parms{};
-
-	Parms.Settings = Settings;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetExpanded
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bExpand                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ResearchLevelWidget::SetExpanded(bool bExpand)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetExpanded", FnName));
-
-	Params::CrUW_ResearchLevelWidget_SetExpanded Parms{};
-
-	Parms.bExpand = bExpand;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevel
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// int32                                   InLevel                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ResearchLevelWidget::SetLevel(int32 InLevel)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevel", FnName));
-
-	Params::CrUW_ResearchLevelWidget_SetLevel Parms{};
-
-	Parms.InLevel = InLevel;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevelButtonFocus
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bFocused                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ResearchLevelWidget::SetLevelButtonFocus(bool bFocused)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevelButtonFocus", FnName));
-
-	Params::CrUW_ResearchLevelWidget_SetLevelButtonFocus Parms{};
-
-	Parms.bFocused = bFocused;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLinesEnabled
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    InEnable                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ResearchLevelWidget::SetLinesEnabled(bool InEnable)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLinesEnabled", FnName));
-
-	Params::CrUW_ResearchLevelWidget_SetLinesEnabled Parms{};
-
-	Parms.InEnable = InEnable;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.GetTooltipWidget
-// (Final, Native, Protected)
-// Parameters:
-// class UUserWidget*                      ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UUserWidget* UCrUW_RecipeTableRecipeItem::GetTooltipWidget()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableRecipeItem", "GetTooltipWidget");
-
-	Params::CrUW_RecipeTableRecipeItem_GetTooltipWidget Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetClaimed
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_RecipeTableRecipeItem::SetClaimed()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetClaimed", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetColors
-// (Final, Native, Protected, BlueprintCallable)
-
-void UCrUW_RecipeTableRecipeItem::SetColors()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableRecipeItem", "SetColors");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHasEnoughResources
-// (Event, Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool                                    bEnough                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_RecipeTableRecipeItem::SetHasEnoughResources(bool bEnough)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHasEnoughResources", FnName));
-
-	Params::CrUW_RecipeTableRecipeItem_SetHasEnoughResources Parms{};
-
-	Parms.bEnough = bEnough;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHovered
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bHovered                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_RecipeTableRecipeItem::SetHovered(bool bHovered)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHovered", FnName));
-
-	Params::CrUW_RecipeTableRecipeItem_SetHovered Parms{};
-
-	Parms.bHovered = bHovered;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ConeSpreadPatternEditor.ClearAllPellets
-// (Final, Native, Public, BlueprintCallable)
-
-void UCrUW_ConeSpreadPatternEditor::ClearAllPellets()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ConeSpreadPatternEditor", "ClearAllPellets");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ConeSpreadPatternEditor.EditPattern
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// class UCrPelletsSpreadDataAsset*        SpreadDataAsset                                        (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_ConeSpreadPatternEditor::EditPattern(class UCrPelletsSpreadDataAsset* SpreadDataAsset)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ConeSpreadPatternEditor", "EditPattern");
-
-	Params::CrUW_ConeSpreadPatternEditor_EditPattern Parms{};
-
-	Parms.SpreadDataAsset = SpreadDataAsset;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ConeSpreadPatternEditor.InitializePattern
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const struct FCrConePelletsSpreadPattern&InCurrentPattern                                       (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_ConeSpreadPatternEditor::InitializePattern(const struct FCrConePelletsSpreadPattern& InCurrentPattern)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ConeSpreadPatternEditor", "InitializePattern");
-
-	Params::CrUW_ConeSpreadPatternEditor_InitializePattern Parms{};
-
-	Parms.InCurrentPattern = std::move(InCurrentPattern);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ConnectToServer.OnOkButtonCicked
-// (Final, Native, Protected)
-
-void UCrUW_ConnectToServer::OnOkButtonCicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ConnectToServer", "OnOkButtonCicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ConnectToServer.OnTextChanged
-// (Final, Native, Protected, HasOutParams)
-// Parameters:
-// const class FText&                      Text                                                   (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_ConnectToServer::OnTextChanged(const class FText& Text)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ConnectToServer", "OnTextChanged");
-
-	Params::CrUW_ConnectToServer_OnTextChanged Parms{};
-
-	Parms.Text = std::move(Text);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ConnectToServer.SetColors
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_ConnectToServer::SetColors()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_MapMenuCrosshair.HandleInputMethodChanged
-// (Final, Native, Protected)
-// Parameters:
-// ECommonInputType                        NewInputMethod                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MapMenuCrosshair::HandleInputMethodChanged(ECommonInputType NewInputMethod)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MapMenuCrosshair", "HandleInputMethodChanged");
-
-	Params::CrUW_MapMenuCrosshair_HandleInputMethodChanged Parms{};
-
-	Parms.NewInputMethod = NewInputMethod;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_Cooler.SetColors
-// (Event, Protected, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FLinearColor&              HighlightColor                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_Cooler::SetColors(const struct FLinearColor& HighlightColor)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_Cooler_SetColors Parms{};
-
-	Parms.HighlightColor = std::move(HighlightColor);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_CorpLevelUpHud.HandleTriggerFadeOut
-// (Final, Native, Public)
-
-void UCrUW_CorpLevelUpHud::HandleTriggerFadeOut()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_CorpLevelUpHud", "HandleTriggerFadeOut");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_CorpLevelUpHud.TriggerFadeIn
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_CorpLevelUpHud::TriggerFadeIn()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TriggerFadeIn", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_CorpLevelUpHud.TriggerFadeOut
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_CorpLevelUpHud::TriggerFadeOut()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TriggerFadeOut", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -8443,6 +7720,523 @@ void UCrUW_MapMenu::ZoomValueFromSlider(float ZoomValue)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CloningBed.OnActorEndPlay
+// (Final, Native, Protected)
+// Parameters:
+// class AActor*                           Actor                                                  (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EEndPlayReason                          Reason                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_CloningBed::OnActorEndPlay(class AActor* Actor, EEndPlayReason Reason)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CloningBed", "OnActorEndPlay");
+
+	Params::CrUW_CloningBed_OnActorEndPlay Parms{};
+
+	Parms.Actor = Actor;
+	Parms.Reason = Reason;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CloningBedPanel.AddWidgetToGrid
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// class UCrUW_CloningBedPlayer*           InWidget                                               (Parm, ZeroConstructor, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   WidgetNumber                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_CloningBedPanel::AddWidgetToGrid(class UCrUW_CloningBedPlayer* InWidget, int32 WidgetNumber)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"AddWidgetToGrid", FnName));
+
+	Params::CrUW_CloningBedPanel_AddWidgetToGrid Parms{};
+
+	Parms.InWidget = InWidget;
+	Parms.WidgetNumber = WidgetNumber;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_CloningBedPanel.GetGridSize
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+int32 UCrUW_CloningBedPanel::GetGridSize()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetGridSize", FnName));
+
+	Params::CrUW_CloningBedPanel_GetGridSize Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_CloningBedPanel.SetColors
+// (Event, Protected, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FLinearColor&              OrangeColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_CloningBedPanel::SetColors(const struct FLinearColor& OrangeColor)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_CloningBedPanel_SetColors Parms{};
+
+	Parms.OrangeColor = std::move(OrangeColor);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_CloningBedPlayerInfo.SetPlayerInfo
+// (Final, Native, Public)
+// Parameters:
+// EProfessionType                         Profession                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_CloningBedPlayerInfo::SetPlayerInfo(EProfessionType Profession)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CloningBedPlayerInfo", "SetPlayerInfo");
+
+	Params::CrUW_CloningBedPlayerInfo_SetPlayerInfo Parms{};
+
+	Parms.Profession = Profession;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CloningBedPlayerInfo.SetupDetails
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// EProfessionType                         Profession                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_CloningBedPlayerInfo::SetupDetails(EProfessionType Profession)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupDetails", FnName));
+
+	Params::CrUW_CloningBedPlayerInfo_SetupDetails Parms{};
+
+	Parms.Profession = Profession;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_CodeText.SetColor
+// (Event, Public, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FLinearColor&              Color                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_CodeText::SetColor(const struct FLinearColor& Color)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColor", FnName));
+
+	Params::CrUW_CodeText_SetColor Parms{};
+
+	Parms.Color = std::move(Color);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_RecipeImage.GetTooltipWidget
+// (Final, Native, Protected)
+// Parameters:
+// class UUserWidget*                      ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UUserWidget* UCrUW_RecipeImage::GetTooltipWidget()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeImage", "GetTooltipWidget");
+
+	Params::CrUW_RecipeImage_GetTooltipWidget Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeImage.SetColors
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_RecipeImage::SetColors()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeImage", "SetColors");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeImage.SetRecipeClaimed
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_RecipeImage::SetRecipeClaimed()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetRecipeClaimed", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_MainMenuWidget.ButtonClicked
+// (Final, Native, Protected)
+// Parameters:
+// int32                                   Index_0                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MainMenuWidget::ButtonClicked(int32 Index_0)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MainMenuWidget", "ButtonClicked");
+
+	Params::CrUW_MainMenuWidget_ButtonClicked Parms{};
+
+	Parms.Index_0 = Index_0;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MainMenuWidget.OnContinueButtonClicked
+// (Final, Native, Protected)
+// Parameters:
+// int32                                   Index_0                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MainMenuWidget::OnContinueButtonClicked(int32 Index_0)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MainMenuWidget", "OnContinueButtonClicked");
+
+	Params::CrUW_MainMenuWidget_OnContinueButtonClicked Parms{};
+
+	Parms.Index_0 = Index_0;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MainMenuWidget.SetColors
+// (Event, Protected, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FLinearColor&              OrangeColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MainMenuWidget::SetColors(const struct FLinearColor& OrangeColor)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_MainMenuWidget_SetColors Parms{};
+
+	Parms.OrangeColor = std::move(OrangeColor);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_MainMenuWidget.SetContinueTimestamp
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// const class FText&                      InSessionName                                          (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_MainMenuWidget::SetContinueTimestamp(const class FText& InText, const class FText& InSessionName)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetContinueTimestamp", FnName));
+
+	Params::CrUW_MainMenuWidget_SetContinueTimestamp Parms{};
+
+	Parms.InText = std::move(InText);
+	Parms.InSessionName = std::move(InSessionName);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ConeSpreadPatternEditor.ClearAllPellets
+// (Final, Native, Public, BlueprintCallable)
+
+void UCrUW_ConeSpreadPatternEditor::ClearAllPellets()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ConeSpreadPatternEditor", "ClearAllPellets");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ConeSpreadPatternEditor.EditPattern
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// class UCrPelletsSpreadDataAsset*        SpreadDataAsset                                        (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ConeSpreadPatternEditor::EditPattern(class UCrPelletsSpreadDataAsset* SpreadDataAsset)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ConeSpreadPatternEditor", "EditPattern");
+
+	Params::CrUW_ConeSpreadPatternEditor_EditPattern Parms{};
+
+	Parms.SpreadDataAsset = SpreadDataAsset;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ConeSpreadPatternEditor.InitializePattern
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FCrConePelletsSpreadPattern&InCurrentPattern                                       (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_ConeSpreadPatternEditor::InitializePattern(const struct FCrConePelletsSpreadPattern& InCurrentPattern)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ConeSpreadPatternEditor", "InitializePattern");
+
+	Params::CrUW_ConeSpreadPatternEditor_InitializePattern Parms{};
+
+	Parms.InCurrentPattern = std::move(InCurrentPattern);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ConnectToServer.OnOkButtonCicked
+// (Final, Native, Protected)
+
+void UCrUW_ConnectToServer::OnOkButtonCicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ConnectToServer", "OnOkButtonCicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ConnectToServer.OnTextChanged
+// (Final, Native, Protected, HasOutParams)
+// Parameters:
+// const class FText&                      Text                                                   (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_ConnectToServer::OnTextChanged(const class FText& Text)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ConnectToServer", "OnTextChanged");
+
+	Params::CrUW_ConnectToServer_OnTextChanged Parms{};
+
+	Parms.Text = std::move(Text);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ConnectToServer.SetColors
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_ConnectToServer::SetColors()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_MapMenuCrosshair.HandleInputMethodChanged
+// (Final, Native, Protected)
+// Parameters:
+// ECommonInputType                        NewInputMethod                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MapMenuCrosshair::HandleInputMethodChanged(ECommonInputType NewInputMethod)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MapMenuCrosshair", "HandleInputMethodChanged");
+
+	Params::CrUW_MapMenuCrosshair_HandleInputMethodChanged Parms{};
+
+	Parms.NewInputMethod = NewInputMethod;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_Cooler.SetColors
+// (Event, Protected, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FLinearColor&              HighlightColor                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_Cooler::SetColors(const struct FLinearColor& HighlightColor)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_Cooler_SetColors Parms{};
+
+	Parms.HighlightColor = std::move(HighlightColor);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_LootboxMenu.SetTitleText
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_LootboxMenu::SetTitleText(const class FText& InText)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTitleText", FnName));
+
+	Params::CrUW_LootboxMenu_SetTitleText Parms{};
+
+	Parms.InText = std::move(InText);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_CorpLevelUpHud.HandleTriggerFadeOut
+// (Final, Native, Public)
+
+void UCrUW_CorpLevelUpHud::HandleTriggerFadeOut()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_CorpLevelUpHud", "HandleTriggerFadeOut");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_CorpLevelUpHud.TriggerFadeIn
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_CorpLevelUpHud::TriggerFadeIn()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TriggerFadeIn", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_CorpLevelUpHud.TriggerFadeOut
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_CorpLevelUpHud::TriggerFadeOut()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TriggerFadeOut", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -8724,6 +8518,114 @@ void UCrUW_CorporationScreenWidget::UpdateCorporationPercent(float InPercent)
 }
 
 
+// Function ChimeraUI.CrUW_MarketingWidget.CheckButtons
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_MarketingWidget::CheckButtons()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CheckButtons", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_MarketingWidget.GetNextElement
+// (Final, Native, Public, BlueprintCallable)
+
+void UCrUW_MarketingWidget::GetNextElement()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MarketingWidget", "GetNextElement");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MarketingWidget.GetNextWidget
+// (Final, Native, Protected)
+
+void UCrUW_MarketingWidget::GetNextWidget()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MarketingWidget", "GetNextWidget");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MarketingWidget.GetPrevElement
+// (Final, Native, Public, BlueprintCallable)
+
+void UCrUW_MarketingWidget::GetPrevElement()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MarketingWidget", "GetPrevElement");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MarketingWidget.HighlightDot
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// int32                                   InIndex                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bIsHighlighted                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MarketingWidget::HighlightDot(int32 InIndex, bool bIsHighlighted)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"HighlightDot", FnName));
+
+	Params::CrUW_MarketingWidget_HighlightDot Parms{};
+
+	Parms.InIndex = InIndex;
+	Parms.bIsHighlighted = bIsHighlighted;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_MarketingWidget.ReadMoreClicked
+// (Final, Native, Protected)
+
+void UCrUW_MarketingWidget::ReadMoreClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MarketingWidget", "ReadMoreClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ChimeraUI.CrUW_CorporationsList.SetDisabledOpacity
 // (Event, Protected, BlueprintEvent)
 // Parameters:
@@ -8920,100 +8822,6 @@ void UCrUW_CorporationSlot::ShowUnclaimedRewardsIcon(bool bShow)
 }
 
 
-// Function ChimeraUI.CrUW_MessagesHud.InitDelegates
-// (Final, Native, Private)
-
-void UCrUW_MessagesHud::InitDelegates()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MessagesHud", "InitDelegates");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MessagesHud.OnAttackedBaseResult
-// (Final, Native, Private)
-// Parameters:
-// bool                                    Secured                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MessagesHud::OnAttackedBaseResult(bool Secured)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MessagesHud", "OnAttackedBaseResult");
-
-	Params::CrUW_MessagesHud_OnAttackedBaseResult Parms{};
-
-	Parms.Secured = Secured;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MessagesHud.OnPossess
-// (Final, Native, Private)
-// Parameters:
-// class APawn*                            InPawn                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MessagesHud::OnPossess(class APawn* InPawn)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MessagesHud", "OnPossess");
-
-	Params::CrUW_MessagesHud_OnPossess Parms{};
-
-	Parms.InPawn = InPawn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MessagesHud.SetupAttackedBaseInfo
-// (Final, Native, Private)
-// Parameters:
-// const struct FMassEntityHandle&         AttackedBase                                           (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MessagesHud::SetupAttackedBaseInfo(const struct FMassEntityHandle& AttackedBase)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MessagesHud", "SetupAttackedBaseInfo");
-
-	Params::CrUW_MessagesHud_SetupAttackedBaseInfo Parms{};
-
-	Parms.AttackedBase = std::move(AttackedBase);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
 // Function ChimeraUI.CrUW_ParamBarHud.Init
 // (Native, Public)
 
@@ -9085,6 +8893,126 @@ void UCrUW_ParamBarHud::OnProgressBarHidden()
 	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnProgressBarHidden", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.OnButtonHovered
+// (Final, Native, Protected)
+
+void UCrUW_MapMenuLegendButton::OnButtonHovered()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnButtonHovered");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.OnButtonUnhovered
+// (Final, Native, Protected)
+
+void UCrUW_MapMenuLegendButton::OnButtonUnhovered()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnButtonUnhovered");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.OnFilterButtonChanged
+// (Final, Native, Private)
+// Parameters:
+// ECrMapMenuMarkerFilter                  Filter                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    Status                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MapMenuLegendButton::OnFilterButtonChanged(ECrMapMenuMarkerFilter Filter, bool Status)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnFilterButtonChanged");
+
+	Params::CrUW_MapMenuLegendButton_OnFilterButtonChanged Parms{};
+
+	Parms.Filter = Filter;
+	Parms.Status = Status;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.OnPressed
+// (Final, Native, Private)
+
+void UCrUW_MapMenuLegendButton::OnPressed()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MapMenuLegendButton", "OnPressed");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.SetRightShift
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    RightShift                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MapMenuLegendButton::SetRightShift(bool RightShift)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetRightShift", FnName));
+
+	Params::CrUW_MapMenuLegendButton_SetRightShift Parms{};
+
+	Parms.RightShift = RightShift;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_MapMenuLegendButton.SetTopSpace
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    TopSpace                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MapMenuLegendButton::SetTopSpace(bool TopSpace)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTopSpace", FnName));
+
+	Params::CrUW_MapMenuLegendButton_SetTopSpace Parms{};
+
+	Parms.TopSpace = TopSpace;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -9624,15 +9552,81 @@ const class UCrItemRecipeData* UCrUW_CraftingProgressInterior::GetSelectedRecipe
 }
 
 
-// Function ChimeraUI.CrUW_MessageHud.TriggerFadeOutAnimation
-// (Event, Public, BlueprintEvent)
+// Function ChimeraUI.CrUW_MissingPartDevice.DebugOpenExecute
+// (Final, Native, Protected)
 
-void UCrUW_MessageHud::TriggerFadeOutAnimation()
+void UCrUW_MissingPartDevice::DebugOpenExecute()
 {
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TriggerFadeOutAnimation", FnName));
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MissingPartDevice", "DebugOpenExecute");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MissingPartDevice.HandleInsertClicked
+// (Final, Native, Protected)
+
+void UCrUW_MissingPartDevice::HandleInsertClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MissingPartDevice", "HandleInsertClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MissingPartDevice.SetColors
+// (Event, Protected, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FLinearColor&              NormalOrangeColor                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FLinearColor&              OrangeHighlightColor                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FLinearColor&              NormalColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MissingPartDevice::SetColors(const struct FLinearColor& NormalOrangeColor, const struct FLinearColor& OrangeHighlightColor, const struct FLinearColor& NormalColor)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_MissingPartDevice_SetColors Parms{};
+
+	Parms.NormalOrangeColor = std::move(NormalOrangeColor);
+	Parms.OrangeHighlightColor = std::move(OrangeHighlightColor);
+	Parms.NormalColor = std::move(NormalColor);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_MissingPartDevice.SetProgressPercent
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// float                                   InPercent                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MissingPartDevice::SetProgressPercent(float InPercent)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetProgressPercent", FnName));
+
+	Params::CrUW_MissingPartDevice_SetProgressPercent Parms{};
+
+	Parms.InPercent = InPercent;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -9770,6 +9764,18 @@ float UCrUW_CraftingQueue::GetCraftingProgress() const
 }
 
 
+// Function ChimeraUI.CrUW_MessageHud.TriggerFadeOutAnimation
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_MessageHud::TriggerFadeOutAnimation()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"TriggerFadeOutAnimation", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function ChimeraUI.CrUW_CraftingRecipeSelectionListViewElement.OnSetEmpty
 // (Event, Public, BlueprintEvent)
 
@@ -9845,114 +9851,6 @@ void UCrUW_CraftingRecipeSelectionListViewElement::BP_OnItemSelectionChanged(boo
 	Parms.bIsSelected = bIsSelected;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_MarketingWidget.CheckButtons
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_MarketingWidget::CheckButtons()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"CheckButtons", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_MarketingWidget.GetNextElement
-// (Final, Native, Public, BlueprintCallable)
-
-void UCrUW_MarketingWidget::GetNextElement()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MarketingWidget", "GetNextElement");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MarketingWidget.GetNextWidget
-// (Final, Native, Protected)
-
-void UCrUW_MarketingWidget::GetNextWidget()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MarketingWidget", "GetNextWidget");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MarketingWidget.GetPrevElement
-// (Final, Native, Public, BlueprintCallable)
-
-void UCrUW_MarketingWidget::GetPrevElement()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MarketingWidget", "GetPrevElement");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MarketingWidget.HighlightDot
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// int32                                   InIndex                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bIsHighlighted                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MarketingWidget::HighlightDot(int32 InIndex, bool bIsHighlighted)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"HighlightDot", FnName));
-
-	Params::CrUW_MarketingWidget_HighlightDot Parms{};
-
-	Parms.InIndex = InIndex;
-	Parms.bIsHighlighted = bIsHighlighted;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_MarketingWidget.ReadMoreClicked
-// (Final, Native, Protected)
-
-void UCrUW_MarketingWidget::ReadMoreClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MarketingWidget", "ReadMoreClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
 }
 
 
@@ -10226,188 +10124,6 @@ void UCrUW_CraftingSelectionWidget::SetListStateVisual()
 }
 
 
-// Function ChimeraUI.CrUW_PackageSender.HandleConnectionChanged
-// (Final, Native, Protected)
-// Parameters:
-// const struct FCrMassEntityReplicationHelper&InConnection                                           (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PackageSender::HandleConnectionChanged(const struct FCrMassEntityReplicationHelper& InConnection)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PackageSender", "HandleConnectionChanged");
-
-	Params::CrUW_PackageSender_HandleConnectionChanged Parms{};
-
-	Parms.InConnection = std::move(InConnection);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.HandleReceiverStateChanged
-// (Final, Native, Protected)
-// Parameters:
-// const struct FCrMassEntityReplicationHelper&InReceiver                                             (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PackageSender::HandleReceiverStateChanged(const struct FCrMassEntityReplicationHelper& InReceiver)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PackageSender", "HandleReceiverStateChanged");
-
-	Params::CrUW_PackageSender_HandleReceiverStateChanged Parms{};
-
-	Parms.InReceiver = std::move(InReceiver);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.OnConnectionChanged
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// const class UAuItemDataBase*            InItem                                                 (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bReceiverValid                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PackageSender::OnConnectionChanged(const class UAuItemDataBase* InItem, bool bReceiverValid)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnConnectionChanged", FnName));
-
-	Params::CrUW_PackageSender_OnConnectionChanged Parms{};
-
-	Parms.InItem = InItem;
-	Parms.bReceiverValid = bReceiverValid;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.SelectItem
-// (Final, Native, Protected, BlueprintCallable)
-
-void UCrUW_PackageSender::SelectItem()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PackageSender", "SelectItem");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.SelectReceiver
-// (Final, Native, Protected, BlueprintCallable)
-
-void UCrUW_PackageSender::SelectReceiver()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PackageSender", "SelectReceiver");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.SetBuildingStatus
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bPowerOk                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bTemperatureOk                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    bInventoryOk                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PackageSender::SetBuildingStatus(bool bPowerOk, bool bTemperatureOk, bool bInventoryOk)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingStatus", FnName));
-
-	Params::CrUW_PackageSender_SetBuildingStatus Parms{};
-
-	Parms.bPowerOk = bPowerOk;
-	Parms.bTemperatureOk = bTemperatureOk;
-	Parms.bInventoryOk = bInventoryOk;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.SetColors
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_PackageSender::SetColors()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.SetProgress
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// float                                   Progress                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PackageSender::SetProgress(float Progress)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetProgress", FnName));
-
-	Params::CrUW_PackageSender_SetProgress Parms{};
-
-	Parms.Progress = Progress;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_PackageSender.SetReceiverData
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bInReceiverValid                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class FString&                    InName                                                 (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   InDistance                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PackageSender::SetReceiverData(bool bInReceiverValid, const class FString& InName, int32 InDistance)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetReceiverData", FnName));
-
-	Params::CrUW_PackageSender_SetReceiverData Parms{};
-
-	Parms.bInReceiverValid = bInReceiverValid;
-	Parms.InName = std::move(InName);
-	Parms.InDistance = InDistance;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function ChimeraUI.CrUW_CraftingStatus.GetCraftingType
 // (Event, Public, BlueprintEvent)
 // Parameters:
@@ -10582,6 +10298,108 @@ struct FLinearColor UCrUW_CrosshairBase::GetCrosshairColor() const
 }
 
 
+// Function ChimeraUI.CrUW_NotificationsHud.OnCheatHUDShowNotification
+// (Final, Native, Private)
+// Parameters:
+// EFAuNotificationType                    NotificationType                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    Show                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_NotificationsHud::OnCheatHUDShowNotification(EFAuNotificationType NotificationType, bool Show)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_NotificationsHud", "OnCheatHUDShowNotification");
+
+	Params::CrUW_NotificationsHud_OnCheatHUDShowNotification Parms{};
+
+	Parms.NotificationType = NotificationType;
+	Parms.Show = Show;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_NotificationsHud.OnCorporationQuestItemAdded
+// (Final, Native, Private)
+// Parameters:
+// const class UCrItemDataBase*            Data                                                   (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_NotificationsHud::OnCorporationQuestItemAdded(const class UCrItemDataBase* Data)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_NotificationsHud", "OnCorporationQuestItemAdded");
+
+	Params::CrUW_NotificationsHud_OnCorporationQuestItemAdded Parms{};
+
+	Parms.Data = Data;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_NotificationsHud.OnPossesed
+// (Final, Native, Private)
+// Parameters:
+// class APawn*                            InPawn                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_NotificationsHud::OnPossesed(class APawn* InPawn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_NotificationsHud", "OnPossesed");
+
+	Params::CrUW_NotificationsHud_OnPossesed Parms{};
+
+	Parms.InPawn = InPawn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_NotificationsHud.OnUnlockedFeaturesChanged
+// (Final, Native, Private)
+// Parameters:
+// const TArray<ECrCorporationUnlockedFeatures>&UnlockedFeatures                                       (Parm, ZeroConstructor, NativeAccessSpecifierPublic)
+
+void UCrUW_NotificationsHud::OnUnlockedFeaturesChanged(const TArray<ECrCorporationUnlockedFeatures>& UnlockedFeatures)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_NotificationsHud", "OnUnlockedFeaturesChanged");
+
+	Params::CrUW_NotificationsHud_OnUnlockedFeaturesChanged Parms{};
+
+	Parms.UnlockedFeatures = std::move(UnlockedFeatures);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ChimeraUI.CrUW_CrosshairDynamic.UpdateCrosshairTextures
 // (Final, Native, Public, BlueprintCallable)
 
@@ -10721,21 +10539,47 @@ void UCrUW_CustomGame::StartOnlineSession()
 }
 
 
-// Function ChimeraUI.CrUW_OnScreenBuildingResultNotification.OnPlacementResultNotif
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// EAuAPPlacementResult                    PlacementResult                                        (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_PlayerParamsHud.InitDelegates
+// (Final, Native, Private)
 
-void UCrUW_OnScreenBuildingResultNotification::OnPlacementResultNotif(EAuAPPlacementResult PlacementResult)
+void UCrUW_PlayerParamsHud::InitDelegates()
 {
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnPlacementResultNotif", FnName));
+	static class UFunction* Func = nullptr;
 
-	Params::CrUW_OnScreenBuildingResultNotification_OnPlacementResultNotif Parms{};
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PlayerParamsHud", "InitDelegates");
 
-	Parms.PlacementResult = PlacementResult;
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_PlayerParamsHud.OnPossess
+// (Final, Native, Private)
+// Parameters:
+// class APawn*                            InPawn                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PlayerParamsHud::OnPossess(class APawn* InPawn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PlayerParamsHud", "OnPossess");
+
+	Params::CrUW_PlayerParamsHud_OnPossess Parms{};
+
+	Parms.InPawn = InPawn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -10952,106 +10796,21 @@ void UCrUW_DatapadBaseWidget::OnDatapadRead(class FName RowName)
 }
 
 
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetColors
-// (Final, Native, Protected, BlueprintCallable)
+// Function ChimeraUI.CrUW_OnScreenBuildingResultNotification.OnPlacementResultNotif
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// EAuAPPlacementResult                    PlacementResult                                        (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_PlayerProgressionSkill::SetColors()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PlayerProgressionSkill", "SetColors");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetMaxLevel
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_PlayerProgressionSkill::SetMaxLevel()
+void UCrUW_OnScreenBuildingResultNotification::OnPlacementResultNotif(EAuAPPlacementResult PlacementResult)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetMaxLevel", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnPlacementResultNotif", FnName));
 
-	UObject::ProcessEvent(Func, nullptr);
-}
+	Params::CrUW_OnScreenBuildingResultNotification_OnPlacementResultNotif Parms{};
 
-
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetSkillIcon
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// ECrPlayerProgressionSkill               InSkill                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PlayerProgressionSkill::SetSkillIcon(ECrPlayerProgressionSkill InSkill)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSkillIcon", FnName));
-
-	Params::CrUW_PlayerProgressionSkill_SetSkillIcon Parms{};
-
-	Parms.InSkill = InSkill;
+	Parms.PlacementResult = PlacementResult;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateExperience
-// (Final, Native, Protected)
-// Parameters:
-// ECrPlayerProgressionSkill               InSkill                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// float                                   InExperience                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PlayerProgressionSkill::UpdateExperience(ECrPlayerProgressionSkill InSkill, float InExperience)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PlayerProgressionSkill", "UpdateExperience");
-
-	Params::CrUW_PlayerProgressionSkill_UpdateExperience Parms{};
-
-	Parms.InSkill = InSkill;
-	Parms.InExperience = InExperience;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateLevel
-// (Final, Native, Protected)
-// Parameters:
-// ECrPlayerProgressionSkill               InSkill                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   InLevel                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_PlayerProgressionSkill::UpdateLevel(ECrPlayerProgressionSkill InSkill, int32 InLevel)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PlayerProgressionSkill", "UpdateLevel");
-
-	Params::CrUW_PlayerProgressionSkill_UpdateLevel Parms{};
-
-	Parms.InSkill = InSkill;
-	Parms.InLevel = InLevel;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
 }
 
 
@@ -11088,6 +10847,144 @@ void UCrUW_DatapadMessage::SetTitle(const class FText& Author, const class FText
 
 	Parms.Author = std::move(Author);
 	Parms.Date = std::move(Date);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_DeathScreen.GetDeathDistanceToHubSpawnPoint
+// (Final, Native, Protected, HasDefaults, BlueprintCallable)
+// Parameters:
+// const struct FVector&                   DeathLocation                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+float UCrUW_DeathScreen::GetDeathDistanceToHubSpawnPoint(const struct FVector& DeathLocation)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_DeathScreen", "GetDeathDistanceToHubSpawnPoint");
+
+	Params::CrUW_DeathScreen_GetDeathDistanceToHubSpawnPoint Parms{};
+
+	Parms.DeathLocation = std::move(DeathLocation);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_DeathScreen.HandleSpawnPointRemoved
+// (Final, Native, Private)
+// Parameters:
+// const struct FCrMassEntityReplicationHelper&InEntity                                               (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_DeathScreen::HandleSpawnPointRemoved(const struct FCrMassEntityReplicationHelper& InEntity)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_DeathScreen", "HandleSpawnPointRemoved");
+
+	Params::CrUW_DeathScreen_HandleSpawnPointRemoved Parms{};
+
+	Parms.InEntity = std::move(InEntity);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_DeathScreen.InitButtons
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_DeathScreen::InitButtons()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InitButtons", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_DeathScreen.RespawnPlayerAtStartingLocationButtonPressed
+// (Native, Event, Protected, BlueprintEvent)
+
+void UCrUW_DeathScreen::RespawnPlayerAtStartingLocationButtonPressed()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RespawnPlayerAtStartingLocationButtonPressed", FnName));
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_DeathScreen.RespawnPlayerClicked
+// (Final, Native, Private)
+
+void UCrUW_DeathScreen::RespawnPlayerClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_DeathScreen", "RespawnPlayerClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_DeathScreen.RespawnPlayerInSpawnPointClicked
+// (Final, Native, Private)
+
+void UCrUW_DeathScreen::RespawnPlayerInSpawnPointClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_DeathScreen", "RespawnPlayerInSpawnPointClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_DeathScreen.SetDeathScreenCloningBedState
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// ECrDeathScreenCloningBedState           CloningBedState                                        (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_DeathScreen::SetDeathScreenCloningBedState(ECrDeathScreenCloningBedState CloningBedState)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDeathScreenCloningBedState", FnName));
+
+	Params::CrUW_DeathScreen_SetDeathScreenCloningBedState Parms{};
+
+	Parms.CloningBedState = CloningBedState;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -11316,144 +11213,6 @@ void UCrUW_PauseMenuMainScreen::TabChanged(int32 Old, int32 Active)
 }
 
 
-// Function ChimeraUI.CrUW_DeathScreen.GetDeathDistanceToHubSpawnPoint
-// (Final, Native, Protected, HasDefaults, BlueprintCallable)
-// Parameters:
-// const struct FVector&                   DeathLocation                                          (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// float                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-float UCrUW_DeathScreen::GetDeathDistanceToHubSpawnPoint(const struct FVector& DeathLocation)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_DeathScreen", "GetDeathDistanceToHubSpawnPoint");
-
-	Params::CrUW_DeathScreen_GetDeathDistanceToHubSpawnPoint Parms{};
-
-	Parms.DeathLocation = std::move(DeathLocation);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_DeathScreen.HandleSpawnPointRemoved
-// (Final, Native, Private)
-// Parameters:
-// const struct FCrMassEntityReplicationHelper&InEntity                                               (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_DeathScreen::HandleSpawnPointRemoved(const struct FCrMassEntityReplicationHelper& InEntity)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_DeathScreen", "HandleSpawnPointRemoved");
-
-	Params::CrUW_DeathScreen_HandleSpawnPointRemoved Parms{};
-
-	Parms.InEntity = std::move(InEntity);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_DeathScreen.InitButtons
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_DeathScreen::InitButtons()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"InitButtons", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_DeathScreen.RespawnPlayerAtStartingLocationButtonPressed
-// (Native, Event, Protected, BlueprintEvent)
-
-void UCrUW_DeathScreen::RespawnPlayerAtStartingLocationButtonPressed()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RespawnPlayerAtStartingLocationButtonPressed", FnName));
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_DeathScreen.RespawnPlayerClicked
-// (Final, Native, Private)
-
-void UCrUW_DeathScreen::RespawnPlayerClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_DeathScreen", "RespawnPlayerClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_DeathScreen.RespawnPlayerInSpawnPointClicked
-// (Final, Native, Private)
-
-void UCrUW_DeathScreen::RespawnPlayerInSpawnPointClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_DeathScreen", "RespawnPlayerInSpawnPointClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_DeathScreen.SetDeathScreenCloningBedState
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// ECrDeathScreenCloningBedState           CloningBedState                                        (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_DeathScreen::SetDeathScreenCloningBedState(ECrDeathScreenCloningBedState CloningBedState)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDeathScreenCloningBedState", FnName));
-
-	Params::CrUW_DeathScreen_SetDeathScreenCloningBedState Parms{};
-
-	Parms.CloningBedState = CloningBedState;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
 // Function ChimeraUI.CrUW_DroneJunctionFilterSelection.BP_OnFilterItemSelected
 // (Event, Protected, BlueprintEvent)
 
@@ -11542,28 +11301,21 @@ void UCrUW_DroneJunctionInfo::OnFilterWidgetAdded(class UCrUW_DroneJunctionFilte
 }
 
 
-// Function ChimeraUI.CrUW_PlayerPingHud.OnPlayerPingChanged
-// (Final, Native, Public, HasOutParams)
+// Function ChimeraUI.CrUW_QuickUseEntry.OnDataRefresh
+// (Event, Public, BlueprintEvent)
 // Parameters:
-// const TArray<struct FCrPlayerPingData>& PlayerPingData                                         (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
+// int32                                   Index_0                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_PlayerPingHud::OnPlayerPingChanged(const TArray<struct FCrPlayerPingData>& PlayerPingData)
+void UCrUW_QuickUseEntry::OnDataRefresh(int32 Index_0)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnDataRefresh", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PlayerPingHud", "OnPlayerPingChanged");
+	Params::CrUW_QuickUseEntry_OnDataRefresh Parms{};
 
-	Params::CrUW_PlayerPingHud_OnPlayerPingChanged Parms{};
-
-	Parms.PlayerPingData = std::move(PlayerPingData);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
+	Parms.Index_0 = Index_0;
 
 	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
 }
 
 
@@ -11611,19 +11363,44 @@ void UCrUW_DroneRailFilterSelection::HandleOnFilterItemSelected(class UObject* L
 }
 
 
-// Function ChimeraUI.CrUW_RecipeImage.GetTooltipWidget
-// (Final, Native, Protected)
+// Function ChimeraUI.CrUW_PlayerPingHud.OnPlayerPingChanged
+// (Final, Native, Public, HasOutParams)
 // Parameters:
-// class UUserWidget*                      ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const TArray<struct FCrPlayerPingData>& PlayerPingData                                         (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
 
-class UUserWidget* UCrUW_RecipeImage::GetTooltipWidget()
+void UCrUW_PlayerPingHud::OnPlayerPingChanged(const TArray<struct FCrPlayerPingData>& PlayerPingData)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeImage", "GetTooltipWidget");
+		Func = Class->GetFunction("CrUW_PlayerPingHud", "OnPlayerPingChanged");
 
-	Params::CrUW_RecipeImage_GetTooltipWidget Parms{};
+	Params::CrUW_PlayerPingHud_OnPlayerPingChanged Parms{};
+
+	Parms.PlayerPingData = std::move(PlayerPingData);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.TabButton.GetSettings
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const class UCrCommonUIColorsDevSettings*ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+const class UCrCommonUIColorsDevSettings* UTabButton::GetSettings()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("TabButton", "GetSettings");
+
+	Params::TabButton_GetSettings Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -11636,15 +11413,15 @@ class UUserWidget* UCrUW_RecipeImage::GetTooltipWidget()
 }
 
 
-// Function ChimeraUI.CrUW_RecipeImage.SetColors
-// (Final, Native, Protected, BlueprintCallable)
+// Function ChimeraUI.TabButton.OnButtonHovered
+// (Final, Native, Public)
 
-void UCrUW_RecipeImage::SetColors()
+void UTabButton::OnButtonHovered()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeImage", "SetColors");
+		Func = Class->GetFunction("TabButton", "OnButtonHovered");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -11655,15 +11432,358 @@ void UCrUW_RecipeImage::SetColors()
 }
 
 
-// Function ChimeraUI.CrUW_RecipeImage.SetRecipeClaimed
-// (Event, Public, BlueprintEvent)
+// Function ChimeraUI.TabButton.OnClickedEvent
+// (Final, Native, Private)
 
-void UCrUW_RecipeImage::SetRecipeClaimed()
+void UTabButton::OnClickedEvent()
 {
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetRecipeClaimed", FnName));
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("TabButton", "OnClickedEvent");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.TabButton.SetButtonStyle
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const struct FButtonStyle&              InStyle                                                (Parm, NativeAccessSpecifierPublic)
+
+void UTabButton::SetButtonStyle(const struct FButtonStyle& InStyle)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("TabButton", "SetButtonStyle");
+
+	Params::TabButton_SetButtonStyle Parms{};
+
+	Parms.InStyle = std::move(InStyle);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.TabButton.SetButtonText
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// const class FText&                      Text                                                   (Parm, NativeAccessSpecifierPublic)
+
+void UTabButton::SetButtonText(const class FText& Text)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("TabButton", "SetButtonText");
+
+	Params::TabButton_SetButtonText Parms{};
+
+	Parms.Text = std::move(Text);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.TabButton.SetHighlight
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    Highlight                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UTabButton::SetHighlight(bool Highlight)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHighlight", FnName));
+
+	Params::TabButton_SetHighlight Parms{};
+
+	Parms.Highlight = Highlight;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.TabButton.SetIndex
+// (Final, Native, Public, BlueprintCallable)
+// Parameters:
+// int32                                   InIndex                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UTabButton::SetIndex(int32 InIndex)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("TabButton", "SetIndex");
+
+	Params::TabButton_SetIndex Parms{};
+
+	Parms.InIndex = InIndex;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.TabButton.SetSelected
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    Selected                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UTabButton::SetSelected(bool Selected)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSelected", FnName));
+
+	Params::TabButton_SetSelected Parms{};
+
+	Parms.Selected = Selected;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.TabButton.ShowWarningIcon
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    Show                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UTabButton::ShowWarningIcon(bool Show)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowWarningIcon", FnName));
+
+	Params::TabButton_ShowWarningIcon Parms{};
+
+	Parms.Show = Show;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_DSSaveButton.CreateIncompatibleSaveTooltip
+// (Final, Native, Protected)
+// Parameters:
+// class UUserWidget*                      ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UUserWidget* UCrUW_DSSaveButton::CreateIncompatibleSaveTooltip()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_DSSaveButton", "CreateIncompatibleSaveTooltip");
+
+	Params::CrUW_DSSaveButton_CreateIncompatibleSaveTooltip Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.HandleConnectionChanged
+// (Final, Native, Protected)
+// Parameters:
+// const struct FCrMassEntityReplicationHelper&InConnection                                           (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PackageSender::HandleConnectionChanged(const struct FCrMassEntityReplicationHelper& InConnection)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PackageSender", "HandleConnectionChanged");
+
+	Params::CrUW_PackageSender_HandleConnectionChanged Parms{};
+
+	Parms.InConnection = std::move(InConnection);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.HandleReceiverStateChanged
+// (Final, Native, Protected)
+// Parameters:
+// const struct FCrMassEntityReplicationHelper&InReceiver                                             (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PackageSender::HandleReceiverStateChanged(const struct FCrMassEntityReplicationHelper& InReceiver)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PackageSender", "HandleReceiverStateChanged");
+
+	Params::CrUW_PackageSender_HandleReceiverStateChanged Parms{};
+
+	Parms.InReceiver = std::move(InReceiver);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.OnConnectionChanged
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const class UAuItemDataBase*            InItem                                                 (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bReceiverValid                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PackageSender::OnConnectionChanged(const class UAuItemDataBase* InItem, bool bReceiverValid)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnConnectionChanged", FnName));
+
+	Params::CrUW_PackageSender_OnConnectionChanged Parms{};
+
+	Parms.InItem = InItem;
+	Parms.bReceiverValid = bReceiverValid;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.SelectItem
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_PackageSender::SelectItem()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PackageSender", "SelectItem");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.SelectReceiver
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_PackageSender::SelectReceiver()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PackageSender", "SelectReceiver");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.SetBuildingStatus
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bPowerOk                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bTemperatureOk                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bInventoryOk                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PackageSender::SetBuildingStatus(bool bPowerOk, bool bTemperatureOk, bool bInventoryOk)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBuildingStatus", FnName));
+
+	Params::CrUW_PackageSender_SetBuildingStatus Parms{};
+
+	Parms.bPowerOk = bPowerOk;
+	Parms.bTemperatureOk = bTemperatureOk;
+	Parms.bInventoryOk = bInventoryOk;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.SetColors
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_PackageSender::SetColors()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.SetProgress
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// float                                   Progress                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PackageSender::SetProgress(float Progress)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetProgress", FnName));
+
+	Params::CrUW_PackageSender_SetProgress Parms{};
+
+	Parms.Progress = Progress;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_PackageSender.SetReceiverData
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bInReceiverValid                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FString&                    InName                                                 (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   InDistance                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PackageSender::SetReceiverData(bool bInReceiverValid, const class FString& InName, int32 InDistance)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetReceiverData", FnName));
+
+	Params::CrUW_PackageSender_SetReceiverData Parms{};
+
+	Parms.bInReceiverValid = bInReceiverValid;
+	Parms.InName = std::move(InName);
+	Parms.InDistance = InDistance;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -11803,15 +11923,52 @@ struct FVector2D UCrUW_DynamicFallenCoop::GetWidgetSize() const
 }
 
 
-// Function ChimeraUI.CrUW_PlayerParamsHud.InitDelegates
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.GetTooltipWidget
+// (Final, Native, Protected)
+// Parameters:
+// class UUserWidget*                      ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_PlayerParamsHud::InitDelegates()
+class UUserWidget* UCrUW_RecipeTableRecipeItem::GetTooltipWidget()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PlayerParamsHud", "InitDelegates");
+		Func = Class->GetFunction("CrUW_RecipeTableRecipeItem", "GetTooltipWidget");
+
+	Params::CrUW_RecipeTableRecipeItem_GetTooltipWidget Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetClaimed
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_RecipeTableRecipeItem::SetClaimed()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetClaimed", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetColors
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_RecipeTableRecipeItem::SetColors()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_RecipeTableRecipeItem", "SetColors");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -11822,28 +11979,39 @@ void UCrUW_PlayerParamsHud::InitDelegates()
 }
 
 
-// Function ChimeraUI.CrUW_PlayerParamsHud.OnPossess
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHasEnoughResources
+// (Event, Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// class APawn*                            InPawn                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bEnough                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_PlayerParamsHud::OnPossess(class APawn* InPawn)
+void UCrUW_RecipeTableRecipeItem::SetHasEnoughResources(bool bEnough)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHasEnoughResources", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_PlayerParamsHud", "OnPossess");
+	Params::CrUW_RecipeTableRecipeItem_SetHasEnoughResources Parms{};
 
-	Params::CrUW_PlayerParamsHud_OnPossess Parms{};
-
-	Parms.InPawn = InPawn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
+	Parms.bEnough = bEnough;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
 
-	Func->FunctionFlags = Flgs;
+
+// Function ChimeraUI.CrUW_RecipeTableRecipeItem.SetHovered
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bHovered                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_RecipeTableRecipeItem::SetHovered(bool bHovered)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHovered", FnName));
+
+	Params::CrUW_RecipeTableRecipeItem_SetHovered Parms{};
+
+	Parms.bHovered = bHovered;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -12021,15 +12189,15 @@ void UCrUW_EncyclopediaDatapadInfoMenu::SetEntryTitleBP(const class FText& Title
 }
 
 
-// Function ChimeraUI.CrUW_ItemSelectionList.OnSearchBoxClearPressed
-// (Final, Native, Protected)
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetColors
+// (Final, Native, Protected, BlueprintCallable)
 
-void UCrUW_ItemSelectionList::OnSearchBoxClearPressed()
+void UCrUW_PlayerProgressionSkill::SetColors()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ItemSelectionList", "OnSearchBoxClearPressed");
+		Func = Class->GetFunction("CrUW_PlayerProgressionSkill", "SetColors");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -12040,60 +12208,87 @@ void UCrUW_ItemSelectionList::OnSearchBoxClearPressed()
 }
 
 
-// Function ChimeraUI.CrUW_ItemSelectionList.SearchBoxTextChanged
-// (Final, Native, Protected, HasOutParams)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_ItemSelectionList::SearchBoxTextChanged(const class FText& InText)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ItemSelectionList", "SearchBoxTextChanged");
-
-	Params::CrUW_ItemSelectionList_SearchBoxTextChanged Parms{};
-
-	Parms.InText = std::move(InText);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_ItemSelectionList.SetListStateVisual
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetMaxLevel
 // (Event, Protected, BlueprintEvent)
 
-void UCrUW_ItemSelectionList::SetListStateVisual()
+void UCrUW_PlayerProgressionSkill::SetMaxLevel()
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetListStateVisual", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetMaxLevel", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
 
 
-// Function ChimeraUI.CrUW_ItemSelectionList.SetTitle
-// (Event, Protected, HasOutParams, BlueprintEvent)
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.SetSkillIcon
+// (Event, Protected, BlueprintEvent)
 // Parameters:
-// bool                                    bVisible                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const class FText&                      InTitle                                                (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// ECrPlayerProgressionSkill               InSkill                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_ItemSelectionList::SetTitle(bool bVisible, const class FText& InTitle)
+void UCrUW_PlayerProgressionSkill::SetSkillIcon(ECrPlayerProgressionSkill InSkill)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTitle", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSkillIcon", FnName));
 
-	Params::CrUW_ItemSelectionList_SetTitle Parms{};
+	Params::CrUW_PlayerProgressionSkill_SetSkillIcon Parms{};
 
-	Parms.bVisible = bVisible;
-	Parms.InTitle = std::move(InTitle);
+	Parms.InSkill = InSkill;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateExperience
+// (Final, Native, Protected)
+// Parameters:
+// ECrPlayerProgressionSkill               InSkill                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// float                                   InExperience                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PlayerProgressionSkill::UpdateExperience(ECrPlayerProgressionSkill InSkill, float InExperience)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PlayerProgressionSkill", "UpdateExperience");
+
+	Params::CrUW_PlayerProgressionSkill_UpdateExperience Parms{};
+
+	Parms.InSkill = InSkill;
+	Parms.InExperience = InExperience;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_PlayerProgressionSkill.UpdateLevel
+// (Final, Native, Protected)
+// Parameters:
+// ECrPlayerProgressionSkill               InSkill                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   InLevel                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_PlayerProgressionSkill::UpdateLevel(ECrPlayerProgressionSkill InSkill, int32 InLevel)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_PlayerProgressionSkill", "UpdateLevel");
+
+	Params::CrUW_PlayerProgressionSkill_UpdateLevel Parms{};
+
+	Parms.InSkill = InSkill;
+	Parms.InLevel = InLevel;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -12159,142 +12354,44 @@ bool UCrUW_EncyclopediaEntryButton::GetIsSelected() const
 }
 
 
-// Function ChimeraUI.CrUW_RecipeTableCrafter.CheckPossibleActions
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_WidgetOptionSlider.OnSliderValueChanged
+// (Final, Native, Protected)
+// Parameters:
+// float                                   InValue                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_RecipeTableCrafter::CheckPossibleActions()
+void UCrUW_WidgetOptionSlider::OnSliderValueChanged(float InValue)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableCrafter", "CheckPossibleActions");
+		Func = Class->GetFunction("CrUW_WidgetOptionSlider", "OnSliderValueChanged");
+
+	Params::CrUW_WidgetOptionSlider_OnSliderValueChanged Parms{};
+
+	Parms.InValue = InValue;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, nullptr);
+	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
 
 
-// Function ChimeraUI.CrUW_RecipeTableCrafter.Expand
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_RecipeTableCrafter::Expand()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"Expand", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.OnDropDownClicked
-// (Final, Native, Private)
-
-void UCrUW_RecipeTableCrafter::OnDropDownClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableCrafter", "OnDropDownClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.SetColors
-// (Final, Native, Protected, BlueprintCallable)
-
-void UCrUW_RecipeTableCrafter::SetColors()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_RecipeTableCrafter", "SetColors");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.SetDropDownFocus
+// Function ChimeraUI.CrUW_WidgetOptionSlider.SetInternalEnabled
 // (Event, Protected, BlueprintEvent)
 // Parameters:
-// bool                                    bHasFocus                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bEnabled                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_RecipeTableCrafter::SetDropDownFocus(bool bHasFocus)
+void UCrUW_WidgetOptionSlider::SetInternalEnabled(bool bEnabled)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetDropDownFocus", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetInternalEnabled", FnName));
 
-	Params::CrUW_RecipeTableCrafter_SetDropDownFocus Parms{};
+	Params::CrUW_WidgetOptionSlider_SetInternalEnabled Parms{};
 
-	Parms.bHasFocus = bHasFocus;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.SetHovered
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bHovered                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_RecipeTableCrafter::SetHovered(bool bHovered)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHovered", FnName));
-
-	Params::CrUW_RecipeTableCrafter_SetHovered Parms{};
-
-	Parms.bHovered = bHovered;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.SetResourceAvailable
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bAvailable                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_RecipeTableCrafter::SetResourceAvailable(bool bAvailable)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetResourceAvailable", FnName));
-
-	Params::CrUW_RecipeTableCrafter_SetResourceAvailable Parms{};
-
-	Parms.bAvailable = bAvailable;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_RecipeTableCrafter.ShowActionPossibleIcon
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_RecipeTableCrafter::ShowActionPossibleIcon(bool bShow)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowActionPossibleIcon", FnName));
-
-	Params::CrUW_RecipeTableCrafter_ShowActionPossibleIcon Parms{};
-
-	Parms.bShow = bShow;
+	Parms.bEnabled = bEnabled;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -12547,21 +12644,102 @@ void UCrUW_EncyclopediaMenu::OnHyperlinkPressed(const class FString& HyperlinkID
 }
 
 
-// Function ChimeraUI.CrUW_QuickUseEntry.OnDataRefresh
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// int32                                   Index_0                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.HideNameWidget
+// (Event, Protected, BlueprintEvent)
 
-void UCrUW_QuickUseEntry::OnDataRefresh(int32 Index_0)
+void UCrUW_ResearchTerminalInfo::HideNameWidget()
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnDataRefresh", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"HideNameWidget", FnName));
 
-	Params::CrUW_QuickUseEntry_OnDataRefresh Parms{};
+	UObject::ProcessEvent(Func, nullptr);
+}
 
-	Parms.Index_0 = Index_0;
+
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.HideOutputWidget
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_ResearchTerminalInfo::HideOutputWidget()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"HideOutputWidget", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetCorpoColor
+// (Event, Protected, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FColor&                    InColor                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ResearchTerminalInfo::SetCorpoColor(const struct FColor& InColor)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetCorpoColor", FnName));
+
+	Params::CrUW_ResearchTerminalInfo_SetCorpoColor Parms{};
+
+	Parms.InColor = std::move(InColor);
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetItemName
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_ResearchTerminalInfo::SetItemName(const class FText& InText)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetItemName", FnName));
+
+	Params::CrUW_ResearchTerminalInfo_SetItemName Parms{};
+
+	Parms.InText = std::move(InText);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetupBuildingInCollection
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// const struct FSlateBrush&               Icon                                                   (Parm, NativeAccessSpecifierPublic)
+// const class FText&                      BuildingName                                           (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    Unlocked                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   Reputation                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// class UCrUW_RewardCollectionRow*        ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+class UCrUW_RewardCollectionRow* UCrUW_ResearchTerminalInfo::SetupBuildingInCollection(const struct FSlateBrush& Icon, const class FText& BuildingName, bool Unlocked, int32 Reputation)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupBuildingInCollection", FnName));
+
+	Params::CrUW_ResearchTerminalInfo_SetupBuildingInCollection Parms{};
+
+	Parms.Icon = std::move(Icon);
+	Parms.BuildingName = std::move(BuildingName);
+	Parms.Unlocked = Unlocked;
+	Parms.Reputation = Reputation;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_ResearchTerminalInfo.ShowOutputWidget
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_ResearchTerminalInfo::ShowOutputWidget()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowOutputWidget", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -13064,112 +13242,46 @@ void UCrUW_ExportingSelectionWidget::SetNoCorpoSelectedState(bool bInNoCorpo)
 }
 
 
-// Function ChimeraUI.CrUW_Storage.HandleSortClicked
-// (Final, Native, Private)
-
-void UCrUW_Storage::HandleSortClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_Storage", "HandleSortClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_Storage.HandleTakeAllClicked
-// (Final, Native, Private)
-
-void UCrUW_Storage::HandleTakeAllClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_Storage", "HandleTakeAllClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_Storage.IsUniversalStorage
-// (Event, Protected, BlueprintEvent)
+// Function ChimeraUI.CrUW_WeaponTooltip.SetItemInfo
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
 // Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FText&                      InName                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// const class FText&                      InDescription                                          (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 
-bool UCrUW_Storage::IsUniversalStorage()
+void UCrUW_WeaponTooltip::SetItemInfo(const class FText& InName, const class FText& InDescription)
 {
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsUniversalStorage", FnName));
+	static class UFunction* Func = nullptr;
 
-	Params::CrUW_Storage_IsUniversalStorage Parms{};
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_WeaponTooltip", "SetItemInfo");
+
+	Params::CrUW_WeaponTooltip_SetItemInfo Parms{};
+
+	Parms.InName = std::move(InName);
+	Parms.InDescription = std::move(InDescription);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
 
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_Storage.SetColors
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// const class UCrCommonUIColorsDevSettings*Settings                                               (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_Storage::SetColors(const class UCrCommonUIColorsDevSettings* Settings)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_Storage_SetColors Parms{};
-
-	Parms.Settings = Settings;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ResourceRedistributor.OnInventoryChanged
-// (Final, Native, Protected)
-
-void UCrUW_ResourceRedistributor::OnInventoryChanged()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ResourceRedistributor", "OnInventoryChanged");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
 	Func->FunctionFlags = Flgs;
 }
 
 
-// Function ChimeraUI.CrUW_ResourceRedistributor.UpdateStoragLevelVisuals
-// (Event, Protected, BlueprintEvent)
+// Function ChimeraUI.CrUW_WeaponTooltip.SetItemName
+// (Event, Public, HasOutParams, BlueprintEvent)
 // Parameters:
-// ECrStorageLevel                         StorageLevel                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 
-void UCrUW_ResourceRedistributor::UpdateStoragLevelVisuals(ECrStorageLevel StorageLevel)
+void UCrUW_WeaponTooltip::SetItemName(const class FText& InText)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateStoragLevelVisuals", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetItemName", FnName));
 
-	Params::CrUW_ResourceRedistributor_UpdateStoragLevelVisuals Parms{};
+	Params::CrUW_WeaponTooltip_SetItemName Parms{};
 
-	Parms.StorageLevel = StorageLevel;
+	Parms.InText = std::move(InText);
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -13560,31 +13672,174 @@ void UCrUW_ExtractionEncounterFinished::UpdateVisuals(bool bSuccess)
 }
 
 
-// Function ChimeraUI.UIItemTypesColors.GetTypeColor
-// (Final, Native, Public, HasDefaults, BlueprintCallable)
-// Parameters:
-// EUIItemType                             Type                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FColor                           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_ResearchLevelWidget.ClaimButtonClicked
+// (Final, Native, Protected)
 
-struct FColor UUIItemTypesColors::GetTypeColor(EUIItemType Type)
+void UCrUW_ResearchLevelWidget::ClaimButtonClicked()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("UIItemTypesColors", "GetTypeColor");
-
-	Params::UIItemTypesColors_GetTypeColor Parms{};
-
-	Parms.Type = Type;
+		Func = Class->GetFunction("CrUW_ResearchLevelWidget", "ClaimButtonClicked");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, &Parms);
+	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
+}
 
-	return Parms.ReturnValue;
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.ClaimButtonHovered
+// (Final, Native, Protected)
+
+void UCrUW_ResearchLevelWidget::ClaimButtonHovered()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ResearchLevelWidget", "ClaimButtonHovered");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.PlayClickSound
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_ResearchLevelWidget::PlayClickSound()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ResearchLevelWidget", "PlayClickSound");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.RewardCanBeClaimed
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_ResearchLevelWidget::RewardCanBeClaimed()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RewardCanBeClaimed", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetButttonClaimed
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_ResearchLevelWidget::SetButttonClaimed()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetButttonClaimed", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetColors
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const class UCrCommonUIColorsDevSettings*Settings                                               (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ResearchLevelWidget::SetColors(const class UCrCommonUIColorsDevSettings* Settings)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_ResearchLevelWidget_SetColors Parms{};
+
+	Parms.Settings = Settings;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetExpanded
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    bExpand                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ResearchLevelWidget::SetExpanded(bool bExpand)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetExpanded", FnName));
+
+	Params::CrUW_ResearchLevelWidget_SetExpanded Parms{};
+
+	Parms.bExpand = bExpand;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevel
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// int32                                   InLevel                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ResearchLevelWidget::SetLevel(int32 InLevel)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevel", FnName));
+
+	Params::CrUW_ResearchLevelWidget_SetLevel Parms{};
+
+	Parms.InLevel = InLevel;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLevelButtonFocus
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bFocused                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ResearchLevelWidget::SetLevelButtonFocus(bool bFocused)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevelButtonFocus", FnName));
+
+	Params::CrUW_ResearchLevelWidget_SetLevelButtonFocus Parms{};
+
+	Parms.bFocused = bFocused;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ResearchLevelWidget.SetLinesEnabled
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    InEnable                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ResearchLevelWidget::SetLinesEnabled(bool InEnable)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLinesEnabled", FnName));
+
+	Params::CrUW_ResearchLevelWidget_SetLinesEnabled Parms{};
+
+	Parms.InEnable = InEnable;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -13756,19 +14011,77 @@ class UUserWidget* UCrUW_FoodEffectHud::NativeGetTooltipWidget()
 }
 
 
-// Function ChimeraUI.CrUW_SenderReceiverButton.UpdateVisuals
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bVisible                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_ItemSelectionList.OnSearchBoxClearPressed
+// (Final, Native, Protected)
 
-void UCrUW_SenderReceiverButton::UpdateVisuals(bool bVisible)
+void UCrUW_ItemSelectionList::OnSearchBoxClearPressed()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ItemSelectionList", "OnSearchBoxClearPressed");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ItemSelectionList.SearchBoxTextChanged
+// (Final, Native, Protected, HasOutParams)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_ItemSelectionList::SearchBoxTextChanged(const class FText& InText)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ItemSelectionList", "SearchBoxTextChanged");
+
+	Params::CrUW_ItemSelectionList_SearchBoxTextChanged Parms{};
+
+	Parms.InText = std::move(InText);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ItemSelectionList.SetListStateVisual
+// (Event, Protected, BlueprintEvent)
+
+void UCrUW_ItemSelectionList::SetListStateVisual()
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateVisuals", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetListStateVisual", FnName));
 
-	Params::CrUW_SenderReceiverButton_UpdateVisuals Parms{};
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_ItemSelectionList.SetTitle
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// bool                                    bVisible                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FText&                      InTitle                                                (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_ItemSelectionList::SetTitle(bool bVisible, const class FText& InTitle)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTitle", FnName));
+
+	Params::CrUW_ItemSelectionList_SetTitle Parms{};
 
 	Parms.bVisible = bVisible;
+	Parms.InTitle = std::move(InTitle);
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -13924,102 +14237,51 @@ void UCrUW_GemInventorySlot::UpdateVisuals(bool bInLocked, int32 Level)
 }
 
 
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.HideNameWidget
-// (Event, Protected, BlueprintEvent)
+// Function ChimeraUI.CrUW_SessionWidget.SetColors
+// (Event, Public, BlueprintEvent)
 
-void UCrUW_ResearchTerminalInfo::HideNameWidget()
+void UCrUW_SessionWidget::SetColors()
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"HideNameWidget", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
 
 	UObject::ProcessEvent(Func, nullptr);
 }
 
 
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.HideOutputWidget
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_ResearchTerminalInfo::HideOutputWidget()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"HideOutputWidget", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetCorpoColor
-// (Event, Protected, HasDefaults, BlueprintEvent)
+// Function ChimeraUI.CrUW_SessionWidget.ShowHighlight
+// (Event, Public, BlueprintEvent)
 // Parameters:
-// const struct FColor&                    InColor                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_ResearchTerminalInfo::SetCorpoColor(const struct FColor& InColor)
+void UCrUW_SessionWidget::ShowHighlight(bool bShow)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetCorpoColor", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowHighlight", FnName));
 
-	Params::CrUW_ResearchTerminalInfo_SetCorpoColor Parms{};
+	Params::CrUW_SessionWidget_ShowHighlight Parms{};
 
-	Parms.InColor = std::move(InColor);
+	Parms.bShow = bShow;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
 
 
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetItemName
-// (Event, Protected, HasOutParams, BlueprintEvent)
+// Function ChimeraUI.CrUW_SessionWidget.ShowSelection
+// (Event, Public, BlueprintEvent)
 // Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_ResearchTerminalInfo::SetItemName(const class FText& InText)
+void UCrUW_SessionWidget::ShowSelection(bool bShow)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetItemName", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowSelection", FnName));
 
-	Params::CrUW_ResearchTerminalInfo_SetItemName Parms{};
+	Params::CrUW_SessionWidget_ShowSelection Parms{};
 
-	Parms.InText = std::move(InText);
+	Parms.bShow = bShow;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.SetupBuildingInCollection
-// (Event, Protected, HasOutParams, BlueprintEvent)
-// Parameters:
-// const struct FSlateBrush&               Icon                                                   (Parm, NativeAccessSpecifierPublic)
-// const class FText&                      BuildingName                                           (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// bool                                    Unlocked                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// int32                                   Reputation                                             (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UCrUW_RewardCollectionRow*        ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UCrUW_RewardCollectionRow* UCrUW_ResearchTerminalInfo::SetupBuildingInCollection(const struct FSlateBrush& Icon, const class FText& BuildingName, bool Unlocked, int32 Reputation)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupBuildingInCollection", FnName));
-
-	Params::CrUW_ResearchTerminalInfo_SetupBuildingInCollection Parms{};
-
-	Parms.Icon = std::move(Icon);
-	Parms.BuildingName = std::move(BuildingName);
-	Parms.Unlocked = Unlocked;
-	Parms.Reputation = Reputation;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_ResearchTerminalInfo.ShowOutputWidget
-// (Event, Protected, BlueprintEvent)
-
-void UCrUW_ResearchTerminalInfo::ShowOutputWidget()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowOutputWidget", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -14697,15 +14959,15 @@ void UCrUW_HealingHud::SetProgress(float Progress)
 }
 
 
-// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.OnEndReached
-// (Final, Native, Public)
+// Function ChimeraUI.CrUW_Storage.HandleSortClicked
+// (Final, Native, Private)
 
-void UCrUW_ShowPlaytestEndVideoWidget::OnEndReached()
+void UCrUW_Storage::HandleSortClicked()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ShowPlaytestEndVideoWidget", "OnEndReached");
+		Func = Class->GetFunction("CrUW_Storage", "HandleSortClicked");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -14716,40 +14978,70 @@ void UCrUW_ShowPlaytestEndVideoWidget::OnEndReached()
 }
 
 
-// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.OnMediaOpened
-// (Final, Native, Public)
-// Parameters:
-// const class FString&                    OpenedUrl                                              (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_Storage.HandleTakeAllClicked
+// (Final, Native, Private)
 
-void UCrUW_ShowPlaytestEndVideoWidget::OnMediaOpened(const class FString& OpenedUrl)
+void UCrUW_Storage::HandleTakeAllClicked()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ShowPlaytestEndVideoWidget", "OnMediaOpened");
-
-	Params::CrUW_ShowPlaytestEndVideoWidget_OnMediaOpened Parms{};
-
-	Parms.OpenedUrl = std::move(OpenedUrl);
+		Func = Class->GetFunction("CrUW_Storage", "HandleTakeAllClicked");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_Storage.IsUniversalStorage
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCrUW_Storage::IsUniversalStorage()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"IsUniversalStorage", FnName));
+
+	Params::CrUW_Storage_IsUniversalStorage Parms{};
 
 	UObject::ProcessEvent(Func, &Parms);
 
-	Func->FunctionFlags = Flgs;
+	return Parms.ReturnValue;
 }
 
 
-// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.ReturnToMainMenu
-// (Final, Native, Public, BlueprintCallable)
+// Function ChimeraUI.CrUW_Storage.SetColors
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const class UCrCommonUIColorsDevSettings*Settings                                               (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_ShowPlaytestEndVideoWidget::ReturnToMainMenu()
+void UCrUW_Storage::SetColors(const class UCrCommonUIColorsDevSettings* Settings)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_Storage_SetColors Parms{};
+
+	Parms.Settings = Settings;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_ResourceRedistributor.OnInventoryChanged
+// (Final, Native, Protected)
+
+void UCrUW_ResourceRedistributor::OnInventoryChanged()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_ShowPlaytestEndVideoWidget", "ReturnToMainMenu");
+		Func = Class->GetFunction("CrUW_ResourceRedistributor", "OnInventoryChanged");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -14757,6 +15049,24 @@ void UCrUW_ShowPlaytestEndVideoWidget::ReturnToMainMenu()
 	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ResourceRedistributor.UpdateStoragLevelVisuals
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// ECrStorageLevel                         StorageLevel                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ResourceRedistributor::UpdateStoragLevelVisuals(ECrStorageLevel StorageLevel)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateStoragLevelVisuals", FnName));
+
+	Params::CrUW_ResourceRedistributor_UpdateStoragLevelVisuals Parms{};
+
+	Parms.StorageLevel = StorageLevel;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -15034,6 +15344,44 @@ void UCrUW_SessionBox::SetSessionTitle(const class FString& Timestamp)
 	Parms.Timestamp = std::move(Timestamp);
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_StorageBoxContextMenu.HandleOpenClicked
+// (Final, Native, Private)
+
+void UCrUW_StorageBoxContextMenu::HandleOpenClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_StorageBoxContextMenu", "HandleOpenClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_StorageBoxContextMenu.HandlePickAllClicked
+// (Final, Native, Private)
+
+void UCrUW_StorageBoxContextMenu::HandlePickAllClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_StorageBoxContextMenu", "HandlePickAllClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -15720,44 +16068,19 @@ void UCrUW_HotbarSlot::SetWarningColor(bool bWarning)
 }
 
 
-// Function ChimeraUI.CrUW_StoryItemSlot.OpenTooltip
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_SenderReceiverButton.UpdateVisuals
+// (Event, Protected, BlueprintEvent)
 // Parameters:
-// class UUserWidget*                      ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bVisible                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-class UUserWidget* UCrUW_StoryItemSlot::OpenTooltip()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_StoryItemSlot", "OpenTooltip");
-
-	Params::CrUW_StoryItemSlot_OpenTooltip Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_StoryItemSlot.SetAmount
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// int32                                   InAmount                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_StoryItemSlot::SetAmount(int32 InAmount)
+void UCrUW_SenderReceiverButton::UpdateVisuals(bool bVisible)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetAmount", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"UpdateVisuals", FnName));
 
-	Params::CrUW_StoryItemSlot_SetAmount Parms{};
+	Params::CrUW_SenderReceiverButton_UpdateVisuals Parms{};
 
-	Parms.InAmount = InAmount;
+	Parms.bVisible = bVisible;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -16298,49 +16621,38 @@ void UCrUW_HudRoundTimer::SetProgress(float Value)
 }
 
 
-// Function ChimeraUI.CrUW_SessionWidget.SetColors
-// (Event, Public, BlueprintEvent)
+// Function ChimeraUI.CrUW_TakeRemainingItems.HandleOnTakeAllButtonClicked
+// (Final, Native, Private)
 
-void UCrUW_SessionWidget::SetColors()
+void UCrUW_TakeRemainingItems::HandleOnTakeAllButtonClicked()
 {
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_TakeRemainingItems", "HandleOnTakeAllButtonClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
-// Function ChimeraUI.CrUW_SessionWidget.ShowHighlight
-// (Event, Public, BlueprintEvent)
+// Function ChimeraUI.CrUW_TakeRemainingItems.SetBackgroundColor
+// (Event, Protected, HasDefaults, BlueprintEvent)
 // Parameters:
-// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FColor&                    Color                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_SessionWidget::ShowHighlight(bool bShow)
+void UCrUW_TakeRemainingItems::SetBackgroundColor(const struct FColor& Color)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowHighlight", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBackgroundColor", FnName));
 
-	Params::CrUW_SessionWidget_ShowHighlight Parms{};
+	Params::CrUW_TakeRemainingItems_SetBackgroundColor Parms{};
 
-	Parms.bShow = bShow;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_SessionWidget.ShowSelection
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SessionWidget::ShowSelection(bool bShow)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowSelection", FnName));
-
-	Params::CrUW_SessionWidget_ShowSelection Parms{};
-
-	Parms.bShow = bShow;
+	Parms.Color = std::move(Color);
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -16592,20 +16904,95 @@ void UCrUW_InGameMenu::SetTargetSessionOnlineMode(ECrOnlineSessionMode InTargetM
 }
 
 
-// Function ChimeraUI.CrUW_TeleporterButton.HandleOnButtonClicked
+// Function ChimeraUI.CrUW_MessagesHud.InitDelegates
 // (Final, Native, Private)
 
-void UCrUW_TeleporterButton::HandleOnButtonClicked()
+void UCrUW_MessagesHud::InitDelegates()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TeleporterButton", "HandleOnButtonClicked");
+		Func = Class->GetFunction("CrUW_MessagesHud", "InitDelegates");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MessagesHud.OnAttackedBaseResult
+// (Final, Native, Private)
+// Parameters:
+// bool                                    Secured                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MessagesHud::OnAttackedBaseResult(bool Secured)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MessagesHud", "OnAttackedBaseResult");
+
+	Params::CrUW_MessagesHud_OnAttackedBaseResult Parms{};
+
+	Parms.Secured = Secured;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MessagesHud.OnPossess
+// (Final, Native, Private)
+// Parameters:
+// class APawn*                            InPawn                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MessagesHud::OnPossess(class APawn* InPawn)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MessagesHud", "OnPossess");
+
+	Params::CrUW_MessagesHud_OnPossess Parms{};
+
+	Parms.InPawn = InPawn;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_MessagesHud.SetupAttackedBaseInfo
+// (Final, Native, Private)
+// Parameters:
+// const struct FMassEntityHandle&         AttackedBase                                           (Parm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_MessagesHud::SetupAttackedBaseInfo(const struct FMassEntityHandle& AttackedBase)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_MessagesHud", "SetupAttackedBaseInfo");
+
+	Params::CrUW_MessagesHud_SetupAttackedBaseInfo Parms{};
+
+	Parms.AttackedBase = std::move(AttackedBase);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -16736,117 +17123,13 @@ void UCrUW_InputTextPopup::SetColors()
 }
 
 
-// Function ChimeraUI.CrUW_NotificationsHud.OnCheatHUDShowNotification
-// (Final, Native, Private)
-// Parameters:
-// EFAuNotificationType                    NotificationType                                       (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool                                    Show                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_SubObjectiveEntry.OnCompleted
+// (Native, Event, Public, BlueprintEvent)
 
-void UCrUW_NotificationsHud::OnCheatHUDShowNotification(EFAuNotificationType NotificationType, bool Show)
+void UCrUW_SubObjectiveEntry::OnCompleted()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_NotificationsHud", "OnCheatHUDShowNotification");
-
-	Params::CrUW_NotificationsHud_OnCheatHUDShowNotification Parms{};
-
-	Parms.NotificationType = NotificationType;
-	Parms.Show = Show;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_NotificationsHud.OnCorporationQuestItemAdded
-// (Final, Native, Private)
-// Parameters:
-// const class UCrItemDataBase*            Data                                                   (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_NotificationsHud::OnCorporationQuestItemAdded(const class UCrItemDataBase* Data)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_NotificationsHud", "OnCorporationQuestItemAdded");
-
-	Params::CrUW_NotificationsHud_OnCorporationQuestItemAdded Parms{};
-
-	Parms.Data = Data;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_NotificationsHud.OnPossesed
-// (Final, Native, Private)
-// Parameters:
-// class APawn*                            InPawn                                                 (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_NotificationsHud::OnPossesed(class APawn* InPawn)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_NotificationsHud", "OnPossesed");
-
-	Params::CrUW_NotificationsHud_OnPossesed Parms{};
-
-	Parms.InPawn = InPawn;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_NotificationsHud.OnUnlockedFeaturesChanged
-// (Final, Native, Private)
-// Parameters:
-// const TArray<ECrCorporationUnlockedFeatures>&UnlockedFeatures                                       (Parm, ZeroConstructor, NativeAccessSpecifierPublic)
-
-void UCrUW_NotificationsHud::OnUnlockedFeaturesChanged(const TArray<ECrCorporationUnlockedFeatures>& UnlockedFeatures)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_NotificationsHud", "OnUnlockedFeaturesChanged");
-
-	Params::CrUW_NotificationsHud_OnUnlockedFeaturesChanged Parms{};
-
-	Parms.UnlockedFeatures = std::move(UnlockedFeatures);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MissingPartDevice.DebugOpenExecute
-// (Final, Native, Protected)
-
-void UCrUW_MissingPartDevice::DebugOpenExecute()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MissingPartDevice", "DebugOpenExecute");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnCompleted", FnName));
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -16857,15 +17140,38 @@ void UCrUW_MissingPartDevice::DebugOpenExecute()
 }
 
 
-// Function ChimeraUI.CrUW_MissingPartDevice.HandleInsertClicked
-// (Final, Native, Protected)
+// Function ChimeraUI.CrUW_SubObjectiveEntry.OnKeyProfileChanged
+// (Final, Native, Public)
+// Parameters:
+// const class UEnhancedPlayerMappableKeyProfile*InNewProfile                                           (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_MissingPartDevice::HandleInsertClicked()
+void UCrUW_SubObjectiveEntry::OnKeyProfileChanged(const class UEnhancedPlayerMappableKeyProfile* InNewProfile)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MissingPartDevice", "HandleInsertClicked");
+		Func = Class->GetFunction("CrUW_SubObjectiveEntry", "OnKeyProfileChanged");
+
+	Params::CrUW_SubObjectiveEntry_OnKeyProfileChanged Parms{};
+
+	Parms.InNewProfile = InNewProfile;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUpdated
+// (Native, Event, Public, BlueprintEvent)
+
+void UCrUW_SubObjectiveEntry::OnUpdated()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnUpdated", FnName));
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -16876,41 +17182,99 @@ void UCrUW_MissingPartDevice::HandleInsertClicked()
 }
 
 
-// Function ChimeraUI.CrUW_MissingPartDevice.SetColors
-// (Event, Protected, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FLinearColor&              NormalOrangeColor                                      (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FLinearColor&              OrangeHighlightColor                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// const struct FLinearColor&              NormalColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUserSettingsApplied
+// (Final, Native, Public)
 
-void UCrUW_MissingPartDevice::SetColors(const struct FLinearColor& NormalOrangeColor, const struct FLinearColor& OrangeHighlightColor, const struct FLinearColor& NormalColor)
+void UCrUW_SubObjectiveEntry::OnUserSettingsApplied()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SubObjectiveEntry", "OnUserSettingsApplied");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUserSettingsChanged
+// (Final, Native, Public)
+// Parameters:
+// class UEnhancedInputUserSettings*       InSettings                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_SubObjectiveEntry::OnUserSettingsChanged(class UEnhancedInputUserSettings* InSettings)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_SubObjectiveEntry", "OnUserSettingsChanged");
+
+	Params::CrUW_SubObjectiveEntry_OnUserSettingsChanged Parms{};
+
+	Parms.InSettings = InSettings;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_TooltipPrompt.SetShowTooltip
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_TooltipPrompt::SetShowTooltip(bool bShow)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetShowTooltip", FnName));
 
-	Params::CrUW_MissingPartDevice_SetColors Parms{};
+	Params::CrUW_TooltipPrompt_SetShowTooltip Parms{};
 
-	Parms.NormalOrangeColor = std::move(NormalOrangeColor);
-	Parms.OrangeHighlightColor = std::move(OrangeHighlightColor);
-	Parms.NormalColor = std::move(NormalColor);
+	Parms.bShow = bShow;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
 
 
-// Function ChimeraUI.CrUW_MissingPartDevice.SetProgressPercent
-// (Event, Protected, BlueprintEvent)
+// Function ChimeraUI.CrUW_TooltipPrompt.SetSupportTransfer
+// (Event, Public, BlueprintEvent)
 // Parameters:
-// float                                   InPercent                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bSupport                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_MissingPartDevice::SetProgressPercent(float InPercent)
+void UCrUW_TooltipPrompt::SetSupportTransfer(bool bSupport)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetProgressPercent", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSupportTransfer", FnName));
 
-	Params::CrUW_MissingPartDevice_SetProgressPercent Parms{};
+	Params::CrUW_TooltipPrompt_SetSupportTransfer Parms{};
 
-	Parms.InPercent = InPercent;
+	Parms.bSupport = bSupport;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_TooltipPrompt.SetupExpand
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    bSupport                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_TooltipPrompt::SetupExpand(bool bSupport)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupExpand", FnName));
+
+	Params::CrUW_TooltipPrompt_SetupExpand Parms{};
+
+	Parms.bSupport = bSupport;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -17058,59 +17422,19 @@ void UCrUW_InteractionInfo::OnSetupInfo(class AActor* InteractionActor)
 }
 
 
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.ClaimButtonClicked
-// (Final, Native, Protected)
-
-void UCrUW_UpgradeBuildingWidget::ClaimButtonClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "ClaimButtonClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.ClaimButtonHovered
-// (Final, Native, Protected)
-
-void UCrUW_UpgradeBuildingWidget::ClaimButtonHovered()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "ClaimButtonHovered");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.HandleOnTaskUpgradeTaskCompleted
-// (Final, Native, Private, HasOutParams)
+// Function ChimeraUI.CrUW_StoryItemSlot.OpenTooltip
+// (Final, Native, Private)
 // Parameters:
-// const struct FCrBuildingUpgradeTask&    InTask                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// class UUserWidget*                      ReturnValue                                            (ExportObject, Parm, OutParm, ZeroConstructor, ReturnParm, InstancedReference, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_UpgradeBuildingWidget::HandleOnTaskUpgradeTaskCompleted(const struct FCrBuildingUpgradeTask& InTask)
+class UUserWidget* UCrUW_StoryItemSlot::OpenTooltip()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "HandleOnTaskUpgradeTaskCompleted");
+		Func = Class->GetFunction("CrUW_StoryItemSlot", "OpenTooltip");
 
-	Params::CrUW_UpgradeBuildingWidget_HandleOnTaskUpgradeTaskCompleted Parms{};
-
-	Parms.InTask = std::move(InTask);
+	Params::CrUW_StoryItemSlot_OpenTooltip Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -17118,109 +17442,26 @@ void UCrUW_UpgradeBuildingWidget::HandleOnTaskUpgradeTaskCompleted(const struct 
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.PlayClickSound
-// (Final, Native, Protected, BlueprintCallable)
-
-void UCrUW_UpgradeBuildingWidget::PlayClickSound()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "PlayClickSound");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.RequiredLevelReached
+// Function ChimeraUI.CrUW_StoryItemSlot.SetAmount
 // (Event, Public, BlueprintEvent)
 // Parameters:
-// bool                                    bReached                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// int32                                   InAmount                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_UpgradeBuildingWidget::RequiredLevelReached(bool bReached)
+void UCrUW_StoryItemSlot::SetAmount(int32 InAmount)
 {
 	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RequiredLevelReached", FnName));
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetAmount", FnName));
 
-	Params::CrUW_UpgradeBuildingWidget_RequiredLevelReached Parms{};
+	Params::CrUW_StoryItemSlot_SetAmount Parms{};
 
-	Parms.bReached = bReached;
+	Parms.InAmount = InAmount;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetColors
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// const class UCrCommonUIColorsDevSettings*Settings                                               (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_UpgradeBuildingWidget::SetColors(const class UCrCommonUIColorsDevSettings* Settings)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_UpgradeBuildingWidget_SetColors Parms{};
-
-	Parms.Settings = Settings;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevel
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// int32                                   InLevel                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_UpgradeBuildingWidget::SetLevel(int32 InLevel)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevel", FnName));
-
-	Params::CrUW_UpgradeBuildingWidget_SetLevel Parms{};
-
-	Parms.InLevel = InLevel;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevelButtonFocus
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bFocused                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_UpgradeBuildingWidget::SetLevelButtonFocus(bool bFocused)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevelButtonFocus", FnName));
-
-	Params::CrUW_UpgradeBuildingWidget_SetLevelButtonFocus Parms{};
-
-	Parms.bFocused = bFocused;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetRewardClaimed
-// (Event, Public, BlueprintEvent)
-
-void UCrUW_UpgradeBuildingWidget::SetRewardClaimed()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetRewardClaimed", FnName));
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -17463,15 +17704,13 @@ void UCrUW_InventoryFilterSelection::HandleOnFilterItemSelected(class UObject* L
 }
 
 
-// Function ChimeraUI.CrUW_TakeRemainingItems.HandleOnTakeAllButtonClicked
-// (Final, Native, Private)
+// Function ChimeraUI.CrUW_UpgradeStationTask.OnCompleted
+// (Native, Event, Protected, BlueprintEvent)
 
-void UCrUW_TakeRemainingItems::HandleOnTakeAllButtonClicked()
+void UCrUW_UpgradeStationTask::OnCompleted()
 {
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_TakeRemainingItems", "HandleOnTakeAllButtonClicked");
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnCompleted", FnName));
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -17482,21 +17721,70 @@ void UCrUW_TakeRemainingItems::HandleOnTakeAllButtonClicked()
 }
 
 
-// Function ChimeraUI.CrUW_TakeRemainingItems.SetBackgroundColor
-// (Event, Protected, HasDefaults, BlueprintEvent)
+// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskCompleted
+// (Final, Native, Protected, HasOutParams)
 // Parameters:
-// const struct FColor&                    Color                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FCrBuildingUpgradeTask&    InTask                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
 
-void UCrUW_TakeRemainingItems::SetBackgroundColor(const struct FColor& Color)
+void UCrUW_UpgradeStationTask::OnTaskCompleted(const struct FCrBuildingUpgradeTask& InTask)
 {
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetBackgroundColor", FnName));
+	static class UFunction* Func = nullptr;
 
-	Params::CrUW_TakeRemainingItems_SetBackgroundColor Parms{};
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_UpgradeStationTask", "OnTaskCompleted");
 
-	Parms.Color = std::move(Color);
+	Params::CrUW_UpgradeStationTask_OnTaskCompleted Parms{};
+
+	Parms.InTask = std::move(InTask);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskUpdated
+// (Final, Native, Protected, HasOutParams)
+// Parameters:
+// const struct FCrBuildingUpgradeTask&    InTask                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_UpgradeStationTask::OnTaskUpdated(const struct FCrBuildingUpgradeTask& InTask)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_UpgradeStationTask", "OnTaskUpdated");
+
+	Params::CrUW_UpgradeStationTask_OnTaskUpdated Parms{};
+
+	Parms.InTask = std::move(InTask);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeStationTask.OnUpdated
+// (Native, Event, Protected, BlueprintEvent)
+
+void UCrUW_UpgradeStationTask::OnUpdated()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnUpdated", FnName));
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
 }
 
 
@@ -18025,48 +18313,22 @@ void UCrUW_InventorySplitWindow::UpdateAmountText(int32 Amount)
 }
 
 
-// Function ChimeraUI.CrUW_WeaponTooltip.SetItemInfo
-// (Final, Native, Public, HasOutParams, BlueprintCallable)
-// Parameters:
-// const class FText&                      InName                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// const class FText&                      InDescription                                          (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_TeleporterButton.HandleOnButtonClicked
+// (Final, Native, Private)
 
-void UCrUW_WeaponTooltip::SetItemInfo(const class FText& InName, const class FText& InDescription)
+void UCrUW_TeleporterButton::HandleOnButtonClicked()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_WeaponTooltip", "SetItemInfo");
-
-	Params::CrUW_WeaponTooltip_SetItemInfo Parms{};
-
-	Parms.InName = std::move(InName);
-	Parms.InDescription = std::move(InDescription);
+		Func = Class->GetFunction("CrUW_TeleporterButton", "HandleOnButtonClicked");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, &Parms);
+	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_WeaponTooltip.SetItemName
-// (Event, Public, HasOutParams, BlueprintEvent)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_WeaponTooltip::SetItemName(const class FText& InText)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetItemName", FnName));
-
-	Params::CrUW_WeaponTooltip_SetItemName Parms{};
-
-	Parms.InText = std::move(InText);
-
-	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -18191,60 +18453,6 @@ void UCrUW_UpgradeStationPanel::OnActorEndPlay(class AActor* Actor, EEndPlayReas
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_TooltipPrompt.SetShowTooltip
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_TooltipPrompt::SetShowTooltip(bool bShow)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetShowTooltip", FnName));
-
-	Params::CrUW_TooltipPrompt_SetShowTooltip Parms{};
-
-	Parms.bShow = bShow;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_TooltipPrompt.SetSupportTransfer
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bSupport                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_TooltipPrompt::SetSupportTransfer(bool bSupport)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSupportTransfer", FnName));
-
-	Params::CrUW_TooltipPrompt_SetSupportTransfer Parms{};
-
-	Parms.bSupport = bSupport;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_TooltipPrompt.SetupExpand
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bSupport                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_TooltipPrompt::SetupExpand(bool bSupport)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetupExpand", FnName));
-
-	Params::CrUW_TooltipPrompt_SetupExpand Parms{};
-
-	Parms.bSupport = bSupport;
-
-	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -19099,22 +19307,59 @@ void UCrUW_LoadSessionMenu::SetupButtons(bool bLowerFont)
 }
 
 
-// Function ChimeraUI.SurvivalStatsData.GetStatData
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// EAttributeType                          InType                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// struct FCrSurvivalStat                  ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.ClaimButtonClicked
+// (Final, Native, Protected)
 
-struct FCrSurvivalStat USurvivalStatsData::GetStatData(EAttributeType InType)
+void UCrUW_UpgradeBuildingWidget::ClaimButtonClicked()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("SurvivalStatsData", "GetStatData");
+		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "ClaimButtonClicked");
 
-	Params::SurvivalStatsData_GetStatData Parms{};
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
 
-	Parms.InType = InType;
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.ClaimButtonHovered
+// (Final, Native, Protected)
+
+void UCrUW_UpgradeBuildingWidget::ClaimButtonHovered()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "ClaimButtonHovered");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.HandleOnTaskUpgradeTaskCompleted
+// (Final, Native, Private, HasOutParams)
+// Parameters:
+// const struct FCrBuildingUpgradeTask&    InTask                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_UpgradeBuildingWidget::HandleOnTaskUpgradeTaskCompleted(const struct FCrBuildingUpgradeTask& InTask)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "HandleOnTaskUpgradeTaskCompleted");
+
+	Params::CrUW_UpgradeBuildingWidget_HandleOnTaskUpgradeTaskCompleted Parms{};
+
+	Parms.InTask = std::move(InTask);
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -19122,8 +19367,109 @@ struct FCrSurvivalStat USurvivalStatsData::GetStatData(EAttributeType InType)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+}
 
-	return Parms.ReturnValue;
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.PlayClickSound
+// (Final, Native, Protected, BlueprintCallable)
+
+void UCrUW_UpgradeBuildingWidget::PlayClickSound()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_UpgradeBuildingWidget", "PlayClickSound");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.RequiredLevelReached
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    bReached                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_UpgradeBuildingWidget::RequiredLevelReached(bool bReached)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"RequiredLevelReached", FnName));
+
+	Params::CrUW_UpgradeBuildingWidget_RequiredLevelReached Parms{};
+
+	Parms.bReached = bReached;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetColors
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const class UCrCommonUIColorsDevSettings*Settings                                               (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_UpgradeBuildingWidget::SetColors(const class UCrCommonUIColorsDevSettings* Settings)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
+
+	Params::CrUW_UpgradeBuildingWidget_SetColors Parms{};
+
+	Parms.Settings = Settings;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevel
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// int32                                   InLevel                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_UpgradeBuildingWidget::SetLevel(int32 InLevel)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevel", FnName));
+
+	Params::CrUW_UpgradeBuildingWidget_SetLevel Parms{};
+
+	Parms.InLevel = InLevel;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetLevelButtonFocus
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bFocused                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_UpgradeBuildingWidget::SetLevelButtonFocus(bool bFocused)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLevelButtonFocus", FnName));
+
+	Params::CrUW_UpgradeBuildingWidget_SetLevelButtonFocus Parms{};
+
+	Parms.bFocused = bFocused;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_UpgradeBuildingWidget.SetRewardClaimed
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_UpgradeBuildingWidget::SetRewardClaimed()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetRewardClaimed", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 
@@ -19147,6 +19493,25 @@ void UCrUW_Lobby::ButtonClicked(int32 Index_0)
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_Lobby.CustomGameClicked
+// (Final, Native, Protected)
+
+void UCrUW_Lobby::CustomGameClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_Lobby", "CustomGameClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -19288,239 +19653,6 @@ void UCrUW_Lobby::StartLoadSessionClicked()
 }
 
 
-// Function ChimeraUI.CrUW_LootboxMenu.SetTitleText
-// (Event, Protected, HasOutParams, BlueprintEvent)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_LootboxMenu::SetTitleText(const class FText& InText)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTitleText", FnName));
-
-	Params::CrUW_LootboxMenu_SetTitleText Parms{};
-
-	Parms.InText = std::move(InText);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_WidgetOptionSlider.OnSliderValueChanged
-// (Final, Native, Protected)
-// Parameters:
-// float                                   InValue                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_WidgetOptionSlider::OnSliderValueChanged(float InValue)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_WidgetOptionSlider", "OnSliderValueChanged");
-
-	Params::CrUW_WidgetOptionSlider_OnSliderValueChanged Parms{};
-
-	Parms.InValue = InValue;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_WidgetOptionSlider.SetInternalEnabled
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bEnabled                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_WidgetOptionSlider::SetInternalEnabled(bool bEnabled)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetInternalEnabled", FnName));
-
-	Params::CrUW_WidgetOptionSlider_SetInternalEnabled Parms{};
-
-	Parms.bEnabled = bEnabled;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_MainMenuWidget.ButtonClicked
-// (Final, Native, Protected)
-// Parameters:
-// int32                                   Index_0                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MainMenuWidget::ButtonClicked(int32 Index_0)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MainMenuWidget", "ButtonClicked");
-
-	Params::CrUW_MainMenuWidget_ButtonClicked Parms{};
-
-	Parms.Index_0 = Index_0;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MainMenuWidget.OnContinueButtonClicked
-// (Final, Native, Protected)
-// Parameters:
-// int32                                   Index_0                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MainMenuWidget::OnContinueButtonClicked(int32 Index_0)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_MainMenuWidget", "OnContinueButtonClicked");
-
-	Params::CrUW_MainMenuWidget_OnContinueButtonClicked Parms{};
-
-	Parms.Index_0 = Index_0;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_MainMenuWidget.SetColors
-// (Event, Protected, HasDefaults, BlueprintEvent)
-// Parameters:
-// const struct FLinearColor&              OrangeColor                                            (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_MainMenuWidget::SetColors(const struct FLinearColor& OrangeColor)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
-
-	Params::CrUW_MainMenuWidget_SetColors Parms{};
-
-	Parms.OrangeColor = std::move(OrangeColor);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_MainMenuWidget.SetContinueTimestamp
-// (Event, Protected, HasOutParams, BlueprintEvent)
-// Parameters:
-// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-// const class FText&                      InSessionName                                          (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_MainMenuWidget::SetContinueTimestamp(const class FText& InText, const class FText& InSessionName)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetContinueTimestamp", FnName));
-
-	Params::CrUW_MainMenuWidget_SetContinueTimestamp Parms{};
-
-	Parms.InText = std::move(InText);
-	Parms.InSessionName = std::move(InSessionName);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeStationTask.OnCompleted
-// (Native, Event, Protected, BlueprintEvent)
-
-void UCrUW_UpgradeStationTask::OnCompleted()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnCompleted", FnName));
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskCompleted
-// (Final, Native, Protected, HasOutParams)
-// Parameters:
-// const struct FCrBuildingUpgradeTask&    InTask                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_UpgradeStationTask::OnTaskCompleted(const struct FCrBuildingUpgradeTask& InTask)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_UpgradeStationTask", "OnTaskCompleted");
-
-	Params::CrUW_UpgradeStationTask_OnTaskCompleted Parms{};
-
-	Parms.InTask = std::move(InTask);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeStationTask.OnTaskUpdated
-// (Final, Native, Protected, HasOutParams)
-// Parameters:
-// const struct FCrBuildingUpgradeTask&    InTask                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_UpgradeStationTask::OnTaskUpdated(const struct FCrBuildingUpgradeTask& InTask)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_UpgradeStationTask", "OnTaskUpdated");
-
-	Params::CrUW_UpgradeStationTask_OnTaskUpdated Parms{};
-
-	Parms.InTask = std::move(InTask);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_UpgradeStationTask.OnUpdated
-// (Native, Event, Protected, BlueprintEvent)
-
-void UCrUW_UpgradeStationTask::OnUpdated()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnUpdated", FnName));
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
 // Function ChimeraUI.CrUW_ManagerServerScreen.ChangeStateToInitial
 // (Final, Native, Protected)
 // Parameters:
@@ -19585,6 +19717,25 @@ void UCrUW_ManagerServerScreen::HandleConfirmationResult(ECommonMessagingResult 
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ManagerServerScreen.LoadClicked
+// (Final, Native, Protected)
+
+void UCrUW_ManagerServerScreen::LoadClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ManagerServerScreen", "LoadClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -19762,6 +19913,25 @@ void UCrUW_ManagerServerScreen::OnUIActionChanged(EUIAction NewStatus)
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ManagerServerScreen.StartClicked
+// (Final, Native, Protected)
+
+void UCrUW_ManagerServerScreen::StartClicked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ManagerServerScreen", "StartClicked");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -22760,224 +22930,6 @@ void UCrUW_SenderReceiversList::SetDisabledOpacity(bool bDisabled)
 }
 
 
-// Function ChimeraUI.CrUW_SettingsProxy.ApplyChanges
-// (Native, Protected, BlueprintCallable)
-
-void UCrUW_SettingsProxy::ApplyChanges()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "ApplyChanges");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.AttemptToPopNavigation
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_SettingsProxy::AttemptToPopNavigation()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "AttemptToPopNavigation");
-
-	Params::CrUW_SettingsProxy_AttemptToPopNavigation Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.CancelChanges
-// (Native, Protected, BlueprintCallable)
-
-void UCrUW_SettingsProxy::CancelChanges()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "CancelChanges");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.GetSettingCollection
-// (Final, Native, Protected, HasOutParams, BlueprintCallable)
-// Parameters:
-// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// bool*                                   HasAnySettings                                         (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-// class UGameSettingCollection*           ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-class UGameSettingCollection* UCrUW_SettingsProxy::GetSettingCollection(class FName SettingDevName, bool* HasAnySettings)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "GetSettingCollection");
-
-	Params::CrUW_SettingsProxy_GetSettingCollection Parms{};
-
-	Parms.SettingDevName = SettingDevName;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	if (HasAnySettings != nullptr)
-		*HasAnySettings = Parms.HasAnySettings;
-
-	return Parms.ReturnValue;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSetting
-// (Final, Native, Protected, BlueprintCallable)
-// Parameters:
-// class FName                             SettingDevName                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SettingsProxy::NavigateToSetting(class FName SettingDevName)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "NavigateToSetting");
-
-	Params::CrUW_SettingsProxy_NavigateToSetting Parms{};
-
-	Parms.SettingDevName = SettingDevName;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.NavigateToSettings
-// (Final, Native, Protected, HasOutParams, BlueprintCallable)
-// Parameters:
-// const TArray<class FName>&              SettingDevNames                                        (ConstParm, Parm, OutParm, ZeroConstructor, ReferenceParm, NativeAccessSpecifierPublic)
-
-void UCrUW_SettingsProxy::NavigateToSettings(const TArray<class FName>& SettingDevNames)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "NavigateToSettings");
-
-	Params::CrUW_SettingsProxy_NavigateToSettings Parms{};
-
-	Parms.SettingDevNames = std::move(SettingDevNames);
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.OnSelectedTabEvent
-// (Final, Native, Protected)
-// Parameters:
-// class FName                             TabId                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SettingsProxy::OnSelectedTabEvent(class FName TabId)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "OnSelectedTabEvent");
-
-	Params::CrUW_SettingsProxy_OnSelectedTabEvent Parms{};
-
-	Parms.TabId = TabId;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.OnSettingsDirtyStateChanged
-// (Native, Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bSettingsDirty                                         (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SettingsProxy::OnSettingsDirtyStateChanged(bool bSettingsDirty)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnSettingsDirtyStateChanged", FnName));
-
-	Params::CrUW_SettingsProxy_OnSettingsDirtyStateChanged Parms{};
-
-	Parms.bSettingsDirty = bSettingsDirty;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingsProxy.HaveSettingsBeenChanged
-// (Final, Native, Protected, BlueprintCallable, BlueprintPure, Const)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-bool UCrUW_SettingsProxy::HaveSettingsBeenChanged() const
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingsProxy", "HaveSettingsBeenChanged");
-
-	Params::CrUW_SettingsProxy_HaveSettingsBeenChanged Parms{};
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-
-	return Parms.ReturnValue;
-}
-
-
 // Function ChimeraUI.CrUW_ShotgunAmmoCounter.CalculateLowAmmoFactor
 // (Event, Protected, BlueprintEvent)
 
@@ -23035,6 +22987,69 @@ void UCrUW_ShotgunAmmoCounter::SetBulletState(int32 Index_0, bool HasBullet)
 }
 
 
+// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.OnEndReached
+// (Final, Native, Public)
+
+void UCrUW_ShowPlaytestEndVideoWidget::OnEndReached()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ShowPlaytestEndVideoWidget", "OnEndReached");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.OnMediaOpened
+// (Final, Native, Public)
+// Parameters:
+// const class FString&                    OpenedUrl                                              (Parm, ZeroConstructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_ShowPlaytestEndVideoWidget::OnMediaOpened(const class FString& OpenedUrl)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ShowPlaytestEndVideoWidget", "OnMediaOpened");
+
+	Params::CrUW_ShowPlaytestEndVideoWidget_OnMediaOpened Parms{};
+
+	Parms.OpenedUrl = std::move(OpenedUrl);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
+// Function ChimeraUI.CrUW_ShowPlaytestEndVideoWidget.ReturnToMainMenu
+// (Final, Native, Public, BlueprintCallable)
+
+void UCrUW_ShowPlaytestEndVideoWidget::ReturnToMainMenu()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_ShowPlaytestEndVideoWidget", "ReturnToMainMenu");
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, nullptr);
+
+	Func->FunctionFlags = Flgs;
+}
+
+
 // Function ChimeraUI.CrUW_SkillsTab.SetWarningIconColor
 // (Event, Protected, HasDefaults, BlueprintEvent)
 // Parameters:
@@ -23062,44 +23077,6 @@ void UCrUW_PickAll::HandleClickClicked()
 
 	if (Func == nullptr)
 		Func = Class->GetFunction("CrUW_PickAll", "HandleClickClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_StorageBoxContextMenu.HandleOpenClicked
-// (Final, Native, Private)
-
-void UCrUW_StorageBoxContextMenu::HandleOpenClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_StorageBoxContextMenu", "HandleOpenClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_StorageBoxContextMenu.HandlePickAllClicked
-// (Final, Native, Private)
-
-void UCrUW_StorageBoxContextMenu::HandlePickAllClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_StorageBoxContextMenu", "HandlePickAllClicked");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -23426,109 +23403,6 @@ void UCrUW_StoryTab::FillGrid()
 	Func->FunctionFlags |= 0x400;
 
 	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SubObjectiveEntry.OnCompleted
-// (Native, Event, Public, BlueprintEvent)
-
-void UCrUW_SubObjectiveEntry::OnCompleted()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnCompleted", FnName));
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SubObjectiveEntry.OnKeyProfileChanged
-// (Final, Native, Public)
-// Parameters:
-// const class UEnhancedPlayerMappableKeyProfile*InNewProfile                                           (ConstParm, Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SubObjectiveEntry::OnKeyProfileChanged(const class UEnhancedPlayerMappableKeyProfile* InNewProfile)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SubObjectiveEntry", "OnKeyProfileChanged");
-
-	Params::CrUW_SubObjectiveEntry_OnKeyProfileChanged Parms{};
-
-	Parms.InNewProfile = InNewProfile;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUpdated
-// (Native, Event, Public, BlueprintEvent)
-
-void UCrUW_SubObjectiveEntry::OnUpdated()
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"OnUpdated", FnName));
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUserSettingsApplied
-// (Final, Native, Public)
-
-void UCrUW_SubObjectiveEntry::OnUserSettingsApplied()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SubObjectiveEntry", "OnUserSettingsApplied");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SubObjectiveEntry.OnUserSettingsChanged
-// (Final, Native, Public)
-// Parameters:
-// class UEnhancedInputUserSettings*       InSettings                                             (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SubObjectiveEntry::OnUserSettingsChanged(class UEnhancedInputUserSettings* InSettings)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SubObjectiveEntry", "OnUserSettingsChanged");
-
-	Params::CrUW_SubObjectiveEntry_OnUserSettingsChanged Parms{};
-
-	Parms.InSettings = InSettings;
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
@@ -24491,19 +24365,22 @@ void UCrUW_WidgetOptionToggle::UpdateSelection()
 }
 
 
-// Function ChimeraUI.TabButton.GetSettings
+// Function ChimeraUI.SurvivalStatsData.GetStatData
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// const class UCrCommonUIColorsDevSettings*ReturnValue                                            (ConstParm, Parm, OutParm, ZeroConstructor, ReturnParm, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// EAttributeType                          InType                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FCrSurvivalStat                  ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
 
-const class UCrCommonUIColorsDevSettings* UTabButton::GetSettings()
+struct FCrSurvivalStat USurvivalStatsData::GetStatData(EAttributeType InType)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("TabButton", "GetSettings");
+		Func = Class->GetFunction("SurvivalStatsData", "GetStatData");
 
-	Params::TabButton_GetSettings Parms{};
+	Params::SurvivalStatsData_GetStatData Parms{};
+
+	Parms.InType = InType;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -24516,59 +24393,306 @@ const class UCrCommonUIColorsDevSettings* UTabButton::GetSettings()
 }
 
 
-// Function ChimeraUI.TabButton.OnButtonHovered
-// (Final, Native, Public)
+// Function ChimeraUI.CrUW_BoundActionButton.SetActionImageVisibility
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// ESlateVisibility                        InVisibility                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UTabButton::OnButtonHovered()
+void UCrUW_BoundActionButton::SetActionImageVisibility(ESlateVisibility InVisibility)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetActionImageVisibility", FnName));
+
+	Params::CrUW_BoundActionButton_SetActionImageVisibility Parms{};
+
+	Parms.InVisibility = InVisibility;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetButtonImageVisibility
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// ESlateVisibility                        InVisibility                                           (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BoundActionButton::SetButtonImageVisibility(ESlateVisibility InVisibility)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetButtonImageVisibility", FnName));
+
+	Params::CrUW_BoundActionButton_SetButtonImageVisibility Parms{};
+
+	Parms.InVisibility = InVisibility;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetLongIconText
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bLong                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BoundActionButton::SetLongIconText(bool bLong)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetLongIconText", FnName));
+
+	Params::CrUW_BoundActionButton_SetLongIconText Parms{};
+
+	Parms.bLong = bLong;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetModIconData
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// bool                                    bLong                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const class FText&                      InName                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_BoundActionButton::SetModIconData(bool bLong, const class FText& InName)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetModIconData", FnName));
+
+	Params::CrUW_BoundActionButton_SetModIconData Parms{};
+
+	Parms.bLong = bLong;
+	Parms.InName = std::move(InName);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetSmallerSize
+// (Event, Public, BlueprintEvent)
+
+void UCrUW_BoundActionButton::SetSmallerSize()
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSmallerSize", FnName));
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconKey
+// (Event, Protected, HasOutParams, BlueprintEvent)
+// Parameters:
+// const class FText&                      InText                                                 (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+
+void UCrUW_BoundActionButton::SetTemporaryIconKey(const class FText& InText)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemporaryIconKey", FnName));
+
+	Params::CrUW_BoundActionButton_SetTemporaryIconKey Parms{};
+
+	Parms.InText = std::move(InText);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_BoundActionButton.SetTemporaryIconVisibility
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bVisible                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_BoundActionButton::SetTemporaryIconVisibility(bool bVisible)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTemporaryIconVisibility", FnName));
+
+	Params::CrUW_BoundActionButton_SetTemporaryIconVisibility Parms{};
+
+	Parms.bVisible = bVisible;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_TabButtonBase.SetTabLabelInfo_Implementation
+// (Native, Protected, HasOutParams)
+// Parameters:
+// const struct FCrTabDescriptor&          TabLabelInfo                                           (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+
+void UCrUW_TabButtonBase::SetTabLabelInfo_Implementation(const struct FCrTabDescriptor& TabLabelInfo)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("TabButton", "OnButtonHovered");
+		Func = Class->GetFunction("CrUW_TabButtonBase", "SetTabLabelInfo_Implementation");
+
+	Params::CrUW_TabButtonBase_SetTabLabelInfo_Implementation Parms{};
+
+	Parms.TabLabelInfo = std::move(TabLabelInfo);
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, nullptr);
+	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
 
 
-// Function ChimeraUI.TabButton.OnClickedEvent
-// (Final, Native, Private)
+// Function ChimeraUI.CrTabButtonInterface.SetTabLabelInfo
+// (Native, Event, Public, HasOutParams, BlueprintEvent)
+// Parameters:
+// const struct FCrTabDescriptor&          TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
 
-void UTabButton::OnClickedEvent()
+void UCrUW_TabButtonBase::SetTabLabelInfo(const struct FCrTabDescriptor& TabDescriptor)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetTabLabelInfo", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("TabButton", "OnClickedEvent");
+	Params::CrTabButtonInterface_SetTabLabelInfo Parms{};
+
+	Parms.TabDescriptor = std::move(TabDescriptor);
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
 
-	UObject::ProcessEvent(Func, nullptr);
+	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
 }
 
 
-// Function ChimeraUI.TabButton.SetButtonStyle
+// Function ChimeraUI.CrUW_TabListWidgetBase.GetPreregisteredTabInfo
+// (Final, Native, Public, HasOutParams, BlueprintCallable, BlueprintPure)
+// Parameters:
+// const class FName                       TabNameID                                              (ConstParm, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FCrTabDescriptor*                OutTabInfo                                             (Parm, OutParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCrUW_TabListWidgetBase::GetPreregisteredTabInfo(const class FName TabNameID, struct FCrTabDescriptor* OutTabInfo)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_TabListWidgetBase", "GetPreregisteredTabInfo");
+
+	Params::CrUW_TabListWidgetBase_GetPreregisteredTabInfo Parms{};
+
+	Parms.TabNameID = TabNameID;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	if (OutTabInfo != nullptr)
+		*OutTabInfo = std::move(Parms.OutTabInfo);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_TabListWidgetBase.GetVisibleTabCount
+// (Final, Native, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// int32                                   ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+int32 UCrUW_TabListWidgetBase::GetVisibleTabCount()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_TabListWidgetBase", "GetVisibleTabCount");
+
+	Params::CrUW_TabListWidgetBase_GetVisibleTabCount Parms{};
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_TabListWidgetBase.IsTabVisible
+// (Final, Native, Public, BlueprintCallable, BlueprintPure)
+// Parameters:
+// class FName                             TabId                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCrUW_TabListWidgetBase::IsTabVisible(class FName TabId)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_TabListWidgetBase", "IsTabVisible");
+
+	Params::CrUW_TabListWidgetBase_IsTabVisible Parms{};
+
+	Parms.TabId = TabId;
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_TabListWidgetBase.RegisterDynamicTab
+// (Final, Native, Public, HasOutParams, BlueprintCallable)
+// Parameters:
+// const struct FCrTabDescriptor&          TabDescriptor                                          (ConstParm, Parm, OutParm, ReferenceParm, ContainsInstancedReference, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+bool UCrUW_TabListWidgetBase::RegisterDynamicTab(const struct FCrTabDescriptor& TabDescriptor)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("CrUW_TabListWidgetBase", "RegisterDynamicTab");
+
+	Params::CrUW_TabListWidgetBase_RegisterDynamicTab Parms{};
+
+	Parms.TabDescriptor = std::move(TabDescriptor);
+
+	auto Flgs = Func->FunctionFlags;
+	Func->FunctionFlags |= 0x400;
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
+}
+
+
+// Function ChimeraUI.CrUW_TabListWidgetBase.SetTabHiddenState
 // (Final, Native, Public, BlueprintCallable)
 // Parameters:
-// const struct FButtonStyle&              InStyle                                                (Parm, NativeAccessSpecifierPublic)
+// class FName                             TabNameID                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    bHidden                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UTabButton::SetButtonStyle(const struct FButtonStyle& InStyle)
+void UCrUW_TabListWidgetBase::SetTabHiddenState(class FName TabNameID, bool bHidden)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("TabButton", "SetButtonStyle");
+		Func = Class->GetFunction("CrUW_TabListWidgetBase", "SetTabHiddenState");
 
-	Params::TabButton_SetButtonStyle Parms{};
+	Params::CrUW_TabListWidgetBase_SetTabHiddenState Parms{};
 
-	Parms.InStyle = std::move(InStyle);
+	Parms.TabNameID = TabNameID;
+	Parms.bHidden = bHidden;
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -24579,21 +24703,19 @@ void UTabButton::SetButtonStyle(const struct FButtonStyle& InStyle)
 }
 
 
-// Function ChimeraUI.TabButton.SetButtonText
-// (Final, Native, Public, BlueprintCallable)
+// Function ChimeraUI.CrUW_TabListWidgetBase.IsFirstTabActive
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
 // Parameters:
-// const class FText&                      Text                                                   (Parm, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UTabButton::SetButtonText(const class FText& Text)
+bool UCrUW_TabListWidgetBase::IsFirstTabActive() const
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("TabButton", "SetButtonText");
+		Func = Class->GetFunction("CrUW_TabListWidgetBase", "IsFirstTabActive");
 
-	Params::TabButton_SetButtonText Parms{};
-
-	Parms.Text = std::move(Text);
+	Params::CrUW_TabListWidgetBase_IsFirstTabActive Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -24601,42 +24723,24 @@ void UTabButton::SetButtonText(const class FText& Text)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
-// Function ChimeraUI.TabButton.SetHighlight
-// (Event, Public, BlueprintEvent)
+// Function ChimeraUI.CrUW_TabListWidgetBase.IsLastTabActive
+// (Final, Native, Public, BlueprintCallable, BlueprintPure, Const)
 // Parameters:
-// bool                                    Highlight                                              (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UTabButton::SetHighlight(bool Highlight)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetHighlight", FnName));
-
-	Params::TabButton_SetHighlight Parms{};
-
-	Parms.Highlight = Highlight;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.TabButton.SetIndex
-// (Final, Native, Public, BlueprintCallable)
-// Parameters:
-// int32                                   InIndex                                                (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UTabButton::SetIndex(int32 InIndex)
+bool UCrUW_TabListWidgetBase::IsLastTabActive() const
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("TabButton", "SetIndex");
+		Func = Class->GetFunction("CrUW_TabListWidgetBase", "IsLastTabActive");
 
-	Params::TabButton_SetIndex Parms{};
-
-	Parms.InIndex = InIndex;
+	Params::CrUW_TabListWidgetBase_IsLastTabActive Parms{};
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -24644,147 +24748,125 @@ void UTabButton::SetIndex(int32 InIndex)
 	UObject::ProcessEvent(Func, &Parms);
 
 	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
-// Function ChimeraUI.TabButton.SetSelected
-// (Event, Public, BlueprintEvent)
+// Function ChimeraUI.CrUW_ConfirmationScreen.HandleTapToCloseZoneMouseButtonDown
+// (Final, Native, Private, HasOutParams)
 // Parameters:
-// bool                                    Selected                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// const struct FGeometry&                 MyGeometry                                             (Parm, IsPlainOldData, NoDestructor, NativeAccessSpecifierPublic)
+// const struct FPointerEvent&             MouseEvent                                             (ConstParm, Parm, OutParm, ReferenceParm, NativeAccessSpecifierPublic)
+// struct FEventReply                      ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
 
-void UTabButton::SetSelected(bool Selected)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSelected", FnName));
-
-	Params::TabButton_SetSelected Parms{};
-
-	Parms.Selected = Selected;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.TabButton.ShowWarningIcon
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    Show                                                   (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UTabButton::ShowWarningIcon(bool Show)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ShowWarningIcon", FnName));
-
-	Params::TabButton_ShowWarningIcon Parms{};
-
-	Parms.Show = Show;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_SettingScreen.HandleApplyAction
-// (Final, Native, Protected)
-
-void UCrUW_SettingScreen::HandleApplyAction()
+struct FEventReply UCrUW_ConfirmationScreen::HandleTapToCloseZoneMouseButtonDown(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingScreen", "HandleApplyAction");
+		Func = Class->GetFunction("CrUW_ConfirmationScreen", "HandleTapToCloseZoneMouseButtonDown");
+
+	Params::CrUW_ConfirmationScreen_HandleTapToCloseZoneMouseButtonDown Parms{};
+
+	Parms.MyGeometry = std::move(MyGeometry);
+	Parms.MouseEvent = std::move(MouseEvent);
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
-
-	Func->FunctionFlags = Flgs;
-}
-
-
-// Function ChimeraUI.CrUW_SettingScreen.PlayClickSound
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// ESoundToPlay                            Sound                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-
-void UCrUW_SettingScreen::PlayClickSound(ESoundToPlay Sound)
-{
-	static class FName FnName;
-	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"PlayClickSound", FnName));
-
-	Params::CrUW_SettingScreen_PlayClickSound Parms{};
-
-	Parms.Sound = Sound;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function ChimeraUI.CrUW_SettingScreen.RestoreDefaultClicked
-// (Final, Native, Protected)
-
-void UCrUW_SettingScreen::RestoreDefaultClicked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingScreen", "RestoreDefaultClicked");
-
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
-
-	UObject::ProcessEvent(Func, nullptr);
 
 	Func->FunctionFlags = Flgs;
+
+	return Parms.ReturnValue;
 }
 
 
-// Function ChimeraUI.CrUW_SettingScreen.SetColors
-// (Event, Public, BlueprintEvent)
+// Function ChimeraUI.CrUW_ConfirmationScreen.SetColors
+// (Event, Protected, HasDefaults, BlueprintEvent)
+// Parameters:
+// const struct FLinearColor&              Orange                                                 (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_SettingScreen::SetColors()
+void UCrUW_ConfirmationScreen::SetColors(const struct FLinearColor& Orange)
 {
 	static class FName FnName;
 	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetColors", FnName));
 
-	UObject::ProcessEvent(Func, nullptr);
+	Params::CrUW_ConfirmationScreen_SetColors Parms{};
+
+	Parms.Orange = std::move(Orange);
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
-// Function ChimeraUI.CrUW_SettingScreen.ShowControllLayout
-// (Final, Native, Public)
+// Function ChimeraUI.CrUW_ConfirmationScreen.SetSaveImage
+// (Event, Protected, BlueprintEvent)
 // Parameters:
-// bool                                    bShow                                                  (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// ECrSlotIconType                         IconType                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-void UCrUW_SettingScreen::ShowControllLayout(bool bShow)
+void UCrUW_ConfirmationScreen::SetSaveImage(ECrSlotIconType IconType)
 {
-	static class UFunction* Func = nullptr;
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSaveImage", FnName));
 
-	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_SettingScreen", "ShowControllLayout");
+	Params::CrUW_ConfirmationScreen_SetSaveImage Parms{};
 
-	Params::CrUW_SettingScreen_ShowControllLayout Parms{};
+	Parms.IconType = IconType;
 
-	Parms.bShow = bShow;
+	UObject::ProcessEvent(Func, &Parms);
+}
 
-	auto Flgs = Func->FunctionFlags;
-	Func->FunctionFlags |= 0x400;
+
+// Function ChimeraUI.CrUW_SaveCompatibilityConfirmDialog.SetSaveIcon
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// ECrSlotIconType                         IconType                                               (Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+
+void UCrUW_SaveCompatibilityConfirmDialog::SetSaveIcon(ECrSlotIconType IconType)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"SetSaveIcon", FnName));
+
+	Params::CrUW_SaveCompatibilityConfirmDialog_SetSaveIcon Parms{};
+
+	Parms.IconType = IconType;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function ChimeraUI.CrUW_SettingsListEntrySetting_KeyboardInput.GetIconForKey
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const struct FKey&                      InKey                                                  (Parm, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+// struct FSlateBrush                      ReturnValue                                            (Parm, OutParm, ReturnParm, NativeAccessSpecifierPublic)
+
+struct FSlateBrush UCrUW_SettingsListEntrySetting_KeyboardInput::GetIconForKey(const struct FKey& InKey)
+{
+	static class FName FnName;
+	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"GetIconForKey", FnName));
+
+	Params::CrUW_SettingsListEntrySetting_KeyboardInput_GetIconForKey Parms{};
+
+	Parms.InKey = std::move(InKey);
 
 	UObject::ProcessEvent(Func, &Parms);
 
-	Func->FunctionFlags = Flgs;
+	return Parms.ReturnValue;
 }
 
 
-// Function ChimeraUI.CrUW_BrightnessEditor.HandleBackClicked
+// Function ChimeraUI.CrUW_SafeZoneEditor.HandleBackClicked
 // (Final, Native, Private)
 
-void UCrUW_BrightnessEditor::HandleBackClicked()
+void UCrUW_SafeZoneEditor::HandleBackClicked()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_BrightnessEditor", "HandleBackClicked");
+		Func = Class->GetFunction("CrUW_SafeZoneEditor", "HandleBackClicked");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -24795,15 +24877,15 @@ void UCrUW_BrightnessEditor::HandleBackClicked()
 }
 
 
-// Function ChimeraUI.CrUW_BrightnessEditor.HandleDoneClicked
+// Function ChimeraUI.CrUW_SafeZoneEditor.HandleDoneClicked
 // (Final, Native, Private)
 
-void UCrUW_BrightnessEditor::HandleDoneClicked()
+void UCrUW_SafeZoneEditor::HandleDoneClicked()
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("CrUW_BrightnessEditor", "HandleDoneClicked");
+		Func = Class->GetFunction("CrUW_SafeZoneEditor", "HandleDoneClicked");
 
 	auto Flgs = Func->FunctionFlags;
 	Func->FunctionFlags |= 0x400;
@@ -24821,7 +24903,7 @@ void UCrUW_BrightnessEditor::HandleDoneClicked()
 // class UGameSetting*                     InSetting                                              (Parm, ZeroConstructor, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 // bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 
-bool UCrUW_BrightnessEditor::ExecuteActionForSetting(const struct FGameplayTag& ActionTag, class UGameSetting* InSetting)
+bool UCrUW_SafeZoneEditor::ExecuteActionForSetting(const struct FGameplayTag& ActionTag, class UGameSetting* InSetting)
 {
 	static class FName FnName;
 	class UFunction* Func = InSDKUtils::FindFunctionChecked(this, GetStaticName(L"ExecuteActionForSetting", FnName));

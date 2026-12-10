@@ -10,6 +10,7 @@
 
 #include "Basic.hpp"
 
+#include "ModelingOperators_structs.hpp"
 #include "MeshModelingToolsExp_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
@@ -18,7 +19,6 @@
 #include "ModelingComponents_classes.hpp"
 #include "MeshModelingTools_structs.hpp"
 #include "MeshModelingTools_classes.hpp"
-#include "ModelingOperators_structs.hpp"
 
 
 SDK_NAMESPACE_START

@@ -9,30 +9,30 @@
 // FORWARD DECLARATIONS
 
 
-namespace WBP_SessionOverwriteConfirmation { class UWBP_SaveOverwriteConfirmation_C; }
+namespace ABP_Armory_hier { struct FAnimBlueprintGeneratedConstantData; }
 
 namespace GameplayAbilities { struct FServerAbilityRPCBatch; }
 
-namespace WBP_SaveOverwriteConfirmation { class UWBP_SaveOverwriteConfirmation_C; }
-
-namespace ABP_Armory_hier { struct FAnimBlueprintGeneratedConstantData; }
+namespace WBP_SessionOverwriteConfirmation { class UWBP_SaveOverwriteConfirmation_C; }
 
 namespace ABP_Unarmed_FPP_AnimLayers { struct FAnimBlueprintGeneratedConstantData; }
 
+namespace WBP_SaveOverwriteConfirmation { class UWBP_SaveOverwriteConfirmation_C; }
 
-namespace ABP_Melee_Tier1_Ragdoll
-{
-	struct FAnimBlueprintGeneratedMutableData;
-	struct FAnimBlueprintGeneratedConstantData;
-}
 
-namespace ABP_Item_MiningTool
+namespace ABP_Ranged_Tier3_Actor
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Ranged_Tier2_LOD0
+namespace ABP_ItemAnimLayers_FPP_Base
+{
+	struct FAnimBlueprintGeneratedConstantData;
+	struct FAnimBlueprintGeneratedMutableData;
+}
+
+namespace ABP_Ranged_Tier2_Ragdoll
 {
 	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
@@ -40,26 +40,20 @@ namespace ABP_Ranged_Tier2_LOD0
 
 namespace ABP_Ranged_Tier1_Actor
 {
-	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
+	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_SuitWorkshop
+namespace ABP_PanzerHund_Ragdoll
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Ranged_Tier3_Actor
+namespace ABP_Melee_Tier1_Actor
 {
 	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
-}
-
-namespace ABP_Exploder_Tier2_Actor_NEW
-{
-	struct FAnimBlueprintGeneratedConstantData;
-	struct FAnimBlueprintGeneratedMutableData;
 }
 
 namespace ABP_Melee_Tier2_Actor
@@ -68,13 +62,13 @@ namespace ABP_Melee_Tier2_Actor
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Crab
+namespace ABP_Melee_Tier3_Actor
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Melee_Tier1_Actor
+namespace ABP_Crab_Ragdoll
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
@@ -86,13 +80,7 @@ namespace ABP_Exploder_Tier1_Actor
 	struct FAnimBlueprintGeneratedConstantData;
 }
 
-namespace ABP_Melee_Tier3_Actor
-{
-	struct FAnimBlueprintGeneratedConstantData;
-	struct FAnimBlueprintGeneratedMutableData;
-}
-
-namespace ABP_PanzerHund_Ragdoll
+namespace ABP_Exploder_Tier3_Ragdoll
 {
 	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
@@ -100,8 +88,26 @@ namespace ABP_PanzerHund_Ragdoll
 
 namespace ABP_Exploder_Tier3_NEW
 {
+	struct FAnimBlueprintGeneratedConstantData;
+	struct FAnimBlueprintGeneratedMutableData;
+}
+
+namespace ABP_PanzerHund
+{
 	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
+}
+
+namespace ABP_Crab
+{
+	struct FAnimBlueprintGeneratedMutableData;
+	struct FAnimBlueprintGeneratedConstantData;
+}
+
+namespace ABP_Ranged_Tier2_LOD0
+{
+	struct FAnimBlueprintGeneratedConstantData;
+	struct FAnimBlueprintGeneratedMutableData;
 }
 
 namespace ABP_Mannequin_Base
@@ -116,7 +122,7 @@ namespace ABP_Mannequin_FPP_Base
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_ItemAnimLayers_FPP_Base
+namespace ABP_Item_MiningTool
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
@@ -128,13 +134,13 @@ namespace ABP_Ranged_Tier1_Ragdoll
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Ranged_Tier2_Ragdoll
+namespace ABP_Melee_Tier0_Ragdoll
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Melee_Tier0_Ragdoll
+namespace ABP_Melee_Tier1_Ragdoll
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
@@ -146,19 +152,13 @@ namespace ABP_Melee_Tier3_Ragdoll
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Exploder_Tier3_Ragdoll
+namespace ABP_Exploder_Tier2_Actor_NEW
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ABP_Crab_Ragdoll
-{
-	struct FAnimBlueprintGeneratedConstantData;
-	struct FAnimBlueprintGeneratedMutableData;
-}
-
-namespace ABP_PanzerHund
+namespace ABP_SuitWorkshop
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;

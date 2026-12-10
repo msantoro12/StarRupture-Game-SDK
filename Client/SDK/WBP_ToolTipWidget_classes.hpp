@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "AuItems_structs.hpp"
 #include "ChimeraUI_classes.hpp"
+#include "AuItems_structs.hpp"
 #include "UMG_structs.hpp"
 
 

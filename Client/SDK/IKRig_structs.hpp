@@ -213,6 +213,21 @@ public:
 };
 DUMPER7_ASSERTS_FRetargetPoleVectorSettings;
 
+// ScriptStruct IKRig.IKRigSkeleton
+// 0x0070 (0x0070 - 0x0000)
+struct FIKRigSkeleton final
+{
+public:
+	TArray<class FName>                           BoneNames;                                         // 0x0000(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	TArray<int32>                                 ParentIndices;                                     // 0x0010(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	TArray<class FName>                           ExcludedBones;                                     // 0x0020(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	TArray<struct FTransform>                     CurrentPoseGlobal;                                 // 0x0030(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	TArray<struct FTransform>                     CurrentPoseLocal;                                  // 0x0040(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	TArray<struct FTransform>                     RefPoseGlobal;                                     // 0x0050(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
+	uint8                                         Pad_60[0x10];                                      // 0x0060(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FIKRigSkeleton;
+
 // ScriptStruct IKRig.IKRetargetOpSettingsBase
 // 0x0010 (0x0010 - 0x0000)
 struct alignas(0x08) FIKRetargetOpSettingsBase
@@ -221,62 +236,6 @@ public:
 	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FIKRetargetOpSettingsBase;
-
-// ScriptStruct IKRig.IKRetargetAlignPoleVectorOpSettings
-// 0x0018 (0x0028 - 0x0010)
-struct FIKRetargetAlignPoleVectorOpSettings final : public FIKRetargetOpSettingsBase
-{
-public:
-	class UIKRigDefinition*                       IKRigAsset;                                        // 0x0010(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
-	TArray<struct FRetargetPoleVectorSettings>    ChainsToAlign;                                     // 0x0018(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FIKRetargetAlignPoleVectorOpSettings;
-
-// ScriptStruct IKRig.IKRetargetOpBase
-// 0x0020 (0x0020 - 0x0000)
-struct alignas(0x08) FIKRetargetOpBase
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bIsEnabled;                                        // 0x0008(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
-	class FName                                   Name;                                              // 0x000C(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	class FName                                   ParentOpName;                                      // 0x0014(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FIKRetargetOpBase;
-
-// ScriptStruct IKRig.RetargetChainPair
-// 0x0010 (0x0010 - 0x0000)
-struct FRetargetChainPair final
-{
-public:
-	class FName                                   TargetChainName;                                   // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	class FName                                   SourceChainName;                                   // 0x0008(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FRetargetChainPair;
-
-// ScriptStruct IKRig.RetargetChainMapping
-// 0x0020 (0x0020 - 0x0000)
-struct FRetargetChainMapping final
-{
-public:
-	TArray<struct FRetargetChainPair>             ChainMap;                                          // 0x0000(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
-	class UIKRigDefinition*                       SourceIKRig;                                       // 0x0010(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-	class UIKRigDefinition*                       TargetIKRig;                                       // 0x0018(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
-};
-DUMPER7_ASSERTS_FRetargetChainMapping;
-
-// ScriptStruct IKRig.IKRetargetAlignPoleVectorOp
-// 0x0058 (0x0078 - 0x0020)
-struct FIKRetargetAlignPoleVectorOp final : public FIKRetargetOpBase
-{
-public:
-	struct FIKRetargetAlignPoleVectorOpSettings   Settings;                                          // 0x0020(0x0028)(NativeAccessSpecifierPublic)
-	struct FRetargetChainMapping                  ChainMapping;                                      // 0x0048(0x0020)(NativeAccessSpecifierPublic)
-	uint8                                         Pad_68[0x10];                                      // 0x0068(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FIKRetargetAlignPoleVectorOp;
 
 // ScriptStruct IKRig.IKRigSettingsBase
 // 0x0008 (0x0008 - 0x0000)
@@ -315,6 +274,126 @@ public:
 };
 DUMPER7_ASSERTS_FIKRigBodyMoverSettings;
 
+// ScriptStruct IKRig.IKRigGoalSettingsBase
+// 0x0008 (0x0010 - 0x0008)
+struct FIKRigGoalSettingsBase : public FIKRigSettingsBase
+{
+public:
+	class FName                                   Goal;                                              // 0x0008(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FIKRigGoalSettingsBase;
+
+// ScriptStruct IKRig.IKRigBodyMoverGoalSettings
+// 0x0010 (0x0020 - 0x0010)
+struct FIKRigBodyMoverGoalSettings final : public FIKRigGoalSettingsBase
+{
+public:
+	class FName                                   BoneName;                                          // 0x0010(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         InfluenceMultiplier;                               // 0x0018(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FIKRigBodyMoverGoalSettings;
+
+// ScriptStruct IKRig.IKRigSolverBase
+// 0x0010 (0x0010 - 0x0000)
+struct alignas(0x08) FIKRigSolverBase
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bIsEnabled;                                        // 0x0008(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FIKRigSolverBase;
+
+// ScriptStruct IKRig.IKRigBodyMoverSolver
+// 0x0058 (0x0068 - 0x0010)
+struct FIKRigBodyMoverSolver final : public FIKRigSolverBase
+{
+public:
+	struct FIKRigBodyMoverSettings                Settings;                                          // 0x0010(0x0040)(NativeAccessSpecifierPublic)
+	TArray<struct FIKRigBodyMoverGoalSettings>    AllGoalSettings;                                   // 0x0050(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
+	uint8                                         Pad_60[0x8];                                       // 0x0060(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FIKRigBodyMoverSolver;
+
+// ScriptStruct IKRig.IKRetargetAlignPoleVectorOpSettings
+// 0x0018 (0x0028 - 0x0010)
+struct FIKRetargetAlignPoleVectorOpSettings final : public FIKRetargetOpSettingsBase
+{
+public:
+	class UIKRigDefinition*                       IKRigAsset;                                        // 0x0010(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic, TObjectPtr)
+	TArray<struct FRetargetPoleVectorSettings>    ChainsToAlign;                                     // 0x0018(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FIKRetargetAlignPoleVectorOpSettings;
+
+// ScriptStruct IKRig.IKRetargetOpBase
+// 0x0020 (0x0020 - 0x0000)
+struct alignas(0x08) FIKRetargetOpBase
+{
+public:
+	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
+	bool                                          bIsEnabled;                                        // 0x0008(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_9[0x3];                                        // 0x0009(0x0003)(Fixing Size After Last Property [ Dumper-7 ])
+	class FName                                   Name;                                              // 0x000C(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	class FName                                   ParentOpName;                                      // 0x0014(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
+	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FIKRetargetOpBase;
+
+// ScriptStruct IKRig.BoneChain
+// 0x0030 (0x0030 - 0x0000)
+struct FBoneChain final
+{
+public:
+	class FName                                   ChainName;                                         // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	struct FBoneReference                         StartBone;                                         // 0x0008(0x0010)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPublic)
+	struct FBoneReference                         EndBone;                                           // 0x0018(0x0010)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPublic)
+	class FName                                   IKGoalName;                                        // 0x0028(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FBoneChain;
+
+// ScriptStruct IKRig.RetargetDefinition
+// 0x0018 (0x0018 - 0x0000)
+struct FRetargetDefinition final
+{
+public:
+	class FName                                   RootBone;                                          // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	TArray<struct FBoneChain>                     BoneChains;                                        // 0x0008(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FRetargetDefinition;
+
+// ScriptStruct IKRig.RetargetChainPair
+// 0x0010 (0x0010 - 0x0000)
+struct FRetargetChainPair final
+{
+public:
+	class FName                                   TargetChainName;                                   // 0x0000(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   SourceChainName;                                   // 0x0008(0x0008)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FRetargetChainPair;
+
+// ScriptStruct IKRig.RetargetChainMapping
+// 0x0020 (0x0020 - 0x0000)
+struct FRetargetChainMapping final
+{
+public:
+	TArray<struct FRetargetChainPair>             ChainMap;                                          // 0x0000(0x0010)(ZeroConstructor, NativeAccessSpecifierPrivate)
+	class UIKRigDefinition*                       SourceIKRig;                                       // 0x0010(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+	class UIKRigDefinition*                       TargetIKRig;                                       // 0x0018(0x0008)(ZeroConstructor, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate, TObjectPtr)
+};
+DUMPER7_ASSERTS_FRetargetChainMapping;
+
+// ScriptStruct IKRig.IKRetargetAlignPoleVectorOp
+// 0x0058 (0x0078 - 0x0020)
+struct FIKRetargetAlignPoleVectorOp final : public FIKRetargetOpBase
+{
+public:
+	struct FIKRetargetAlignPoleVectorOpSettings   Settings;                                          // 0x0020(0x0028)(NativeAccessSpecifierPublic)
+	struct FRetargetChainMapping                  ChainMapping;                                      // 0x0048(0x0020)(NativeAccessSpecifierPublic)
+	uint8                                         Pad_68[0x10];                                      // 0x0068(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FIKRetargetAlignPoleVectorOp;
+
 // ScriptStruct IKRig.IKRetargetCopyBasePoseOpSettings
 // 0x0010 (0x0020 - 0x0010)
 struct FIKRetargetCopyBasePoseOpSettings final : public FIKRetargetOpSettingsBase
@@ -336,14 +415,20 @@ public:
 };
 DUMPER7_ASSERTS_FIKRetargetCopyBasePoseOp;
 
-// ScriptStruct IKRig.IKRigGoalSettingsBase
-// 0x0008 (0x0010 - 0x0008)
-struct FIKRigGoalSettingsBase : public FIKRigSettingsBase
+// ScriptStruct IKRig.IKRigFBIKGoalSettings
+// 0x0020 (0x0030 - 0x0010)
+struct FIKRigFBIKGoalSettings final : public FIKRigGoalSettingsBase
 {
 public:
-	class FName                                   Goal;                                              // 0x0008(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	class FName                                   BoneName;                                          // 0x0010(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         ChainDepth;                                        // 0x0018(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         StrengthAlpha;                                     // 0x001C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         PullChainAlpha;                                    // 0x0020(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	float                                         PinRotation;                                       // 0x0024(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	int32                                         IndexInSolver;                                     // 0x0028(0x0004)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
-DUMPER7_ASSERTS_FIKRigGoalSettingsBase;
+DUMPER7_ASSERTS_FIKRigFBIKGoalSettings;
 
 // ScriptStruct IKRig.CurveRemapPair
 // 0x0010 (0x0010 - 0x0000)
@@ -393,17 +478,6 @@ public:
 };
 DUMPER7_ASSERTS_FRetargetFKChainSettings;
 
-// ScriptStruct IKRig.IKRigSolverBase
-// 0x0010 (0x0010 - 0x0000)
-struct alignas(0x08) FIKRigSolverBase
-{
-public:
-	uint8                                         Pad_0[0x8];                                        // 0x0000(0x0008)(Fixing Size After Last Property [ Dumper-7 ])
-	bool                                          bIsEnabled;                                        // 0x0008(0x0001)(ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
-	uint8                                         Pad_9[0x7];                                        // 0x0009(0x0007)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FIKRigSolverBase;
-
 // ScriptStruct IKRig.IKRetargetFKChainsOpSettings
 // 0x0030 (0x0040 - 0x0010)
 struct FIKRetargetFKChainsOpSettings final : public FIKRetargetOpSettingsBase
@@ -449,6 +523,15 @@ public:
 	double                                        Extension;                                         // 0x0090(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FRetargetIKChainSettings;
+
+// ScriptStruct IKRig.IKRigBoneSettingsBase
+// 0x0008 (0x0010 - 0x0008)
+struct FIKRigBoneSettingsBase : public FIKRigSettingsBase
+{
+public:
+	class FName                                   bone;                                              // 0x0008(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FIKRigBoneSettingsBase;
 
 // ScriptStruct IKRig.IKRetargetIKChainsOpSettings
 // 0x0028 (0x0038 - 0x0010)
@@ -746,6 +829,15 @@ public:
 };
 DUMPER7_ASSERTS_FIKRetargetRootMotionOp;
 
+// ScriptStruct IKRig.GoalBone
+// 0x0010 (0x0010 - 0x0000)
+struct alignas(0x04) FGoalBone final
+{
+public:
+	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
+};
+DUMPER7_ASSERTS_FGoalBone;
+
 // ScriptStruct IKRig.IKRetargetRunIKRigOpSettings
 // 0x0030 (0x0040 - 0x0010)
 struct FIKRetargetRunIKRigOpSettings final : public FIKRetargetOpSettingsBase
@@ -800,17 +892,6 @@ public:
 };
 DUMPER7_ASSERTS_FRetargetSpeedPlantingSettings;
 
-// ScriptStruct IKRig.IKRigBodyMoverGoalSettings
-// 0x0010 (0x0020 - 0x0010)
-struct FIKRigBodyMoverGoalSettings final : public FIKRigGoalSettingsBase
-{
-public:
-	class FName                                   BoneName;                                          // 0x0010(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         InfluenceMultiplier;                               // 0x0018(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_1C[0x4];                                       // 0x001C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FIKRigBodyMoverGoalSettings;
-
 // ScriptStruct IKRig.IKRetargetSpeedPlantingOpSettings
 // 0x0028 (0x0038 - 0x0010)
 struct FIKRetargetSpeedPlantingOpSettings final : public FIKRetargetOpSettingsBase
@@ -862,17 +943,6 @@ public:
 	double                                        DebugDrawThickness;                                // 0x0058(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FIKRetargetStrideWarpingOpSettings;
-
-// ScriptStruct IKRig.IKRigBodyMoverSolver
-// 0x0058 (0x0068 - 0x0010)
-struct FIKRigBodyMoverSolver final : public FIKRigSolverBase
-{
-public:
-	struct FIKRigBodyMoverSettings                Settings;                                          // 0x0010(0x0040)(NativeAccessSpecifierPublic)
-	TArray<struct FIKRigBodyMoverGoalSettings>    AllGoalSettings;                                   // 0x0050(0x0010)(ZeroConstructor, NativeAccessSpecifierPublic)
-	uint8                                         Pad_60[0x8];                                       // 0x0060(0x0008)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FIKRigBodyMoverSolver;
 
 // ScriptStruct IKRig.IKRetargetStrideWarpingOp
 // 0x0078 (0x0098 - 0x0020)
@@ -972,52 +1042,6 @@ public:
 };
 DUMPER7_ASSERTS_FIKRigGoalContainer;
 
-// ScriptStruct IKRig.BoneChain
-// 0x0030 (0x0030 - 0x0000)
-struct FBoneChain final
-{
-public:
-	class FName                                   ChainName;                                         // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	struct FBoneReference                         StartBone;                                         // 0x0008(0x0010)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPublic)
-	struct FBoneReference                         EndBone;                                           // 0x0018(0x0010)(Edit, EditConst, NoDestructor, NativeAccessSpecifierPublic)
-	class FName                                   IKGoalName;                                        // 0x0028(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FBoneChain;
-
-// ScriptStruct IKRig.IKRigFBIKGoalSettings
-// 0x0020 (0x0030 - 0x0010)
-struct FIKRigFBIKGoalSettings final : public FIKRigGoalSettingsBase
-{
-public:
-	class FName                                   BoneName;                                          // 0x0010(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         ChainDepth;                                        // 0x0018(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         StrengthAlpha;                                     // 0x001C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         PullChainAlpha;                                    // 0x0020(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	float                                         PinRotation;                                       // 0x0024(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	int32                                         IndexInSolver;                                     // 0x0028(0x0004)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_2C[0x4];                                       // 0x002C(0x0004)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FIKRigFBIKGoalSettings;
-
-// ScriptStruct IKRig.RetargetDefinition
-// 0x0018 (0x0018 - 0x0000)
-struct FRetargetDefinition final
-{
-public:
-	class FName                                   RootBone;                                          // 0x0000(0x0008)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	TArray<struct FBoneChain>                     BoneChains;                                        // 0x0008(0x0010)(Edit, BlueprintVisible, ZeroConstructor, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FRetargetDefinition;
-
-// ScriptStruct IKRig.GoalBone
-// 0x0010 (0x0010 - 0x0000)
-struct alignas(0x04) FGoalBone final
-{
-public:
-	uint8                                         Pad_0[0x10];                                       // 0x0000(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FGoalBone;
-
 // ScriptStruct IKRig.IKRigInputSkeleton
 // 0x0038 (0x0038 - 0x0000)
 struct alignas(0x08) FIKRigInputSkeleton final
@@ -1026,30 +1050,6 @@ public:
 	uint8                                         Pad_0[0x38];                                       // 0x0000(0x0038)(Fixing Struct Size After Last Property [ Dumper-7 ])
 };
 DUMPER7_ASSERTS_FIKRigInputSkeleton;
-
-// ScriptStruct IKRig.IKRigSkeleton
-// 0x0070 (0x0070 - 0x0000)
-struct FIKRigSkeleton final
-{
-public:
-	TArray<class FName>                           BoneNames;                                         // 0x0000(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	TArray<int32>                                 ParentIndices;                                     // 0x0010(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	TArray<class FName>                           ExcludedBones;                                     // 0x0020(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	TArray<struct FTransform>                     CurrentPoseGlobal;                                 // 0x0030(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	TArray<struct FTransform>                     CurrentPoseLocal;                                  // 0x0040(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	TArray<struct FTransform>                     RefPoseGlobal;                                     // 0x0050(0x0010)(Edit, ZeroConstructor, EditConst, NativeAccessSpecifierPublic)
-	uint8                                         Pad_60[0x10];                                      // 0x0060(0x0010)(Fixing Struct Size After Last Property [ Dumper-7 ])
-};
-DUMPER7_ASSERTS_FIKRigSkeleton;
-
-// ScriptStruct IKRig.IKRigBoneSettingsBase
-// 0x0008 (0x0010 - 0x0008)
-struct FIKRigBoneSettingsBase : public FIKRigSettingsBase
-{
-public:
-	class FName                                   bone;                                              // 0x0008(0x0008)(Edit, BlueprintVisible, BlueprintReadOnly, ZeroConstructor, EditConst, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FIKRigBoneSettingsBase;
 
 // ScriptStruct IKRig.IKRigFBIKBoneSettings
 // 0x0048 (0x0058 - 0x0010)
