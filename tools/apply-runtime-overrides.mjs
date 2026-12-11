@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Adds the runtime overrides to a freshly dumped SDK.
 //
-// The server dump's wrappers also stop calling the compiled lookup address,
-// which only fits the dumped build, and find their function by name.
+// Event wrappers also stop calling the compiled lookup address, which only fits
+// the dumped build, and find their function by name.
 //
 // Usage: node tools/apply-runtime-overrides.mjs [repository root]
 //
@@ -18,6 +18,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const MARKER = '// runtime-override:';
+// Dropped from a header an earlier run edited: the lookup no longer behaves as dumped.
+const OLD_SENTENCE = ' Left unset, the SDK behaves as dumped.';
 const lines = (...text) => text.join('\n') + '\n';
 
 const declarationsAnchor = lines(
@@ -26,7 +28,7 @@ const declarationsAnchor = lines(
 	'\tuintptr_t GetImageBase();');
 
 const declarations = lines(
-	`${MARKER} values a host can supply at run time. Left unset, the SDK behaves as dumped.`,
+	`${MARKER} values a host can supply at run time.`,
 	'#define SDK_RUNTIME_OVERRIDES 1',
 	'',
 	'class UObject;',
@@ -141,24 +143,20 @@ const getWorldOverride = lines(
 
 const insertInBody = (file, name, head, added, body) => ({ file, name, from: head + body, to: head + added + body });
 
-// The client's wrappers keep the dumped address as their fallback. The server's
-// never use it. Its second "from" is a header that already has the override.
-const lookupEdits = {
-	Client: [insertInBody(lookupFile('Client'), LOOKUP, findFunctionHead, findFunctionOverride, findFunctionBody)],
-	Server: [
-		{
-			file: lookupFile('Server'),
-			name: LOOKUP,
-			from: [findFunctionHead + findFunctionBody, findFunctionHead + findFunctionOverride + findFunctionBody],
-			to: declareByName + findFunctionHead + findFunctionOverride + byNameBody,
-		},
-		{ file: 'Server/SDK/Basic.cpp', name: 'lookup by name', from: findViaClass, to: findViaClass + defineByName },
-	],
-};
+// The second "from" is a header that already has the override.
+const lookupEdits = (sdk) => [
+	{
+		file: lookupFile(sdk),
+		name: LOOKUP,
+		from: [findFunctionHead + findFunctionBody, findFunctionHead + findFunctionOverride + findFunctionBody],
+		to: declareByName + findFunctionHead + findFunctionOverride + byNameBody,
+	},
+	{ file: `${sdk}/SDK/Basic.cpp`, name: 'lookup by name', from: findViaClass, to: findViaClass + defineByName },
+];
 
 const edits = SDKS.flatMap((sdk) => [
 	{ file: `${sdk}/SDK/Basic.hpp`, name: 'declarations', from: declarationsAnchor, to: declarations },
-	...lookupEdits[sdk].map((edit) => ({ lookupOf: sdk, ...edit })),
+	...lookupEdits(sdk).map((edit) => ({ lookupOf: sdk, ...edit })),
 	insertInBody(`${sdk}/SDK/CoreUObject_classes.hpp`, 'UObject::ProcessEvent', processEventHead, processEventOverride, processEventBody),
 	{ file: `${sdk}/SDK/CoreUObject_classes.hpp`, name: 'UFunction size check', from: sizeCheckAnchor, to: sizeCheck },
 	insertInBody(`${sdk}/SDK/Engine_functions.cpp`, 'UWorld::GetWorld', getWorldHead, getWorldOverride, getWorldBody),
@@ -188,7 +186,7 @@ function namesLookup(root, sdk) {
 	}
 	const added = declarations.slice(0, -declarationsAnchor.length);
 	return [first, ...paths].some((path) =>
-		readFileSync(path, 'utf8').replaceAll('\r\n', '\n').replace(added, '').includes(LOOKUP));
+		readFileSync(path, 'utf8').replaceAll('\r\n', '\n').replace(OLD_SENTENCE, '').replace(added, '').includes(LOOKUP));
 }
 
 // Writes every file beside its target first, so a failed write changes nothing.
@@ -241,7 +239,7 @@ function apply(root) {
 				errors.push(`${edit.file}: not valid UTF-8`);
 				continue;
 			}
-			file = { path, original: text, text, eol: text.includes('\r\n') ? '\r\n' : '\n' };
+			file = { path, original: text, text: text.replace(OLD_SENTENCE, ''), eol: text.includes('\r\n') ? '\r\n' : '\n' };
 			files.set(edit.file, file);
 		}
 

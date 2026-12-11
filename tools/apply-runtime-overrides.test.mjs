@@ -78,6 +78,7 @@ const basicSource = file(
 
 const dumped = new Map([
 	['Client/SDK/Basic.hpp', file(offsets, basic(finder))],
+	['Client/SDK/Basic.cpp', basicSource],
 	['Client/SDK/CoreUObject_classes.hpp', coreClasses],
 	['Client/SDK/Engine_functions.cpp', engineFunctions],
 	['Server/SDK/Basic.hpp', file(offsets, basic(finder))],
@@ -106,7 +107,7 @@ const snapshot = (root) => new Map(FILES.map((name) => [name, readFileSync(join(
 const temporaries = (root) => readdirSync(root, { recursive: true }).filter((name) => name.endsWith('.tmp'));
 
 // Edits only add lines: every dumped line is still there, in order. The one
-// exception is the server's lookup body, which is replaced.
+// exception is the lookup body, which is replaced.
 function assertKept(name, before, after, eol) {
 	assert.ok(after.startsWith('﻿'), name);
 	assert.equal(after.split(eol).join('').match(/[\r\n]/), null, name);
@@ -129,15 +130,15 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 		const applied = snapshot(root);
 		for (const [name, text] of applied) {
 			assert.match(text, /\/\/ runtime-override:/, name);
-			if (name !== 'Server/SDK/Basic.hpp') assertKept(name, original.get(name), text, eol);
+			if (!name.endsWith('/Basic.hpp')) assertKept(name, original.get(name), text, eol);
 		}
 		for (const sdk of ['Client', 'Server']) {
-			assert.match(applied.get(`${sdk}/SDK/Basic.hpp`), /if \(FindFunctionOverride\)/, sdk);
+			const header = applied.get(`${sdk}/SDK/Basic.hpp`);
+			assert.match(header, /if \(FindFunctionOverride\)/, sdk);
+			assert.doesNotMatch(header, /GetImageBase\(\) \+ Offsets::FindFunctionChecked/, sdk);
+			assert.match(header, /return FindFunctionByName\(Obj, Name\);/, sdk);
+			assert.match(applied.get(`${sdk}/SDK/Basic.cpp`), /UFunction\* InSDKUtils::FindFunctionByName\(/, sdk);
 		}
-		assert.match(applied.get('Client/SDK/Basic.hpp'), /GetImageBase\(\) \+ Offsets::FindFunctionChecked/);
-		assert.doesNotMatch(applied.get('Server/SDK/Basic.hpp'), /GetImageBase\(\) \+ Offsets::FindFunctionChecked/);
-		assert.match(applied.get('Server/SDK/Basic.hpp'), /return FindFunctionByName\(Obj, Name\);/);
-		assert.match(applied.get('Server/SDK/Basic.cpp'), /UFunction\* InSDKUtils::FindFunctionByName\(/);
 		assert.deepEqual(temporaries(root), []);
 
 		const second = run(root);
@@ -155,13 +156,14 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 
 			const applied = snapshot(root);
 			for (const [name, text] of applied) {
-				// With no server lookup there is nothing to add to its Basic.cpp.
-				if (name === 'Server/SDK/Basic.cpp' && missing.includes('Server')) {
+				const lacks = missing.some((sdk) => name.startsWith(`${sdk}/`));
+				// With no lookup there is nothing to add to that SDK's Basic.cpp.
+				if (name.endsWith('/Basic.cpp') && lacks) {
 					assert.equal(text, original.get(name), name);
 					continue;
 				}
 				assert.match(text, /\/\/ runtime-override:/, name);
-				if (name !== 'Server/SDK/Basic.hpp') assertKept(name, original.get(name), text, eol);
+				if (!name.endsWith('/Basic.hpp') || lacks) assertKept(name, original.get(name), text, eol);
 			}
 
 			const second = run(root);
@@ -184,20 +186,30 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 	}
 }
 
+// The header as an earlier version of the script left it: the override in front
+// of the dumped call, and nothing added to Basic.cpp.
+const asEarlier = (header, eol) => header
+	.replace('values a host can supply at run time.', '$& Left unset, the SDK behaves as dumped.')
+	.replace(/\t\/\/ runtime-override: defined in Basic\.cpp.*\r?\n\tUFunction\* FindFunctionByName.*\r?\n\r?\n/, '')
+	.replace(/\t\t\/\/ runtime-override: never call.*\r?\n\t\treturn FindFunctionByName.*\r?\n\t\}\r?\n/,
+		() => finder.split('\n').slice(3).join(eol));
+
 for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
-	test(`moves an already overridden server header to the lookup by name (${label})`, () => {
-		const override = [
-			'\t\t// runtime-override: ask the host for the function when it has set a lookup.',
-			'\t\tif (FindFunctionOverride)',
-			'\t\t\treturn FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));',
-			'',
-			'',
-		].join('\n');
+	test(`moves already overridden headers to the lookup by name (${label})`, () => {
 		const fresh = copy(eol);
 		assert.equal(run(fresh).status, 0);
 
-		const older = copy(eol, (name, text) =>
-			name === 'Server/SDK/Basic.hpp' ? text.replace('\t{\n', `\t{\n${override}`) : text);
+		const older = copy(eol);
+		assert.equal(run(older).status, 0);
+		for (const sdk of ['Client', 'Server']) {
+			const header = join(older, sdk, 'SDK/Basic.hpp');
+			const earlier = asEarlier(readFileSync(header, 'utf8'), eol);
+			assert.match(earlier, /GetImageBase\(\) \+ Offsets::FindFunctionChecked/, sdk);
+			assert.doesNotMatch(earlier, /FindFunctionByName/, sdk);
+			writeFileSync(header, earlier);
+			writeFileSync(join(older, sdk, 'SDK/Basic.cpp'), basicSource.replaceAll('\n', eol));
+		}
+
 		const result = run(older);
 		assert.equal(result.status, 0, result.stderr);
 		assert.deepEqual(snapshot(older), snapshot(fresh));
@@ -219,6 +231,7 @@ for (const [label, name, find, replace] of [
 	['a changed lookup body', 'Client/SDK/Basic.hpp', 'return CallGameFunction(', 'return Call('],
 	['a lookup offset with no function', 'Client/SDK/Basic.hpp', finder, ''],
 	['a changed server lookup body', 'Server/SDK/Basic.hpp', 'return CallGameFunction(', 'return Call('],
+	['a changed client lookup source', 'Client/SDK/Basic.cpp', 'return SearchClass->', 'return Class->'],
 	['a changed server lookup source', 'Server/SDK/Basic.cpp', 'return SearchClass->', 'return Class->'],
 ]) {
 	test(`writes nothing on ${label}`, () => {

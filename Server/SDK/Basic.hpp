@@ -83,7 +83,7 @@ namespace MIPad
 	struct alignas(1) Pad { unsigned char _pad[N]; };
 }
 
-// runtime-override: values a host can supply at run time. Left unset, the SDK behaves as dumped.
+// runtime-override: values a host can supply at run time.
 #define SDK_RUNTIME_OVERRIDES 1
 
 class UObject;

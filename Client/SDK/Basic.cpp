@@ -72,6 +72,16 @@ UFunction* BasicFilesImplUtils::FindFunctionViaClass(UClass* SearchClass, const 
 	return SearchClass->GetFunction(OuterClassName, FuncName);
 }
 
+// runtime-override: the lookup used when no host has set one. It searches by name
+// from the object's own class up, so a Blueprint override is the one found.
+// Implemented interfaces are not searched: an interface event that none of
+// those classes declares gets the stand-in, so the call does nothing.
+UFunction* InSDKUtils::FindFunctionByName(const UObject* Obj, const FName& Name)
+{
+	UFunction* Function = Obj->Class->GetFunction(Name);
+	return Function ? Function : reinterpret_cast<UFunction*>(InertFunction);
+}
+
 uint64 BasicFilesImplUtils::GetObjectOuterFNameAsUInt64(UObject* Obj)
 {
 	if (!Obj || !Obj->Outer)
