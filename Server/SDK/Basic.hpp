@@ -122,15 +122,24 @@ namespace InSDKUtils
 
 	// runtime-override: defined in Basic.cpp, where UObject is complete.
 	UFunction* FindFunctionByName(const UObject* Obj, const FName& Name);
+	void WarnMissingFunction(const UObject* Obj, const FName& Name);
+
+	// runtime-override: a lookup that gives the stand-in is logged.
+	inline UFunction* WarnIfMissing(UFunction* Function, const UObject* Obj, const FName& Name)
+	{
+		if (static_cast<const void*>(Function) == InertFunction)
+			WarnMissingFunction(Obj, Name);
+		return Function;
+	}
 
 	inline UFunction* FindFunctionChecked(const UObject* Obj, const FName& Name)
 	{
 		// runtime-override: ask the host for the function when it has set a lookup.
 		if (FindFunctionOverride)
-			return FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));
+			return WarnIfMissing(FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name)), Obj, Name);
 
 		// runtime-override: never call the dumped address, which only fits the dumped build.
-		return FindFunctionByName(Obj, Name);
+		return WarnIfMissing(FindFunctionByName(Obj, Name), Obj, Name);
 	}
 }
 

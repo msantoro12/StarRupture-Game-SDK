@@ -2,13 +2,15 @@
 // Adds the runtime overrides to a freshly dumped SDK.
 //
 // Event wrappers also stop calling the compiled lookup address, which only fits
-// the dumped build, and find their function by name.
+// the dumped build, and find their function by name. A name that is not found
+// is logged once.
 //
 // Usage: node tools/apply-runtime-overrides.mjs [repository root]
 //
 // Every override starts with a "// runtime-override:" comment. An edit that is
-// already in place is skipped, so the script is safe to run again. Each edit
-// must otherwise find its dumped text exactly once, or nothing is written.
+// already in place is skipped, so the script is safe to run again, and one an
+// earlier version wrote is brought up to date. Each edit must otherwise find
+// its dumped text exactly once, or nothing is written.
 // The one exception: a client or server dump that never names
 // FindFunctionChecked has no lookup to override, so the lookup edits are left
 // out for it and the rest are applied.
@@ -68,14 +70,38 @@ const findFunctionOverride = lines(
 	'\t\t\treturn FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));',
 	'');
 
-const declareByName = lines(
+const byNameComment = `\t\t${MARKER} never call the dumped address, which only fits the dumped build.`;
+
+const declareByName = [
 	`\t${MARKER} defined in Basic.cpp, where UObject is complete.`,
 	'\tUFunction* FindFunctionByName(const UObject* Obj, const FName& Name);',
-	'');
+];
 
-const byNameBody = lines(
-	`\t\t${MARKER} never call the dumped address, which only fits the dumped build.`,
+// The lookup as an earlier version of this script wrote it, with nothing logged.
+const unloggedLookup = lines(...declareByName, '') + findFunctionHead + findFunctionOverride + lines(
+	byNameComment,
 	'\t\treturn FindFunctionByName(Obj, Name);',
+	'\t}');
+
+const declareWarning = [
+	'\tvoid WarnMissingFunction(const UObject* Obj, const FName& Name);',
+	'',
+	`\t${MARKER} a lookup that gives the stand-in is logged.`,
+	'\tinline UFunction* WarnIfMissing(UFunction* Function, const UObject* Obj, const FName& Name)',
+	'\t{',
+	'\t\tif (static_cast<const void*>(Function) == InertFunction)',
+	'\t\t\tWarnMissingFunction(Obj, Name);',
+	'\t\treturn Function;',
+	'\t}',
+];
+
+const loggedLookup = lines(...declareByName, ...declareWarning, '') + findFunctionHead + lines(
+	`\t\t${MARKER} ask the host for the function when it has set a lookup.`,
+	'\t\tif (FindFunctionOverride)',
+	'\t\t\treturn WarnIfMissing(FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name)), Obj, Name);',
+	'',
+	byNameComment,
+	'\t\treturn WarnIfMissing(FindFunctionByName(Obj, Name), Obj, Name);',
 	'\t}');
 
 const findViaClass = lines(
@@ -94,6 +120,39 @@ const defineByName = lines(
 	'{',
 	'\tUFunction* Function = Obj->Class->GetFunction(Name);',
 	'\treturn Function ? Function : reinterpret_cast<UFunction*>(InertFunction);',
+	'}');
+
+const defineWarning = lines(
+	'',
+	`${MARKER} one warning per function name, the first time it is not found.`,
+	'void InSDKUtils::WarnMissingFunction(const UObject* Obj, const FName& Name)',
+	'{',
+	'\t// A fixed table, so there is no lock to hold and nothing to destroy at unload.',
+	'\t// Once it is full, further names are not logged.',
+	'\tstatic volatile LONG64 Warned[256];',
+	'\t// Offset by one: zero marks a free slot, and the name None is all zeroes.',
+	'\tconst LONG64 Key = *reinterpret_cast<const LONG64*>(&Name) + 1;',
+	'\tfor (volatile LONG64& Slot : Warned)',
+	'\t{',
+	'\t\tconst LONG64 Held = InterlockedCompareExchange64(&Slot, Key, 0);',
+	'\t\tif (Held == Key)',
+	'\t\t\treturn;',
+	'\t\tif (Held != 0)',
+	'\t\t\tcontinue;',
+	'',
+	'\t\tconst std::string Message = "[SDK] Function " + Name.ToString() + " not found on class " +',
+	'\t\t\tObj->Class->GetName() + ", so the call does nothing.";',
+	'',
+	'\t\t// Goes to ModLoader.log when the loader exports ModLoaderSdkWarning. Looked up',
+	'\t\t// at run time, so this DLL also loads where it does not.',
+	'\t\tconst HMODULE Loader = GetModuleHandleW(L"StarRupture-ModLoader-Core.dll");',
+	'\t\tconst auto Warn = reinterpret_cast<void (*)(const char*)>(Loader ? GetProcAddress(Loader, "ModLoaderSdkWarning") : nullptr);',
+	'\t\tif (Warn)',
+	'\t\t\tWarn(Message.c_str());',
+	'\t\telse',
+	'\t\t\tOutputDebugStringA((Message + "\\n").c_str());',
+	'\t\treturn;',
+	'\t}',
 	'}');
 
 const processEventHead = lines(
@@ -143,15 +202,18 @@ const getWorldOverride = lines(
 
 const insertInBody = (file, name, head, added, body) => ({ file, name, from: head + body, to: head + added + body });
 
-// The second "from" is a header that already has the override.
+// The second "from" is a header that already has the override. "earlier" is
+// what this script wrote before, replaced even though the override is present.
 const lookupEdits = (sdk) => [
 	{
 		file: lookupFile(sdk),
 		name: LOOKUP,
 		from: [findFunctionHead + findFunctionBody, findFunctionHead + findFunctionOverride + findFunctionBody],
-		to: declareByName + findFunctionHead + findFunctionOverride + byNameBody,
+		earlier: [unloggedLookup],
+		to: loggedLookup,
 	},
 	{ file: `${sdk}/SDK/Basic.cpp`, name: 'lookup by name', from: findViaClass, to: findViaClass + defineByName },
+	{ file: `${sdk}/SDK/Basic.cpp`, name: 'missing function warning', from: defineByName, to: defineByName + defineWarning },
 ];
 
 const edits = SDKS.flatMap((sdk) => [
@@ -247,10 +309,13 @@ function apply(root) {
 		const to = edit.to.replaceAll('\n', file.eol);
 		if (positions(file.text, to).length === 1) continue;
 
-		const matches = forms.flatMap((from) => positions(file.text, from).map((at) => ({ at, from })));
+		const find = (from) => positions(file.text, from).map((at) => ({ at, from }));
+		const earlier = (edit.earlier ?? []).flatMap((form) => find(form.replaceAll('\n', file.eol)));
+		const matches = earlier.length ? earlier : forms.flatMap(find);
 		// An override that is present but not exactly as written here must not be applied over.
-		const ownMarker = edit.to.split('\n').find((line) => line.includes(MARKER)).trim();
-		if (file.text.includes(ownMarker)) {
+		const added = edit.to.split('\n').filter((line) => !forms[0].split(file.eol).includes(line));
+		const ownMarker = added.find((line) => line.includes(MARKER)).trim();
+		if (!earlier.length && file.text.includes(ownMarker)) {
 			errors.push(`${edit.file}: ${edit.name}: the override is present but has been changed`);
 		} else if (matches.length !== 1) {
 			errors.push(`${edit.file}: ${edit.name}: expected the dumped text exactly once, found ${matches.length}. ` +

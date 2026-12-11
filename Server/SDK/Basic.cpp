@@ -82,6 +82,37 @@ UFunction* InSDKUtils::FindFunctionByName(const UObject* Obj, const FName& Name)
 	return Function ? Function : reinterpret_cast<UFunction*>(InertFunction);
 }
 
+// runtime-override: one warning per function name, the first time it is not found.
+void InSDKUtils::WarnMissingFunction(const UObject* Obj, const FName& Name)
+{
+	// A fixed table, so there is no lock to hold and nothing to destroy at unload.
+	// Once it is full, further names are not logged.
+	static volatile LONG64 Warned[256];
+	// Offset by one: zero marks a free slot, and the name None is all zeroes.
+	const LONG64 Key = *reinterpret_cast<const LONG64*>(&Name) + 1;
+	for (volatile LONG64& Slot : Warned)
+	{
+		const LONG64 Held = InterlockedCompareExchange64(&Slot, Key, 0);
+		if (Held == Key)
+			return;
+		if (Held != 0)
+			continue;
+
+		const std::string Message = "[SDK] Function " + Name.ToString() + " not found on class " +
+			Obj->Class->GetName() + ", so the call does nothing.";
+
+		// Goes to ModLoader.log when the loader exports ModLoaderSdkWarning. Looked up
+		// at run time, so this DLL also loads where it does not.
+		const HMODULE Loader = GetModuleHandleW(L"StarRupture-ModLoader-Core.dll");
+		const auto Warn = reinterpret_cast<void (*)(const char*)>(Loader ? GetProcAddress(Loader, "ModLoaderSdkWarning") : nullptr);
+		if (Warn)
+			Warn(Message.c_str());
+		else
+			OutputDebugStringA((Message + "\n").c_str());
+		return;
+	}
+}
+
 uint64 BasicFilesImplUtils::GetObjectOuterFNameAsUInt64(UObject* Obj)
 {
 	if (!Obj || !Obj->Outer)
