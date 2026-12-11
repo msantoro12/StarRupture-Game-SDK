@@ -70,11 +70,18 @@ const engineFunctions = file(
 	'\treturn nullptr;',
 	'}');
 
+const basicSource = file(
+	'UFunction* BasicFilesImplUtils::FindFunctionViaClass(UClass* SearchClass, const char* OuterClassName, const char* FuncName)',
+	'{',
+	'\treturn SearchClass->GetFunction(OuterClassName, FuncName);',
+	'}');
+
 const dumped = new Map([
 	['Client/SDK/Basic.hpp', file(offsets, basic(finder))],
 	['Client/SDK/CoreUObject_classes.hpp', coreClasses],
 	['Client/SDK/Engine_functions.cpp', engineFunctions],
 	['Server/SDK/Basic.hpp', file(offsets, basic(finder))],
+	['Server/SDK/Basic.cpp', basicSource],
 	['Server/SDK/CoreUObject_classes.hpp', coreClasses],
 	['Server/SDK/Engine_functions.cpp', engineFunctions],
 ]);
@@ -98,7 +105,8 @@ const run = (root) => spawnSync(process.execPath, [script, root], { encoding: 'u
 const snapshot = (root) => new Map(FILES.map((name) => [name, readFileSync(join(root, name), 'utf8')]));
 const temporaries = (root) => readdirSync(root, { recursive: true }).filter((name) => name.endsWith('.tmp'));
 
-// Edits only add lines: every dumped line is still there, in order.
+// Edits only add lines: every dumped line is still there, in order. The one
+// exception is the server's lookup body, which is replaced.
 function assertKept(name, before, after, eol) {
 	assert.ok(after.startsWith('﻿'), name);
 	assert.equal(after.split(eol).join('').match(/[\r\n]/), null, name);
@@ -121,11 +129,15 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 		const applied = snapshot(root);
 		for (const [name, text] of applied) {
 			assert.match(text, /\/\/ runtime-override:/, name);
-			assertKept(name, original.get(name), text, eol);
+			if (name !== 'Server/SDK/Basic.hpp') assertKept(name, original.get(name), text, eol);
 		}
 		for (const sdk of ['Client', 'Server']) {
 			assert.match(applied.get(`${sdk}/SDK/Basic.hpp`), /if \(FindFunctionOverride\)/, sdk);
 		}
+		assert.match(applied.get('Client/SDK/Basic.hpp'), /GetImageBase\(\) \+ Offsets::FindFunctionChecked/);
+		assert.doesNotMatch(applied.get('Server/SDK/Basic.hpp'), /GetImageBase\(\) \+ Offsets::FindFunctionChecked/);
+		assert.match(applied.get('Server/SDK/Basic.hpp'), /return FindFunctionByName\(Obj, Name\);/);
+		assert.match(applied.get('Server/SDK/Basic.cpp'), /UFunction\* InSDKUtils::FindFunctionByName\(/);
 		assert.deepEqual(temporaries(root), []);
 
 		const second = run(root);
@@ -143,8 +155,13 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 
 			const applied = snapshot(root);
 			for (const [name, text] of applied) {
+				// With no server lookup there is nothing to add to its Basic.cpp.
+				if (name === 'Server/SDK/Basic.cpp' && missing.includes('Server')) {
+					assert.equal(text, original.get(name), name);
+					continue;
+				}
 				assert.match(text, /\/\/ runtime-override:/, name);
-				assertKept(name, original.get(name), text, eol);
+				if (name !== 'Server/SDK/Basic.hpp') assertKept(name, original.get(name), text, eol);
 			}
 
 			const second = run(root);
@@ -167,6 +184,26 @@ for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
 	}
 }
 
+for (const [label, eol] of [['LF', '\n'], ['CRLF', '\r\n']]) {
+	test(`moves an already overridden server header to the lookup by name (${label})`, () => {
+		const override = [
+			'\t\t// runtime-override: ask the host for the function when it has set a lookup.',
+			'\t\tif (FindFunctionOverride)',
+			'\t\t\treturn FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));',
+			'',
+			'',
+		].join('\n');
+		const fresh = copy(eol);
+		assert.equal(run(fresh).status, 0);
+
+		const older = copy(eol, (name, text) =>
+			name === 'Server/SDK/Basic.hpp' ? text.replace('\t{\n', `\t{\n${override}`) : text);
+		const result = run(older);
+		assert.equal(result.status, 0, result.stderr);
+		assert.deepEqual(snapshot(older), snapshot(fresh));
+	});
+}
+
 function assertRefused(root, expected) {
 	const before = snapshot(root);
 	const result = run(root);
@@ -182,6 +219,7 @@ for (const [label, name, find, replace] of [
 	['a changed lookup body', 'Client/SDK/Basic.hpp', 'return CallGameFunction(', 'return Call('],
 	['a lookup offset with no function', 'Client/SDK/Basic.hpp', finder, ''],
 	['a changed server lookup body', 'Server/SDK/Basic.hpp', 'return CallGameFunction(', 'return Call('],
+	['a changed server lookup source', 'Server/SDK/Basic.cpp', 'return SearchClass->', 'return Class->'],
 ]) {
 	test(`writes nothing on ${label}`, () => {
 		const root = copy('\n', (file, text) => {

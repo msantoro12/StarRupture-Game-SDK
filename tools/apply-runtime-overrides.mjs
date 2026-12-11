@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Adds the runtime overrides to a freshly dumped SDK.
 //
+// The server dump's wrappers also stop calling the compiled lookup address,
+// which only fits the dumped build, and find their function by name.
+//
 // Usage: node tools/apply-runtime-overrides.mjs [repository root]
 //
 // Every override starts with a "// runtime-override:" comment. An edit that is
 // already in place is skipped, so the script is safe to run again. Each edit
 // must otherwise find its dumped text exactly once, or nothing is written.
 // The one exception: a client or server dump that never names
-// FindFunctionChecked has no lookup to override, so that edit is left out for
-// it and the rest are applied.
+// FindFunctionChecked has no lookup to override, so the lookup edits are left
+// out for it and the rest are applied.
 
 import { closeSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -63,6 +66,32 @@ const findFunctionOverride = lines(
 	'\t\t\treturn FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));',
 	'');
 
+const declareByName = lines(
+	`\t${MARKER} defined in Basic.cpp, where UObject is complete.`,
+	'\tUFunction* FindFunctionByName(const UObject* Obj, const FName& Name);',
+	'');
+
+const byNameBody = lines(
+	`\t\t${MARKER} never call the dumped address, which only fits the dumped build.`,
+	'\t\treturn FindFunctionByName(Obj, Name);',
+	'\t}');
+
+const findViaClass = lines(
+	'UFunction* BasicFilesImplUtils::FindFunctionViaClass(UClass* SearchClass, const char* OuterClassName, const char* FuncName)',
+	'{',
+	'\treturn SearchClass->GetFunction(OuterClassName, FuncName);',
+	'}');
+
+const defineByName = lines(
+	'',
+	`${MARKER} the lookup used when no host has set one. It searches by name`,
+	"// from the object's own class up, so a Blueprint override is the one found.",
+	'UFunction* InSDKUtils::FindFunctionByName(const UObject* Obj, const FName& Name)',
+	'{',
+	'\tUFunction* Function = Obj->Class->GetFunction(Name);',
+	'\treturn Function ? Function : reinterpret_cast<UFunction*>(InertFunction);',
+	'}');
+
 const processEventHead = lines(
 	'\tvoid ProcessEvent(class UFunction* Function, void* Parms) const',
 	'\t{');
@@ -110,9 +139,24 @@ const getWorldOverride = lines(
 
 const insertInBody = (file, name, head, added, body) => ({ file, name, from: head + body, to: head + added + body });
 
+// The client's wrappers keep the dumped address as their fallback. The server's
+// never use it. Its second "from" is a header that already has the override.
+const lookupEdits = {
+	Client: [insertInBody(lookupFile('Client'), LOOKUP, findFunctionHead, findFunctionOverride, findFunctionBody)],
+	Server: [
+		{
+			file: lookupFile('Server'),
+			name: LOOKUP,
+			from: [findFunctionHead + findFunctionBody, findFunctionHead + findFunctionOverride + findFunctionBody],
+			to: declareByName + findFunctionHead + findFunctionOverride + byNameBody,
+		},
+		{ file: 'Server/SDK/Basic.cpp', name: 'lookup by name', from: findViaClass, to: findViaClass + defineByName },
+	],
+};
+
 const edits = SDKS.flatMap((sdk) => [
 	{ file: `${sdk}/SDK/Basic.hpp`, name: 'declarations', from: declarationsAnchor, to: declarations },
-	{ sdk, ...insertInBody(lookupFile(sdk), LOOKUP, findFunctionHead, findFunctionOverride, findFunctionBody) },
+	...lookupEdits[sdk].map((edit) => ({ lookupOf: sdk, ...edit })),
 	insertInBody(`${sdk}/SDK/CoreUObject_classes.hpp`, 'UObject::ProcessEvent', processEventHead, processEventOverride, processEventBody),
 	{ file: `${sdk}/SDK/CoreUObject_classes.hpp`, name: 'UFunction size check', from: sizeCheckAnchor, to: sizeCheck },
 	insertInBody(`${sdk}/SDK/Engine_functions.cpp`, 'UWorld::GetWorld', getWorldHead, getWorldOverride, getWorldBody),
@@ -178,7 +222,7 @@ function apply(root) {
 	const withoutLookup = SDKS.filter((sdk) => !namesLookup(root, sdk));
 
 	for (const edit of edits) {
-		if (edit.name === LOOKUP && withoutLookup.includes(edit.sdk)) continue;
+		if (withoutLookup.includes(edit.lookupOf)) continue;
 
 		let file = files.get(edit.file);
 		if (!file) {
@@ -199,20 +243,21 @@ function apply(root) {
 			files.set(edit.file, file);
 		}
 
-		const from = edit.from.replaceAll('\n', file.eol);
+		const forms = [edit.from].flat().map((form) => form.replaceAll('\n', file.eol));
 		const to = edit.to.replaceAll('\n', file.eol);
 		if (positions(file.text, to).length === 1) continue;
 
-		const found = positions(file.text, from);
+		const matches = forms.flatMap((from) => positions(file.text, from).map((at) => ({ at, from })));
 		// An override that is present but not exactly as written here must not be applied over.
 		const ownMarker = edit.to.split('\n').find((line) => line.includes(MARKER)).trim();
 		if (file.text.includes(ownMarker)) {
 			errors.push(`${edit.file}: ${edit.name}: the override is present but has been changed`);
-		} else if (found.length !== 1) {
-			errors.push(`${edit.file}: ${edit.name}: expected the dumped text exactly once, found ${found.length}. ` +
+		} else if (matches.length !== 1) {
+			errors.push(`${edit.file}: ${edit.name}: expected the dumped text exactly once, found ${matches.length}. ` +
 				'The anchor is missing or the dumped body has changed.');
 		} else {
-			file.text = file.text.slice(0, found[0]) + to + file.text.slice(found[0] + from.length);
+			const [{ at, from }] = matches;
+			file.text = file.text.slice(0, at) + to + file.text.slice(at + from.length);
 		}
 	}
 

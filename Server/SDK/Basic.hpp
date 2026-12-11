@@ -120,16 +120,17 @@ namespace InSDKUtils
 		return Function(std::forward<ParamTypes>(Args)...);
 	}
 
+	// runtime-override: defined in Basic.cpp, where UObject is complete.
+	UFunction* FindFunctionByName(const UObject* Obj, const FName& Name);
+
 	inline UFunction* FindFunctionChecked(const UObject* Obj, const FName& Name)
 	{
 		// runtime-override: ask the host for the function when it has set a lookup.
 		if (FindFunctionOverride)
 			return FindFunctionOverride(Obj, *reinterpret_cast<const uint64*>(&Name));
 
-		using FFindFunctionCheckedType = UFunction*(__fastcall*)(const UObject*, uint64);
-		auto FindFunctionCheckedAddress = reinterpret_cast<FFindFunctionCheckedType>(GetImageBase() + Offsets::FindFunctionChecked);
-
-		return CallGameFunction(FindFunctionCheckedAddress, Obj, *reinterpret_cast<const uint64*>(&Name));
+		// runtime-override: never call the dumped address, which only fits the dumped build.
+		return FindFunctionByName(Obj, Name);
 	}
 }
 
